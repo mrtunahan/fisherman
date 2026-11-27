@@ -11,8 +11,8 @@ Oltayla yem fırlatıp sektirdiğin, balıkları ve deniz canlılarını denize 
 - **Kalpler:** Kalpler oyundan oyuna taşınır. Canlılar denize ulaşınca bir kalp gider. Her 10 dakikada bir kalp dolar (en çok 3, Yedek kalp yükseltmesiyle 5). 1 kalp 120, hepsini doldurmak en çok 300 altın. Kalp yoksa yeni oyun başlamaz.
 - **Güç kartları:** Her 5 turda 13 karttan biri seçilir. Kartlar seviye atlar, birlikte iyi giden kartlar işaretlenir, kartlar altınla yenilenebilir.
 - **Altın ve Atölye:** Her 10 avda 2 altın kazanılır (Gelir yükseltmesiyle 12'ye kadar). Altınla kalıcı yükseltmeler alınır.
-- **Kaptanlar:** 5 kaptan, her birinin bonusu var: Ali Kaptan (ücretsiz), Kristof Kolomb (5 sekmelik nişangah, 5k), Kaptan Martı (+2 altın/10 av, 9k), Kara Sakal (3 kat altın canlı, 15k), Kaptan Kanca (%15 hasar, 22k). Alınan kaptanlar kalıcıdır, istenen seçilir. Bonuslar günlük tahtada geçmez.
-- **Elmas:** Google Play üzerinden gerçek parayla alınır: 100 elmas 4,99 $, 550 elmas 11,99 $, 1.200 elmas 19,99 $. Atölye'de altına çevrilir. Kurulumu [docs/ANDROID.md](docs/ANDROID.md) içinde.
+- **Kaptanlar:** 5 kaptan, her birinin bonusu var: Ali Kaptan (ücretsiz), Kristof Kolomb (5 sekmelik nişangah, 5k), Kaptan Martı (+2 altın/10 av, 9k), Kara Sakal (3 kat altın canlı, 15k), Kaptan Kanca (%15 hasar, 22k). Kaptanlar elmasla da alınır (60, 100, 160, 240 elmas). Alınan kaptanlar kalıcıdır, istenen seçilir. Bonuslar günlük tahtada geçmez.
+- **Elmas:** Google Play üzerinden gerçek parayla alınır: 100 elmas 4,99 $, 550 elmas 11,99 $, 1.200 elmas 19,99 $. Atölye'de altına çevrilir (20 → 1k, 100 → 6k, 250 → 16k). Kurulumu [docs/ANDROID.md](docs/ANDROID.md) içinde.
 - **Günlük tahta:** Herkes aynı gün aynı dizilişle oynar. Seri sayacı ve paylaşılabilir sonuç metni vardır.
 - **Sıralama ve paylaşım:** En çok ilerlenen tur, tüm zamanlar ve günlük olarak sıralanır. Sonuç tek dokunuşla paylaşılır. Sıralamanın uygulamada nasıl çevrimiçi olacağı için [docs/SUNUCU.md](docs/SUNUCU.md) dosyasına bak.
 - **Reklam arası:** Her 10 turda bir reklam gösterilir, altınla geçilebilir. Uygulamada Google AdMob kullanılır, tarayıcıda yerine bir yer tutucu çıkar.

@@ -98,7 +98,7 @@ Repo şu an Google'ın herkese açık **test** kimlikleriyle geliyor. Test rekla
 
 ## 6⅝. Elmas satışı (gerçek parayla)
 
-Oyunda elmas paketleri var: **Bir avuç (100)**, **Bir kova (550)**, **Bir sandık (1.200)**. Elmaslar Atölye'nin "Elmas" sekmesinde altına çevriliyor: 25 → 1k, 120 → 5.5k, 300 → 15k altın.
+Oyunda elmas paketleri var: **Bir avuç (100)**, **Bir kova (550)**, **Bir sandık (1.200)**. Elmaslar Atölye'nin "Elmas" sekmesinde altına çevriliyor (20 → 1k, 100 → 6k, 250 → 16k altın) ve kaptanlar doğrudan elmasla da alınabiliyor (60 / 100 / 160 / 240).
 
 Google, uygulama içindeki dijital ürünlerin **yalnızca Google Play Faturalandırma** ile satılmasına izin verir. Ödemeyi ve satın alma doğrulamasını üstlenmesi için repoya **RevenueCat** eklentisi (`@revenuecat/purchases-capacitor`) eklendi. RevenueCat belirli bir aylık gelire kadar ücretsizdir.
 

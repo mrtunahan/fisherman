@@ -33,7 +33,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand .puff .lid{transform-box:fill-box;transform-origin:center top;transform:scaleY(0);animation:pblink 4.6s steps(1) infinite}
 .brand .puff:nth-of-type(2) .lid{animation-delay:.7s}.brand .puff:nth-of-type(3) .lid{animation-delay:1.9s}.brand .puff:nth-of-type(4) .lid{animation-delay:2.6s}.brand .puff:nth-of-type(5) .lid{animation-delay:3.4s}
 .brand .puff .fin{transform-box:fill-box;transform-origin:right center;animation:pflap .5s ease-in-out infinite alternate}
-@media (max-width:389px){.brand{font-size:24px}.seg button{padding:7px 8px}header{gap:6px}}
+@media (max-width:389px){.over .acts .ctl svg{display:none}.over .acts .ctl{font-size:.72rem;padding:12px 2px}.stats .side{grid-template-columns:repeat(3,3.55rem)}.stats .side small{letter-spacing:.02em;font-size:.6rem}.stats .turn{gap:6px}.stats .turn small{font-size:.62rem;letter-spacing:.02em}.stats .turn span{font-size:2.5rem}.brand{font-size:24px}.seg button{padding:7px 8px}header{gap:6px}}
 @keyframes pblink{0%{transform:scaleY(0)}96%{transform:scaleY(1)}100%{transform:scaleY(0)}}
 @keyframes pflap{to{transform:rotate(18deg)}}
 .brand .line{position:absolute;left:62%;top:-.05em;width:.36em;height:1.1em;overflow:visible;transform-origin:50% 0;clip-path:inset(0 0 100% 0);pointer-events:none}
@@ -44,20 +44,23 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
 .icon-btn{width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;background:var(--sheet);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
 .icon-btn svg{width:17px;height:17px}
-.stats{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
-.turn{display:flex;align-items:flex-end;gap:10px}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.turn{display:flex;align-items:flex-end;gap:10px;min-width:0}
 .turn span{font-weight:900;font-stretch:62%;font-size:3rem;line-height:.78;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:3px 2px 0 var(--pink)}
-.turn small{font:600 .7rem/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);max-width:12em;padding-bottom:2px;white-space:pre-line}
-.side{display:flex;gap:16px;text-align:right}
-.side div{font-weight:800;font-stretch:75%;font-size:1.35rem;line-height:1;font-variant-numeric:tabular-nums}
-.side small{display:block;font:600 .66rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+.turn small{min-width:0;overflow:hidden;font:600 .7rem/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);max-width:12em;padding-bottom:2px;white-space:pre-line}
+.side{display:grid;grid-template-columns:repeat(3,4.6rem);text-align:center}
+.side .st{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0;padding:0 4px}
+.side .st + .st{border-inline-start:1px dashed rgba(31,29,26,.35)}
+.side .v{display:flex;align-items:center;justify-content:center;height:1.45rem;font-weight:800;font-stretch:75%;font-size:1.4rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.side .sub{display:block;height:.7rem;margin:0;font:600 .6rem/.7rem var(--mono);color:var(--ink2);letter-spacing:0;text-transform:none}
+.side small{display:block;font:600 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .stage{flex:1;min-height:0;position:relative;contain:size;display:flex;align-items:center;justify-content:center}
 canvas{display:block;touch-action:none;border:2px solid var(--ink);border-radius:2px;box-shadow:5px 5px 0 var(--ink)}
 .bar{display:flex;align-items:center;gap:8px;min-height:44px}
 .deck{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 4px 6px 0}
 .deck::-webkit-scrollbar{display:none}
 .deck{-webkit-mask-image:linear-gradient(to right,#000 86%,transparent);mask-image:linear-gradient(to right,#000 86%,transparent)}
-.deck .empty{font:500 .74rem var(--mono);color:var(--ink2);align-self:center;text-transform:uppercase;letter-spacing:.04em}
+.deck .empty{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font:500 .68rem var(--mono);color:var(--ink2);align-self:center;text-transform:uppercase;letter-spacing:.04em}
 .chip{flex:none;display:flex;align-items:center;gap:6px;padding:4px 8px 4px 4px;border:2px solid var(--ink);border-radius:3px;background:var(--sheet);font:700 .74rem var(--display);font-stretch:88%;box-shadow:2px 2px 0 var(--ink)}
 .chip i{width:22px;height:22px;display:grid;place-items:center;border-radius:2px}
 .chip svg{width:15px;height:15px}
@@ -119,8 +122,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .shop .acts{display:flex;gap:10px}.shop .acts .ctl{flex:1;justify-content:center;padding:12px}.shop .acts .primary{background:var(--pink)}
 .over .earn{display:flex;align-items:center;gap:6px;font:900 1.05rem var(--display);font-stretch:80%}
 .over .earn svg{width:18px;height:18px}
-.lives{min-width:0;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:inherit;cursor:pointer;display:block}
-.htimer{display:block;font:600 .6rem var(--mono);color:var(--ink2);margin-top:3px;min-height:.8rem;text-transform:none!important;letter-spacing:0!important}
+.lives{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+
 .shop .top{align-items:flex-start}
 .shop .top .note{margin:0 0 8px}
 .shop .top h2{line-height:1;padding-top:2px}
@@ -147,10 +150,17 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .up.fisher img{width:96px;height:auto;border:2px solid var(--ink);border-radius:2px;display:block}
 .up i.gemi{background:#bfe0f5;color:var(--blue)}
 .up span svg,.up b svg{width:13px;height:13px;vertical-align:-2px}
+.layer .acts{flex-wrap:wrap}
+.layer .acts .ctl{flex:1 1 28%;min-width:0;white-space:normal;text-align:center;line-height:1.15;justify-content:center}
+.shop .up.fisher{grid-template-columns:66px minmax(0,1fr) auto!important}
+.shop .up.fisher img{width:66px;max-width:66px}
+.shop .up.fisher b{font-size:.92rem;overflow-wrap:anywhere;line-height:1.05}
+.buys{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.buy.gemb{background:#bfe0f5}
 .buy.on{background:var(--green);color:var(--sheet);opacity:1}
 .buy svg{flex:none}
-.hearts{display:flex;justify-content:flex-end;gap:2px;height:1.35rem;align-items:center}
-.hearts svg{width:19px;height:19px;flex:none;overflow:visible}
+.hearts{gap:1px}
+.hearts svg{width:17px;height:17px;flex:none;overflow:visible}
 .hearts svg path{fill:var(--pink);stroke:var(--ink);stroke-width:2}
 .hearts svg.gain{animation:hgain .45s cubic-bezier(.3,1.6,.5,1)}
 .hearts svg.lost{animation:hlost .8s ease-in forwards}
@@ -252,9 +262,9 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   <div class="stats">
     <div class="turn"><span id="turnN">1</span><small id="modeLbl">Serbest oyun</small></div>
     <div class="side">
-      <div><small data-t="l_bait">Yem</small><span id="ballN">1</span></div>
-      <button class="lives" type="button" id="livesBtn"><small data-t="l_lives">Can</small><span id="hearts" class="hearts" aria-label="Can"></span><small class="htimer" id="heartT"></small></button>
-      <div><small id="bestLbl">En iyi</small><span id="bestN">0</span></div>
+      <div class="st"><small data-t="l_bait">Yem</small><span class="v" id="ballN">1</span><small class="sub"></small></div>
+      <button class="st lives" type="button" id="livesBtn"><small data-t="l_lives">Can</small><span class="v hearts" id="hearts" aria-label="Can"></span><small class="sub htimer" id="heartT" dir="ltr"></small></button>
+      <div class="st"><small id="bestLbl">En iyi</small><span class="v" id="bestN">0</span><small class="sub"></small></div>
     </div>
   </div>
   <div class="stage" id="stage">
@@ -605,6 +615,7 @@ Object.assign(I18N.ar, {
   h_h:'القلوب', h_note:'يمتلئ قلب كل 10 دقائق', h_next:'القلب التالي بعد {t}', h_full:'قلوبك ممتلئة', h_buy1:'قلب واحد', h_fill:'املأ الكل', h_play:'إلى الصيد', h_none:'نفدت قلوبك', h_plus:'+1 قلب امتلأ', h_bought:'+{n} قلوب',
   g_li7:'تنتقل القلوب من لعبة إلى أخرى وتمتلئ <b>كل 10 دقائق</b>. إن لم ترد الانتظار، المس القلوب واشترِ المزيد بالذهب.',
 });
+[['tr','Tur'],['en','Round'],['es','Ronda'],['pt','Rodada'],['de','Runde'],['ar','الجولة']].forEach(([l, w]) => { I18N[l].l_turn = w; });
 /* Species names and notes; Turkish names are the stable ids */
 const SP_TXT = {
   en:{ 'Hamsi':['Anchovy','Silver of the Black Sea. Caught with a single touch.'], 'İstavrit':['Horse mackerel','Travels in schools; its side line is yellow.'], 'Sardalya':['Sardine','Known by the dark spots on its back.'], 'Çipura':['Gilt-head bream','Named for the gold band on its forehead.'], 'Levrek':['Sea bass','The careful hunter of rocky shores.'], 'Lüfer':['Bluefish','The fiercest fish of the Bosphorus; it pulls hard.'], 'Palamut':['Bonito','Star of the autumn run, with stripes on its back.'], 'Kılıç':['Swordfish','Cuts through the school with its long bill.'], 'Orkinos':['Tuna','The ocean\'s runner, with yellow finlets near the tail.'], 'Köpekbalığı':['Shark','A tough catch. If it shows up, you have come far.'], 'Vatoz':['Ray','Glides on wide wings, its tail trailing behind.'], 'Çekiç balığı':['Hammerhead','Its eyes sit at both ends of its hammer.'], 'Dev kalamar':['Giant squid','From the deep, with arms longer than a boat.'], 'Balina':['Whale','Spouts water now and then. Very hard to move.'], 'Kraken':['Kraken','The legend of the deep. Few fishers have seen it.'], 'Karides':['Shrimp','Flicks its feelers and darts backward.'], 'Denizyıldızı':['Starfish','Turns slowly, moving one arm at a time.'], 'Yengeç':['Crab','Walks sideways and snaps its claws.'], 'Denizanası':['Jellyfish','Drifts by pulsing like a heartbeat.'], 'Kalamar':['Squid','Escapes fast with its ink sac.'], 'Ahtapot':['Octopus','Curls all eight arms on its own.'], 'Balon balığı':['Pufferfish','Pops when caught and hurts the eight creatures around it.'] },
@@ -657,10 +668,10 @@ const svg = (k, color) => `<svg viewBox="0 0 24 24" fill="none" stroke="${color 
 
 /* ---------- Power cards ---------- */
 const CARD_DEF = {
-  fire:{ max:3, color:'#ff6c2f', p:l => ({ n:l }) }, split:{ max:3, color:'#00a0e0', p:l => ({ n:l }) }, pierce:{ max:3, color:'#ffe800', p:l => ({ n:[5, 3, 2][l - 1] }) },
+  fire:{ max:3, color:'#ff6c2f', p:l => ({ n:l }) }, split:{ max:3, color:'#5ec4c4', p:l => ({ n:l }) }, pierce:{ max:3, color:'#ffe800', p:l => ({ n:[5, 3, 2][l - 1] }) },
   blast:{ max:3, color:'#ff48b0', p:l => ({ n:2 * l }) }, bolt:{ max:3, color:'#9d7fd1', p:l => ({ n:8 * l }) }, ricochet:{ max:3, color:'#00a95c', p:l => ({ n:4 * l }) },
-  power:{ max:5, color:'#f2f0ea', p:l => ({ n:1 + l }) }, magnet:{ max:2, color:'#5ec4c4', key:l => l === 1 ? 'cd_magnet1' : 'cd_magnet2' }, speed:{ max:2, color:'#ffb511' },
-  reinforce:{ max:99, color:'#7fa8e0' }, double:{ max:1, color:'#ff48b0' }, life:{ max:2, color:'#ff8fc8' }, shield:{ max:2, color:'#8fd19e' },
+  power:{ max:5, color:'#f2f0ea', p:l => ({ n:1 + l }) }, magnet:{ max:2, color:'#7fb6e6', key:l => l === 1 ? 'cd_magnet1' : 'cd_magnet2' }, speed:{ max:2, color:'#ffb511' },
+  reinforce:{ max:99, color:'#ffd23f' }, double:{ max:1, color:'#ff48b0' }, life:{ max:2, color:'#ff8fc8' }, shield:{ max:2, color:'#8fd19e' },
 };
 const CARDS = {};
 Object.keys(CARD_DEF).forEach(k => { const D = CARD_DEF[k]; CARDS[k] = { max:D.max, color:D.color, get name(){ return T('c_' + k); }, desc:l => T(D.key ? D.key(l) : 'cd_' + k, D.p ? D.p(l || 1) : null) }; });
@@ -670,7 +681,7 @@ const WEIGHT = { fire:3, split:3, pierce:3, blast:3, bolt:3, ricochet:3, power:3
 const SHOP_DEF = {
   income:{ icon:'income', color:'#ffe800', cost:[150, 450, 1200, 3000, 7000], val:[2, 3, 4, 6, 8, 12], d:v => T('ud_income', { n:v }) },
   damage:{ icon:'power', color:'#ff6c2f', cost:[300, 900, 2200, 5000, 11000], val:[0, .2, .4, .6, .8, 1], d:v => v ? T('ud_damage', { n:Math.round(v * 100) }) : T('ud_damage0') },
-  balls:{ icon:'reinforce', color:'#7fa8e0', cost:[200, 600, 1500, 3500, 8000], val:[0, 1, 2, 3, 4, 5], d:v => T('ud_balls', { n:1 + v }) },
+  balls:{ icon:'reinforce', color:'#ffd23f', cost:[200, 600, 1500, 3500, 8000], val:[0, 1, 2, 3, 4, 5], d:v => T('ud_balls', { n:1 + v }) },
   life:{ icon:'life', color:'#ff8fc8', cost:[2500, 8000], val:[0, 1, 2], d:v => T('ud_life', { n:3 + v }) },
   choice:{ icon:'choice', color:'#00a95c', cost:[5000], val:[0, 1], d:v => T('ud_choice', { n:v ? 4 : 3 }) },
 };
@@ -679,10 +690,10 @@ Object.keys(SHOP_DEF).forEach(k => { const D = SHOP_DEF[k]; SHOP[k] = { icon:D.i
 /* Fishers: each has a look and, in free play, a bonus */
 const FISHERS = [
   { id:'ali', cost:0, look:{ coat:'#1f3f7a', hat:'navy', hc:'#f2f0ea', skin:'#d9a27a', beard:'#3a2a20', mus:true, boat:'#ff6c2f' }, fb:{} },
-  { id:'kolomb', cost:5000, look:{ coat:'#8c2f39', hat:'bonnet', hc:'#1f1d1a', skin:'#f2c79c', hair:'#c9c4b8', boat:'#a07e62' }, fb:{ sight:2 } },
-  { id:'marti', cost:9000, look:{ coat:'#f2f0ea', hat:'bandana', hc:'#e8423f', skin:'#e0a985', beard:'#6b3d1f', goatee:true, boat:'#5ec4c4' }, fb:{ income:2 } },
-  { id:'karasakal', cost:15000, look:{ coat:'#3a2a20', hat:'tricorn', hc:'#1f1d1a', skin:'#e0a985', beard:'#1f1d1a', big:true, boat:'#6b3d1f' }, fb:{ gold:3 } },
-  { id:'kanca', cost:22000, look:{ coat:'#c0392b', hat:'plume', hc:'#2a1a3a', skin:'#f2c79c', hair:'#1f1d1a', beard:'#1f1d1a', mus:true, hook:true, boat:'#9d7fd1' }, fb:{ dmg:.15 } },
+  { id:'kolomb', cost:5000, gems:60, look:{ coat:'#8c2f39', hat:'bonnet', hc:'#1f1d1a', skin:'#f2c79c', hair:'#c9c4b8', boat:'#ffd23f' }, fb:{ sight:2 } },
+  { id:'marti', cost:9000, gems:100, look:{ coat:'#f2f0ea', hat:'bandana', hc:'#e8423f', skin:'#e0a985', beard:'#6b3d1f', goatee:true, boat:'#5ec4c4' }, fb:{ income:2 } },
+  { id:'karasakal', cost:15000, gems:160, look:{ coat:'#3a2a20', hat:'tricorn', hc:'#1f1d1a', skin:'#e0a985', beard:'#1f1d1a', big:true, boat:'#6b3d1f' }, fb:{ gold:3 } },
+  { id:'kanca', cost:22000, gems:240, look:{ coat:'#c0392b', hat:'plume', hc:'#2a1a3a', skin:'#f2c79c', hair:'#1f1d1a', beard:'#1f1d1a', mus:true, hook:true, boat:'#9d7fd1' }, fb:{ dmg:.15 } },
 ];
 const HEART_MS = 10 * 60 * 1000, HEART_COST = 120, REFILL_COST = 300;
 let hp = Object.assign({ n:3, t:Date.now() }, (() => { try{ return JSON.parse(localStorage.getItem('sekme-hearts')) || {}; }catch(e){ return {}; } })());
@@ -1013,7 +1024,8 @@ function openShop(tab){
       FISHERS.forEach(f => {
         const own = fishers.own.includes(f.id), on = fishers.sel === f.id, row = document.createElement('div'); row.className = 'up fisher';
         row.innerHTML = `<img alt="" src="${fisherThumb(f)}"><div><b>${T('fn_' + f.id)}</b><em class="role">${T('fr_' + f.id)}</em><span>${T('fd_' + f.id)}</span></div>
-          <button class="buy${on ? ' on' : ''}" type="button" ${on || (!own && wallet < f.cost) ? 'disabled' : ''}>${on ? T('f_on') : own ? T('f_sel') : svg('coin') + fmtN(f.cost)}</button>`;
+          <div class="buys"><button class="buy${on ? ' on' : ''}" type="button" ${on || (!own && wallet < f.cost) ? 'disabled' : ''}>${on ? T('f_on') : own ? T('f_sel') : svg('coin') + fmtN(f.cost)}</button>${!own && f.gems ? `<button class="buy gemb" type="button" ${gems < f.gems ? 'disabled' : ''}>${svg('gem')}${f.gems}</button>` : ''}</div>`;
+        row.querySelector('.gemb')?.addEventListener('click', () => { if (gems < f.gems) return; gems -= f.gems; saveGems(); fishers.own.push(f.id); fishers.sel = f.id; saveFishers(); sCard(); if (S.mode === 'free' && S.phase !== 'over'){ S.fisher = f.id; if (S.turn <= 1){ restart(); return; } } draw(); });
         row.querySelector('.buy').addEventListener('click', () => {
           if (!own){ if (wallet < f.cost) return; wallet -= f.cost; fishers.own.push(f.id); saveWallet(); renderPurse(); sCard(); }
           fishers.sel = f.id; saveFishers(); if (S.mode === 'free' && S.phase !== 'over'){ S.fisher = f.id; if (S.turn <= 1){ restart(); return; } } draw();
@@ -1188,7 +1200,7 @@ function openBoard(){
 /* ---------- Diamonds: bought with real money in the Android app (Google Play Billing via RevenueCat), exchanged for gold ---------- */
 const RC_KEY = 'goog_REPLACE_WITH_REVENUECAT_ANDROID_KEY';   // RevenueCat public Android key; see docs/ANDROID.md
 const PACKS = [{ id:'gems_small', gems:100, k:'pk_s' }, { id:'gems_medium', gems:550, k:'pk_m' }, { id:'gems_large', gems:1200, k:'pk_l' }];
-const EXCHANGE = [{ g:25, c:1000 }, { g:120, c:5500 }, { g:300, c:15000 }];
+const EXCHANGE = [{ g:20, c:1000 }, { g:100, c:6000 }, { g:250, c:16000 }];
 const IAP = { P:null, products:{}, ready:false };
 async function iapInit(){
   const P = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.Purchases; if (!P || RC_KEY.indexOf('REPLACE') >= 0) return; IAP.P = P;
@@ -1698,6 +1710,8 @@ function draw(){
     let ang = aimD ? Math.atan2(aimD.y, aimD.x) : -Math.PI / 2 + .55 + Math.sin(t * 1.3) * .05;
     const ct = S.cast ? t - S.cast : 9;
     if (ct < .45 && aimD){ const back = -Math.PI / 2 + (aimD.x > 0 ? -.9 : .9), k = ct < .18 ? ct / .18 : 1 - (ct - .18) / .27, e = k * k * (3 - 2 * k); ang = ang + (back - ang) * e; }
+    const BS = 1.35;
+    cx.save(); cx.translate(lx, by); cx.scale(BS, BS); cx.translate(-lx, -by);
     cx.save(); cx.translate(lx, by); cx.rotate(tilt);
     drawFisher(fisherOf(S.fisher).look);
     cx.restore();
@@ -1716,12 +1730,14 @@ function draw(){
     cx.strokeStyle = '#6b3d1f'; cx.lineWidth = 2.6; cx.beginPath(); cx.moveTo(hx - Math.cos(ang) * 8, hyy - Math.sin(ang) * 8);
     cx.quadraticCurveTo(hx + Math.cos(ang) * len * .6 - Math.sin(ang) * bend, hyy + Math.sin(ang) * len * .6 + Math.cos(ang) * bend, tx, ty); cx.stroke();
     cx.fillStyle = '#1f1d1a'; cx.beginPath(); cx.arc(hx + Math.cos(ang) * 3, hyy + Math.sin(ang) * 3, 2.6, 0, 7); cx.fill();
+    cx.restore();
+    const tipX = lx + (tx - lx) * BS, tipY = by + (ty - by) * BS;
     if (S.phase === 'aim'){
-      if (S.aim) drawSight(aimTrace(S.aim), tx, ty, t);
-      else { cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.1; const sway = Math.sin(t * 1.6) * 3; cx.beginPath(); cx.moveTo(tx, ty); cx.quadraticCurveTo(tx + sway, ty + 12, tx + sway * 1.5, ty + 24); cx.stroke(); hookAt(tx + sway * 1.5 + 4, ty + 26); }
+      if (S.aim) drawSight(aimTrace(S.aim), tipX, tipY, t);
+      else { cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.1; const sway = Math.sin(t * 1.6) * 3; cx.beginPath(); cx.moveTo(tipX, tipY); cx.quadraticCurveTo(tipX + sway, tipY + 14, tipX + sway * 1.5, tipY + 28); cx.stroke(); hookAt(tipX + sway * 1.5 + 4, tipY + 30); }
     }
     const cnt = S.phase === 'fire' ? (S.toFire > 0 ? S.toFire : '') : S.balls;
-    if (cnt !== ''){ cx.font = '600 12px "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace'; cx.fillStyle = '#f2f0ea'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('×' + fmtN(cnt), Math.max(40, Math.min(W - 40, lx + 46)), FLOOR + 4); }
+    if (cnt !== ''){ cx.font = '600 12px "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace'; cx.fillStyle = '#f2f0ea'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('×' + fmtN(cnt), Math.max(40, Math.min(W - 40, lx + 60)), FLOOR + 6); }
   }
   // thrown bait: red-and-white bobbers
   for (const b of S.flying){
@@ -1780,7 +1796,7 @@ function renderHud(){
   const best = ls.get(bestKey(), 0), k = [S.turn, S.balls + S.pending, S.lives, best, S.mode].join('|');
   if (k === hudKey) return; hudKey = k;
   $('turnN').textContent = fmtN(S.turn); $('ballN').textContent = fmtN(S.balls + S.pending); renderHearts(); $('bestN').textContent = fmtN(best);
-  $('modeLbl').textContent = S.mode === 'daily' ? T('turn_daily', { d:todayLabel() }) : T('turn_free');
+  $('modeLbl').textContent = T('l_turn') + '\n' + (S.mode === 'daily' ? T('mode_daily') : T('mode_free'));
   $('bestLbl').textContent = S.mode === 'daily' ? T('l_today') : T('l_best');
 }
 function renderDeck(){
