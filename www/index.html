@@ -119,7 +119,26 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .shop .acts{display:flex;gap:10px}.shop .acts .ctl{flex:1;justify-content:center;padding:12px}.shop .acts .primary{background:var(--pink)}
 .over .earn{display:flex;align-items:center;gap:6px;font:900 1.05rem var(--display);font-stretch:80%}
 .over .earn svg{width:18px;height:18px}
-.lives{min-width:0}
+.lives{min-width:0;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:inherit;cursor:pointer;display:block}
+.htimer{display:block;font:600 .6rem var(--mono);color:var(--ink2);margin-top:3px;min-height:.8rem;text-transform:none!important;letter-spacing:0!important}
+.shop .top{align-items:flex-start}
+.shop .top .note{margin:0 0 8px}
+.shop .top h2{line-height:1;padding-top:2px}
+.shop .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-self:stretch}
+.shop .tabs button{padding:8px 4px;font-size:.64rem;line-height:1.2;white-space:normal;overflow-wrap:normal;min-width:0;text-overflow:ellipsis;overflow:hidden}
+.up{grid-template-columns:40px minmax(0,1fr) auto!important}
+.up > div{min-width:0}
+.shop .up.fisher{grid-template-columns:74px minmax(0,1fr) auto!important}
+.shop .up.fisher img{width:74px;max-width:74px}
+.up em.role{display:block;font:600 .62rem var(--mono);font-style:normal;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;margin:1px 0 3px}
+.buy{max-width:7.5rem;justify-content:center}
+.hbig{display:flex;justify-content:center;gap:8px;padding:6px 0}
+.hbig svg{width:44px;height:44px;overflow:visible}
+.hbig svg path,.up i.hi svg path{fill:var(--pink);stroke:var(--ink);stroke-width:2}
+.hbig svg.off path{fill:var(--sheet);stroke-dasharray:3 3}
+.up i.hi{background:var(--sheet)}
+.up i.hi svg{width:22px;height:22px}
+.htime{margin:0;text-align:center;font:700 .95rem var(--mono);font-variant-numeric:tabular-nums}
 .shop .wallet{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .shop .wv{display:flex;align-items:center;gap:6px}
 .shop .gemv{font-size:1.1rem;color:var(--blue)}
@@ -234,7 +253,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
     <div class="turn"><span id="turnN">1</span><small id="modeLbl">Serbest oyun</small></div>
     <div class="side">
       <div><small data-t="l_bait">Yem</small><span id="ballN">1</span></div>
-      <div class="lives"><small data-t="l_lives">Can</small><span id="hearts" class="hearts" aria-label="Can"></span></div>
+      <button class="lives" type="button" id="livesBtn"><small data-t="l_lives">Can</small><span id="hearts" class="hearts" aria-label="Can"></span><small class="htimer" id="heartT"></small></button>
       <div><small id="bestLbl">En iyi</small><span id="bestN">0</span></div>
     </div>
   </div>
@@ -504,7 +523,7 @@ Object.assign(I18N.pt, {
   pk_s:'Um punhado', pk_m:'Um balde', pk_l:'Um baú', g_price:'—',
 });
 Object.assign(I18N.de, {
-  ud_income:'{n} Gold für je 10 Fänge.', tab_up:'Verbesserungen', tab_fish:'Angler', tab_gems:'Diamanten',
+  ud_income:'{n} Gold für je 10 Fänge.', tab_up:'Upgrades', tab_fish:'Angler', tab_gems:'Diamanten',
   f_sel:'Wählen', f_on:'Gewählt', f_info:'Der Bonus des Anglers gilt im freien Spiel. Auf dem Tagesbrett spielen alle gleich.',
   fr_riza:'Kapitän', fd_riza:'Kein Bonus. Kennt das Meer am besten.', fr_murat:'Händler', fd_murat:'+2 Gold für je 10 Fänge.', fr_zeynep:'Ausguck', fd_zeynep:'Das Visier zeigt 5 Abpraller.',
   fr_fatma:'Weise Oma', fd_fatma:'Startet mit +1 Herz.', fr_ayse:'Taucherin', fd_ayse:'Köder machen 15 % mehr Schaden.', fr_barba:'Pirat', fd_barba:'Goldene Tiere kommen dreimal so oft.',
@@ -518,6 +537,73 @@ Object.assign(I18N.ar, {
   fr_fatma:'الجدة الحكيمة', fd_fatma:'تبدأ اللعبة بقلب إضافي.', fr_ayse:'الغواصة', fd_ayse:'يحدث الطُّعم ضررًا أكبر بنسبة 15%.', fr_barba:'القرصان', fd_barba:'تظهر المخلوقات الذهبية ثلاثة أضعاف.',
   g_note:'يتحول الألماس إلى ذهب', g_have:'ألماسك', g_packs:'حزم الألماس', g_ex:'تحويل إلى ذهب', g_unavail:'يُشترى الألماس فقط داخل التطبيق عبر Google Play.', g_thanks:'شكرًا! +{n} ألماس', g_fail:'لم تكتمل عملية الشراء.', g_got:'+{n} ذهب',
   pk_s:'حفنة', pk_m:'دلو', pk_l:'صندوق', g_price:'—',
+});
+/* Captains and hearts that refill over time */
+Object.assign(I18N.tr, {
+  tab_fish:'Kaptanlar', f_info:'Kaptanlar kalıcıdır; istediğin kadar kaptan toplayabilir, istediğini seçebilirsin. Bonus serbest oyunda geçerli.',
+  fn_ali:'Ali Kaptan', fr_ali:'Usta denizci', fd_ali:'Bonus yok. Bu denizleri en iyi o bilir.',
+  fn_kolomb:'Kristof Kolomb', fr_kolomb:'Kaşif', fd_kolomb:'Nişangah 5 sekmeyi gösterir.',
+  fn_marti:'Kaptan Martı', fr_marti:'Gezgin korsan', fd_marti:'Her 10 avda +2 altın.',
+  fn_karasakal:'Kara Sakal', fr_karasakal:'Korsanların korsanı', fd_karasakal:'Altın canlılar 3 kat sık çıkar.',
+  fn_kanca:'Kaptan Kanca', fr_kanca:'Kanca elli kaptan', fd_kanca:'Yemler %15 daha fazla hasar verir.',
+  ud_life:'En çok {n} kalp birikir.',
+  h_h:'Kalpler', h_note:'Her 10 dakikada bir kalp dolar', h_next:'Sonraki kalp {t} sonra', h_full:'Kalplerin dolu', h_buy1:'1 kalp', h_fill:'Hepsini doldur', h_play:'Ava çık', h_none:'Kalbin kalmadı', h_plus:'+1 kalp doldu', h_bought:'+{n} kalp',
+  g_li7:'Kalpler bir oyundan ötekine taşınır ve <b>her 10 dakikada bir</b> dolar. Beklemek istemezsen kalplere dokunup altınla kalp alabilirsin.',
+});
+Object.assign(I18N.en, {
+  tab_fish:'Captains', f_info:'Captains are yours for good; collect as many as you like and pick any one. The bonus applies in free play.',
+  fn_ali:'Captain Ali', fr_ali:'Old sea hand', fd_ali:'No bonus. Knows these waters best.',
+  fn_kolomb:'Christopher Columbus', fr_kolomb:'Explorer', fd_kolomb:'The sight shows 5 bounces.',
+  fn_marti:'Captain Gull', fr_marti:'Roving pirate', fd_marti:'+2 gold for every 10 catches.',
+  fn_karasakal:'Blackbeard', fr_karasakal:'Pirate of pirates', fd_karasakal:'Golden creatures appear 3 times as often.',
+  fn_kanca:'Captain Hook', fr_kanca:'The hook-handed captain', fd_kanca:'Bait deals 15% more damage.',
+  ud_life:'Up to {n} hearts can build up.',
+  h_h:'Hearts', h_note:'A heart refills every 10 minutes', h_next:'Next heart in {t}', h_full:'Your hearts are full', h_buy1:'1 heart', h_fill:'Refill all', h_play:'Go fishing', h_none:'You are out of hearts', h_plus:'+1 heart refilled', h_bought:'+{n} hearts',
+  g_li7:'Hearts carry over from one run to the next and refill <b>every 10 minutes</b>. If you do not want to wait, tap the hearts to buy more with gold.',
+});
+Object.assign(I18N.es, {
+  tab_fish:'Capitanes', f_info:'Los capitanes son tuyos para siempre; reúne todos los que quieras y elige cualquiera. El bonus vale en el juego libre.',
+  fn_ali:'Capitán Alí', fr_ali:'Viejo lobo de mar', fd_ali:'Sin bonus. Nadie conoce mejor estas aguas.',
+  fn_kolomb:'Cristóbal Colón', fr_kolomb:'Explorador', fd_kolomb:'La mira muestra 5 rebotes.',
+  fn_marti:'Capitán Gaviota', fr_marti:'Pirata errante', fd_marti:'+2 de oro cada 10 capturas.',
+  fn_karasakal:'Barbanegra', fr_karasakal:'El pirata de los piratas', fd_karasakal:'Las criaturas doradas salen 3 veces más.',
+  fn_kanca:'Capitán Garfio', fr_kanca:'El capitán del garfio', fd_kanca:'Los cebos hacen un 15 % más de daño.',
+  ud_life:'Puedes acumular hasta {n} corazones.',
+  h_h:'Corazones', h_note:'Se recupera un corazón cada 10 minutos', h_next:'Próximo corazón en {t}', h_full:'Tienes todos los corazones', h_buy1:'1 corazón', h_fill:'Llenar todo', h_play:'A pescar', h_none:'Te quedaste sin corazones', h_plus:'+1 corazón recuperado', h_bought:'+{n} corazones',
+  g_li7:'Los corazones pasan de una partida a otra y se recuperan <b>cada 10 minutos</b>. Si no quieres esperar, toca los corazones y compra más con oro.',
+});
+Object.assign(I18N.pt, {
+  tab_fish:'Capitães', f_info:'Os capitães são seus para sempre; junte quantos quiser e escolha qualquer um. O bônus vale no jogo livre.',
+  fn_ali:'Capitão Ali', fr_ali:'Velho lobo do mar', fd_ali:'Sem bônus. Ninguém conhece melhor estas águas.',
+  fn_kolomb:'Cristóvão Colombo', fr_kolomb:'Explorador', fd_kolomb:'A mira mostra 5 quiques.',
+  fn_marti:'Capitão Gaivota', fr_marti:'Pirata andarilho', fd_marti:'+2 de ouro a cada 10 capturas.',
+  fn_karasakal:'Barba Negra', fr_karasakal:'O pirata dos piratas', fd_karasakal:'Criaturas douradas aparecem 3 vezes mais.',
+  fn_kanca:'Capitão Gancho', fr_kanca:'O capitão de gancho', fd_kanca:'As iscas causam 15% mais dano.',
+  ud_life:'Você acumula até {n} corações.',
+  h_h:'Corações', h_note:'Um coração volta a cada 10 minutos', h_next:'Próximo coração em {t}', h_full:'Seus corações estão cheios', h_buy1:'1 coração', h_fill:'Encher tudo', h_play:'Pescar', h_none:'Seus corações acabaram', h_plus:'+1 coração recuperado', h_bought:'+{n} corações',
+  g_li7:'Os corações passam de uma partida para outra e voltam <b>a cada 10 minutos</b>. Se não quiser esperar, toque nos corações e compre mais com ouro.',
+});
+Object.assign(I18N.de, {
+  tab_fish:'Kapitäne', f_info:'Kapitäne gehören dir für immer; sammle so viele du willst und wähle einen davon. Der Bonus gilt im freien Spiel.',
+  fn_ali:'Kapitän Ali', fr_ali:'Alter Seebär', fd_ali:'Kein Bonus. Kennt diese Gewässer am besten.',
+  fn_kolomb:'Christoph Kolumbus', fr_kolomb:'Entdecker', fd_kolomb:'Das Visier zeigt 5 Abpraller.',
+  fn_marti:'Kapitän Möwe', fr_marti:'Fahrender Pirat', fd_marti:'+2 Gold für je 10 Fänge.',
+  fn_karasakal:'Blackbeard', fr_karasakal:'Pirat der Piraten', fd_karasakal:'Goldene Tiere kommen dreimal so oft.',
+  fn_kanca:'Kapitän Haken', fr_kanca:'Der Kapitän mit der Hakenhand', fd_kanca:'Köder machen 15 % mehr Schaden.',
+  ud_life:'Bis zu {n} Herzen sammeln sich an.',
+  h_h:'Herzen', h_note:'Alle 10 Minuten füllt sich ein Herz', h_next:'Nächstes Herz in {t}', h_full:'Deine Herzen sind voll', h_buy1:'1 Herz', h_fill:'Alle auffüllen', h_play:'Angeln gehen', h_none:'Keine Herzen mehr', h_plus:'+1 Herz aufgefüllt', h_bought:'+{n} Herzen',
+  g_li7:'Herzen bleiben von Spiel zu Spiel erhalten und füllen sich <b>alle 10 Minuten</b> auf. Wenn du nicht warten willst, tippe auf die Herzen und kaufe welche mit Gold.',
+});
+Object.assign(I18N.ar, {
+  tab_fish:'القباطنة', f_info:'القباطنة ملكك للأبد؛ اجمع منهم ما تشاء واختر أيهم. المكافأة تسري في اللعب الحر.',
+  fn_ali:'القبطان علي', fr_ali:'بحّار مخضرم', fd_ali:'بلا مكافأة. يعرف هذه المياه أكثر من أي أحد.',
+  fn_kolomb:'كريستوفر كولومبوس', fr_kolomb:'مستكشف', fd_kolomb:'يُظهر المنظار 5 ارتدادات.',
+  fn_marti:'القبطان النورس', fr_marti:'قرصان رحّال', fd_marti:'+2 ذهب لكل 10 صيد.',
+  fn_karasakal:'ذو اللحية السوداء', fr_karasakal:'قرصان القراصنة', fd_karasakal:'تظهر المخلوقات الذهبية ثلاثة أضعاف.',
+  fn_kanca:'القبطان هوك', fr_kanca:'القبطان ذو الخطّاف', fd_kanca:'يحدث الطُّعم ضررًا أكبر بنسبة 15%.',
+  ud_life:'يمكن أن تتجمع حتى {n} قلوب.',
+  h_h:'القلوب', h_note:'يمتلئ قلب كل 10 دقائق', h_next:'القلب التالي بعد {t}', h_full:'قلوبك ممتلئة', h_buy1:'قلب واحد', h_fill:'املأ الكل', h_play:'إلى الصيد', h_none:'نفدت قلوبك', h_plus:'+1 قلب امتلأ', h_bought:'+{n} قلوب',
+  g_li7:'تنتقل القلوب من لعبة إلى أخرى وتمتلئ <b>كل 10 دقائق</b>. إن لم ترد الانتظار، المس القلوب واشترِ المزيد بالذهب.',
 });
 /* Species names and notes; Turkish names are the stable ids */
 const SP_TXT = {
@@ -592,16 +678,36 @@ const SHOP = {};
 Object.keys(SHOP_DEF).forEach(k => { const D = SHOP_DEF[k]; SHOP[k] = { icon:D.icon, color:D.color, cost:D.cost, val:D.val, get name(){ return T('u_' + k); }, desc:D.d }; });
 /* Fishers: each has a look and, in free play, a bonus */
 const FISHERS = [
-  { id:'riza', name:'Rıza', cost:0, look:{ coat:'#ffd23f', hat:'souwester', hc:'#ffd23f', skin:'#f2c79c', beard:'#f2f0ea', boat:'#ff6c2f' }, fb:{} },
-  { id:'murat', name:'Murat', cost:4000, look:{ coat:'#00a95c', hat:'cap', hc:'#1f3f7a', skin:'#d9a27a', beard:'#3a2a20', mus:true, boat:'#ffb511' }, fb:{ income:2 } },
-  { id:'zeynep', name:'Zeynep', cost:7000, look:{ coat:'#ff48b0', hat:'beanie', hc:'#0078bf', skin:'#e8b48f', hair:'#3a2a20', boat:'#5ec4c4' }, fb:{ sight:2 } },
-  { id:'fatma', name:'Fatma', cost:12000, look:{ coat:'#9d7fd1', hat:'scarf', hc:'#ff6c2f', skin:'#f2c79c', glasses:true, boat:'#00a95c' }, fb:{ life:1 } },
-  { id:'ayse', name:'Ayşe', cost:20000, look:{ coat:'#1f3f7a', hat:'diver', hc:'#ffe800', skin:'#c98a5c', boat:'#ff48b0' }, fb:{ dmg:.15 } },
-  { id:'barba', name:'Barba', cost:35000, look:{ coat:'#e8423f', hat:'tricorn', hc:'#1f1d1a', skin:'#e0a985', beard:'#1f1d1a', patch:true, boat:'#6b3d1f' }, fb:{ gold:3 } },
+  { id:'ali', cost:0, look:{ coat:'#1f3f7a', hat:'navy', hc:'#f2f0ea', skin:'#d9a27a', beard:'#3a2a20', mus:true, boat:'#ff6c2f' }, fb:{} },
+  { id:'kolomb', cost:5000, look:{ coat:'#8c2f39', hat:'bonnet', hc:'#1f1d1a', skin:'#f2c79c', hair:'#c9c4b8', boat:'#a07e62' }, fb:{ sight:2 } },
+  { id:'marti', cost:9000, look:{ coat:'#f2f0ea', hat:'bandana', hc:'#e8423f', skin:'#e0a985', beard:'#6b3d1f', goatee:true, boat:'#5ec4c4' }, fb:{ income:2 } },
+  { id:'karasakal', cost:15000, look:{ coat:'#3a2a20', hat:'tricorn', hc:'#1f1d1a', skin:'#e0a985', beard:'#1f1d1a', big:true, boat:'#6b3d1f' }, fb:{ gold:3 } },
+  { id:'kanca', cost:22000, look:{ coat:'#c0392b', hat:'plume', hc:'#2a1a3a', skin:'#f2c79c', hair:'#1f1d1a', beard:'#1f1d1a', mus:true, hook:true, boat:'#9d7fd1' }, fb:{ dmg:.15 } },
 ];
+const HEART_MS = 10 * 60 * 1000, HEART_COST = 120, REFILL_COST = 300;
+let hp = Object.assign({ n:3, t:Date.now() }, (() => { try{ return JSON.parse(localStorage.getItem('sekme-hearts')) || {}; }catch(e){ return {}; } })());
+const saveHp = () => { try{ localStorage.setItem('sekme-hearts', JSON.stringify(hp)); }catch(e){} };
+const heartMax = () => 3 + SHOP.life.val[ups.life || 0];
+function heartsNow(){
+  const max = heartMax(), now = Date.now();
+  if (hp.n >= max){ hp.t = now; return hp.n; }
+  const k = Math.floor((now - hp.t) / HEART_MS);
+  if (k > 0){ hp.n = Math.min(max, hp.n + k); hp.t = hp.n >= max ? now : hp.t + k * HEART_MS; saveHp(); }
+  return hp.n;
+}
+function setHearts(n){ if (hp.n >= heartMax() && n < heartMax()) hp.t = Date.now(); hp.n = Math.max(0, n); saveHp(); }
+const nextHeartIn = () => Math.max(0, HEART_MS - (Date.now() - hp.t));
+const mmss = ms => { const t = Math.ceil(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 const fisherOf = id => FISHERS.find(f => f.id === id) || FISHERS[0];
-let fishers = Object.assign({ own:['riza'], sel:'riza' }, (() => { try{ return JSON.parse(localStorage.getItem('sekme-fishers')) || {}; }catch(e){ return {}; } })());
+let fishers = Object.assign({ own:['ali'], sel:'ali' }, (() => { try{ return JSON.parse(localStorage.getItem('sekme-fishers')) || {}; }catch(e){ return {}; } })());
 const saveFishers = () => { try{ localStorage.setItem('sekme-fishers', JSON.stringify(fishers)); }catch(e){} };
+{ // earlier fishers become captains; the one with no captain counterpart is refunded
+  const MAP = { riza:'ali', zeynep:'kolomb', murat:'marti', barba:'karasakal', ayse:'kanca' }; let refund = 0, moved = false;
+  fishers.own = [...new Set(fishers.own.map(id => { if (id === 'fatma'){ refund += 12000; moved = true; return null; } if (MAP[id]){ moved = true; return MAP[id]; } return id; }).filter(Boolean).concat('ali'))];
+  fishers.sel = MAP[fishers.sel] || (fishers.sel === 'fatma' ? 'ali' : fishers.sel);
+  if (!FISHERS.find(f => f.id === fishers.sel)) fishers.sel = 'ali';
+  if (moved){ try{ localStorage.setItem('sekme-fishers', JSON.stringify(fishers)); if (refund) localStorage.setItem('sekme-coins', String((+localStorage.getItem('sekme-coins') || 0) + refund)); }catch(e){} }
+}
 let gems = 0; try{ gems = +localStorage.getItem('sekme-gems') || 0; }catch(e){}
 const saveGems = () => { try{ localStorage.setItem('sekme-gems', String(gems)); }catch(e){} };
 let ups = {}, wallet = 0;
@@ -655,7 +761,7 @@ function newGame(m, fresh){
   if (!fresh){
     const o = ls.get('sekme-run-' + m, null);
     if (o && o.turn > 1 && (m !== 'daily' || o.seed === today())){
-      S = attachRng(o); S.fb = S.fb || {}; S.fisher = S.fisher || 'riza'; S.blocks.forEach(b => { b.yo = 0; }); S.rings.forEach(g => { g.yo = 0; });
+      S = attachRng(o); S.lives = heartsNow(); S.fb = S.fb || {}; S.fisher = FISHERS.find(f => f.id === S.fisher) ? S.fisher : 'ali'; S.blocks.forEach(b => { b.yo = 0; }); S.rings.forEach(g => { g.yo = 0; });
       parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1; hudKey = '';
       renderHud(); renderDeck(); renderControls(); toast(T('resume', { n:fmtN(S.turn) }), 2000);
       if (S.offer) showOffer(S.offer); return;
@@ -664,10 +770,12 @@ function newGame(m, fresh){
   dropRun(m);
   const seed = m === 'daily' ? today() : (Math.random() * 2 ** 31) | 0;
   const up = m === 'daily' ? {} : Object.assign({}, ups), fsh = fisherOf(fishers.sel), fb = m === 'daily' ? {} : Object.assign({}, fsh.fb);
-  S = { mode:m, seed, rs:seed, up, fisher:fsh.id, fb, lives:3 + SHOP.life.val[up.life || 0] + (fb.life || 0), coins:0, turn:0, balls:1 + SHOP.balls.val[up.balls || 0], launchX:W / 2, blocks:[], rings:[], cards:{}, order:[], shield:0,
+  S = { mode:m, seed, rs:seed, up, fisher:fsh.id, fb, lives:0, coins:0, turn:0, balls:1 + SHOP.balls.val[up.balls || 0], launchX:W / 2, blocks:[], rings:[], cards:{}, order:[], shield:0,
     phase:'aim', flying:[], toFire:0, fireT:0, nextX:null, volleyT:0, fast:false, idx:0, hits:0, broken:0, collected:0, pending:0, aim:null };
   attachRng(S); parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1;
+  const pool = heartsNow(); S.lives = m === 'daily' ? Math.min(pool, 3) : pool;
   nextTurn(true); renderHud(); renderDeck(); renderControls();
+  if (S.lives < 1){ S.phase = 'nohearts'; setTimeout(openHearts, 60); }
 }
 function hpFor(t){ return Math.round(t * Math.pow(1.03, t) * (t > 40 ? Math.pow(1.045, t - 40) : 1)); }
 function spawnRow(){
@@ -692,7 +800,7 @@ function nextTurn(first){
     if (low.length){
       const clear = msg => { low.forEach(b => { burst(b, 14); b.dead = true; }); S.blocks = S.blocks.filter(b => !b.dead); toast(msg); sBoom(); shake = 10; renderDeck(); };
       if (S.shield > 0){ S.shield--; S.cards.shield = S.shield; clear(T('net')); }
-      else if (S.lives > 0){ S.lives--; (S.losses = S.losses || []).push(S.turn); clear(S.lives ? T('escaped') : T('last_heart')); heartBreak(); buzz([60, 40, 90]); }
+      else if (S.lives > 0){ S.lives--; setHearts(hp.n - 1); (S.losses = S.losses || []).push(S.turn); clear(S.lives ? T('escaped') : T('last_heart')); heartBreak(); buzz([60, 40, 90]); }
       else { gameOver(); return; }
     }
   }
@@ -841,7 +949,7 @@ function take(k){
   S.cards[k] = lv(k) + 1; S.order.push(k);
   if (k === 'reinforce'){ S.balls += 4; S.cards[k] = 0; }
   if (k === 'shield') S.shield = S.cards.shield;
-  if (k === 'life'){ S.lives++; }
+  if (k === 'life'){ S.lives++; setHearts(hp.n + 1); }
   S.offer = null; $('layer').hidden = true; S.phase = 'aim'; renderDeck(); renderHud(); blip(660, .12, 'triangle', .08); saveRun();
 }
 
@@ -865,7 +973,7 @@ function gameOver(){
     ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
   L.appendChild(sh); sh.querySelector('#shareTxt').textContent = share;
   if (nextUp){ const f = sh.querySelector('#progFill'); f.style.width = Math.min(100, wallet / nextUp.cost * 100) + '%'; if (wallet >= nextUp.cost) sh.querySelector('#shopGo').classList.add('primary'); }
-  sh.querySelector('#againBtn').addEventListener('click', () => newGame(mode, true));
+  sh.querySelector('#againBtn').addEventListener('click', () => { if (heartsNow() < 1) openHearts(); else newGame(mode, true); });
   sh.querySelector('#shopGo').addEventListener('click', openShop);
   sh.querySelector('#copyBtn').addEventListener('click', e => shareText(share, e.currentTarget));
   submitScore();
@@ -904,7 +1012,7 @@ function openShop(tab){
       info.textContent = T('f_info');
       FISHERS.forEach(f => {
         const own = fishers.own.includes(f.id), on = fishers.sel === f.id, row = document.createElement('div'); row.className = 'up fisher';
-        row.innerHTML = `<img alt="" src="${fisherThumb(f)}"><div><b>${f.name} · ${T('fr_' + f.id)}</b><span>${T('fd_' + f.id)}</span></div>
+        row.innerHTML = `<img alt="" src="${fisherThumb(f)}"><div><b>${T('fn_' + f.id)}</b><em class="role">${T('fr_' + f.id)}</em><span>${T('fd_' + f.id)}</span></div>
           <button class="buy${on ? ' on' : ''}" type="button" ${on || (!own && wallet < f.cost) ? 'disabled' : ''}>${on ? T('f_on') : own ? T('f_sel') : svg('coin') + fmtN(f.cost)}</button>`;
         row.querySelector('.buy').addEventListener('click', () => {
           if (!own){ if (wallet < f.cost) return; wallet -= f.cost; fishers.own.push(f.id); saveWallet(); renderPurse(); sCard(); }
@@ -925,7 +1033,7 @@ function openShop(tab){
       const h2 = document.createElement('p'); h2.className = 'note'; h2.textContent = T('g_ex'); list.appendChild(h2);
       EXCHANGE.forEach(x => {
         const row = document.createElement('div'); row.className = 'up';
-        row.innerHTML = `<i>${svg('coin')}</i><div><b>${svg('coin')} ${fmtN(x.c)}</b><span>${svg('gem')} ${fmtN(x.g)} → ${svg('coin')} ${fmtN(x.c)}</span></div><button class="buy" type="button" ${gems < x.g ? 'disabled' : ''}>${svg('gem')}${fmtN(x.g)}</button>`;
+        row.innerHTML = `<i>${svg('coin')}</i><div><b>${fmtN(x.c)}</b><span>${svg('gem')} ${fmtN(x.g)} → ${svg('coin')} ${fmtN(x.c)}</span></div><button class="buy" type="button" ${gems < x.g ? 'disabled' : ''}>${svg('gem')}${fmtN(x.g)}</button>`;
         row.querySelector('i').style.background = 'var(--yellow)';
         row.querySelector('.buy').addEventListener('click', () => { if (gems < x.g) return; gems -= x.g; wallet += x.c; saveGems(); saveWallet(); renderPurse(); sCard(); toast(T('g_got', { n:fmtN(x.c) })); draw(); });
         list.appendChild(row);
@@ -944,6 +1052,31 @@ function purseBump(){ const p = $('purse'); p.querySelector('span').textContent 
 /* ---------- Hearts ---------- */
 let shownLives = -1;
 const heartSVG = cls => `<svg class="${cls || ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${'M12 20.5s-8-4.8-8-10.8A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.7c0 6-8 10.8-8 10.8z'}"/></svg>`;
+function openHearts(){
+  if (S.phase === 'fire' || S.phase === 'settle') return;
+  const L = $('layer'); shopBack = L.hidden ? null : [...L.childNodes].filter(n => !n.classList || !n.classList.contains('hsheet')); L.hidden = false; L.replaceChildren();
+  const sh = document.createElement('div'); sh.className = 'sheet shop hsheet';
+  let iv = 0;
+  const draw = () => {
+    const n = heartsNow(), max = heartMax(), miss = Math.max(0, max - n), fill = Math.min(REFILL_COST, miss * HEART_COST);
+    sh.innerHTML = `<div class="top"><div><p class="note">${T('h_note')}</p><h2>${n ? T('h_h') : T('h_none')}</h2></div><div class="wallet"><span class="wv">${svg('coin')}<span>${fmtN(wallet)}</span></span></div></div>
+      <div class="hbig">${Array.from({ length:max }, (_, i) => heartSVG(i < n ? '' : 'off')).join('')}</div>
+      <p class="htime" id="hTime">${n >= max ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) })}</p>
+      <div class="ups">
+        <div class="up"><i class="hi">${heartSVG('')}</i><div><b>${T('h_buy1')}</b></div><button class="buy" type="button" id="hOne" ${miss < 1 || wallet < HEART_COST ? 'disabled' : ''}>${svg('coin')}${HEART_COST}</button></div>
+        <div class="up"><i class="hi">${heartSVG('')}</i><div><b>${T('h_fill')}</b><span>+${miss}</span></div><button class="buy" type="button" id="hAll" ${miss < 2 || wallet < fill ? 'disabled' : ''}>${svg('coin')}${fill}</button></div>
+      </div>
+      <div class="acts"><button class="ctl" type="button" id="hClose">${svg('close')}${T('close')}</button>${S.phase === 'nohearts' || S.phase === 'over' ? `<button class="ctl primary" type="button" id="hPlay" ${n < 1 ? 'disabled' : ''}>${T('h_play')}</button>` : ''}</div>`;
+    const buy = (k, cost) => { wallet -= cost; saveWallet(); renderPurse(); setHearts(Math.min(heartMax(), hp.n + k)); if (S.phase !== 'nohearts' && S.phase !== 'over') S.lives += k; hudKey = ''; renderHud(); toast(T('h_bought', { n:k })); sCard(); draw(); };
+    sh.querySelector('#hOne').addEventListener('click', () => buy(1, HEART_COST));
+    sh.querySelector('#hAll').addEventListener('click', () => buy(miss, fill));
+    sh.querySelector('#hClose').addEventListener('click', () => { clearInterval(iv); closeShop(); });
+    sh.querySelector('#hPlay')?.addEventListener('click', () => { clearInterval(iv); if (S.phase === 'nohearts'){ const pool = heartsNow(); S.lives = S.mode === 'daily' ? Math.min(pool, 3) : pool; S.phase = 'aim'; $('layer').hidden = true; hudKey = ''; renderHud(); } else newGame(mode, true); });
+  };
+  draw(); L.appendChild(sh); sh.querySelector('#hClose').focus();
+  let last = heartsNow();
+  iv = setInterval(() => { if (!sh.isConnected){ clearInterval(iv); return; } const n = heartsNow(); if (n !== last){ last = n; draw(); return; } const el = sh.querySelector('#hTime'); if (el) el.textContent = n >= heartMax() ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) }); }, 1000);
+}
 function renderHearts(){
   const h = $('hearts'), n = S.lives;
   if (shownLives < 0 || S.turn <= 1 && n !== shownLives && shownLives >= 0 && n > shownLives + 1){ h.innerHTML = Array.from({ length:n }, () => heartSVG()).join(''); }
@@ -1141,7 +1274,7 @@ function openGuide(){
   const sh = document.createElement('div'); sh.className = 'sheet shop guide';
   const row = (icon, color, name, text) => `<div><i data-c="${color}">${svg(icon)}</i><div><b>${name}</b><span>${text}</span></div></div>`;
   sh.innerHTML = `<div class="top"><div><p class="note">${T('g_note')}</p><h2>${T('g_h')}</h2></div></div>
-    <ol>${[1, 2, 3, 4, 5, 6].map(i => `<li>${T('g_li' + i)}</li>`).join('')}</ol>
+    <ol>${[1, 2, 3, 4, 5, 7, 6].map(i => `<li>${T('g_li' + i)}</li>`).join('')}</ol>
     <h3>${T('g_sea_h')}</h3><p>${T('g_sea_p')}</p><div class="dex"></div>
     <h3>${T('g_cards_h')}</h3><p>${T('g_cards_p')}</p><div class="glist" id="gCards"></div>
     <h3>${T('g_gold_h')}</h3><p>${T('g_gold_p')}</p>
@@ -1467,7 +1600,9 @@ function drawFisher(L){
   if (L.hat !== 'diver'){ cx.fillStyle = ink; cx.beginPath(); cx.arc(sx + 2.2, hy + 2.5, 1, 0, 7); cx.fill(); }
   if (L.patch){ cx.fillStyle = ink; cx.beginPath(); cx.ellipse(sx + 2.4, hy + 2.3, 2.2, 1.8, 0, 0, 7); cx.fill(); cx.beginPath(); cx.moveTo(sx - 6, hy - 1); cx.lineTo(sx + 6, hy + 4); cx.stroke(); }
   if (L.glasses){ cx.beginPath(); cx.arc(sx + 2.4, hy + 2.5, 2.2, 0, 7); cx.stroke(); cx.beginPath(); cx.arc(sx - 2.2, hy + 2.5, 2.2, 0, 7); cx.stroke(); }
-  if (L.beard && !L.mus){ cx.fillStyle = L.beard; cx.beginPath(); cx.moveTo(sx - 4, hy + 6); cx.quadraticCurveTo(sx + 1, hy + (L.patch ? 15 : 12), sx + 5, hy + 5); cx.closePath(); cx.fill(); cx.stroke(); }
+  if (L.goatee){ cx.fillStyle = L.beard; cx.beginPath(); cx.moveTo(sx - 1, hy + 7); cx.lineTo(sx + 3.5, hy + 7); cx.lineTo(sx + 1.5, hy + 12); cx.closePath(); cx.fill(); cx.stroke(); }
+  if (L.beard && !L.mus && !L.goatee){ cx.fillStyle = L.beard; cx.beginPath(); cx.moveTo(sx - 4, hy + 6); cx.quadraticCurveTo(sx + 1, hy + (L.big ? 17 : L.patch ? 15 : 12), sx + 5, hy + 5); cx.closePath(); cx.fill(); cx.stroke(); }
+  if (L.mus && L.beard && L.hook){ cx.fillStyle = L.beard; cx.beginPath(); cx.moveTo(sx, hy + 7); cx.lineTo(sx + 3, hy + 7); cx.lineTo(sx + 1.5, hy + 10); cx.closePath(); cx.fill(); }
   if (L.mus){ cx.strokeStyle = L.beard; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(sx - 1, hy + 6); cx.quadraticCurveTo(sx + 2, hy + 4.5, sx + 5, hy + 6.5); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.5; }
   cx.fillStyle = L.hc;
   if (L.hat === 'souwester'){ cx.beginPath(); cx.moveTo(sx - 10, hy + 1); cx.quadraticCurveTo(sx, hy - 3, sx + 10, hy + 2); cx.lineTo(sx + 6, hy - 1); cx.quadraticCurveTo(sx, hy - 10, sx - 6, hy - 1); cx.closePath(); cx.fill(); cx.stroke(); }
@@ -1475,6 +1610,13 @@ function drawFisher(L){
   if (L.hat === 'beanie'){ cx.beginPath(); cx.moveTo(sx - 6.5, hy + 1); cx.quadraticCurveTo(sx, hy - 9, sx + 6.5, hy + 1); cx.closePath(); cx.fill(); cx.stroke(); cx.beginPath(); cx.arc(sx, hy - 5, 2, 0, 7); cx.fillStyle = '#f2f0ea'; cx.fill(); cx.stroke(); }
   if (L.hat === 'scarf'){ cx.beginPath(); cx.moveTo(sx - 7.5, hy + 7); cx.quadraticCurveTo(sx - 8, hy - 6, sx, hy - 4.5); cx.quadraticCurveTo(sx + 7, hy - 5, sx + 6, hy + 1); cx.lineTo(sx + 3, hy); cx.quadraticCurveTo(sx, hy - 1, sx - 3, hy + 1); cx.lineTo(sx - 4, hy + 8); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#ffe800'; cx.beginPath(); cx.arc(sx - 3, hy - 2, 1.1, 0, 7); cx.arc(sx + 2, hy - 3, 1.1, 0, 7); cx.fill(); }
   if (L.hat === 'diver'){ cx.beginPath(); cx.ellipse(sx + 2.5, hy + 2, 4.6, 3.4, 0, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#5ec4c4'; cx.beginPath(); cx.ellipse(sx + 2.8, hy + 2, 3, 2, 0, 0, 7); cx.fill(); cx.strokeStyle = ink; cx.beginPath(); cx.moveTo(sx - 4, hy); cx.lineTo(sx - 6.5, hy - 1); cx.stroke(); cx.strokeStyle = L.hc; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(sx - 5, hy + 3); cx.quadraticCurveTo(sx - 10, hy - 6, sx - 4, hy - 9); cx.stroke(); cx.lineWidth = 1.5; cx.strokeStyle = ink; }
+  if (L.hat === 'navy'){ cx.fillStyle = '#1f1d1a'; cx.beginPath(); cx.moveTo(sx - 6, hy + 0.5); cx.lineTo(sx + 9, hy + 1.5); cx.lineTo(sx + 6, hy - 1); cx.lineTo(sx - 5, hy - 1.5); cx.closePath(); cx.fill(); cx.stroke();
+    cx.fillStyle = L.hc; cx.beginPath(); cx.moveTo(sx - 7, hy - 1.5); cx.quadraticCurveTo(sx - 6, hy - 8, sx, hy - 8); cx.quadraticCurveTo(sx + 7, hy - 8, sx + 7, hy - 1.5); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#ffd23f'; cx.beginPath(); cx.arc(sx + 1, hy - 3.5, 1.6, 0, 7); cx.fill(); }
+  if (L.hat === 'bonnet'){ cx.fillStyle = L.hc; cx.beginPath(); cx.ellipse(sx, hy - 2.5, 8, 3.2, -.08, 0, 7); cx.fill(); cx.stroke(); cx.beginPath(); cx.ellipse(sx, hy - 4.5, 5, 2.6, 0, Math.PI, 0); cx.fill(); cx.stroke(); }
+  if (L.hat === 'bandana'){ cx.fillStyle = L.hc; cx.beginPath(); cx.moveTo(sx - 6.5, hy + 1); cx.quadraticCurveTo(sx, hy - 9, sx + 6.5, hy + 1); cx.quadraticCurveTo(sx, hy - 2, sx - 6.5, hy + 1); cx.closePath(); cx.fill(); cx.stroke(); cx.beginPath(); cx.moveTo(sx - 6, hy - 1); cx.lineTo(sx - 11, hy + 1 + Math.sin(performance.now() / 300) * 1.5); cx.lineTo(sx - 9, hy + 4); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#f2f0ea'; for (const [x, y] of [[-2, -3], [2, -4], [4, -1]]){ cx.beginPath(); cx.arc(sx + x, hy + y, .8, 0, 7); cx.fill(); } }
+  if (L.hat === 'plume'){ cx.fillStyle = L.hc; cx.beginPath(); cx.ellipse(sx, hy - 1, 12, 2.8, -.12, 0, 7); cx.fill(); cx.stroke(); cx.beginPath(); cx.moveTo(sx - 6, hy - 1.5); cx.quadraticCurveTo(sx - 5, hy - 10, sx + 1, hy - 9); cx.quadraticCurveTo(sx + 6, hy - 9, sx + 6, hy - 1.5); cx.closePath(); cx.fill(); cx.stroke();
+    cx.fillStyle = '#ffd23f'; cx.beginPath(); cx.moveTo(sx + 2, hy - 7); cx.quadraticCurveTo(sx - 12, hy - 18, sx - 16, hy - 8); cx.quadraticCurveTo(sx - 9, hy - 12, sx + 2, hy - 7); cx.closePath(); cx.fill(); cx.stroke(); }
+  if (L.hook){ cx.strokeStyle = '#b8c4cf'; cx.lineWidth = 2.2; cx.beginPath(); cx.moveTo(sx + 8, -16); cx.lineTo(sx + 11, -16); cx.arc(sx + 11, -19, 3, Math.PI / 2, -Math.PI * .6, true); cx.stroke(); cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.5; }
   if (L.hat === 'tricorn'){ cx.beginPath(); cx.moveTo(sx - 11, hy); cx.quadraticCurveTo(sx - 6, hy - 4, sx - 4, hy - 9); cx.quadraticCurveTo(sx, hy - 6, sx + 4, hy - 9); cx.quadraticCurveTo(sx + 6, hy - 4, sx + 11, hy); cx.quadraticCurveTo(sx, hy - 2, sx - 11, hy); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#f2f0ea'; cx.beginPath(); cx.arc(sx, hy - 4, 1.6, 0, 7); cx.fill(); }
 }
 function fisherThumb(f){
@@ -1606,7 +1748,15 @@ function draw(){
     cx.font = '700 11px "IBM Plex Mono", "IBM Plex Sans Arabic", monospace'; cx.fillText(c.n >= 10 ? T('combo_big') : c.n >= 6 ? T('combo_mid') : T('combo_lo'), 0, 32); cx.restore(); cx.globalAlpha = 1; }
   cx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0); cx.globalCompositeOperation = 'multiply'; cx.fillStyle = grainPat; cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = 'source-over';
 }
+let hTick = 0;
+function heartClock(dt){
+  hTick += dt; if (hTick < 1) return; hTick = 0;
+  const before = hp.n, n = heartsNow();
+  if (n > before && S.phase !== 'over' && S.phase !== 'nohearts'){ S.lives += n - before; toast(T('h_plus')); }
+  const el = $('heartT'); if (el){ const txt = n >= heartMax() ? '' : '+1 ' + mmss(nextHeartIn()); if (el.textContent !== txt) el.textContent = txt; }
+}
 function tick(dt){
+  heartClock(dt);
   if (S.phase === 'fire') stepFire(dt);
   for (const b of S.blocks){ b.flash = Math.max(0, b.flash - dt * 5); b.hit = Math.max(0, (b.hit || 0) - dt * 2.5); if (!SET.calm && Math.random() < dt * .35) bubbles.push({ x:b.c * CELL + CELL / 2 + b.dir * 18, y:b.r * CELL + CELL / 2 - 4, r:1.5 + Math.random() * 2, life:1.4 }); b.yo *= Math.pow(.0005, dt); if (Math.abs(b.yo) < .3) b.yo = 0; }
   for (const g of S.rings){ g.yo *= Math.pow(.0005, dt); if (Math.abs(g.yo) < .3) g.yo = 0; }
@@ -1656,7 +1806,7 @@ function pullDir(){
   let a = Math.atan2(-dy, dx); a = Math.max(MIN_ANG, Math.min(Math.PI - MIN_ANG, a)); p.ok = true; p.pow = Math.min(1, d / 140);
   return { x:Math.cos(a), y:-Math.sin(a) };
 }
-cv.addEventListener('pointerdown', e => { if (S.phase !== 'aim' || !$('layer').hidden) return; aiming = true; cv.setPointerCapture(e.pointerId); const [x, y] = toWorld(e); S.pull = { sx:x, sy:y, cx:x, cy:y, ok:false }; S.aim = null; audio(); });
+cv.addEventListener('pointerdown', e => { if (S.phase === 'nohearts'){ openHearts(); return; } if (S.phase !== 'aim' || !$('layer').hidden) return; aiming = true; cv.setPointerCapture(e.pointerId); const [x, y] = toWorld(e); S.pull = { sx:x, sy:y, cx:x, cy:y, ok:false }; S.aim = null; audio(); });
 cv.addEventListener('pointermove', e => { if (!aiming || S.phase !== 'aim') return; const [x, y] = toWorld(e); S.pull.cx = x; S.pull.cy = y; S.aim = pullDir(); });
 cv.addEventListener('pointerup', () => { if (!aiming) return; aiming = false; if (S.phase === 'aim'){ const d = S.aim; S.pull = null; S.aim = null; if (d){ shoot(d); tutStep('shot'); } } });
 cv.addEventListener('pointercancel', () => { aiming = false; if (S){ S.aim = null; S.pull = null; } });
@@ -1664,6 +1814,7 @@ $('fastBtn').addEventListener('click', () => { if (S.phase !== 'fire') return; S
 $('recallBtn').addEventListener('click', recall);
 $('purse').addEventListener('click', openShop);
 $('lbBtn').addEventListener('click', openBoard);
+$('livesBtn').addEventListener('click', openHearts);
 $('setBtn').addEventListener('click', openSettings);
 const setMode = m => { if (S && S.phase !== 'fire' && S.phase !== 'settle') saveRun(); ls.set('sekme-mode', m); $('mFree').setAttribute('aria-pressed', m === 'free'); $('mDaily').setAttribute('aria-pressed', m === 'daily'); hudKey = ''; newGame(m); };
 $('mFree').addEventListener('click', () => setMode('free'));
@@ -1672,7 +1823,7 @@ addEventListener('resize', fit);
 document.addEventListener('visibilitychange', () => { if (document.hidden && S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); });
 if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 
-if (location.hash === '#debug') window.__sk = { gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
+if (location.hash === '#debug') window.__sk = { hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
 applyLang(); adsInit(); iapInit();
 { const m0 = ls.get('sekme-mode', 'free') === 'daily' ? 'daily' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'daily'); newGame(m0); }

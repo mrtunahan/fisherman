@@ -107,7 +107,12 @@ Google, uygulama içindeki dijital ürünlerin **yalnızca Google Play Faturalan
    - `gems_medium`
    - `gems_large`
 
-   Fiyatları sen belirlersin; örneğin 0,99 $, 4,99 $ ve 9,99 $. Ürün oluşturmak için önce bir `.aab`'nin en az bir test kanalına yüklenmiş olması gerekir.
+   Fiyatlar:
+   - `gems_small` (100 elmas): **4,99 $**
+   - `gems_medium` (550 elmas): **11,99 $**
+   - `gems_large` (1.200 elmas): **19,99 $**
+
+   Play Console her ülke için yerel fiyatı otomatik önerir. Ürün oluşturmak için önce bir `.aab`'nin en az bir test kanalına yüklenmiş olması gerekir.
 2. Play Console → **Ayarlar → Ödeme profili** doldurulmuş olmalı; aksi halde satış yapamazsın.
 3. <https://app.revenuecat.com> adresinde proje aç ve Google Play uygulamasını bağla. Bunun için bir hizmet hesabı JSON dosyası gerekiyor; RevenueCat adım adım anlatıyor.
 4. RevenueCat'te üç ürünü içe aktar ve **tüketilebilir (consumable)** olarak işaretle.

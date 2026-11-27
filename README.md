@@ -8,11 +8,11 @@ Oltayla yem fırlatıp sektirdiğin, balıkları ve deniz canlılarını denize 
 
 - **Geri çekerek nişan:** Ekrana dokunup aşağı çekersin, yem ters yöne gider. Nişangah ilk 3 sekmeyi ve ilk vurulacak canlıyı gösterir.
 - **22 tür:** 15 balık ve dev canlı (Hamsi'den Kraken'e), 6 deniz canlısı ve patlayan Balon balığı. Ara sıra beş kat altın veren **altın canlılar** çıkar. Görülen türler rehberdeki katalogda açılır.
-- **Kalpler:** Oyuna 3 kalple başlanır. Canlılar denize ulaşınca bir kalp gider.
+- **Kalpler:** Kalpler oyundan oyuna taşınır. Canlılar denize ulaşınca bir kalp gider. Her 10 dakikada bir kalp dolar (en çok 3, Yedek kalp yükseltmesiyle 5). 1 kalp 120, hepsini doldurmak en çok 300 altın. Kalp yoksa yeni oyun başlamaz.
 - **Güç kartları:** Her 5 turda 13 karttan biri seçilir. Kartlar seviye atlar, birlikte iyi giden kartlar işaretlenir, kartlar altınla yenilenebilir.
 - **Altın ve Atölye:** Her 10 avda 2 altın kazanılır (Gelir yükseltmesiyle 12'ye kadar). Altınla kalıcı yükseltmeler alınır.
-- **Balıkçılar:** 6 karakter, her birinin bonusu var: Rıza (bonussuz), Murat (+2 altın/10 av), Zeynep (5 sekmelik nişangah), Fatma Nine (+1 kalp), Ayşe (%15 hasar), Barba (3 kat altın canlı). 4k ile 35k altın arası fiyatlarla alınır. Bonuslar günlük tahtada geçmez.
-- **Elmas:** Google Play üzerinden gerçek parayla alınır ve Atölye'de altına çevrilir. Kurulumu [docs/ANDROID.md](docs/ANDROID.md) içinde.
+- **Kaptanlar:** 5 kaptan, her birinin bonusu var: Ali Kaptan (ücretsiz), Kristof Kolomb (5 sekmelik nişangah, 5k), Kaptan Martı (+2 altın/10 av, 9k), Kara Sakal (3 kat altın canlı, 15k), Kaptan Kanca (%15 hasar, 22k). Alınan kaptanlar kalıcıdır, istenen seçilir. Bonuslar günlük tahtada geçmez.
+- **Elmas:** Google Play üzerinden gerçek parayla alınır: 100 elmas 4,99 $, 550 elmas 11,99 $, 1.200 elmas 19,99 $. Atölye'de altına çevrilir. Kurulumu [docs/ANDROID.md](docs/ANDROID.md) içinde.
 - **Günlük tahta:** Herkes aynı gün aynı dizilişle oynar. Seri sayacı ve paylaşılabilir sonuç metni vardır.
 - **Sıralama ve paylaşım:** En çok ilerlenen tur, tüm zamanlar ve günlük olarak sıralanır. Sonuç tek dokunuşla paylaşılır. Sıralamanın uygulamada nasıl çevrimiçi olacağı için [docs/SUNUCU.md](docs/SUNUCU.md) dosyasına bak.
 - **Reklam arası:** Her 10 turda bir reklam gösterilir, altınla geçilebilir. Uygulamada Google AdMob kullanılır, tarayıcıda yerine bir yer tutucu çıkar.
