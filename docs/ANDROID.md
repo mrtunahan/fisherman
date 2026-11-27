@@ -55,7 +55,7 @@ echo 'export ANDROID_HOME=$HOME/android-sdk' >> ~/.bashrc
 echo 'export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH' >> ~/.bashrc
 source ~/.bashrc
 yes | sdkmanager --licenses
-sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 git clone https://github.com/mrtunahan/fisherman.git ~/fisherman
 ```
 
@@ -93,7 +93,7 @@ cd ~/fisherman && ./scripts/android-derle.sh 1 1.0
 
 ## 4. Hedef API seviyesini kontrol et
 
-Google Play yeni uygulamaların yakın tarihli bir Android sürümünü hedeflemesini ister. Proje şu an **API 35** hedefliyor (`android/variables.gradle`).
+Google Play yeni uygulamaların yakın tarihli bir Android sürümünü hedeflemesini ister. Proje şu an **API 36** (Android 16) hedefliyor (`android/variables.gradle`).
 
 Play Console yüklemede "hedef API seviyesi" uyarısı verirse `android/variables.gradle` içinde `compileSdkVersion` ve `targetSdkVersion` değerlerini istenen sayıya çıkar. Android Studio eksik SDK'yı indirmeyi önerecektir.
 
