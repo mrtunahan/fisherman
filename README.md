@@ -1,4 +1,4 @@
-# Sekme
+# Hooook
 
 Oltayla yem fırlatıp sektirdiğin, balıkları ve deniz canlılarını denize kaçmadan yakaladığın bir bulmaca oyunu. Risograf baskı görünümünde, 6 dilde.
 
@@ -40,6 +40,6 @@ Ardından tarayıcıda `http://localhost:8080` adresini aç. Adresin sonuna `#de
 
 ## Uygulama kimliği
 
-`capacitor.config.json` içindeki uygulama kimliği **`com.mrtunahan.fisherman`**, uygulama adı **Sekme**.
+`capacitor.config.json` içindeki uygulama kimliği **`com.mrtunahan.fisherman`**, uygulama adı **Hooook**.
 
 Uygulama kimliği Play Store'a ilk yüklemeden sonra **asla değiştirilemez**. Farklı bir kimlik istiyorsan ilk yüklemeden önce değiştir. Rehberde nasıl yapılacağı yazıyor.

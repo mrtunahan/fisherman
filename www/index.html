@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#e9e7e0">
-<title>Sekme</title>
+<title>Hooook</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 html{box-sizing:border-box;height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%}
@@ -24,7 +24,20 @@ html,body{height:100%}
 body{background-color:var(--paper);color:var(--ink);font-family:var(--display);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .app{height:100%;box-sizing:border-box;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding-block:8px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{font-weight:900;font-stretch:125%;font-size:1.45rem;letter-spacing:.01em;color:var(--blue);text-shadow:2px 1.5px 0 var(--pink);line-height:1}
+.brand{display:flex;align-items:flex-end;font-family:"Archivo", "Arial Narrow", Arial, sans-serif;font-size:30px;line-height:.8;font-weight:900;font-stretch:115%;color:var(--blue);text-shadow:.04em .03em 0 var(--pink);cursor:pointer;position:relative;padding:2px 0 4px;flex:none;-webkit-user-select:none;user-select:none;letter-spacing:0}
+.brand .ch{display:block;will-change:transform}
+.brand .k{position:relative}
+.brand .puff{width:.78em;height:.78em;margin:0 -.035em;display:block;overflow:visible}
+.brand .puff .body{transform-box:fill-box;transform-origin:center}
+.brand .puff .spikes{transform-box:view-box;transform-origin:50px 54px}
+.brand .puff .lid{transform-box:fill-box;transform-origin:center top;transform:scaleY(0);animation:pblink 4.6s steps(1) infinite}
+.brand .puff:nth-of-type(2) .lid{animation-delay:.7s}.brand .puff:nth-of-type(3) .lid{animation-delay:1.9s}.brand .puff:nth-of-type(4) .lid{animation-delay:2.6s}.brand .puff:nth-of-type(5) .lid{animation-delay:3.4s}
+.brand .puff .fin{transform-box:fill-box;transform-origin:right center;animation:pflap .5s ease-in-out infinite alternate}
+@media (max-width:389px){.brand{font-size:24px}.seg button{padding:7px 8px}header{gap:6px}}
+@keyframes pblink{0%{transform:scaleY(0)}96%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes pflap{to{transform:rotate(18deg)}}
+.brand .line{position:absolute;left:62%;top:-.05em;width:.36em;height:1.1em;overflow:visible;transform-origin:50% 0;clip-path:inset(0 0 100% 0);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.brand *{animation:none!important}.brand .line{clip-path:none}}
 .seg{display:flex;border:2px solid var(--ink);border-radius:3px;background:var(--sheet)}
 .seg button{border:0;background:none;color:var(--ink);font:600 .7rem var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;cursor:pointer}
 .seg button + button{border-left:2px solid var(--ink)}
@@ -200,7 +213,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 <body>
 <div class="app">
   <header>
-    <div class="brand">SEKME</div>
+    <div class="brand" id="brand" dir="ltr" role="img" aria-label="Hooook"></div>
     <div class="seg" role="group" aria-label="Oyun modu" data-ta="aria_mode">
       <button type="button" id="mFree" aria-pressed="true" data-t="mode_free">Serbest</button>
       <button type="button" id="mDaily" aria-pressed="false" data-t="mode_daily">Günlük</button>
@@ -762,12 +775,12 @@ function take(k){
 function bestKey(){ return S.mode === 'daily' ? 'sekme-daily-' + S.seed : 'sekme-best'; }
 function gameOver(){
   S.phase = 'over'; saveWallet(); dropRun(S.mode);
-  const prev = ls.get(bestKey(), 0), rec = S.turn > prev; if (rec) ls.set(bestKey(), S.turn);
+  const prev = ls.get(bestKey(), 0), rec = S.turn > prev; if (rec){ ls.set(bestKey(), S.turn); setTimeout(() => Logo.play(), 400); }
   const order = S.order.filter(k => k !== 'reinforce');
   let streak = ls.get('sekme-streak', { last:0, n:0 });
   if (S.mode === 'daily' && streak.last !== S.seed){ const y = new Date(); y.setDate(y.getDate() - 1); const yk = y.getFullYear() * 10000 + (y.getMonth() + 1) * 100 + y.getDate(); streak = { last:S.seed, n:streak.last === yk ? streak.n + 1 : 1 }; ls.set('sekme-streak', streak); }
   const grid = Array.from({ length:Math.min(40, Math.ceil(S.turn / 5)) }, (_, i) => (S.losses || []).some(x => x > i * 5 && x <= i * 5 + 5) ? '🟥' : '🟦').join('');
-  const share = `Sekme · ${S.mode === 'daily' ? T('sh_daily', { d:todayLabel() }) : T('sh_free')}\n${T('sh_line', { t:fmtN(S.turn), c:fmtN(S.broken), b:fmtN(S.balls) })}\n${grid}\n${S.mode === 'daily' ? T('sh_streak', { n:streak.n }) : T('sh_powers', { p:order.length ? order.map(k => CARDS[k].name).join(', ') : T('none') })}\n${T('sh_brag', { t:fmtN(S.turn) })}` + (isApp() ? '\n' + STORE_URL : '');
+  const share = `Hooook · ${S.mode === 'daily' ? T('sh_daily', { d:todayLabel() }) : T('sh_free')}\n${T('sh_line', { t:fmtN(S.turn), c:fmtN(S.broken), b:fmtN(S.balls) })}\n${grid}\n${S.mode === 'daily' ? T('sh_streak', { n:streak.n }) : T('sh_powers', { p:order.length ? order.map(k => CARDS[k].name).join(', ') : T('none') })}\n${T('sh_brag', { t:fmtN(S.turn) })}` + (isApp() ? '\n' + STORE_URL : '');
   const nextUp = Object.keys(SHOP).map(k => ({ k, l:ups[k] || 0 })).filter(o => o.l < SHOP[o.k].cost.length).map(o => Object.assign(o, { cost:SHOP[o.k].cost[o.l] })).sort((a, b) => a.cost - b.cost)[0];
   const left = new Date(); left.setHours(24, 0, 0, 0); const ms = left - new Date(), hh = Math.floor(ms / 3.6e6), mm = Math.floor(ms / 6e4) % 60;
   const L = $('layer'); L.hidden = false; L.replaceChildren();
@@ -895,7 +908,7 @@ async function loadBoard(tab){
 }
 const STORE_URL = 'https://play.google.com/store/apps/details?id=com.mrtunahan.fisherman';
 const isApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-function brag(t){ return `Sekme · ${T('sh_brag', { t:fmtN(t) })}` + (isApp() ? '\n' + STORE_URL : ''); }
+function brag(t){ return `Hooook · ${T('sh_brag', { t:fmtN(t) })}` + (isApp() ? '\n' + STORE_URL : ''); }
 async function shareText(text, btn){
   const P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
   try{ if (P && isApp()){ await P.share({ text }); return; } }catch(e){ return; }
@@ -1054,6 +1067,48 @@ function coinFly(b){
   const mx = (x + tx) / 2 + (Math.random() - .5) * 80, my = Math.min(y, ty) - 40;
   el.animate([{ transform:`translate(${x - 8}px,${y - 8}px) scale(.6)` }, { transform:`translate(${mx - 8}px,${my - 8}px) scale(1.2)`, offset:.45 }, { transform:`translate(${tx - 8}px,${ty - 8}px) scale(.7)` }], { duration:620, easing:'cubic-bezier(.45,0,.7,.4)' }).onfinish = () => { el.remove(); const p = $('purse'); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); };
 }
+
+/* ---------- Hooook logo: H knocks the pufferfish, they knock each other, k drops the hook ---------- */
+const Logo = (() => {
+  const el = $('brand'), ink = 'var(--ink)';
+  const spikes = Array.from({ length:12 }, (_, i) => { const a = i / 12 * Math.PI * 2 - Math.PI / 2; return `<line x1="${(50 + Math.cos(a) * 32).toFixed(1)}" y1="${(54 + Math.sin(a) * 32).toFixed(1)}" x2="${(50 + Math.cos(a) * 45).toFixed(1)}" y2="${(54 + Math.sin(a) * 45).toFixed(1)}"/>`; }).join('');
+  const puffer = () => `<svg class="puff" viewBox="0 0 100 100" aria-hidden="true">
+    <g class="spikes" stroke="${ink}" stroke-width="5" stroke-linecap="round">${spikes}</g>
+    <g class="body"><path class="fin" d="M14 54 L2 42 L4 54 L2 66 Z" fill="var(--yellow)" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="50" cy="54" r="34" fill="var(--yellow)"/><path d="M18 62 A34 34 0 0 0 82 62 Z" fill="#fff3d1"/>
+      <g fill="var(--orange)" opacity=".85"><circle cx="34" cy="40" r="3.4"/><circle cx="46" cy="33" r="3.4"/><circle cx="31" cy="53" r="3.4"/></g>
+      <circle cx="51.5" cy="55.5" r="34" fill="none" stroke="${ink}" stroke-width="5"/><circle cx="70" cy="66" r="6" fill="var(--pink)" opacity=".55"/>
+      <circle cx="66" cy="44" r="10.5" fill="#fff" stroke="${ink}" stroke-width="4"/><circle cx="69" cy="44" r="5.4" fill="${ink}"/><circle cx="71" cy="41.5" r="2" fill="#fff"/>
+      <rect class="lid" x="55" y="33" width="22" height="22" rx="11" fill="var(--yellow)" stroke="${ink}" stroke-width="4"/>
+      <ellipse cx="85" cy="58" rx="4.4" ry="5.2" fill="var(--pink)" stroke="${ink}" stroke-width="3.5"/></g></svg>`;
+  el.innerHTML = `<span class="ch">H</span>${puffer()}${puffer()}${puffer()}${puffer()}<span class="ch k">k<svg class="line" viewBox="0 0 36 125" aria-hidden="true"><path d="M18 0 V92" stroke="${ink}" stroke-width="4"/><path d="M18 90 V108 A8 8 0 0 1 2 108 L2 101" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round"/><path d="M2 101 L7 106" stroke="${ink}" stroke-width="5" stroke-linecap="round"/></svg></span>`;
+  const H = el.querySelector('.ch'), K = el.querySelector('.k'), puffs = [...el.querySelectorAll('.puff')], hook = el.querySelector('.line');
+  const calm = () => SET.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let running = [], timer = 0, busy = false;
+  const A = (node, kf, o) => { const a = node.animate(kf, Object.assign({ fill:'both' }, o)); running.push(a); return a; };
+  function play(){
+    if (!el.animate) return;
+    running.forEach(a => a.cancel()); running = []; clearTimeout(timer);
+    if (calm()){ hook.style.clipPath = 'none'; return; }
+    busy = true; const hit = 480, gap = 150;
+    A(H, [{ transform:'translateX(0) rotate(0)' }, { transform:'translateX(-.16em) rotate(-6deg)', offset:.4 }, { transform:'translateX(.2em) rotate(4deg)', offset:.62 }, { transform:'translateX(.05em) rotate(-2deg)', offset:.8 }, { transform:'translateX(0) rotate(0)' }], { duration:780, easing:'ease-in-out' });
+    puffs.forEach((p, i) => {
+      const t = hit + i * gap;
+      A(p, [{ transform:'translateX(0) rotate(0)' }, { transform:'translateX(.13em) rotate(14deg)', offset:.25 }, { transform:'translateX(-.03em) rotate(-6deg)', offset:.6 }, { transform:'translateX(0) rotate(0)' }], { duration:600, delay:t, easing:'cubic-bezier(.3,1.4,.5,1)' });
+      A(p.querySelector('.body'), [{ transform:'scale(1,1)' }, { transform:'scale(.78,1.14)', offset:.12 }, { transform:'scale(1.22,1.22)', offset:.42 }, { transform:'scale(.96,.96)', offset:.7 }, { transform:'scale(1,1)' }], { duration:740, delay:t });
+      A(p.querySelector('.spikes'), [{ transform:'scale(.9)' }, { transform:'scale(.75)', offset:.12 }, { transform:'scale(1.3)', offset:.42 }, { transform:'scale(1)' }], { duration:740, delay:t });
+    });
+    const tk = hit + puffs.length * gap;
+    A(K, [{ transform:'translateX(0) rotate(0)' }, { transform:'translateX(.12em) rotate(9deg)', offset:.25 }, { transform:'translateX(-.03em) rotate(-4deg)', offset:.6 }, { transform:'translateX(0) rotate(0)' }], { duration:620, delay:tk, easing:'cubic-bezier(.3,1.4,.5,1)' });
+    A(hook, [{ clipPath:'inset(0 0 100% 0)', transform:'translateY(-.25em)' }, { clipPath:'inset(0 0 0% 0)', transform:'translateY(.08em)', offset:.6 }, { clipPath:'inset(0 0 0% 0)', transform:'translateY(-.03em)', offset:.8 }, { clipPath:'inset(0 0 0% 0)', transform:'translateY(0)' }], { duration:600, delay:tk + 150, easing:'ease-in' });
+    running.push(hook.animate([{ rotate:'0deg' }, { rotate:'10deg' }, { rotate:'-8deg' }, { rotate:'5deg' }, { rotate:'-3deg' }, { rotate:'0deg' }], { duration:2400, delay:tk + 650, iterations:2, easing:'ease-in-out' }));
+    timer = setTimeout(() => { A(hook, [{ clipPath:'inset(0 0 0% 0)' }, { clipPath:'inset(0 0 100% 0)' }], { duration:360, easing:'ease-in' }); busy = false; }, tk + 5600);
+  }
+  el.addEventListener('pointerdown', () => { play(); blip(520, .08, 'triangle', .05); });
+  setInterval(() => { if (!document.hidden && !busy) play(); }, 16000);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(play, 350));
+  return { play };
+})();
 
 /* ---------- Effects ---------- */
 const parts = [], floats = [], bolts = [], bubbles = []; let shake = 0;

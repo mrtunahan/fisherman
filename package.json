@@ -1,8 +1,8 @@
 {
-  "name": "sekme",
+  "name": "hooook",
   "version": "1.0.0",
   "private": true,
-  "description": "Sekme: oltayla yem fırlatıp balıkları denize kaçmadan yakaladığın bir bulmaca oyunu.",
+  "description": "Hooook: oltayla yem fırlatıp balıkları denize kaçmadan yakaladığın bir bulmaca oyunu.",
   "scripts": {
     "serve": "npx --yes http-server www -p 8080 -c-1",
     "sync": "npx cap sync android",

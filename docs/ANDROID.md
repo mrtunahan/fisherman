@@ -102,7 +102,7 @@ Oyun 6 dilde: Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Arapça. P
 
 ## 7. Uygulamayı oluştur ve mağaza sayfasını doldur
 
-Console → **Uygulama oluştur**: ad "Sekme", varsayılan dil Türkçe, tür **Oyun**, ücretsiz.
+Console → **Uygulama oluştur**: ad "Hooook", varsayılan dil Türkçe, tür **Oyun**, ücretsiz.
 
 **Mağaza girişi** (görseller `store/` klasöründe hazır):
 
