@@ -40,6 +40,48 @@ Android Studio açılınca Gradle senkronizasyonunun bitmesini bekle (sağ altta
 
 > Telefonla denemek için telefonda **Geliştirici seçenekleri → USB hata ayıklama** açık olmalı.
 
+## 2½. Android Studio olmadan, Ubuntu sunucuda derleme
+
+Paketi bir Ubuntu sunucuda terminalden üretebilirsin. Kurulum bir kez yapılır; sonra her sürüm tek komut.
+
+```bash
+sudo apt update && sudo apt -y install openjdk-21-jdk-headless unzip git curl
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt -y install nodejs
+mkdir -p ~/android-sdk/cmdline-tools && cd ~/android-sdk/cmdline-tools
+curl -fLo tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+unzip -q tools.zip && mv cmdline-tools latest && rm tools.zip
+echo 'export ANDROID_HOME=$HOME/android-sdk' >> ~/.bashrc
+echo 'export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH' >> ~/.bashrc
+source ~/.bashrc
+yes | sdkmanager --licenses
+sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+git clone https://github.com/mrtunahan/fisherman.git ~/fisherman
+```
+
+**Yükleme anahtarı:** Bir kez oluşturulur ve **asla kaybedilmemeli**. Kaybedilirse güncelleme yüklenemez.
+
+```bash
+keytool -genkeypair -v -keystore ~/hooook-upload.jks -alias hooook -keyalg RSA -keysize 2048 -validity 10000
+```
+
+`android/keystore.properties` dosyası git'e girmez. İçeriği şöyle olmalı:
+
+```
+storeFile=/home/KULLANICI/hooook-upload.jks
+storePassword=ŞİFRE
+keyAlias=hooook
+keyPassword=ŞİFRE
+```
+
+**Her sürümde** versionCode'u bir öncekinden büyük ver:
+
+```bash
+cd ~/fisherman && ./scripts/android-derle.sh 1 1.0
+```
+
+Çıkan dosya şurada: `android/app/build/outputs/bundle/release/app-release.aab`. Bilgisayarına `scp` ile indirip Play Console'a yükle.
+
 ## 3. Uygulama kimliğine son kez karar ver
 
 Şu anki kimlik `com.mrtunahan.fisherman`. Değiştirmek istersen **ilk yüklemeden önce** şu dosyalarda değiştir, sonra `npx cap sync android` çalıştır:

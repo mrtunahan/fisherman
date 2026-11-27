@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 *.log
+# signing secrets never go to git
+android/keystore.properties
+*.jks
+*.keystore
