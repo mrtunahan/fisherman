@@ -96,6 +96,28 @@ Repo şu an Google'ın herkese açık **test** kimlikleriyle geliyor. Test rekla
 
 > Kendi reklamına kendin tıklama. Geliştirme sırasında test kimlikleriyle çalış; aksi halde AdMob hesabı kapatılabilir.
 
+## 6⅝. Elmas satışı (gerçek parayla)
+
+Oyunda elmas paketleri var: **Bir avuç (100)**, **Bir kova (550)**, **Bir sandık (1.200)**. Elmaslar Atölye'nin "Elmas" sekmesinde altına çevriliyor: 25 → 1k, 120 → 5.5k, 300 → 15k altın.
+
+Google, uygulama içindeki dijital ürünlerin **yalnızca Google Play Faturalandırma** ile satılmasına izin verir. Ödemeyi ve satın alma doğrulamasını üstlenmesi için repoya **RevenueCat** eklentisi (`@revenuecat/purchases-capacitor`) eklendi. RevenueCat belirli bir aylık gelire kadar ücretsizdir.
+
+1. **Play Console → Para kazanma → Ürünler → Uygulama içi ürünler** bölümünde üç ürün oluştur. Kimlikleri tam olarak şunlar olmalı:
+   - `gems_small`
+   - `gems_medium`
+   - `gems_large`
+
+   Fiyatları sen belirlersin; örneğin 0,99 $, 4,99 $ ve 9,99 $. Ürün oluşturmak için önce bir `.aab`'nin en az bir test kanalına yüklenmiş olması gerekir.
+2. Play Console → **Ayarlar → Ödeme profili** doldurulmuş olmalı; aksi halde satış yapamazsın.
+3. <https://app.revenuecat.com> adresinde proje aç ve Google Play uygulamasını bağla. Bunun için bir hizmet hesabı JSON dosyası gerekiyor; RevenueCat adım adım anlatıyor.
+4. RevenueCat'te üç ürünü içe aktar ve **tüketilebilir (consumable)** olarak işaretle.
+5. RevenueCat'in verdiği **genel Android anahtarını** (`goog_...` ile başlar) kopyala. `www/index.html` içinde `const RC_KEY =` satırına yapıştır.
+6. **Test etmek için:** Play Console → **Lisans testi** bölümüne kendi Gmail adresini ekle. Test satın almaları para çekmez.
+
+Fiyatlar uygulamada Google Play'den okunur ve oyuncunun para biriminde görünür. Anahtar girilmediyse ya da oyun tarayıcıda açıldıysa paketler pasif durur ve "yalnızca uygulamada" notu çıkar.
+
+> **Bilinen sınır:** Elmas ve altın şu an telefonda saklanıyor. Uygulama silinirse satın alınan elmaslar da gider. Mağaza sürümü için bulut kaydı eklenmeli (bkz. [SUNUCU.md](SUNUCU.md)). Ayrıca elmasları ödemeden hemen sonra harcatmak, örneğin hemen altına çevirtmek, kaybolma riskini azaltır.
+
 ## 6¾. Diller
 
 Oyun 6 dilde: Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Arapça. Play Console → **Mağaza girişi → Çeviri ekle** ile her dil için ayrı başlık ve açıklama girebilirsin. Ekran görüntülerini de istersen o dilde çekebilirim.
@@ -118,7 +140,7 @@ Console → **Uygulama oluştur**: ad "Hooook", varsayılan dil Türkçe, tür *
 **Uygulama içeriği** bölümünde doldurulması zorunlu formlar:
 
 - **Gizlilik politikası URL'si:** Zorunlu. Oyunun kendisi kişisel veri toplamıyor ama Google AdMob reklam göstermek için reklam kimliği kullanıyor; politika bunu söylemeli. Örneğin GitHub Pages ya da Google Sites ile yayınlanabilir.
-- **Veri güvenliği:** Oyunun kendisi kişisel veri toplamıyor. AdMob ise reklam kimliği topluyor, bunu formda belirt. Sunucu eklenince bu form tekrar güncellenmeli (bkz. [SUNUCU.md](SUNUCU.md)).
+- **Veri güvenliği:** Oyunun kendisi kişisel veri toplamıyor. AdMob reklam kimliği, RevenueCat ise satın alma geçmişi topluyor; ikisini de formda belirt. Sunucu eklenince bu form tekrar güncellenmeli (bkz. [SUNUCU.md](SUNUCU.md)).
 - **Reklamlar:** **Evet** (AdMob). Bkz. 6½.
 - **İçerik derecelendirmesi (IARC anketi):** Şiddet yok, kumar yok. Muhtemelen "3+" çıkar.
 - **Hedef kitle:** 13 yaş altını seçersen "Aileler" politikaları devreye girer ve ek şartlar gelir. İlk sürümde 13+ seçmek süreci kolaylaştırır.

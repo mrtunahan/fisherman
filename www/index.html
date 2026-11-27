@@ -120,6 +120,16 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .over .earn{display:flex;align-items:center;gap:6px;font:900 1.05rem var(--display);font-stretch:80%}
 .over .earn svg{width:18px;height:18px}
 .lives{min-width:0}
+.shop .wallet{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.shop .wv{display:flex;align-items:center;gap:6px}
+.shop .gemv{font-size:1.1rem;color:var(--blue)}
+.shop .gemv svg{width:18px;height:18px}
+.up.fisher{grid-template-columns:96px 1fr auto}
+.up.fisher img{width:96px;height:auto;border:2px solid var(--ink);border-radius:2px;display:block}
+.up i.gemi{background:#bfe0f5;color:var(--blue)}
+.up span svg,.up b svg{width:13px;height:13px;vertical-align:-2px}
+.buy.on{background:var(--green);color:var(--sheet);opacity:1}
+.buy svg{flex:none}
 .hearts{display:flex;justify-content:flex-end;gap:2px;height:1.35rem;align-items:center}
 .hearts svg{width:19px;height:19px;flex:none;overflow:visible}
 .hearts svg path{fill:var(--pink);stroke:var(--ink);stroke-width:2}
@@ -460,6 +470,55 @@ ar:{
   u_income:'الدخل', ud_income:'كل صيد يعطي {n} ذهب.', u_damage:'الضرر', ud_damage:'يحدث الطُّعم ضررًا أكبر بنسبة {n}%.', ud_damage0:'يحدث الطُّعم ضررًا عاديًا.', u_balls:'طُعم البداية', ud_balls:'تبدأ بـ {n} طُعم.', u_life:'قلب احتياطي', ud_life:'تبدأ كل لعبة بـ {n} قلوب.', u_choice:'خيارات أوسع', ud_choice:'ترى {n} بطاقات عند اختيار القوة.',
 },
 };
+/* Fishers, diamonds and the slower gold economy */
+Object.assign(I18N.tr, {
+  ud_income:'Her 10 avda {n} altın.', tab_up:'Yükseltme', tab_fish:'Balıkçılar', tab_gems:'Elmas',
+  f_sel:'Seç', f_on:'Seçili', f_info:'Balıkçının bonusu serbest oyunda geçerli. Günlük tahtada herkes eşit oynar.',
+  fr_riza:'Kaptan', fd_riza:'Bonus yok. Denizi en iyi o tanır.', fr_murat:'Tüccar', fd_murat:'Her 10 avda +2 altın.', fr_zeynep:'Gözcü', fd_zeynep:'Nişangah 5 sekmeyi gösterir.',
+  fr_fatma:'Bilge Nine', fd_fatma:'Oyuna +1 kalple başlar.', fr_ayse:'Dalgıç', fd_ayse:'Yemler %15 daha fazla hasar verir.', fr_barba:'Korsan', fd_barba:'Altın canlılar 3 kat sık çıkar.',
+  g_note:'Elmaslar altına çevrilir', g_have:'Elmasın', g_packs:'Elmas paketleri', g_ex:'Altına çevir', g_unavail:'Elmas satın alma yalnızca uygulamada, Google Play üzerinden yapılır.', g_thanks:'Teşekkürler! +{n} elmas', g_fail:'Satın alma tamamlanamadı.', g_got:'+{n} altın',
+  pk_s:'Bir avuç', pk_m:'Bir kova', pk_l:'Bir sandık', g_price:'—',
+});
+Object.assign(I18N.en, {
+  ud_income:'{n} gold for every 10 catches.', tab_up:'Upgrades', tab_fish:'Fishers', tab_gems:'Diamonds',
+  f_sel:'Pick', f_on:'Selected', f_info:'A fisher\'s bonus applies in free play. On the daily board everyone plays equal.',
+  fr_riza:'Captain', fd_riza:'No bonus. Knows the sea best.', fr_murat:'Trader', fd_murat:'+2 gold for every 10 catches.', fr_zeynep:'Lookout', fd_zeynep:'The sight shows 5 bounces.',
+  fr_fatma:'Wise Granny', fd_fatma:'Starts the run with +1 heart.', fr_ayse:'Diver', fd_ayse:'Bait deals 15% more damage.', fr_barba:'Pirate', fd_barba:'Golden creatures appear 3 times as often.',
+  g_note:'Diamonds turn into gold', g_have:'Your diamonds', g_packs:'Diamond packs', g_ex:'Convert to gold', g_unavail:'Diamonds can only be bought in the app, through Google Play.', g_thanks:'Thank you! +{n} diamonds', g_fail:'The purchase did not go through.', g_got:'+{n} gold',
+  pk_s:'A handful', pk_m:'A bucket', pk_l:'A chest', g_price:'—',
+});
+Object.assign(I18N.es, {
+  ud_income:'{n} de oro cada 10 capturas.', tab_up:'Mejoras', tab_fish:'Pescadores', tab_gems:'Diamantes',
+  f_sel:'Elegir', f_on:'Elegido', f_info:'El bonus del pescador vale en el juego libre. En el tablero diario todos juegan igual.',
+  fr_riza:'Capitán', fd_riza:'Sin bonus. Nadie conoce mejor el mar.', fr_murat:'Comerciante', fd_murat:'+2 de oro cada 10 capturas.', fr_zeynep:'Vigía', fd_zeynep:'La mira muestra 5 rebotes.',
+  fr_fatma:'Abuela sabia', fd_fatma:'Empieza la partida con +1 corazón.', fr_ayse:'Buceadora', fd_ayse:'Los cebos hacen un 15 % más de daño.', fr_barba:'Pirata', fd_barba:'Las criaturas doradas salen 3 veces más.',
+  g_note:'Los diamantes se cambian por oro', g_have:'Tus diamantes', g_packs:'Paquetes de diamantes', g_ex:'Cambiar por oro', g_unavail:'Los diamantes solo se compran en la app, mediante Google Play.', g_thanks:'¡Gracias! +{n} diamantes', g_fail:'La compra no se completó.', g_got:'+{n} de oro',
+  pk_s:'Un puñado', pk_m:'Un cubo', pk_l:'Un cofre', g_price:'—',
+});
+Object.assign(I18N.pt, {
+  ud_income:'{n} de ouro a cada 10 capturas.', tab_up:'Melhorias', tab_fish:'Pescadores', tab_gems:'Diamantes',
+  f_sel:'Escolher', f_on:'Escolhido', f_info:'O bônus do pescador vale no jogo livre. No tabuleiro diário todos jogam iguais.',
+  fr_riza:'Capitão', fd_riza:'Sem bônus. Ninguém conhece o mar melhor.', fr_murat:'Mercador', fd_murat:'+2 de ouro a cada 10 capturas.', fr_zeynep:'Vigia', fd_zeynep:'A mira mostra 5 quiques.',
+  fr_fatma:'Vovó sábia', fd_fatma:'Começa a partida com +1 coração.', fr_ayse:'Mergulhadora', fd_ayse:'As iscas causam 15% mais dano.', fr_barba:'Pirata', fd_barba:'Criaturas douradas aparecem 3 vezes mais.',
+  g_note:'Diamantes viram ouro', g_have:'Seus diamantes', g_packs:'Pacotes de diamantes', g_ex:'Trocar por ouro', g_unavail:'Diamantes só podem ser comprados no app, pelo Google Play.', g_thanks:'Obrigado! +{n} diamantes', g_fail:'A compra não foi concluída.', g_got:'+{n} de ouro',
+  pk_s:'Um punhado', pk_m:'Um balde', pk_l:'Um baú', g_price:'—',
+});
+Object.assign(I18N.de, {
+  ud_income:'{n} Gold für je 10 Fänge.', tab_up:'Verbesserungen', tab_fish:'Angler', tab_gems:'Diamanten',
+  f_sel:'Wählen', f_on:'Gewählt', f_info:'Der Bonus des Anglers gilt im freien Spiel. Auf dem Tagesbrett spielen alle gleich.',
+  fr_riza:'Kapitän', fd_riza:'Kein Bonus. Kennt das Meer am besten.', fr_murat:'Händler', fd_murat:'+2 Gold für je 10 Fänge.', fr_zeynep:'Ausguck', fd_zeynep:'Das Visier zeigt 5 Abpraller.',
+  fr_fatma:'Weise Oma', fd_fatma:'Startet mit +1 Herz.', fr_ayse:'Taucherin', fd_ayse:'Köder machen 15 % mehr Schaden.', fr_barba:'Pirat', fd_barba:'Goldene Tiere kommen dreimal so oft.',
+  g_note:'Diamanten werden zu Gold', g_have:'Deine Diamanten', g_packs:'Diamantenpakete', g_ex:'In Gold tauschen', g_unavail:'Diamanten gibt es nur in der App über Google Play.', g_thanks:'Danke! +{n} Diamanten', g_fail:'Der Kauf wurde nicht abgeschlossen.', g_got:'+{n} Gold',
+  pk_s:'Eine Handvoll', pk_m:'Ein Eimer', pk_l:'Eine Truhe', g_price:'—',
+});
+Object.assign(I18N.ar, {
+  ud_income:'{n} ذهب لكل 10 صيد.', tab_up:'الترقيات', tab_fish:'الصيادون', tab_gems:'الألماس',
+  f_sel:'اختيار', f_on:'مختار', f_info:'مكافأة الصياد تسري في اللعب الحر. في لوحة اليوم يلعب الجميع متساوين.',
+  fr_riza:'القبطان', fd_riza:'بلا مكافأة. يعرف البحر أكثر من أي أحد.', fr_murat:'التاجر', fd_murat:'+2 ذهب لكل 10 صيد.', fr_zeynep:'المراقبة', fd_zeynep:'يُظهر المنظار 5 ارتدادات.',
+  fr_fatma:'الجدة الحكيمة', fd_fatma:'تبدأ اللعبة بقلب إضافي.', fr_ayse:'الغواصة', fd_ayse:'يحدث الطُّعم ضررًا أكبر بنسبة 15%.', fr_barba:'القرصان', fd_barba:'تظهر المخلوقات الذهبية ثلاثة أضعاف.',
+  g_note:'يتحول الألماس إلى ذهب', g_have:'ألماسك', g_packs:'حزم الألماس', g_ex:'تحويل إلى ذهب', g_unavail:'يُشترى الألماس فقط داخل التطبيق عبر Google Play.', g_thanks:'شكرًا! +{n} ألماس', g_fail:'لم تكتمل عملية الشراء.', g_got:'+{n} ذهب',
+  pk_s:'حفنة', pk_m:'دلو', pk_l:'صندوق', g_price:'—',
+});
 /* Species names and notes; Turkish names are the stable ids */
 const SP_TXT = {
   en:{ 'Hamsi':['Anchovy','Silver of the Black Sea. Caught with a single touch.'], 'İstavrit':['Horse mackerel','Travels in schools; its side line is yellow.'], 'Sardalya':['Sardine','Known by the dark spots on its back.'], 'Çipura':['Gilt-head bream','Named for the gold band on its forehead.'], 'Levrek':['Sea bass','The careful hunter of rocky shores.'], 'Lüfer':['Bluefish','The fiercest fish of the Bosphorus; it pulls hard.'], 'Palamut':['Bonito','Star of the autumn run, with stripes on its back.'], 'Kılıç':['Swordfish','Cuts through the school with its long bill.'], 'Orkinos':['Tuna','The ocean\'s runner, with yellow finlets near the tail.'], 'Köpekbalığı':['Shark','A tough catch. If it shows up, you have come far.'], 'Vatoz':['Ray','Glides on wide wings, its tail trailing behind.'], 'Çekiç balığı':['Hammerhead','Its eyes sit at both ends of its hammer.'], 'Dev kalamar':['Giant squid','From the deep, with arms longer than a boat.'], 'Balina':['Whale','Spouts water now and then. Very hard to move.'], 'Kraken':['Kraken','The legend of the deep. Few fishers have seen it.'], 'Karides':['Shrimp','Flicks its feelers and darts backward.'], 'Denizyıldızı':['Starfish','Turns slowly, moving one arm at a time.'], 'Yengeç':['Crab','Walks sideways and snaps its claws.'], 'Denizanası':['Jellyfish','Drifts by pulsing like a heartbeat.'], 'Kalamar':['Squid','Escapes fast with its ink sac.'], 'Ahtapot':['Octopus','Curls all eight arms on its own.'], 'Balon balığı':['Pufferfish','Pops when caught and hurts the eight creatures around it.'] },
@@ -501,6 +560,7 @@ const IC = {
   choice:'<rect x="2.5" y="6" width="6" height="12" rx="1"/><rect x="9" y="6" width="6" height="12" rx="1"/><rect x="15.5" y="6" width="6" height="12" rx="1"/>',
   book:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/>',
   close:'<path d="M6 6l12 12M18 6 6 18"/>',
+  gem:'<path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3 7.5 9 12 21l4.5-12L15 3"/>',
   gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>',
   sound:'<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
   mute:'<path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/>',
@@ -522,14 +582,28 @@ const WEIGHT = { fire:3, split:3, pierce:3, blast:3, bolt:3, ricochet:3, power:3
 
 /* ---------- Workshop: permanent upgrades bought with coins (free play only) ---------- */
 const SHOP_DEF = {
-  income:{ icon:'income', color:'#ffe800', cost:[40, 120, 300, 700, 1500], val:[0, 1, 2, 3, 5, 8], d:v => T('ud_income', { n:1 + v }) },
-  damage:{ icon:'power', color:'#ff6c2f', cost:[100, 300, 700, 1500, 3000], val:[0, .2, .4, .6, .8, 1], d:v => v ? T('ud_damage', { n:Math.round(v * 100) }) : T('ud_damage0') },
-  balls:{ icon:'reinforce', color:'#7fa8e0', cost:[50, 150, 350, 800, 1600], val:[0, 1, 2, 3, 4, 5], d:v => T('ud_balls', { n:1 + v }) },
-  life:{ icon:'life', color:'#ff8fc8', cost:[400, 1500], val:[0, 1, 2], d:v => T('ud_life', { n:3 + v }) },
-  choice:{ icon:'choice', color:'#00a95c', cost:[900], val:[0, 1], d:v => T('ud_choice', { n:v ? 4 : 3 }) },
+  income:{ icon:'income', color:'#ffe800', cost:[150, 450, 1200, 3000, 7000], val:[2, 3, 4, 6, 8, 12], d:v => T('ud_income', { n:v }) },
+  damage:{ icon:'power', color:'#ff6c2f', cost:[300, 900, 2200, 5000, 11000], val:[0, .2, .4, .6, .8, 1], d:v => v ? T('ud_damage', { n:Math.round(v * 100) }) : T('ud_damage0') },
+  balls:{ icon:'reinforce', color:'#7fa8e0', cost:[200, 600, 1500, 3500, 8000], val:[0, 1, 2, 3, 4, 5], d:v => T('ud_balls', { n:1 + v }) },
+  life:{ icon:'life', color:'#ff8fc8', cost:[2500, 8000], val:[0, 1, 2], d:v => T('ud_life', { n:3 + v }) },
+  choice:{ icon:'choice', color:'#00a95c', cost:[5000], val:[0, 1], d:v => T('ud_choice', { n:v ? 4 : 3 }) },
 };
 const SHOP = {};
 Object.keys(SHOP_DEF).forEach(k => { const D = SHOP_DEF[k]; SHOP[k] = { icon:D.icon, color:D.color, cost:D.cost, val:D.val, get name(){ return T('u_' + k); }, desc:D.d }; });
+/* Fishers: each has a look and, in free play, a bonus */
+const FISHERS = [
+  { id:'riza', name:'Rıza', cost:0, look:{ coat:'#ffd23f', hat:'souwester', hc:'#ffd23f', skin:'#f2c79c', beard:'#f2f0ea', boat:'#ff6c2f' }, fb:{} },
+  { id:'murat', name:'Murat', cost:4000, look:{ coat:'#00a95c', hat:'cap', hc:'#1f3f7a', skin:'#d9a27a', beard:'#3a2a20', mus:true, boat:'#ffb511' }, fb:{ income:2 } },
+  { id:'zeynep', name:'Zeynep', cost:7000, look:{ coat:'#ff48b0', hat:'beanie', hc:'#0078bf', skin:'#e8b48f', hair:'#3a2a20', boat:'#5ec4c4' }, fb:{ sight:2 } },
+  { id:'fatma', name:'Fatma', cost:12000, look:{ coat:'#9d7fd1', hat:'scarf', hc:'#ff6c2f', skin:'#f2c79c', glasses:true, boat:'#00a95c' }, fb:{ life:1 } },
+  { id:'ayse', name:'Ayşe', cost:20000, look:{ coat:'#1f3f7a', hat:'diver', hc:'#ffe800', skin:'#c98a5c', boat:'#ff48b0' }, fb:{ dmg:.15 } },
+  { id:'barba', name:'Barba', cost:35000, look:{ coat:'#e8423f', hat:'tricorn', hc:'#1f1d1a', skin:'#e0a985', beard:'#1f1d1a', patch:true, boat:'#6b3d1f' }, fb:{ gold:3 } },
+];
+const fisherOf = id => FISHERS.find(f => f.id === id) || FISHERS[0];
+let fishers = Object.assign({ own:['riza'], sel:'riza' }, (() => { try{ return JSON.parse(localStorage.getItem('sekme-fishers')) || {}; }catch(e){ return {}; } })());
+const saveFishers = () => { try{ localStorage.setItem('sekme-fishers', JSON.stringify(fishers)); }catch(e){} };
+let gems = 0; try{ gems = +localStorage.getItem('sekme-gems') || 0; }catch(e){}
+const saveGems = () => { try{ localStorage.setItem('sekme-gems', String(gems)); }catch(e){} };
 let ups = {}, wallet = 0;
 try{ ups = JSON.parse(localStorage.getItem('sekme-ups')) || {}; wallet = +localStorage.getItem('sekme-coins') || 0; }catch(e){}
 const upv = k => SHOP[k].val[S.up[k] || 0];
@@ -581,7 +655,7 @@ function newGame(m, fresh){
   if (!fresh){
     const o = ls.get('sekme-run-' + m, null);
     if (o && o.turn > 1 && (m !== 'daily' || o.seed === today())){
-      S = attachRng(o); S.blocks.forEach(b => { b.yo = 0; }); S.rings.forEach(g => { g.yo = 0; });
+      S = attachRng(o); S.fb = S.fb || {}; S.fisher = S.fisher || 'riza'; S.blocks.forEach(b => { b.yo = 0; }); S.rings.forEach(g => { g.yo = 0; });
       parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1; hudKey = '';
       renderHud(); renderDeck(); renderControls(); toast(T('resume', { n:fmtN(S.turn) }), 2000);
       if (S.offer) showOffer(S.offer); return;
@@ -589,8 +663,8 @@ function newGame(m, fresh){
   }
   dropRun(m);
   const seed = m === 'daily' ? today() : (Math.random() * 2 ** 31) | 0;
-  const up = m === 'daily' ? {} : Object.assign({}, ups);
-  S = { mode:m, seed, rs:seed, up, lives:3 + SHOP.life.val[up.life || 0], coins:0, turn:0, balls:1 + SHOP.balls.val[up.balls || 0], launchX:W / 2, blocks:[], rings:[], cards:{}, order:[], shield:0,
+  const up = m === 'daily' ? {} : Object.assign({}, ups), fsh = fisherOf(fishers.sel), fb = m === 'daily' ? {} : Object.assign({}, fsh.fb);
+  S = { mode:m, seed, rs:seed, up, fisher:fsh.id, fb, lives:3 + SHOP.life.val[up.life || 0] + (fb.life || 0), coins:0, turn:0, balls:1 + SHOP.balls.val[up.balls || 0], launchX:W / 2, blocks:[], rings:[], cards:{}, order:[], shield:0,
     phase:'aim', flying:[], toFire:0, fireT:0, nextX:null, volleyT:0, fast:false, idx:0, hits:0, broken:0, collected:0, pending:0, aim:null };
   attachRng(S); parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1;
   nextTurn(true); renderHud(); renderDeck(); renderControls();
@@ -602,7 +676,7 @@ function spawnRow(){
   const n = Math.min(6, 2 + Math.floor(rnd() * (t < 4 ? 2 : 4)) + (t > 20 ? 1 : 0));
   for (let i = 0; i < n; i++){
     const bomb = t > 4 && rnd() < .08, dbl = t > 3 && rnd() < .25, hp = Math.max(1, Math.round(hpFor(t) * (bomb ? .6 : dbl ? 2 : 1)));
-    const fb = { c:cols[i], r:0, hp, max:hp, type:bomb ? 'bomb' : 'n', burn:0, flash:0, yo:-CELL, dead:false, dir:rnd() < .5 ? 1 : -1, ph:rnd() * 6, v:rnd() < .45 ? 1 : 0, gold:!bomb && t > 5 && rnd() < .05 }; S.blocks.push(fb); meet(speciesOf(fb));
+    const fb = { c:cols[i], r:0, hp, max:hp, type:bomb ? 'bomb' : 'n', burn:0, flash:0, yo:-CELL, dead:false, dir:rnd() < .5 ? 1 : -1, ph:rnd() * 6, v:rnd() < .45 ? 1 : 0, gold:!bomb && t > 5 && rnd() < .05 * (S.fb.gold || 1) }; S.blocks.push(fb); meet(speciesOf(fb));
   }
   S.rings.push({ c:cols[n], r:0, x:0, y:0, yo:-CELL, pulled:false });
   S.rings.forEach(placeRing);
@@ -649,7 +723,7 @@ function hitBlock(b, ball){
   if (b.dead) return;
   ball.n = (ball.n || 0) + 1; if (ball.n >= TIRED_AT + 6 * lv('ricochet')) tire(ball);
   S.hits++; sHit(S.hits);
-  const raw = (1 + lv('power') + (lv('ricochet') ? Math.min(ball.walls, 4 * lv('ricochet')) : 0)) * (1 + upv('damage')), dmg = Math.floor(raw) + (Math.random() < raw % 1 ? 1 : 0);
+  const raw = (1 + lv('power') + (lv('ricochet') ? Math.min(ball.walls, 4 * lv('ricochet')) : 0)) * (1 + upv('damage') + (S.fb.dmg || 0)), dmg = Math.floor(raw) + (Math.random() < raw % 1 ? 1 : 0);
   if (lv('fire')) b.burn += lv('fire');
   if (lv('split') && !ball.temp && !ball.split && S.flying.length < 400){
     ball.split = true;
@@ -667,7 +741,7 @@ function damage(b, d){
   if (b.hp <= 0) destroy(b);
 }
 function destroy(b){
-  b.dead = true; S.broken++; S.vc = (S.vc || 0) + 1; if (S.vc >= 3) S.combo = { n:S.vc, life:1.4 }; coinFly(b); if (b.max >= 11 || b.type === 'bomb') floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + CELL / 2, t:spName(speciesOf(b)), life:.9, c:'#1f1d1a' }); const gain = (1 + upv('income')) * (b.gold ? 5 : 1); S.coins += gain; wallet += gain; if (b.gold){ toast(T('gold_catch', { s:spName(speciesOf(b)), n:gain }), 1800); sCard(); } purseBump(); burst(b, b.type === 'bomb' ? 26 : 12); sBreak();
+  b.dead = true; S.broken++; S.vc = (S.vc || 0) + 1; if (S.vc >= 3) S.combo = { n:S.vc, life:1.4 }; if (b.max >= 11 || b.type === 'bomb') floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + CELL / 2, t:spName(speciesOf(b)), life:.9, c:'#1f1d1a' }); S.cf = (S.cf || 0) + (upv('income') + (S.fb.income || 0)) / 10 + (b.gold ? 15 : 0); const gain = Math.floor(S.cf); S.cf -= gain; S.coins += gain; wallet += gain; if (gain) coinFly(b); if (b.gold){ toast(T('gold_catch', { s:spName(speciesOf(b)), n:15 }), 1800); sCard(); } purseBump(); burst(b, b.type === 'bomb' ? 26 : 12); sBreak();
   const near = (dc, dr) => S.blocks.find(o => !o.dead && o.c === b.c + dc && o.r === b.r + dr);
   if (b.type === 'bomb'){ shake = 9; sBoom(); for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++){ const o = near(dc, dr); if (o) damage(o, Math.ceil(b.max * .5)); } }
   if (lv('blast')) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dc, dr]) => { const o = near(dc, dr); if (o) damage(o, 2 * lv('blast')); });
@@ -719,7 +793,7 @@ function stepFire(dt){
     }
   }
   S.flying = S.flying.filter(b => !b.done); S.blocks = S.blocks.filter(b => !b.dead); S.rings = S.rings.filter(g => !g.got);
-  if (!S.blocks.length && !S.cleared && S.vc){ S.cleared = true; slowT = .9; const bonus = 10; S.coins += bonus; wallet += bonus; purseBump(); toast(T('clean', { n:bonus }), 2000); sCard(); buzz([30, 40, 30]); }
+  if (!S.blocks.length && !S.cleared && S.vc){ S.cleared = true; slowT = .9; const bonus = 5; S.coins += bonus; wallet += bonus; purseBump(); toast(T('clean', { n:bonus }), 2000); sCard(); buzz([30, 40, 30]); }
   $('recallBtn').disabled = S.volleyT < 1.5;
   if (S.toFire === 0 && !S.flying.length) endVolley();
 }
@@ -749,7 +823,7 @@ function showOffer(pick){
   S.phase = 'card';
   const L = $('layer'); L.hidden = false; L.replaceChildren();
   const sh = document.createElement('div'); sh.className = 'sheet';
-  const cost = 25 * Math.pow(2, S.rerolls || 0);
+  const cost = 40 * Math.pow(2, S.rerolls || 0);
   sh.innerHTML = `<p class="sub">${T('pick_sub', { n:fmtN(S.turn - 1) })}</p><h2>${T('pick_h')}</h2><div class="cards"></div>
     ${S.mode === 'free' ? `<button class="ctl reroll" type="button" id="reroll" ${wallet < cost ? 'disabled' : ''}>${T('reroll')} · ${svg('coin')} ${fmtN(cost)}</button>` : ''}`;
   pick.forEach(k => {
@@ -802,27 +876,65 @@ function gameOver(){
 
 /* ---------- Workshop sheet ---------- */
 let shopBack = null;
-function openShop(){
+let shopTab = 'up';
+function openShop(tab){
   if (S.phase === 'fire' || S.phase === 'settle') return;
+  if (typeof tab === 'string') shopTab = tab;
   const L = $('layer'); shopBack = L.hidden ? null : [...L.childNodes]; L.hidden = false; L.replaceChildren();
   const sh = document.createElement('div'); sh.className = 'sheet shop';
   const draw = () => {
-    sh.innerHTML = `<div class="top"><div><p class="note">${T('shop_note')}</p><h2>${T('shop_h')}</h2></div><div class="wallet">${svg('coin')}<span>${fmtN(wallet)}</span></div></div>
-      <div class="ups"></div><p class="note">${T('shop_info')}</p>
+    const tabs = [['up', T('tab_up')], ['fish', T('tab_fish')], ['gems', T('tab_gems')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${shopTab === k}">${n}</button>`).join('');
+    sh.innerHTML = `<div class="top"><div><p class="note">${T('shop_note')}</p><h2>${T('shop_h')}</h2></div><div class="wallet"><span class="wv">${svg('coin')}<span>${fmtN(wallet)}</span></span><span class="wv gemv">${svg('gem')}<span>${fmtN(gems)}</span></span></div></div>
+      <div class="tabs" role="group">${tabs}</div><div class="ups"></div><p class="note" id="shopInfo"></p>
       <div class="acts"><button class="ctl" type="button" id="shopClose">${svg('close')}${T('close')}</button>${S.phase === 'over' || S.turn <= 1 ? `<button class="ctl primary" type="button" id="shopPlay">${T('new_game')}</button>` : ''}</div>`;
-    const list = sh.querySelector('.ups');
-    Object.keys(SHOP).forEach(k => {
-      const U = SHOP[k], l = ups[k] || 0, maxed = l >= U.cost.length, cost = U.cost[l], row = document.createElement('div'); row.className = 'up';
-      row.innerHTML = `<i>${svg(U.icon)}</i><div><b>${U.name}</b><div class="pips">${U.cost.map((_, i) => `<u class="${i < l ? 'on' : ''}"></u>`).join('')}</div><span>${maxed ? U.desc(U.val[l]) : T('next') + U.desc(U.val[l + 1])}</span></div>
-        <button class="buy" type="button" ${maxed || wallet < cost ? 'disabled' : ''}>${maxed ? T('maxed') : svg('coin') + fmtN(cost)}</button>`;
-      row.querySelector('i').style.background = U.color;
-      row.querySelector('.buy').addEventListener('click', () => { if (maxed || wallet < cost) return; wallet -= cost; ups[k] = l + 1; saveWallet(); renderPurse(); sCard(); if (S.turn <= 1 && S.phase === 'aim' && S.mode === 'free'){ newGame('free', true); openShop(); return; } draw(); });
-      list.appendChild(row);
-    });
+    sh.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { shopTab = b.dataset.tab; draw(); }));
+    const list = sh.querySelector('.ups'), info = sh.querySelector('#shopInfo');
+    const restart = () => { if (S.turn <= 1 && S.phase === 'aim' && S.mode === 'free'){ const back = shopBack; newGame('free', true); openShop(); shopBack = back; return true; } return false; };
+    if (shopTab === 'up'){
+      info.textContent = T('shop_info');
+      Object.keys(SHOP).forEach(k => {
+        const U = SHOP[k], l = ups[k] || 0, maxed = l >= U.cost.length, cost = U.cost[l], row = document.createElement('div'); row.className = 'up';
+        row.innerHTML = `<i>${svg(U.icon)}</i><div><b>${U.name}</b><div class="pips">${U.cost.map((_, i) => `<u class="${i < l ? 'on' : ''}"></u>`).join('')}</div><span>${maxed ? U.desc(U.val[l]) : T('next') + U.desc(U.val[l + 1])}</span></div>
+          <button class="buy" type="button" ${maxed || wallet < cost ? 'disabled' : ''}>${maxed ? T('maxed') : svg('coin') + fmtN(cost)}</button>`;
+        row.querySelector('i').style.background = U.color;
+        row.querySelector('.buy').addEventListener('click', () => { if (maxed || wallet < cost) return; wallet -= cost; ups[k] = l + 1; saveWallet(); renderPurse(); sCard(); if (!restart()) draw(); });
+        list.appendChild(row);
+      });
+    } else if (shopTab === 'fish'){
+      info.textContent = T('f_info');
+      FISHERS.forEach(f => {
+        const own = fishers.own.includes(f.id), on = fishers.sel === f.id, row = document.createElement('div'); row.className = 'up fisher';
+        row.innerHTML = `<img alt="" src="${fisherThumb(f)}"><div><b>${f.name} · ${T('fr_' + f.id)}</b><span>${T('fd_' + f.id)}</span></div>
+          <button class="buy${on ? ' on' : ''}" type="button" ${on || (!own && wallet < f.cost) ? 'disabled' : ''}>${on ? T('f_on') : own ? T('f_sel') : svg('coin') + fmtN(f.cost)}</button>`;
+        row.querySelector('.buy').addEventListener('click', () => {
+          if (!own){ if (wallet < f.cost) return; wallet -= f.cost; fishers.own.push(f.id); saveWallet(); renderPurse(); sCard(); }
+          fishers.sel = f.id; saveFishers(); if (S.mode === 'free' && S.phase !== 'over'){ S.fisher = f.id; if (S.turn <= 1){ restart(); return; } } draw();
+        });
+        list.appendChild(row);
+      });
+    } else {
+      info.textContent = IAP.ready ? '' : T('g_unavail');
+      const h = document.createElement('p'); h.className = 'note'; h.textContent = T('g_packs'); list.appendChild(h);
+      PACKS.forEach(pk => {
+        const prod = IAP.products[pk.id], row = document.createElement('div'); row.className = 'up';
+        row.innerHTML = `<i class="gemi">${svg('gem')}</i><div><b>${T(pk.k)}</b><span>${svg('gem')} ${fmtN(pk.gems)}</span></div><button class="buy" type="button" ${prod ? '' : 'disabled'}></button>`;
+        row.querySelector('.buy').textContent = prod ? prod.priceString : T('g_price');
+        row.querySelector('.buy').addEventListener('click', async e => { e.currentTarget.disabled = true; await buyPack(pk); draw(); });
+        list.appendChild(row);
+      });
+      const h2 = document.createElement('p'); h2.className = 'note'; h2.textContent = T('g_ex'); list.appendChild(h2);
+      EXCHANGE.forEach(x => {
+        const row = document.createElement('div'); row.className = 'up';
+        row.innerHTML = `<i>${svg('coin')}</i><div><b>${svg('coin')} ${fmtN(x.c)}</b><span>${svg('gem')} ${fmtN(x.g)} → ${svg('coin')} ${fmtN(x.c)}</span></div><button class="buy" type="button" ${gems < x.g ? 'disabled' : ''}>${svg('gem')}${fmtN(x.g)}</button>`;
+        row.querySelector('i').style.background = 'var(--yellow)';
+        row.querySelector('.buy').addEventListener('click', () => { if (gems < x.g) return; gems -= x.g; wallet += x.c; saveGems(); saveWallet(); renderPurse(); sCard(); toast(T('g_got', { n:fmtN(x.c) })); draw(); });
+        list.appendChild(row);
+      });
+    }
     sh.querySelector('#shopClose').addEventListener('click', closeShop);
     sh.querySelector('#shopPlay')?.addEventListener('click', () => newGame(mode, true));
   };
-  draw(); L.appendChild(sh); sh.querySelector('button').focus();
+  draw(); L.appendChild(sh); sh.querySelector('.tabs button[aria-pressed="true"]').focus();
 }
 function closeShop(){ const L = $('layer'); L.replaceChildren(); if (shopBack && shopBack.length){ shopBack.forEach(n => L.appendChild(n)); } else L.hidden = true; shopBack = null; }
 function renderPurse(){ $('purse').innerHTML = `${svg('coin')}<span>${fmtN(wallet)}</span>`; }
@@ -940,9 +1052,24 @@ function openBoard(){
   }).catch(() => { clearTimeout(timer); box.innerHTML = `<p class="lbmsg">${T('lb_fail')}</p>`; });
 }
 
+/* ---------- Diamonds: bought with real money in the Android app (Google Play Billing via RevenueCat), exchanged for gold ---------- */
+const RC_KEY = 'goog_REPLACE_WITH_REVENUECAT_ANDROID_KEY';   // RevenueCat public Android key; see docs/ANDROID.md
+const PACKS = [{ id:'gems_small', gems:100, k:'pk_s' }, { id:'gems_medium', gems:550, k:'pk_m' }, { id:'gems_large', gems:1200, k:'pk_l' }];
+const EXCHANGE = [{ g:25, c:1000 }, { g:120, c:5500 }, { g:300, c:15000 }];
+const IAP = { P:null, products:{}, ready:false };
+async function iapInit(){
+  const P = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.Purchases; if (!P || RC_KEY.indexOf('REPLACE') >= 0) return; IAP.P = P;
+  try{ await P.configure({ apiKey:RC_KEY }); const r = await P.getProducts({ productIdentifiers:PACKS.map(p => p.id), type:'NON_SUBSCRIPTION' }); (r.products || []).forEach(p => { IAP.products[p.identifier.split(':')[0]] = p; }); IAP.ready = true; }catch(e){}
+}
+async function buyPack(pk){
+  const prod = IAP.products[pk.id]; if (!IAP.P || !prod) return false;
+  try{ await IAP.P.purchaseStoreProduct({ product:prod }); gems += pk.gems; saveGems(); toast(T('g_thanks', { n:pk.gems }), 2200); sCard(); return true; }
+  catch(e){ if (!(e && (e.userCancelled || e.code === '1'))) toast(T('g_fail')); return false; }
+}
+
 /* ---------- Ad breaks: every 10 rounds; real ads in the Android app, a placeholder elsewhere ---------- */
 const ADMOB = { interstitial:'ca-app-pub-3940256099942544/1033173712', testing:true };   // Google's test unit; replace before release
-const AD_SKIP = 30, AD_EVERY = 10;
+const AD_SKIP = 50, AD_EVERY = 10;
 const Ads = { P:null, ready:false };
 async function adsInit(){
   const P = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob; if (!P) return; Ads.P = P;
@@ -1150,7 +1277,7 @@ function rr(x, y, w, h, r){ cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w,
 function aimTrace(dir){
   const ball = { x:S.launchX, y:FLOOR - R - 1, vx:dir.x, vy:dir.y, pierce:false, inside:new Set(), walls:0 }, pts = [[ball.x, ball.y]];
   let len = 0, hit = null;
-  while (len < 1000 && pts.length < 5){
+  while (len < 1000 + (S.fb.sight ? 600 : 0) && pts.length < 5 + (S.fb.sight || 0)){
     ball.x += ball.vx * 3; ball.y += ball.vy * 3; len += 3;
     let bounced = walls(ball);
     for (const b of S.blocks) if (collide(ball, b, true)){ bounced = true; if (!hit) hit = b; }
@@ -1331,6 +1458,41 @@ function drawPuffer(w, t, b){
   else { cx.beginPath(); cx.arc(r * .45, -r * .3, 4, 0, 7); cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); cx.beginPath(); cx.arc(r * .5, -r * .3, 2, 0, 7); cx.fillStyle = '#1f1d1a'; cx.fill(); }
   cx.beginPath(); cx.ellipse(r * .86, r * .14, 2.6, 2 + Math.sin(t * 4 + ph), 0, 0, 7); cx.stroke();
 }
+function drawFisher(L){
+  const sx = -6, hy = -36, ink = '#1f1d1a';
+  cx.strokeStyle = ink; cx.lineWidth = 1.5;
+  if (L.hair){ cx.fillStyle = L.hair; cx.beginPath(); cx.ellipse(sx - 6, hy + 8, 3.2, 6, .3, 0, 7); cx.fill(); cx.stroke(); }
+  cx.fillStyle = L.coat; cx.beginPath(); cx.moveTo(sx - 9, -8); cx.lineTo(sx - 7, -26); cx.quadraticCurveTo(sx, -31, sx + 7, -26); cx.lineTo(sx + 9, -8); cx.closePath(); cx.fill(); cx.stroke();
+  cx.fillStyle = L.skin; cx.beginPath(); cx.arc(sx, hy + 3, 6.2, 0, 7); cx.fill(); cx.stroke();
+  if (L.hat !== 'diver'){ cx.fillStyle = ink; cx.beginPath(); cx.arc(sx + 2.2, hy + 2.5, 1, 0, 7); cx.fill(); }
+  if (L.patch){ cx.fillStyle = ink; cx.beginPath(); cx.ellipse(sx + 2.4, hy + 2.3, 2.2, 1.8, 0, 0, 7); cx.fill(); cx.beginPath(); cx.moveTo(sx - 6, hy - 1); cx.lineTo(sx + 6, hy + 4); cx.stroke(); }
+  if (L.glasses){ cx.beginPath(); cx.arc(sx + 2.4, hy + 2.5, 2.2, 0, 7); cx.stroke(); cx.beginPath(); cx.arc(sx - 2.2, hy + 2.5, 2.2, 0, 7); cx.stroke(); }
+  if (L.beard && !L.mus){ cx.fillStyle = L.beard; cx.beginPath(); cx.moveTo(sx - 4, hy + 6); cx.quadraticCurveTo(sx + 1, hy + (L.patch ? 15 : 12), sx + 5, hy + 5); cx.closePath(); cx.fill(); cx.stroke(); }
+  if (L.mus){ cx.strokeStyle = L.beard; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(sx - 1, hy + 6); cx.quadraticCurveTo(sx + 2, hy + 4.5, sx + 5, hy + 6.5); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.5; }
+  cx.fillStyle = L.hc;
+  if (L.hat === 'souwester'){ cx.beginPath(); cx.moveTo(sx - 10, hy + 1); cx.quadraticCurveTo(sx, hy - 3, sx + 10, hy + 2); cx.lineTo(sx + 6, hy - 1); cx.quadraticCurveTo(sx, hy - 10, sx - 6, hy - 1); cx.closePath(); cx.fill(); cx.stroke(); }
+  if (L.hat === 'cap'){ cx.beginPath(); cx.moveTo(sx - 6, hy); cx.quadraticCurveTo(sx, hy - 8, sx + 6, hy); cx.closePath(); cx.fill(); cx.stroke(); cx.beginPath(); cx.moveTo(sx + 3, hy); cx.lineTo(sx + 11, hy + 1); cx.lineTo(sx + 3, hy + 2); cx.closePath(); cx.fill(); cx.stroke(); }
+  if (L.hat === 'beanie'){ cx.beginPath(); cx.moveTo(sx - 6.5, hy + 1); cx.quadraticCurveTo(sx, hy - 9, sx + 6.5, hy + 1); cx.closePath(); cx.fill(); cx.stroke(); cx.beginPath(); cx.arc(sx, hy - 5, 2, 0, 7); cx.fillStyle = '#f2f0ea'; cx.fill(); cx.stroke(); }
+  if (L.hat === 'scarf'){ cx.beginPath(); cx.moveTo(sx - 7.5, hy + 7); cx.quadraticCurveTo(sx - 8, hy - 6, sx, hy - 4.5); cx.quadraticCurveTo(sx + 7, hy - 5, sx + 6, hy + 1); cx.lineTo(sx + 3, hy); cx.quadraticCurveTo(sx, hy - 1, sx - 3, hy + 1); cx.lineTo(sx - 4, hy + 8); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#ffe800'; cx.beginPath(); cx.arc(sx - 3, hy - 2, 1.1, 0, 7); cx.arc(sx + 2, hy - 3, 1.1, 0, 7); cx.fill(); }
+  if (L.hat === 'diver'){ cx.beginPath(); cx.ellipse(sx + 2.5, hy + 2, 4.6, 3.4, 0, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#5ec4c4'; cx.beginPath(); cx.ellipse(sx + 2.8, hy + 2, 3, 2, 0, 0, 7); cx.fill(); cx.strokeStyle = ink; cx.beginPath(); cx.moveTo(sx - 4, hy); cx.lineTo(sx - 6.5, hy - 1); cx.stroke(); cx.strokeStyle = L.hc; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(sx - 5, hy + 3); cx.quadraticCurveTo(sx - 10, hy - 6, sx - 4, hy - 9); cx.stroke(); cx.lineWidth = 1.5; cx.strokeStyle = ink; }
+  if (L.hat === 'tricorn'){ cx.beginPath(); cx.moveTo(sx - 11, hy); cx.quadraticCurveTo(sx - 6, hy - 4, sx - 4, hy - 9); cx.quadraticCurveTo(sx, hy - 6, sx + 4, hy - 9); cx.quadraticCurveTo(sx + 6, hy - 4, sx + 11, hy); cx.quadraticCurveTo(sx, hy - 2, sx - 11, hy); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#f2f0ea'; cx.beginPath(); cx.arc(sx, hy - 4, 1.6, 0, 7); cx.fill(); }
+}
+function fisherThumb(f){
+  const c = document.createElement('canvas'), w = 120, h = 92; c.width = w * 2; c.height = h * 2;
+  const keep = cx; cx = c.getContext('2d'); cx.scale(2, 2);
+  cx.fillStyle = '#e9f3f4'; cx.fillRect(0, 0, w, h);
+  cx.fillStyle = '#5ec4c4'; cx.beginPath(); cx.moveTo(0, h); cx.lineTo(0, 66); for (let x = 0; x <= w; x += 6) cx.lineTo(x, 66 + Math.sin(x * .09) * 2.5); cx.lineTo(w, h); cx.closePath(); cx.fill();
+  cx.fillStyle = '#0078bf'; cx.fillRect(0, 76, w, h - 76);
+  cx.save(); cx.translate(w / 2 + 2, 76); cx.scale(1.75, 1.75);
+  cx.strokeStyle = '#6b3d1f'; cx.lineWidth = 2.2; cx.beginPath(); cx.moveTo(-2, -20); cx.quadraticCurveTo(10, -38, 24, -46); cx.stroke();
+  cx.strokeStyle = '#1f1d1a'; cx.lineWidth = .9; cx.beginPath(); cx.moveTo(24, -46); cx.lineTo(25, -24); cx.stroke();
+  drawFisher(f.look);
+  cx.fillStyle = f.look.boat; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(-32, -10); cx.lineTo(32, -10); cx.quadraticCurveTo(28, 6, 20, 8); cx.lineTo(-20, 8); cx.quadraticCurveTo(-28, 6, -32, -10); cx.closePath(); cx.fill(); cx.stroke();
+  cx.fillStyle = '#f2f0ea'; cx.fillRect(-26, -6, 52, 3); cx.strokeRect(-26, -6, 52, 3);
+  cx.strokeStyle = f.look.coat; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(-6, -24); cx.lineTo(0, -20); cx.stroke();
+  cx.restore();
+  cx = keep; return c.toDataURL();
+}
 function seaPath(y, amp, k, sp, t){ cx.beginPath(); cx.moveTo(0, H + 2); cx.lineTo(0, y); for (let x = 0; x <= W; x += 6) cx.lineTo(x, y + Math.sin(x * k + t * sp) * amp + Math.sin(x * k * 2.3 - t * sp * .7) * amp * .35); cx.lineTo(W, H + 2); cx.closePath(); }
 function hookAt(x, y){ cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.8; cx.beginPath(); cx.moveTo(x, y - 7); cx.lineTo(x, y + 3); cx.arc(x - 4, y + 3, 4, 0, Math.PI, false); cx.lineTo(x - 8, y); cx.stroke(); }
 function draw(){
@@ -1395,25 +1557,18 @@ function draw(){
     const ct = S.cast ? t - S.cast : 9;
     if (ct < .45 && aimD){ const back = -Math.PI / 2 + (aimD.x > 0 ? -.9 : .9), k = ct < .18 ? ct / .18 : 1 - (ct - .18) / .27, e = k * k * (3 - 2 * k); ang = ang + (back - ang) * e; }
     cx.save(); cx.translate(lx, by); cx.rotate(tilt);
-    // fisherman: yellow oilskin, sou'wester hat
-    const sx = -6, hy = -36;
-    cx.fillStyle = '#ffd23f'; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.5;
-    cx.beginPath(); cx.moveTo(sx - 9, -8); cx.lineTo(sx - 7, -26); cx.quadraticCurveTo(sx, -31, sx + 7, -26); cx.lineTo(sx + 9, -8); cx.closePath(); cx.fill(); cx.stroke();
-    cx.fillStyle = '#f2c79c'; cx.beginPath(); cx.arc(sx, hy + 3, 6.2, 0, 7); cx.fill(); cx.stroke();
-    cx.fillStyle = '#1f1d1a'; cx.beginPath(); cx.arc(sx + 2.2, hy + 2.5, 1, 0, 7); cx.fill();
-    cx.fillStyle = '#f2f0ea'; cx.beginPath(); cx.moveTo(sx - 4, hy + 6); cx.quadraticCurveTo(sx + 1, hy + 12, sx + 5, hy + 5); cx.closePath(); cx.fill(); cx.stroke();
-    cx.fillStyle = '#ffd23f'; cx.beginPath(); cx.moveTo(sx - 10, hy + 1); cx.quadraticCurveTo(sx, hy - 3, sx + 10, hy + 2); cx.lineTo(sx + 6, hy - 1); cx.quadraticCurveTo(sx, hy - 10, sx - 6, hy - 1); cx.closePath(); cx.fill(); cx.stroke();
+    drawFisher(fisherOf(S.fisher).look);
     cx.restore();
     // hull in front of the body
     cx.save(); cx.translate(lx, by); cx.rotate(tilt);
-    cx.fillStyle = '#ff6c2f'; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6;
+    cx.fillStyle = fisherOf(S.fisher).look.boat; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6;
     cx.beginPath(); cx.moveTo(-32, -10); cx.lineTo(32, -10); cx.quadraticCurveTo(28, 6, 20, 8); cx.lineTo(-20, 8); cx.quadraticCurveTo(-28, 6, -32, -10); cx.closePath(); cx.fill();
     cx.save(); cx.translate(1, .8); cx.stroke(); cx.restore();
     cx.fillStyle = '#f2f0ea'; cx.fillRect(-26, -6, 52, 3); cx.strokeRect(-26, -6, 52, 3);
     cx.restore();
     // arms and rod
     const hx = lx + 2 + Math.cos(ang) * 8, hyy = by - 19 + Math.sin(ang) * 8, len = 52, tx = hx + Math.cos(ang) * len, ty = hyy + Math.sin(ang) * len;
-    cx.strokeStyle = '#ffd23f'; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
+    cx.strokeStyle = fisherOf(S.fisher).look.coat; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
     cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
     const bend = ct < .45 ? Math.sin(ct * 14) * 6 : 2;
     cx.strokeStyle = '#6b3d1f'; cx.lineWidth = 2.6; cx.beginPath(); cx.moveTo(hx - Math.cos(ang) * 8, hyy - Math.sin(ang) * 8);
@@ -1517,9 +1672,9 @@ addEventListener('resize', fit);
 document.addEventListener('visibilitychange', () => { if (document.hidden && S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); });
 if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 
-if (location.hash === '#debug') window.__sk = { board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
+if (location.hash === '#debug') window.__sk = { gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
-applyLang(); adsInit();
+applyLang(); adsInit(); iapInit();
 { const m0 = ls.get('sekme-mode', 'free') === 'daily' ? 'daily' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'daily'); newGame(m0); }
 renderControls(); renderPurse(); fit(); requestAnimationFrame(loop);
 })();
