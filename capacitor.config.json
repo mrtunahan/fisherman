@@ -1,0 +1,8 @@
+{
+  "appId": "com.mrtunahan.fisherman",
+  "appName": "Sekme",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#e9e7e0"
+  }
+}
