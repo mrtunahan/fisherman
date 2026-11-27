@@ -77,6 +77,29 @@ Play Store `.apk` değil `.aab` (Android App Bundle) ister.
 
 Kapalı test şartı için arkadaşlarından şimdiden 12+ Gmail adresi toplamaya başla. 14 gün sayacı ancak 12 kişi katıldıktan sonra işlemeye başlıyor.
 
+## 6½. Reklamlar (Google AdMob)
+
+Oyun her 10 turda bir **geçiş reklamı** (interstitial) gösterir. Oyuncu isterse 30 altınla geçebilir.
+
+Repo şu an Google'ın herkese açık **test** kimlikleriyle geliyor. Test reklamları "Test Ad" yazısıyla görünür ve para kazandırmaz. Yayından önce kendi kimliklerinle değiştir:
+
+1. <https://admob.google.com> adresinden hesap aç ve **Uygulama ekle → Android** seç. Uygulama henüz mağazada yoksa "listelenmemiş" diye ekle, sonra bağlarsın.
+2. Sana bir **uygulama kimliği** verilir: `ca-app-pub-XXXXXXXX~YYYYYYYY`. Bunu `android/app/src/main/AndroidManifest.xml` içindeki `com.google.android.gms.ads.APPLICATION_ID` değerine yaz.
+3. **Reklam birimi → Geçiş (Interstitial)** oluştur. Sana `ca-app-pub-XXXXXXXX/ZZZZZZZZ` biçiminde bir kimlik verilir. `www/index.html` içinde `const ADMOB =` satırını bul:
+   - `interstitial` değerine bu kimliği yaz.
+   - `testing` değerini `false` yap.
+4. **Gizlilik ve mesajlaşma** bölümünden bir **GDPR onay mesajı** oluştur. Avrupa'daki oyunculara oyun açılışta bunu kendisi gösterir.
+5. Sitende `app-ads.txt` yayınla. AdMob sana içeriğini verir. Bu adım reklam gelirini korur.
+6. Play Console'da:
+   - **Reklamlar** sorusuna **Evet** de.
+   - **Veri güvenliği** formunda reklam kimliği ve cihaz kimliği "reklam amaçlı toplanıyor" olarak işaretlenmeli. AdMob'un yardım sayfası hangi kutuların işaretleneceğini listeler.
+
+> Kendi reklamına kendin tıklama. Geliştirme sırasında test kimlikleriyle çalış; aksi halde AdMob hesabı kapatılabilir.
+
+## 6¾. Diller
+
+Oyun 6 dilde: Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Arapça. Play Console → **Mağaza girişi → Çeviri ekle** ile her dil için ayrı başlık ve açıklama girebilirsin. Ekran görüntülerini de istersen o dilde çekebilirim.
+
 ## 7. Uygulamayı oluştur ve mağaza sayfasını doldur
 
 Console → **Uygulama oluştur**: ad "Sekme", varsayılan dil Türkçe, tür **Oyun**, ücretsiz.
@@ -94,9 +117,9 @@ Console → **Uygulama oluştur**: ad "Sekme", varsayılan dil Türkçe, tür **
 
 **Uygulama içeriği** bölümünde doldurulması zorunlu formlar:
 
-- **Gizlilik politikası URL'si:** Zorunlu. Oyun şu an hiçbir kişisel veri toplamıyor; bunu söyleyen kısa bir sayfa yeterli. Örneğin GitHub Pages ya da Google Sites ile yayınlanabilir.
-- **Veri güvenliği:** Şu anki sürüm için "veri toplanmıyor, paylaşılmıyor". Sunucu eklenince bu form güncellenmeli (bkz. [SUNUCU.md](SUNUCU.md)).
-- **Reklamlar:** Hayır.
+- **Gizlilik politikası URL'si:** Zorunlu. Oyunun kendisi kişisel veri toplamıyor ama Google AdMob reklam göstermek için reklam kimliği kullanıyor; politika bunu söylemeli. Örneğin GitHub Pages ya da Google Sites ile yayınlanabilir.
+- **Veri güvenliği:** Oyunun kendisi kişisel veri toplamıyor. AdMob ise reklam kimliği topluyor, bunu formda belirt. Sunucu eklenince bu form tekrar güncellenmeli (bkz. [SUNUCU.md](SUNUCU.md)).
+- **Reklamlar:** **Evet** (AdMob). Bkz. 6½.
 - **İçerik derecelendirmesi (IARC anketi):** Şiddet yok, kumar yok. Muhtemelen "3+" çıkar.
 - **Hedef kitle:** 13 yaş altını seçersen "Aileler" politikaları devreye girer ve ek şartlar gelir. İlk sürümde 13+ seçmek süreci kolaylaştırır.
 - **Uygulama erişimi:** Giriş gerektirmiyor.

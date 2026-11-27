@@ -7,10 +7,19 @@
 | Kaldığın yerden devam | Telefonda kayıtlı, uygulama kapanıp açılınca devam eder | **Hayır**, aynı telefonda zaten çalışıyor |
 | Telefon değişince ilerlemenin taşınması (bulut kaydı) | Yok | **Evet** |
 | Uygulama silinince ilerlemenin geri gelmesi | Yok (kayıt silinir) | **Evet** |
-| Herkesin skorunu gösteren skor tablosu | Yok, rekor sadece cihazda | **Evet** |
+| Herkesin skorunu gösteren skor tablosu | Uygulamada: yalnızca kendi rekorların görünür. claude.ai sürümünde: ortak tablo çalışıyor | **Evet** (uygulama için) |
 | Günlük tahtada arkadaşlarla sıralama | Paylaşım metni ile elle | **Evet** |
 
 Yani ilk Android sürümünü **sunucusuz yayınlayabilirsin**. Sunucu, oyuncu sayısı artınca eklenecek bir sonraki adım.
+
+## Sıralama şu an nasıl çalışıyor
+
+Oyunda bir **Sıralama** ekranı var: tüm zamanlar ve günlük sekmeleri, oyuncunun yeri ve paylaş düğmesi.
+
+- **claude.ai'deki sürümde** bu tablo gerçekten ortaktır. Sayfayı açan herkesin en iyi turu oraya yazılır.
+- **Android uygulamasında** şimdilik yalnızca oyuncunun kendi rekorları görünür, ve "çevrimiçi sıralama bu sürümde yok" yazar. Paylaş düğmesi çalışır ve Play Store linkini ekler.
+
+Oyun kodu sıralamayı tek bir yerden okuyup yazıyor (`Board`, `submitScore`, `loadBoard`). Aşağıdaki seçeneklerden birini seçtiğinde sadece bu kısmı o servise bağlamak yeterli.
 
 ## Seçenekler
 

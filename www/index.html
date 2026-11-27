@@ -16,7 +16,7 @@ img{max-width:100%}
 :root{
   --paper:#e9e7e0; --sheet:#f2f0ea; --ink:#1f1d1a; --ink2:#5d5a53; --rule:#1f1d1a;
   --pink:#ff48b0; --blue:#0078bf; --yellow:#ffe800; --green:#00a95c; --orange:#ff6c2f; --violet:#765ba7;
-  --display:"Archivo", "Arial Narrow", Arial, sans-serif; --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --display:"Archivo", "IBM Plex Sans Arabic", "Arial Narrow", Arial, sans-serif; --mono:"IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, Menlo, monospace;
   color-scheme:light;
 }
 html,body{height:100%}
@@ -172,6 +172,27 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   .chip .nm{display:inline}
   .bar .ctl{width:auto;align-self:flex-start;padding:0 14px}
 }
+:root[lang="ar"] *{letter-spacing:0!important}
+:root[dir="rtl"] .turn small{text-align:right}
+:root[dir="rtl"] .deck{-webkit-mask-image:linear-gradient(to left,#000 86%,transparent);mask-image:linear-gradient(to left,#000 86%,transparent)}
+.lb{display:grid;gap:0;border-top:2px solid var(--ink)}
+.lb .rw{display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px dashed var(--ink);font:700 .95rem var(--display)}
+.lb .rw b{font:900 1.05rem var(--display);font-stretch:75%;font-variant-numeric:tabular-nums}
+.lb .rw span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .rw em{font:600 .78rem var(--mono);font-style:normal;color:var(--ink2);white-space:nowrap}
+.lb .rw.me{background:var(--yellow)}
+.lb .rw.top1 b{color:var(--pink)}
+.lbmsg{font:500 .86rem/1.45 var(--display);color:var(--ink2);margin:0}
+.tabs{display:flex;border:2px solid var(--ink);border-radius:3px;align-self:flex-start}
+.tabs button{border:0;background:var(--sheet);color:var(--ink);font:600 .72rem var(--mono);text-transform:uppercase;padding:7px 12px;cursor:pointer}
+.tabs button + button{border-inline-start:2px solid var(--ink)}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.adbox{border:2px dashed var(--ink);background:var(--paper);min-height:150px;display:grid;place-items:center;text-align:center;padding:14px;gap:6px}
+.adbox b{font:900 2.4rem var(--display);font-stretch:70%;letter-spacing:.08em;color:var(--ink2)}
+.adbox span{font:500 .8rem var(--display);color:var(--ink2)}
+.langs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-bottom:1px dashed var(--ink)}
+.langs button{border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font:700 .82rem var(--display);padding:6px 10px;border-radius:3px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
 .toast{position:absolute;left:50%;top:14px;transform:translateX(-50%) rotate(-1.5deg);background:var(--yellow);border:2px solid var(--ink);padding:7px 12px;font:800 .82rem var(--display);text-transform:uppercase;pointer-events:none;white-space:nowrap;transition:opacity .3s;box-shadow:3px 3px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}.card,.ctl{transition:none}}
 </style>
@@ -180,22 +201,22 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 <div class="app">
   <header>
     <div class="brand">SEKME</div>
-    <div class="seg" role="group" aria-label="Oyun modu">
-      <button type="button" id="mFree" aria-pressed="true">Serbest</button>
-      <button type="button" id="mDaily" aria-pressed="false">Günlük</button>
+    <div class="seg" role="group" aria-label="Oyun modu" data-ta="aria_mode">
+      <button type="button" id="mFree" aria-pressed="true" data-t="mode_free">Serbest</button>
+      <button type="button" id="mDaily" aria-pressed="false" data-t="mode_daily">Günlük</button>
     </div>
-    <button class="purse" type="button" id="purse" aria-label="Atölye"></button>
+    <button class="purse" type="button" id="purse" aria-label="Atölye" data-ta="purse"></button>
   </header>
   <div class="stats">
     <div class="turn"><span id="turnN">1</span><small id="modeLbl">Serbest oyun</small></div>
     <div class="side">
-      <div><small>Yem</small><span id="ballN">1</span></div>
-      <div class="lives"><small>Can</small><span id="hearts" class="hearts" aria-label="Can"></span></div>
+      <div><small data-t="l_bait">Yem</small><span id="ballN">1</span></div>
+      <div class="lives"><small data-t="l_lives">Can</small><span id="hearts" class="hearts" aria-label="Can"></span></div>
       <div><small id="bestLbl">En iyi</small><span id="bestN">0</span></div>
     </div>
   </div>
   <div class="stage" id="stage">
-    <canvas id="cv" aria-label="Oyun alanı: oltayı sürükleyerek nişan al, bırakınca yemler atılır"></canvas>
+    <canvas id="cv" dir="ltr" aria-label="Oyun alanı" data-ta="canvas"></canvas>
     <div class="toast" id="toast" hidden></div>
     <div class="layer" id="layer" hidden></div>
   </div>
@@ -203,13 +224,248 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
     <div class="deck" id="deck"></div>
     <button class="ctl" type="button" id="fastBtn" aria-pressed="false" hidden></button>
     <button class="ctl" type="button" id="recallBtn" disabled hidden></button>
-    <button class="ctl" type="button" id="setBtn" aria-label="Ayarlar ve rehber" title="Ayarlar ve rehber"></button>
+    <button class="ctl" type="button" id="lbBtn" aria-label="Sıralama" data-ta="lb_btn"></button>
+    <button class="ctl" type="button" id="setBtn" aria-label="Ayarlar ve rehber" data-ta="settings_btn"></button>
   </div>
 </div>
 
 <script>
 (() => {
 'use strict';
+/* ---------- Languages: Turkish, English, Spanish, Portuguese, German, Arabic ---------- */
+const LANGS = { tr:'Türkçe', en:'English', es:'Español', pt:'Português', de:'Deutsch', ar:'العربية' };
+const LOCALE = { tr:'tr-TR', en:'en-US', es:'es-ES', pt:'pt-BR', de:'de-DE', ar:'ar' };
+const I18N = {
+tr:{
+  mode_free:'Serbest', mode_daily:'Günlük', aria_mode:'Oyun modu', purse:'Atölye', l_bait:'Yem', l_lives:'Can', l_best:'En iyi', l_today:'Bugün',
+  turn_free:'Tur\nSerbest oyun', turn_daily:'Tur\nGünlük · {d}', canvas:'Oyun alanı: ekranda aşağı çekip bırakınca yemler atılır', settings_btn:'Ayarlar ve rehber', lb_btn:'Sıralama',
+  fast:'Hızlandır', recall:'Yemleri geri çek', deck_empty:'Her 5 turda bir güç seçeceksin', hearts:'{n} kalp',
+  resume:'Kaldığın yerden: {n}. tur', net:'Ağ balıkları tuttu', escaped:'Balıklar kaçtı', last_heart:'Son kalbin gitti', clean:'Tertemiz deniz! +{n} altın', new_sp:'Yeni tür: {s}', gold_catch:'Altın {s}! +{n} altın',
+  pick_sub:'{n}. tur tamam · bir güç seç', pick_h:'Hangisini alıyorsun?', reroll:'Kartları yenile', level:'Seviye {n}', level_change:'Seviye {a} → {b} · Şu an: {d}', new_power:'Yeni güç', syn:'{c} ile güçlü',
+  over_daily:'Günün tahtası · {d}', over_free:'Balıklar denize kaçtı', record:'Yeni rekor', round_end:'Tur sonu', r_fish:'Av', r_bait:'Yem', r_species:'Tür',
+  streak_line:'Seri: <b>{n} gün</b> · yeni tahta <b>{h} sa {m} dk</b> sonra', earned:'+{n} altın kazandın', up_ready:'{u} {l} için altının yetiyor!', up_left:'{u} {l} için {n} altın kaldı',
+  share:'Paylaş', copied:'Kopyalandı', copy_sel:'Metni seçtim, kopyala', shop_btn:'Atölye', again:'Yeniden', rank:'Sıralamada {n}. sıradasın',
+  sh_free:'Serbest oyun', sh_daily:'Günlük {d}', sh_line:'🎣 {t}. tur · {c} av · {b} yem', sh_streak:'Seri: {n} gün', sh_powers:'Güçler: {p}', none:'yok', sh_brag:'{t}. tura geldim, sen geçebilir misin?',
+  shop_note:'Kalıcı yükseltmeler', shop_h:'Atölye', shop_info:'Yükseltmeler serbest oyunda, bir sonraki oyundan itibaren geçerli. Günlük tahtada herkes eşit başlar ama altın yine kazanılır.', next:'Sonraki: ', maxed:'Tamam', new_game:'Yeni oyun', close:'Kapat',
+  set_note:'Tercihler', set_h:'Ayarlar', s_snd:'Ses', s_snd_d:'Vuruş, yakalama ve kalp sesleri', s_vib:'Titreşim', s_vib_d:'Destekleyen telefonlarda kalp kaybı ve temiz denizde', s_auto:'Otomatik hızlanma', s_auto_d:'Uzun atışlarda yemler kendiliğinden hızlanır', s_calm:'Hareketi azalt', s_calm_d:'Sarsıntı, kabarcık ve uçan altınları kapatır', s_lang:'Dil', guide:'Rehber', tut_again:'Eğitimi tekrarla', back:'Ava dön',
+  g_note:'Oyun rehberi', g_h:'Nasıl avlanılır?',
+  g_li1:'Ekranın herhangi bir yerine dokun ve parmağını <b>aşağı çek</b>. Yem ters yöne, yukarı gider. Nişangah ilk sekmeleri ve vurulacak ilk canlıyı gösterir. Bırakınca balıkçı yemleri art arda fırlatır; kısa ya da yukarı çekip bırakırsan atış iptal olur.',
+  g_li2:'Yem bir canlıya her değdiğinde hasar verir. Canlının köşesindeki <b>etiket</b> kaç vuruş kaldığını gösterir (1k = 1000). Sıfıra inen canlı yakalanır.',
+  g_li3:'Bir yem 14 vuruştan ya da en üstten 3 kez sektikten sonra <b>yorulur</b>: solar ve canlıların arasından geçip kayığa döner.',
+  g_li4:'Oltaya takılı <b>pembe solucanlar</b> bir sonraki atış için +1 yem verir. Parıldayan <b>altın canlılar</b> beş kat altın verir.',
+  g_li5:'Her turdan sonra canlılar bir sıra aşağı yüzer. Denize ulaşırlarsa kaçarlar ve <b>bir kalbin</b> gider. Üç kalple başlarsın, kalpler bitince av biter.',
+  g_li6:'İlk yere düşen yem, kayığın bir sonraki atış yerini belirler.',
+  g_sea_h:'Deniz canlıları', g_sea_p:'Her canlının türü ne kadar güçlü olduğunu söyler; aynı güçte bir balık ya da bir deniz ürünü çıkabilir. Görmediğin türler kapalı durur, ilerledikçe açılırlar.',
+  g_cards_h:'Güç kartları', g_cards_p:'Her 5 turda bir üç karttan birini seçersin. Aynı kartı tekrar seçmek onu güçlendirir.',
+  g_gold_h:'Altın ve Atölye', g_gold_p:'Yakaladığın her canlı altın verir. Altın oyunlar arasında birikir; sağ üstteki altına dokunup Atölye\'den kalıcı yükseltme alırsın.',
+  g_daily_h:'Günlük tahta', g_daily_p:'Herkes aynı gün aynı dizilişle oynar. Atölye yükseltmeleri burada geçmez; herkes eşit başlar.',
+  g_rank_h:'Sıralama', g_rank_p:'En çok ilerlediğin tur sıralamaya yazılır. Sıralama ekranından ya da oyun sonunda sonucunu paylaşabilirsin.',
+  g_ads_h:'Reklam arası', g_ads_p:'Her 10 turda bir kısa reklam arası gelir. İstersen biraz altınla reklamı geçebilirsin.',
+  g_btn_h:'Düğmeler', g_fast_d:'Uçuştaki yemleri üç kat hızlı oynatır. Uzun atışlarda oyun kendiliğinden de hızlanır.', g_recall:'Geri çek', g_recall_d:'Yemleri hemen kayığa döndürür, tur biter.', g_set_d:'Ses, titreşim, dil ve rehber.',
+  unknown:'Bilinmeyen tür', not_met:'Henüz karşılaşmadın.', bomb:'bomba',
+  tut1a:'PARMAĞINI EKRANDA AŞAĞI ÇEK', tut1b:'BIRAKINCA YEM YUKARI GİDER', tut2a:'PEMBE SOLUCANLAR', tut2b:'BİR SONRAKİ ATIŞA +1 YEM VERİR', tut3a:'CANLILAR DENİZE ULAŞIRSA', tut3b:'BİR KALBİN GİDER',
+  cancel:'İPTAL · AŞAĞI ÇEK', combo:'{n} AV!', combo_big:'BÜYÜK VURGUN', combo_mid:'GÜZEL ATIŞ', combo_lo:'KOMBO', bait_float:'+1 yem',
+  lb_h:'Sıralama', lb_note:'En çok ilerleyen balıkçılar', lb_all:'Tüm zamanlar', lb_today:'Bugün', lb_you:'sen', lb_empty:'Henüz kimse yok. İlk sen ol!', lb_local:'Çevrimiçi sıralama bu sürümde yok. Kendi rekorların burada; sonucunu paylaşıp arkadaşlarına meydan oku.', lb_turn:'{n}. tur', lb_loading:'Yükleniyor…', lb_anon:'Balıkçı', lb_best:'En iyin: {n}. tur', lb_dbest:'Bugünkü en iyin: {n}. tur', lb_fail:'Sıralama şu an yüklenemedi.',
+  ad_h:'Reklam arası', ad_sub:'{n} tur geride kaldı', ad_watch:'Reklamı izle', ad_skip:'Altınla geç', ad_ph:'REKLAM', ad_ph2:'Uygulamada burada kısa bir reklam gösterilir.', ad_wait:'{n} sn', ad_cont:'Devam et',
+  c_fire:'Zehir', c_split:'Bölünme', c_pierce:'Delici', c_blast:'Patlama', c_bolt:'Şimşek', c_ricochet:'Rikoşe', c_power:'Güç', c_magnet:'Mıknatıs', c_speed:'Hız', c_reinforce:'Takviye', c_double:'Çift Atış', c_life:'Ekstra Can', c_shield:'Ağ',
+  cd_fire:'Vurduğun canlı her tur sonunda {n} hasar daha alır.', cd_split:'Her yem ilk çarpışmada {n} kopya daha çıkarır.', cd_pierce:'Her {n} yemden biri canlıların arasından geçer.', cd_blast:'Yakalanan canlı dört komşusuna {n} hasar verir.', cd_bolt:'Her vuruşta %{n} ihtimalle rastgele bir canlıya 3 kat hasar.', cd_ricochet:'Yem duvardan her sekişte +1 hasar kazanır (en çok +{n}).', cd_power:'Her vuruş {n} hasar verir.', cd_magnet1:'Yüzen yemler yakından geçen atışlara çekilir.', cd_magnet2:'Yüzen yemler atışlara güçlü çekilir.', cd_speed:'Yemler %25 daha hızlı uçar ve daha sık atılır.', cd_reinforce:'Hemen 4 yem kazan.', cd_double:'Her atışta yemlerin iki katını fırlatırsın.', cd_life:'Bir kalp daha: canlılar denize kaçınca oyun hemen bitmez.', cd_shield:'Denize ulaşan sırayı bir kez ağ yakalar, can gitmez.',
+  u_income:'Gelir', ud_income:'Yakalanan her canlı {n} altın verir.', u_damage:'Hasar', ud_damage:'Yemler %{n} daha fazla hasar verir.', ud_damage0:'Yemler normal hasar verir.', u_balls:'Başlangıç yemi', ud_balls:'Oyuna {n} yemle başlarsın.', u_life:'Yedek kalp', ud_life:'Her oyuna {n} kalple başlarsın.', u_choice:'Geniş seçim', ud_choice:'Güç seçiminde {n} kart görürsün.',
+},
+en:{
+  mode_free:'Free', mode_daily:'Daily', aria_mode:'Game mode', purse:'Workshop', l_bait:'Bait', l_lives:'Lives', l_best:'Best', l_today:'Today',
+  turn_free:'Round\nFree play', turn_daily:'Round\nDaily · {d}', canvas:'Play area: pull down on the screen and release to throw the bait', settings_btn:'Settings and guide', lb_btn:'Leaderboard',
+  fast:'Speed up', recall:'Reel in the bait', deck_empty:'You pick a power every 5 rounds', hearts:'{n} hearts',
+  resume:'Picking up where you left off: round {n}', net:'The net caught them', escaped:'They got away', last_heart:'Your last heart is gone', clean:'Clear sea! +{n} gold', new_sp:'New species: {s}', gold_catch:'Golden {s}! +{n} gold',
+  pick_sub:'Round {n} done · pick a power', pick_h:'Which one will you take?', reroll:'Reroll cards', level:'Level {n}', level_change:'Level {a} → {b} · Now: {d}', new_power:'New power', syn:'Strong with {c}',
+  over_daily:'Daily board · {d}', over_free:'The catch escaped to sea', record:'New record', round_end:'Run over', r_fish:'Catch', r_bait:'Bait', r_species:'Species',
+  streak_line:'Streak: <b>{n} days</b> · new board in <b>{h}h {m}m</b>', earned:'+{n} gold earned', up_ready:'You can afford {u} {l}!', up_left:'{n} gold to go for {u} {l}',
+  share:'Share', copied:'Copied', copy_sel:'Text selected, copy it', shop_btn:'Workshop', again:'Play again', rank:'You are #{n} on the leaderboard',
+  sh_free:'Free play', sh_daily:'Daily {d}', sh_line:'🎣 Round {t} · {c} caught · {b} bait', sh_streak:'Streak: {n} days', sh_powers:'Powers: {p}', none:'none', sh_brag:'I reached round {t}. Can you beat it?',
+  shop_note:'Permanent upgrades', shop_h:'Workshop', shop_info:'Upgrades apply in free play from your next run. On the daily board everyone starts equal, but you still earn gold.', next:'Next: ', maxed:'Done', new_game:'New game', close:'Close',
+  set_note:'Preferences', set_h:'Settings', s_snd:'Sound', s_snd_d:'Hit, catch and heart sounds', s_vib:'Vibration', s_vib_d:'On supported phones, when you lose a heart or clear the sea', s_auto:'Auto speed-up', s_auto_d:'Long throws speed up by themselves', s_calm:'Reduce motion', s_calm_d:'Turns off shaking, bubbles and flying coins', s_lang:'Language', guide:'Guide', tut_again:'Replay tutorial', back:'Back to fishing',
+  g_note:'Game guide', g_h:'How to fish',
+  g_li1:'Touch anywhere and <b>pull your finger down</b>. The bait flies the opposite way, upward. The sight shows the first bounces and the first creature you will hit. Release and the fisher throws the bait one after another; a short or upward pull cancels the throw.',
+  g_li2:'Each time bait touches a creature it deals damage. The <b>tag</b> in the corner shows the hits left (1k = 1000). At zero the creature is caught.',
+  g_li3:'A bait gets <b>tired</b> after 14 hits or its 3rd bounce off the top: it fades, slips through the creatures and returns to the boat.',
+  g_li4:'<b>Pink worms</b> on hooks give +1 bait for your next throw. Shimmering <b>golden creatures</b> give five times the gold.',
+  g_li5:'After every round the creatures swim one row down. If they reach the sea they escape and you lose <b>a heart</b>. You start with three hearts; when they are gone, the run ends.',
+  g_li6:'The first bait to land sets where the boat throws from next.',
+  g_sea_h:'Sea creatures', g_sea_p:'Each species tells you how strong it is; a fish or a piece of seafood of the same strength can appear. Species you have not met stay locked until you reach them.',
+  g_cards_h:'Power cards', g_cards_p:'Every 5 rounds you pick one of three cards. Picking the same card again makes it stronger.',
+  g_gold_h:'Gold and the Workshop', g_gold_p:'Every catch gives gold. Gold carries over between runs; tap the gold at the top right to buy permanent upgrades in the Workshop.',
+  g_daily_h:'Daily board', g_daily_p:'Everyone plays the same layout on the same day. Workshop upgrades do not apply here; everyone starts equal.',
+  g_rank_h:'Leaderboard', g_rank_p:'Your furthest round goes on the leaderboard. Share your result from the leaderboard or at the end of a run.',
+  g_ads_h:'Ad break', g_ads_p:'Every 10 rounds there is a short ad break. You can skip it with a little gold.',
+  g_btn_h:'Buttons', g_fast_d:'Plays the bait in flight three times faster. Long throws also speed up by themselves.', g_recall:'Reel in', g_recall_d:'Brings the bait straight back to the boat and ends the round.', g_set_d:'Sound, vibration, language and guide.',
+  unknown:'Unknown species', not_met:'Not met yet.', bomb:'bomb',
+  tut1a:'PULL YOUR FINGER DOWN', tut1b:'RELEASE AND THE BAIT FLIES UP', tut2a:'PINK WORMS', tut2b:'GIVE +1 BAIT FOR THE NEXT THROW', tut3a:'IF CREATURES REACH THE SEA', tut3b:'YOU LOSE A HEART',
+  cancel:'CANCEL · PULL DOWN', combo:'{n} CAUGHT!', combo_big:'HUGE HAUL', combo_mid:'NICE THROW', combo_lo:'COMBO', bait_float:'+1 bait',
+  lb_h:'Leaderboard', lb_note:'The furthest fishers', lb_all:'All time', lb_today:'Today', lb_you:'you', lb_empty:'Nobody yet. Be the first!', lb_local:'The online leaderboard is not in this version. Your records are here; share your result and challenge your friends.', lb_turn:'Round {n}', lb_loading:'Loading…', lb_anon:'Fisher', lb_best:'Your best: round {n}', lb_dbest:'Your best today: round {n}', lb_fail:'The leaderboard could not load right now.',
+  ad_h:'Ad break', ad_sub:'{n} rounds done', ad_watch:'Watch the ad', ad_skip:'Skip with gold', ad_ph:'AD', ad_ph2:'In the app, a short ad plays here.', ad_wait:'{n} s', ad_cont:'Continue',
+  c_fire:'Poison', c_split:'Split', c_pierce:'Pierce', c_blast:'Blast', c_bolt:'Lightning', c_ricochet:'Ricochet', c_power:'Power', c_magnet:'Magnet', c_speed:'Speed', c_reinforce:'Reinforce', c_double:'Double Throw', c_life:'Extra Heart', c_shield:'Net',
+  cd_fire:'A creature you hit takes {n} more damage at the end of each round.', cd_split:'Each bait makes {n} more copies on its first hit.', cd_pierce:'One in every {n} baits passes through creatures.', cd_blast:'A caught creature deals {n} damage to its four neighbours.', cd_bolt:'Each hit has a {n}% chance to deal triple damage to a random creature.', cd_ricochet:'Bait gains +1 damage for each wall bounce (up to +{n}).', cd_power:'Each hit deals {n} damage.', cd_magnet1:'Floating bait drifts toward throws that pass nearby.', cd_magnet2:'Floating bait is strongly pulled toward throws.', cd_speed:'Bait flies 25% faster and is thrown more often.', cd_reinforce:'Get 4 bait right now.', cd_double:'You throw twice as much bait every time.', cd_life:'One more heart: the run does not end at once when creatures escape.', cd_shield:'Once, a net catches the row that reaches the sea, and you keep your heart.',
+  u_income:'Income', ud_income:'Every catch gives {n} gold.', u_damage:'Damage', ud_damage:'Bait deals {n}% more damage.', ud_damage0:'Bait deals normal damage.', u_balls:'Starting bait', ud_balls:'You start with {n} bait.', u_life:'Spare heart', ud_life:'You start every run with {n} hearts.', u_choice:'Wider choice', ud_choice:'You see {n} cards when picking a power.',
+},
+es:{
+  mode_free:'Libre', mode_daily:'Diario', aria_mode:'Modo de juego', purse:'Taller', l_bait:'Cebo', l_lives:'Vidas', l_best:'Mejor', l_today:'Hoy',
+  turn_free:'Ronda\nJuego libre', turn_daily:'Ronda\nDiario · {d}', canvas:'Zona de juego: desliza hacia abajo y suelta para lanzar el cebo', settings_btn:'Ajustes y guía', lb_btn:'Clasificación',
+  fast:'Acelerar', recall:'Recoger el cebo', deck_empty:'Eliges un poder cada 5 rondas', hearts:'{n} corazones',
+  resume:'Sigues donde lo dejaste: ronda {n}', net:'La red los atrapó', escaped:'Se escaparon', last_heart:'Perdiste tu último corazón', clean:'¡Mar despejado! +{n} oro', new_sp:'Nueva especie: {s}', gold_catch:'¡{s} dorado! +{n} oro',
+  pick_sub:'Ronda {n} completada · elige un poder', pick_h:'¿Cuál te llevas?', reroll:'Cambiar cartas', level:'Nivel {n}', level_change:'Nivel {a} → {b} · Ahora: {d}', new_power:'Poder nuevo', syn:'Fuerte con {c}',
+  over_daily:'Tablero diario · {d}', over_free:'Las presas escaparon al mar', record:'Nuevo récord', round_end:'Fin de la partida', r_fish:'Capturas', r_bait:'Cebo', r_species:'Especies',
+  streak_line:'Racha: <b>{n} días</b> · nuevo tablero en <b>{h} h {m} min</b>', earned:'+{n} de oro ganado', up_ready:'¡Te alcanza para {u} {l}!', up_left:'Faltan {n} de oro para {u} {l}',
+  share:'Compartir', copied:'Copiado', copy_sel:'Texto seleccionado, cópialo', shop_btn:'Taller', again:'Otra vez', rank:'Estás en el puesto {n}',
+  sh_free:'Juego libre', sh_daily:'Diario {d}', sh_line:'🎣 Ronda {t} · {c} capturas · {b} cebos', sh_streak:'Racha: {n} días', sh_powers:'Poderes: {p}', none:'ninguno', sh_brag:'Llegué a la ronda {t}. ¿Puedes superarla?',
+  shop_note:'Mejoras permanentes', shop_h:'Taller', shop_info:'Las mejoras valen en el juego libre desde la próxima partida. En el tablero diario todos empiezan igual, pero igual ganas oro.', next:'Siguiente: ', maxed:'Listo', new_game:'Nueva partida', close:'Cerrar',
+  set_note:'Preferencias', set_h:'Ajustes', s_snd:'Sonido', s_snd_d:'Sonidos de golpes, capturas y corazones', s_vib:'Vibración', s_vib_d:'En móviles compatibles, al perder un corazón o despejar el mar', s_auto:'Aceleración automática', s_auto_d:'Los lanzamientos largos se aceleran solos', s_calm:'Reducir movimiento', s_calm_d:'Quita sacudidas, burbujas y monedas voladoras', s_lang:'Idioma', guide:'Guía', tut_again:'Repetir tutorial', back:'Volver a pescar',
+  g_note:'Guía del juego', g_h:'Cómo pescar',
+  g_li1:'Toca en cualquier parte y <b>desliza el dedo hacia abajo</b>. El cebo sale en dirección contraria, hacia arriba. La mira muestra los primeros rebotes y la primera criatura que golpearás. Al soltar, el pescador lanza los cebos uno tras otro; un tirón corto o hacia arriba cancela el lanzamiento.',
+  g_li2:'Cada vez que el cebo toca una criatura le hace daño. La <b>etiqueta</b> de la esquina muestra los golpes que faltan (1k = 1000). Al llegar a cero, queda capturada.',
+  g_li3:'Un cebo se <b>cansa</b> tras 14 golpes o su 3.er rebote en el techo: se desvanece, atraviesa las criaturas y vuelve al bote.',
+  g_li4:'Los <b>gusanos rosas</b> en anzuelos dan +1 cebo para el siguiente lanzamiento. Las <b>criaturas doradas</b> que brillan dan cinco veces más oro.',
+  g_li5:'Tras cada ronda las criaturas bajan una fila. Si llegan al mar, escapan y pierdes <b>un corazón</b>. Empiezas con tres; cuando se acaban, termina la partida.',
+  g_li6:'El primer cebo que cae decide desde dónde lanza el bote la próxima vez.',
+  g_sea_h:'Criaturas marinas', g_sea_p:'Cada especie indica lo fuerte que es; puede salir un pez o un marisco de la misma fuerza. Las especies que no conoces siguen bloqueadas hasta que llegues a ellas.',
+  g_cards_h:'Cartas de poder', g_cards_p:'Cada 5 rondas eliges una de tres cartas. Elegir la misma carta otra vez la hace más fuerte.',
+  g_gold_h:'Oro y Taller', g_gold_p:'Cada captura da oro. El oro se guarda entre partidas; toca el oro arriba a la derecha para comprar mejoras permanentes en el Taller.',
+  g_daily_h:'Tablero diario', g_daily_p:'Todos juegan la misma disposición el mismo día. Las mejoras del Taller no cuentan aquí; todos empiezan igual.',
+  g_rank_h:'Clasificación', g_rank_p:'Tu ronda más lejana entra en la clasificación. Comparte tu resultado desde la clasificación o al final de la partida.',
+  g_ads_h:'Pausa publicitaria', g_ads_p:'Cada 10 rondas hay una breve pausa con anuncio. Puedes saltarla con un poco de oro.',
+  g_btn_h:'Botones', g_fast_d:'Juega los cebos en vuelo tres veces más rápido. Los lanzamientos largos también se aceleran solos.', g_recall:'Recoger', g_recall_d:'Devuelve los cebos al bote y termina la ronda.', g_set_d:'Sonido, vibración, idioma y guía.',
+  unknown:'Especie desconocida', not_met:'Aún no la has visto.', bomb:'bomba',
+  tut1a:'DESLIZA EL DEDO HACIA ABAJO', tut1b:'AL SOLTAR, EL CEBO SUBE', tut2a:'GUSANOS ROSAS', tut2b:'DAN +1 CEBO PARA EL SIGUIENTE TIRO', tut3a:'SI LAS CRIATURAS LLEGAN AL MAR', tut3b:'PIERDES UN CORAZÓN',
+  cancel:'CANCELAR · DESLIZA ABAJO', combo:'¡{n} CAPTURAS!', combo_big:'GRAN PESCA', combo_mid:'BUEN TIRO', combo_lo:'COMBO', bait_float:'+1 cebo',
+  lb_h:'Clasificación', lb_note:'Los pescadores que más llegaron', lb_all:'Histórico', lb_today:'Hoy', lb_you:'tú', lb_empty:'Todavía no hay nadie. ¡Sé el primero!', lb_local:'La clasificación en línea no está en esta versión. Aquí están tus récords; comparte tu resultado y reta a tus amigos.', lb_turn:'Ronda {n}', lb_loading:'Cargando…', lb_anon:'Pescador', lb_best:'Tu mejor: ronda {n}', lb_dbest:'Tu mejor de hoy: ronda {n}', lb_fail:'No se pudo cargar la clasificación.',
+  ad_h:'Pausa publicitaria', ad_sub:'{n} rondas superadas', ad_watch:'Ver anuncio', ad_skip:'Saltar con oro', ad_ph:'ANUNCIO', ad_ph2:'En la app aquí se muestra un anuncio breve.', ad_wait:'{n} s', ad_cont:'Continuar',
+  c_fire:'Veneno', c_split:'División', c_pierce:'Perforante', c_blast:'Explosión', c_bolt:'Rayo', c_ricochet:'Rebote', c_power:'Fuerza', c_magnet:'Imán', c_speed:'Velocidad', c_reinforce:'Refuerzo', c_double:'Doble lanzamiento', c_life:'Corazón extra', c_shield:'Red',
+  cd_fire:'La criatura golpeada recibe {n} de daño extra al final de cada ronda.', cd_split:'Cada cebo crea {n} copias más en su primer golpe.', cd_pierce:'Uno de cada {n} cebos atraviesa a las criaturas.', cd_blast:'Una criatura capturada hace {n} de daño a sus cuatro vecinas.', cd_bolt:'Cada golpe tiene un {n} % de probabilidad de hacer triple daño a una criatura al azar.', cd_ricochet:'El cebo gana +1 de daño por cada rebote en la pared (hasta +{n}).', cd_power:'Cada golpe hace {n} de daño.', cd_magnet1:'Los cebos flotantes se acercan a los lanzamientos cercanos.', cd_magnet2:'Los cebos flotantes son atraídos con fuerza.', cd_speed:'Los cebos vuelan un 25 % más rápido y se lanzan más seguido.', cd_reinforce:'Gana 4 cebos ahora mismo.', cd_double:'Lanzas el doble de cebos cada vez.', cd_life:'Un corazón más: la partida no termina enseguida cuando escapan.', cd_shield:'Una vez, una red atrapa la fila que llega al mar y no pierdes corazón.',
+  u_income:'Ingresos', ud_income:'Cada captura da {n} de oro.', u_damage:'Daño', ud_damage:'Los cebos hacen un {n} % más de daño.', ud_damage0:'Los cebos hacen daño normal.', u_balls:'Cebo inicial', ud_balls:'Empiezas con {n} cebos.', u_life:'Corazón de reserva', ud_life:'Empiezas cada partida con {n} corazones.', u_choice:'Más opciones', ud_choice:'Ves {n} cartas al elegir poder.',
+},
+pt:{
+  mode_free:'Livre', mode_daily:'Diário', aria_mode:'Modo de jogo', purse:'Oficina', l_bait:'Isca', l_lives:'Vidas', l_best:'Melhor', l_today:'Hoje',
+  turn_free:'Rodada\nJogo livre', turn_daily:'Rodada\nDiário · {d}', canvas:'Área de jogo: puxe para baixo na tela e solte para lançar a isca', settings_btn:'Ajustes e guia', lb_btn:'Ranking',
+  fast:'Acelerar', recall:'Recolher a isca', deck_empty:'Você escolhe um poder a cada 5 rodadas', hearts:'{n} corações',
+  resume:'Continuando de onde parou: rodada {n}', net:'A rede pegou todos', escaped:'Eles escaparam', last_heart:'Seu último coração se foi', clean:'Mar limpo! +{n} ouro', new_sp:'Nova espécie: {s}', gold_catch:'{s} dourado! +{n} ouro',
+  pick_sub:'Rodada {n} concluída · escolha um poder', pick_h:'Qual você vai levar?', reroll:'Trocar cartas', level:'Nível {n}', level_change:'Nível {a} → {b} · Agora: {d}', new_power:'Poder novo', syn:'Forte com {c}',
+  over_daily:'Tabuleiro diário · {d}', over_free:'A pesca escapou para o mar', record:'Novo recorde', round_end:'Fim da partida', r_fish:'Capturas', r_bait:'Isca', r_species:'Espécies',
+  streak_line:'Sequência: <b>{n} dias</b> · novo tabuleiro em <b>{h} h {m} min</b>', earned:'+{n} de ouro ganho', up_ready:'Você já pode comprar {u} {l}!', up_left:'Faltam {n} de ouro para {u} {l}',
+  share:'Compartilhar', copied:'Copiado', copy_sel:'Texto selecionado, copie', shop_btn:'Oficina', again:'De novo', rank:'Você está em {n}º no ranking',
+  sh_free:'Jogo livre', sh_daily:'Diário {d}', sh_line:'🎣 Rodada {t} · {c} capturas · {b} iscas', sh_streak:'Sequência: {n} dias', sh_powers:'Poderes: {p}', none:'nenhum', sh_brag:'Cheguei à rodada {t}. Consegue passar?',
+  shop_note:'Melhorias permanentes', shop_h:'Oficina', shop_info:'As melhorias valem no jogo livre a partir da próxima partida. No tabuleiro diário todos começam iguais, mas você ainda ganha ouro.', next:'Próximo: ', maxed:'Pronto', new_game:'Novo jogo', close:'Fechar',
+  set_note:'Preferências', set_h:'Ajustes', s_snd:'Som', s_snd_d:'Sons de acertos, capturas e corações', s_vib:'Vibração', s_vib_d:'Em celulares compatíveis, ao perder um coração ou limpar o mar', s_auto:'Aceleração automática', s_auto_d:'Lançamentos longos aceleram sozinhos', s_calm:'Reduzir movimento', s_calm_d:'Desliga tremores, bolhas e moedas voando', s_lang:'Idioma', guide:'Guia', tut_again:'Repetir tutorial', back:'Voltar a pescar',
+  g_note:'Guia do jogo', g_h:'Como pescar',
+  g_li1:'Toque em qualquer lugar e <b>puxe o dedo para baixo</b>. A isca vai na direção oposta, para cima. A mira mostra os primeiros quiques e a primeira criatura que você vai acertar. Ao soltar, o pescador lança as iscas uma após a outra; puxar pouco ou para cima cancela o lançamento.',
+  g_li2:'Cada vez que a isca toca uma criatura, causa dano. A <b>etiqueta</b> no canto mostra os acertos que faltam (1k = 1000). Ao chegar a zero, ela é capturada.',
+  g_li3:'Uma isca fica <b>cansada</b> após 14 acertos ou no 3º quique no topo: ela some, atravessa as criaturas e volta ao barco.',
+  g_li4:'<b>Minhocas rosa</b> nos anzóis dão +1 isca para o próximo lançamento. <b>Criaturas douradas</b> brilhantes dão cinco vezes mais ouro.',
+  g_li5:'Após cada rodada as criaturas descem uma fileira. Se chegarem ao mar, escapam e você perde <b>um coração</b>. Você começa com três; quando acabam, a partida termina.',
+  g_li6:'A primeira isca a cair define de onde o barco lança na próxima vez.',
+  g_sea_h:'Criaturas do mar', g_sea_p:'Cada espécie mostra o quanto é forte; pode aparecer um peixe ou um fruto do mar da mesma força. As espécies que você não conhece ficam bloqueadas até você chegar nelas.',
+  g_cards_h:'Cartas de poder', g_cards_p:'A cada 5 rodadas você escolhe uma de três cartas. Escolher a mesma carta de novo a deixa mais forte.',
+  g_gold_h:'Ouro e Oficina', g_gold_p:'Cada captura dá ouro. O ouro fica guardado entre partidas; toque no ouro no canto superior para comprar melhorias permanentes na Oficina.',
+  g_daily_h:'Tabuleiro diário', g_daily_p:'Todos jogam o mesmo tabuleiro no mesmo dia. As melhorias da Oficina não valem aqui; todos começam iguais.',
+  g_rank_h:'Ranking', g_rank_p:'Sua rodada mais distante entra no ranking. Compartilhe seu resultado pelo ranking ou no fim da partida.',
+  g_ads_h:'Intervalo de anúncio', g_ads_p:'A cada 10 rodadas há um intervalo curto com anúncio. Você pode pulá-lo com um pouco de ouro.',
+  g_btn_h:'Botões', g_fast_d:'Roda as iscas em voo três vezes mais rápido. Lançamentos longos também aceleram sozinhos.', g_recall:'Recolher', g_recall_d:'Traz as iscas de volta ao barco e encerra a rodada.', g_set_d:'Som, vibração, idioma e guia.',
+  unknown:'Espécie desconhecida', not_met:'Ainda não encontrada.', bomb:'bomba',
+  tut1a:'PUXE O DEDO PARA BAIXO', tut1b:'AO SOLTAR, A ISCA SOBE', tut2a:'MINHOCAS ROSA', tut2b:'DÃO +1 ISCA NO PRÓXIMO LANCE', tut3a:'SE AS CRIATURAS CHEGAREM AO MAR', tut3b:'VOCÊ PERDE UM CORAÇÃO',
+  cancel:'CANCELAR · PUXE PARA BAIXO', combo:'{n} CAPTURAS!', combo_big:'PESCARIA ENORME', combo_mid:'BELO LANCE', combo_lo:'COMBO', bait_float:'+1 isca',
+  lb_h:'Ranking', lb_note:'Os pescadores que mais avançaram', lb_all:'Geral', lb_today:'Hoje', lb_you:'você', lb_empty:'Ainda não há ninguém. Seja o primeiro!', lb_local:'O ranking online não está nesta versão. Seus recordes estão aqui; compartilhe o resultado e desafie seus amigos.', lb_turn:'Rodada {n}', lb_loading:'Carregando…', lb_anon:'Pescador', lb_best:'Seu melhor: rodada {n}', lb_dbest:'Seu melhor hoje: rodada {n}', lb_fail:'Não foi possível carregar o ranking agora.',
+  ad_h:'Intervalo de anúncio', ad_sub:'{n} rodadas concluídas', ad_watch:'Ver anúncio', ad_skip:'Pular com ouro', ad_ph:'ANÚNCIO', ad_ph2:'No app, um anúncio curto aparece aqui.', ad_wait:'{n} s', ad_cont:'Continuar',
+  c_fire:'Veneno', c_split:'Divisão', c_pierce:'Perfurante', c_blast:'Explosão', c_bolt:'Raio', c_ricochet:'Ricochete', c_power:'Força', c_magnet:'Ímã', c_speed:'Velocidade', c_reinforce:'Reforço', c_double:'Lance duplo', c_life:'Coração extra', c_shield:'Rede',
+  cd_fire:'A criatura atingida sofre mais {n} de dano no fim de cada rodada.', cd_split:'Cada isca cria mais {n} cópias no primeiro acerto.', cd_pierce:'Uma em cada {n} iscas atravessa as criaturas.', cd_blast:'Uma criatura capturada causa {n} de dano às quatro vizinhas.', cd_bolt:'Cada acerto tem {n}% de chance de causar dano triplo em uma criatura aleatória.', cd_ricochet:'A isca ganha +1 de dano a cada quique na parede (até +{n}).', cd_power:'Cada acerto causa {n} de dano.', cd_magnet1:'Iscas flutuantes se aproximam dos lances próximos.', cd_magnet2:'Iscas flutuantes são puxadas com força.', cd_speed:'As iscas voam 25% mais rápido e são lançadas com mais frequência.', cd_reinforce:'Ganhe 4 iscas agora.', cd_double:'Você lança o dobro de iscas toda vez.', cd_life:'Mais um coração: a partida não acaba de imediato quando escapam.', cd_shield:'Uma vez, uma rede segura a fileira que chega ao mar e você não perde coração.',
+  u_income:'Renda', ud_income:'Cada captura dá {n} de ouro.', u_damage:'Dano', ud_damage:'As iscas causam {n}% mais dano.', ud_damage0:'As iscas causam dano normal.', u_balls:'Isca inicial', ud_balls:'Você começa com {n} iscas.', u_life:'Coração reserva', ud_life:'Você começa cada partida com {n} corações.', u_choice:'Mais opções', ud_choice:'Você vê {n} cartas ao escolher um poder.',
+},
+de:{
+  mode_free:'Frei', mode_daily:'Täglich', aria_mode:'Spielmodus', purse:'Werkstatt', l_bait:'Köder', l_lives:'Leben', l_best:'Bestwert', l_today:'Heute',
+  turn_free:'Runde\nFreies Spiel', turn_daily:'Runde\nTäglich · {d}', canvas:'Spielfeld: auf dem Bildschirm nach unten ziehen und loslassen, um den Köder zu werfen', settings_btn:'Einstellungen und Anleitung', lb_btn:'Bestenliste',
+  fast:'Beschleunigen', recall:'Köder einholen', deck_empty:'Alle 5 Runden wählst du eine Kraft', hearts:'{n} Herzen',
+  resume:'Weiter, wo du aufgehört hast: Runde {n}', net:'Das Netz hat sie gefangen', escaped:'Sie sind entkommen', last_heart:'Dein letztes Herz ist weg', clean:'Freies Meer! +{n} Gold', new_sp:'Neue Art: {s}', gold_catch:'Goldene(r) {s}! +{n} Gold',
+  pick_sub:'Runde {n} geschafft · wähle eine Kraft', pick_h:'Welche nimmst du?', reroll:'Karten neu ziehen', level:'Stufe {n}', level_change:'Stufe {a} → {b} · Jetzt: {d}', new_power:'Neue Kraft', syn:'Stark mit {c}',
+  over_daily:'Tagesbrett · {d}', over_free:'Der Fang ist ins Meer entkommen', record:'Neuer Rekord', round_end:'Spiel vorbei', r_fish:'Fang', r_bait:'Köder', r_species:'Arten',
+  streak_line:'Serie: <b>{n} Tage</b> · neues Brett in <b>{h} Std. {m} Min.</b>', earned:'+{n} Gold verdient', up_ready:'Du kannst dir {u} {l} leisten!', up_left:'Noch {n} Gold bis {u} {l}',
+  share:'Teilen', copied:'Kopiert', copy_sel:'Text markiert, bitte kopieren', shop_btn:'Werkstatt', again:'Nochmal', rank:'Du bist auf Platz {n}',
+  sh_free:'Freies Spiel', sh_daily:'Täglich {d}', sh_line:'🎣 Runde {t} · {c} gefangen · {b} Köder', sh_streak:'Serie: {n} Tage', sh_powers:'Kräfte: {p}', none:'keine', sh_brag:'Ich habe Runde {t} erreicht. Schaffst du mehr?',
+  shop_note:'Dauerhafte Verbesserungen', shop_h:'Werkstatt', shop_info:'Verbesserungen gelten im freien Spiel ab dem nächsten Durchgang. Auf dem Tagesbrett starten alle gleich, Gold verdienst du trotzdem.', next:'Nächste: ', maxed:'Fertig', new_game:'Neues Spiel', close:'Schließen',
+  set_note:'Optionen', set_h:'Einstellungen', s_snd:'Ton', s_snd_d:'Treffer-, Fang- und Herztöne', s_vib:'Vibration', s_vib_d:'Auf unterstützten Handys bei Herzverlust und freiem Meer', s_auto:'Automatisch beschleunigen', s_auto_d:'Lange Würfe werden von selbst schneller', s_calm:'Bewegung reduzieren', s_calm_d:'Schaltet Wackeln, Blasen und fliegende Münzen ab', s_lang:'Sprache', guide:'Anleitung', tut_again:'Tutorial wiederholen', back:'Zurück zum Angeln',
+  g_note:'Spielanleitung', g_h:'So wird geangelt',
+  g_li1:'Tippe irgendwo hin und <b>zieh den Finger nach unten</b>. Der Köder fliegt in die Gegenrichtung, nach oben. Das Visier zeigt die ersten Abpraller und das erste Tier, das du triffst. Lass los, und der Angler wirft die Köder nacheinander; ein kurzer oder nach oben gerichteter Zug bricht den Wurf ab.',
+  g_li2:'Jedes Mal, wenn ein Köder ein Tier berührt, macht er Schaden. Das <b>Etikett</b> in der Ecke zeigt die restlichen Treffer (1k = 1000). Bei null ist das Tier gefangen.',
+  g_li3:'Ein Köder wird nach 14 Treffern oder seinem 3. Abpraller oben <b>müde</b>: Er verblasst, gleitet durch die Tiere und kehrt zum Boot zurück.',
+  g_li4:'<b>Rosa Würmer</b> an Haken geben +1 Köder für den nächsten Wurf. Schimmernde <b>goldene Tiere</b> bringen fünfmal so viel Gold.',
+  g_li5:'Nach jeder Runde schwimmen die Tiere eine Reihe tiefer. Erreichen sie das Meer, entkommen sie und du verlierst <b>ein Herz</b>. Du startest mit drei; sind sie weg, endet das Spiel.',
+  g_li6:'Der erste gelandete Köder bestimmt, von wo das Boot als Nächstes wirft.',
+  g_sea_h:'Meerestiere', g_sea_p:'Jede Art zeigt, wie stark sie ist; es kann ein Fisch oder ein Meerestier gleicher Stärke kommen. Arten, die du noch nicht getroffen hast, bleiben gesperrt.',
+  g_cards_h:'Kraftkarten', g_cards_p:'Alle 5 Runden wählst du eine von drei Karten. Dieselbe Karte noch einmal zu wählen macht sie stärker.',
+  g_gold_h:'Gold und Werkstatt', g_gold_p:'Jeder Fang bringt Gold. Gold bleibt zwischen den Spielen erhalten; tippe oben rechts auf das Gold, um in der Werkstatt dauerhafte Verbesserungen zu kaufen.',
+  g_daily_h:'Tagesbrett', g_daily_p:'Alle spielen am selben Tag dasselbe Brett. Werkstatt-Verbesserungen gelten hier nicht; alle starten gleich.',
+  g_rank_h:'Bestenliste', g_rank_p:'Deine weiteste Runde kommt in die Bestenliste. Teile dein Ergebnis aus der Bestenliste oder am Spielende.',
+  g_ads_h:'Werbepause', g_ads_p:'Alle 10 Runden gibt es eine kurze Werbepause. Du kannst sie mit etwas Gold überspringen.',
+  g_btn_h:'Tasten', g_fast_d:'Lässt fliegende Köder dreimal so schnell laufen. Lange Würfe werden auch von selbst schneller.', g_recall:'Einholen', g_recall_d:'Holt die Köder sofort zum Boot zurück und beendet die Runde.', g_set_d:'Ton, Vibration, Sprache und Anleitung.',
+  unknown:'Unbekannte Art', not_met:'Noch nicht getroffen.', bomb:'Bombe',
+  tut1a:'ZIEH DEN FINGER NACH UNTEN', tut1b:'LOSLASSEN: DER KÖDER FLIEGT HOCH', tut2a:'ROSA WÜRMER', tut2b:'GEBEN +1 KÖDER FÜR DEN NÄCHSTEN WURF', tut3a:'ERREICHEN TIERE DAS MEER', tut3b:'VERLIERST DU EIN HERZ',
+  cancel:'ABBRECHEN · NACH UNTEN ZIEHEN', combo:'{n} GEFANGEN!', combo_big:'RIESENFANG', combo_mid:'SCHÖNER WURF', combo_lo:'KOMBO', bait_float:'+1 Köder',
+  lb_h:'Bestenliste', lb_note:'Die Angler, die am weitesten kamen', lb_all:'Gesamt', lb_today:'Heute', lb_you:'du', lb_empty:'Noch niemand da. Sei der Erste!', lb_local:'Die Online-Bestenliste gibt es in dieser Version nicht. Hier sind deine Rekorde; teile dein Ergebnis und fordere Freunde heraus.', lb_turn:'Runde {n}', lb_loading:'Lädt…', lb_anon:'Angler', lb_best:'Dein Bestwert: Runde {n}', lb_dbest:'Heute am besten: Runde {n}', lb_fail:'Die Bestenliste konnte gerade nicht geladen werden.',
+  ad_h:'Werbepause', ad_sub:'{n} Runden geschafft', ad_watch:'Werbung ansehen', ad_skip:'Mit Gold überspringen', ad_ph:'WERBUNG', ad_ph2:'In der App erscheint hier kurze Werbung.', ad_wait:'{n} s', ad_cont:'Weiter',
+  c_fire:'Gift', c_split:'Teilung', c_pierce:'Durchbohren', c_blast:'Explosion', c_bolt:'Blitz', c_ricochet:'Abpraller', c_power:'Kraft', c_magnet:'Magnet', c_speed:'Tempo', c_reinforce:'Nachschub', c_double:'Doppelwurf', c_life:'Extraherz', c_shield:'Netz',
+  cd_fire:'Ein getroffenes Tier erleidet am Ende jeder Runde {n} weiteren Schaden.', cd_split:'Jeder Köder erzeugt beim ersten Treffer {n} weitere Kopien.', cd_pierce:'Einer von je {n} Ködern fliegt durch die Tiere hindurch.', cd_blast:'Ein gefangenes Tier macht seinen vier Nachbarn {n} Schaden.', cd_bolt:'Jeder Treffer hat {n} % Chance auf dreifachen Schaden an einem zufälligen Tier.', cd_ricochet:'Der Köder gewinnt +1 Schaden pro Wandabpraller (bis +{n}).', cd_power:'Jeder Treffer macht {n} Schaden.', cd_magnet1:'Schwimmende Köder treiben zu nahen Würfen.', cd_magnet2:'Schwimmende Köder werden stark angezogen.', cd_speed:'Köder fliegen 25 % schneller und werden öfter geworfen.', cd_reinforce:'Sofort 4 Köder bekommen.', cd_double:'Du wirfst jedes Mal doppelt so viele Köder.', cd_life:'Ein Herz mehr: Das Spiel endet nicht sofort, wenn Tiere entkommen.', cd_shield:'Einmal fängt ein Netz die Reihe, die das Meer erreicht, und du behältst dein Herz.',
+  u_income:'Einkommen', ud_income:'Jeder Fang bringt {n} Gold.', u_damage:'Schaden', ud_damage:'Köder machen {n} % mehr Schaden.', ud_damage0:'Köder machen normalen Schaden.', u_balls:'Start-Köder', ud_balls:'Du startest mit {n} Ködern.', u_life:'Ersatzherz', ud_life:'Du startest jedes Spiel mit {n} Herzen.', u_choice:'Mehr Auswahl', ud_choice:'Du siehst {n} Karten bei der Kraftwahl.',
+},
+ar:{
+  mode_free:'حر', mode_daily:'يومي', aria_mode:'نمط اللعب', purse:'الورشة', l_bait:'الطُّعم', l_lives:'القلوب', l_best:'الأفضل', l_today:'اليوم',
+  turn_free:'الجولة\nلعب حر', turn_daily:'الجولة\nيومي · {d}', canvas:'ساحة اللعب: اسحب للأسفل على الشاشة ثم اترك لرمي الطُّعم', settings_btn:'الإعدادات والدليل', lb_btn:'الترتيب',
+  fast:'تسريع', recall:'سحب الطُّعم', deck_empty:'تختار قوة كل 5 جولات', hearts:'{n} قلوب',
+  resume:'تكمل من حيث توقفت: الجولة {n}', net:'أمسكتها الشبكة', escaped:'هربت المخلوقات', last_heart:'ذهب قلبك الأخير', clean:'بحر نظيف! +{n} ذهب', new_sp:'نوع جديد: {s}', gold_catch:'{s} ذهبي! +{n} ذهب',
+  pick_sub:'انتهت الجولة {n} · اختر قوة', pick_h:'أيها ستأخذ؟', reroll:'تبديل البطاقات', level:'المستوى {n}', level_change:'المستوى {a} ← {b} · الآن: {d}', new_power:'قوة جديدة', syn:'قوية مع {c}',
+  over_daily:'لوحة اليوم · {d}', over_free:'هرب الصيد إلى البحر', record:'رقم قياسي جديد', round_end:'انتهت اللعبة', r_fish:'الصيد', r_bait:'الطُّعم', r_species:'الأنواع',
+  streak_line:'السلسلة: <b>{n} أيام</b> · لوحة جديدة بعد <b>{h} س {m} د</b>', earned:'+{n} ذهب ربحته', up_ready:'يكفي ذهبك لشراء {u} {l}!', up_left:'بقي {n} ذهب لـ {u} {l}',
+  share:'مشاركة', copied:'تم النسخ', copy_sel:'تم تحديد النص، انسخه', shop_btn:'الورشة', again:'مرة أخرى', rank:'ترتيبك {n}',
+  sh_free:'لعب حر', sh_daily:'يومي {d}', sh_line:'🎣 الجولة {t} · {c} صيد · {b} طُعم', sh_streak:'السلسلة: {n} أيام', sh_powers:'القوى: {p}', none:'لا شيء', sh_brag:'وصلت إلى الجولة {t}. هل تستطيع تجاوزها؟',
+  shop_note:'ترقيات دائمة', shop_h:'الورشة', shop_info:'تسري الترقيات في اللعب الحر بدءًا من اللعبة التالية. في لوحة اليوم يبدأ الجميع متساوين، لكنك تربح الذهب أيضًا.', next:'التالي: ', maxed:'مكتمل', new_game:'لعبة جديدة', close:'إغلاق',
+  set_note:'التفضيلات', set_h:'الإعدادات', s_snd:'الصوت', s_snd_d:'أصوات الضربات والصيد والقلوب', s_vib:'الاهتزاز', s_vib_d:'في الهواتف الداعمة عند فقدان قلب أو تنظيف البحر', s_auto:'تسريع تلقائي', s_auto_d:'الرميات الطويلة تتسارع وحدها', s_calm:'تقليل الحركة', s_calm_d:'يوقف الاهتزاز والفقاعات والعملات الطائرة', s_lang:'اللغة', guide:'الدليل', tut_again:'إعادة الشرح', back:'عودة إلى الصيد',
+  g_note:'دليل اللعبة', g_h:'كيف تصطاد؟',
+  g_li1:'المس أي مكان و<b>اسحب إصبعك للأسفل</b>. ينطلق الطُّعم في الاتجاه المعاكس إلى الأعلى. يُظهر المنظار الارتدادات الأولى وأول مخلوق ستصيبه. عند الترك يرمي الصياد الطُّعم واحدًا تلو الآخر؛ السحب القصير أو إلى الأعلى يلغي الرمية.',
+  g_li2:'كلما لمس الطُّعم مخلوقًا أحدث ضررًا. تُظهر <b>البطاقة</b> في الزاوية الضربات المتبقية (1k = 1000). عند الصفر يتم صيده.',
+  g_li3:'يصاب الطُّعم <b>بالتعب</b> بعد 14 ضربة أو ارتداده الثالث من الأعلى: يبهت ويمر بين المخلوقات ويعود إلى القارب.',
+  g_li4:'<b>الديدان الوردية</b> على الصنانير تعطي +1 طُعم للرمية التالية. <b>المخلوقات الذهبية</b> اللامعة تعطي خمسة أضعاف الذهب.',
+  g_li5:'بعد كل جولة تنزل المخلوقات صفًا واحدًا. إذا وصلت إلى البحر تهرب وتخسر <b>قلبًا</b>. تبدأ بثلاثة قلوب، وعندما تنتهي تنتهي اللعبة.',
+  g_li6:'أول طُعم يهبط يحدد مكان رمية القارب التالية.',
+  g_sea_h:'مخلوقات البحر', g_sea_p:'كل نوع يدل على مدى قوته؛ قد تظهر سمكة أو مخلوق بحري بنفس القوة. الأنواع التي لم تقابلها تبقى مقفلة حتى تصل إليها.',
+  g_cards_h:'بطاقات القوة', g_cards_p:'كل 5 جولات تختار بطاقة من ثلاث. اختيار البطاقة نفسها مرة أخرى يجعلها أقوى.',
+  g_gold_h:'الذهب والورشة', g_gold_p:'كل صيد يعطي ذهبًا. يبقى الذهب بين الألعاب؛ المس الذهب في الأعلى لشراء ترقيات دائمة من الورشة.',
+  g_daily_h:'لوحة اليوم', g_daily_p:'يلعب الجميع اللوحة نفسها في اليوم نفسه. ترقيات الورشة لا تسري هنا؛ يبدأ الجميع متساوين.',
+  g_rank_h:'الترتيب', g_rank_p:'تُسجَّل أبعد جولة وصلت إليها في الترتيب. شارك نتيجتك من شاشة الترتيب أو في نهاية اللعبة.',
+  g_ads_h:'فاصل إعلاني', g_ads_p:'كل 10 جولات يأتي فاصل إعلاني قصير. يمكنك تخطيه بقليل من الذهب.',
+  g_btn_h:'الأزرار', g_fast_d:'يشغّل الطُّعم الطائر بسرعة ثلاثة أضعاف. الرميات الطويلة تتسارع وحدها أيضًا.', g_recall:'سحب', g_recall_d:'يعيد الطُّعم إلى القارب فورًا وتنتهي الجولة.', g_set_d:'الصوت والاهتزاز واللغة والدليل.',
+  unknown:'نوع غير معروف', not_met:'لم تقابله بعد.', bomb:'قنبلة',
+  tut1a:'اسحب إصبعك للأسفل', tut1b:'عند الترك يصعد الطُّعم', tut2a:'الديدان الوردية', tut2b:'تعطي +1 طُعم للرمية التالية', tut3a:'إذا وصلت المخلوقات إلى البحر', tut3b:'تخسر قلبًا',
+  cancel:'إلغاء · اسحب للأسفل', combo:'{n} صيد!', combo_big:'صيد ضخم', combo_mid:'رمية رائعة', combo_lo:'كومبو', bait_float:'+1 طُعم',
+  lb_h:'الترتيب', lb_note:'الصيادون الأبعد وصولًا', lb_all:'كل الأوقات', lb_today:'اليوم', lb_you:'أنت', lb_empty:'لا أحد بعد. كن الأول!', lb_local:'الترتيب عبر الإنترنت غير موجود في هذه النسخة. هنا أرقامك القياسية؛ شارك نتيجتك وتحدَّ أصدقاءك.', lb_turn:'الجولة {n}', lb_loading:'جارٍ التحميل…', lb_anon:'صياد', lb_best:'أفضل نتيجة لك: الجولة {n}', lb_dbest:'أفضل نتيجة اليوم: الجولة {n}', lb_fail:'تعذر تحميل الترتيب الآن.',
+  ad_h:'فاصل إعلاني', ad_sub:'مرت {n} جولات', ad_watch:'شاهد الإعلان', ad_skip:'تخطَّ بالذهب', ad_ph:'إعلان', ad_ph2:'في التطبيق يظهر هنا إعلان قصير.', ad_wait:'{n} ث', ad_cont:'متابعة',
+  c_fire:'سُم', c_split:'انقسام', c_pierce:'اختراق', c_blast:'انفجار', c_bolt:'برق', c_ricochet:'ارتداد', c_power:'قوة', c_magnet:'مغناطيس', c_speed:'سرعة', c_reinforce:'إمداد', c_double:'رمية مزدوجة', c_life:'قلب إضافي', c_shield:'شبكة',
+  cd_fire:'يتلقى المخلوق المصاب {n} ضرر إضافي في نهاية كل جولة.', cd_split:'كل طُعم يصنع {n} نسخ إضافية عند أول اصطدام.', cd_pierce:'واحد من كل {n} طُعم يمر عبر المخلوقات.', cd_blast:'المخلوق المصطاد يحدث {n} ضرر لجيرانه الأربعة.', cd_bolt:'لكل ضربة فرصة {n}% لإحداث ضرر ثلاثي بمخلوق عشوائي.', cd_ricochet:'يكسب الطُّعم +1 ضرر مع كل ارتداد عن الجدار (حتى +{n}).', cd_power:'كل ضربة تحدث {n} ضرر.', cd_magnet1:'ينجذب الطُّعم العائم نحو الرميات القريبة.', cd_magnet2:'ينجذب الطُّعم العائم بقوة نحو الرميات.', cd_speed:'يطير الطُّعم أسرع بنسبة 25% ويُرمى أكثر.', cd_reinforce:'احصل على 4 طُعم الآن.', cd_double:'ترمي ضعف الطُّعم في كل مرة.', cd_life:'قلب إضافي: لا تنتهي اللعبة فورًا عند هروب المخلوقات.', cd_shield:'مرة واحدة تمسك الشبكة الصف الذي يصل إلى البحر ولا تخسر قلبًا.',
+  u_income:'الدخل', ud_income:'كل صيد يعطي {n} ذهب.', u_damage:'الضرر', ud_damage:'يحدث الطُّعم ضررًا أكبر بنسبة {n}%.', ud_damage0:'يحدث الطُّعم ضررًا عاديًا.', u_balls:'طُعم البداية', ud_balls:'تبدأ بـ {n} طُعم.', u_life:'قلب احتياطي', ud_life:'تبدأ كل لعبة بـ {n} قلوب.', u_choice:'خيارات أوسع', ud_choice:'ترى {n} بطاقات عند اختيار القوة.',
+},
+};
+/* Species names and notes; Turkish names are the stable ids */
+const SP_TXT = {
+  en:{ 'Hamsi':['Anchovy','Silver of the Black Sea. Caught with a single touch.'], 'İstavrit':['Horse mackerel','Travels in schools; its side line is yellow.'], 'Sardalya':['Sardine','Known by the dark spots on its back.'], 'Çipura':['Gilt-head bream','Named for the gold band on its forehead.'], 'Levrek':['Sea bass','The careful hunter of rocky shores.'], 'Lüfer':['Bluefish','The fiercest fish of the Bosphorus; it pulls hard.'], 'Palamut':['Bonito','Star of the autumn run, with stripes on its back.'], 'Kılıç':['Swordfish','Cuts through the school with its long bill.'], 'Orkinos':['Tuna','The ocean\'s runner, with yellow finlets near the tail.'], 'Köpekbalığı':['Shark','A tough catch. If it shows up, you have come far.'], 'Vatoz':['Ray','Glides on wide wings, its tail trailing behind.'], 'Çekiç balığı':['Hammerhead','Its eyes sit at both ends of its hammer.'], 'Dev kalamar':['Giant squid','From the deep, with arms longer than a boat.'], 'Balina':['Whale','Spouts water now and then. Very hard to move.'], 'Kraken':['Kraken','The legend of the deep. Few fishers have seen it.'], 'Karides':['Shrimp','Flicks its feelers and darts backward.'], 'Denizyıldızı':['Starfish','Turns slowly, moving one arm at a time.'], 'Yengeç':['Crab','Walks sideways and snaps its claws.'], 'Denizanası':['Jellyfish','Drifts by pulsing like a heartbeat.'], 'Kalamar':['Squid','Escapes fast with its ink sac.'], 'Ahtapot':['Octopus','Curls all eight arms on its own.'], 'Balon balığı':['Pufferfish','Pops when caught and hurts the eight creatures around it.'] },
+  es:{ 'Hamsi':['Anchoa','La plata del mar Negro. Cae con un solo toque.'], 'İstavrit':['Jurel','Va en cardumen; su línea lateral es amarilla.'], 'Sardalya':['Sardina','Se reconoce por las manchas oscuras del lomo.'], 'Çipura':['Dorada','Debe su nombre a la franja dorada de la frente.'], 'Levrek':['Lubina','La cazadora prudente de las costas rocosas.'], 'Lüfer':['Anjova','El pez más bravo del Bósforo; tira fuerte.'], 'Palamut':['Bonito','La estrella de la migración de otoño, con rayas en el lomo.'], 'Kılıç':['Pez espada','Atraviesa el cardumen con su pico largo.'], 'Orkinos':['Atún','El corredor del océano, con aletillas amarillas.'], 'Köpekbalığı':['Tiburón','Una presa dura. Si aparece, has llegado lejos.'], 'Vatoz':['Raya','Planea con alas anchas y arrastra la cola.'], 'Çekiç balığı':['Pez martillo','Tiene los ojos en las puntas del martillo.'], 'Dev kalamar':['Calamar gigante','Del abismo, con brazos más largos que un bote.'], 'Balina':['Ballena','Lanza chorros de agua. Muy difícil de mover.'], 'Kraken':['Kraken','La leyenda del abismo. Pocos pescadores lo han visto.'], 'Karides':['Gamba','Mueve las antenas y huye hacia atrás.'], 'Denizyıldızı':['Estrella de mar','Gira despacio y mueve un brazo cada vez.'], 'Yengeç':['Cangrejo','Camina de lado y chasquea las pinzas.'], 'Denizanası':['Medusa','Flota latiendo como un corazón.'], 'Kalamar':['Calamar','Escapa rápido con su tinta.'], 'Ahtapot':['Pulpo','Enrosca sus ocho brazos por separado.'], 'Balon balığı':['Pez globo','Explota al ser capturado y daña a las ocho criaturas de alrededor.'] },
+  pt:{ 'Hamsi':['Anchova','A prata do mar Negro. Cai com um só toque.'], 'İstavrit':['Carapau','Anda em cardume; sua linha lateral é amarela.'], 'Sardalya':['Sardinha','Reconhecida pelas manchas escuras no dorso.'], 'Çipura':['Dourada','Leva o nome da faixa dourada na testa.'], 'Levrek':['Robalo','O caçador cauteloso das costas rochosas.'], 'Lüfer':['Enchova','O peixe mais bravo do Bósforo; puxa forte.'], 'Palamut':['Bonito','Estrela da migração de outono, com listras no dorso.'], 'Kılıç':['Peixe-espada','Atravessa o cardume com seu bico longo.'], 'Orkinos':['Atum','O corredor do oceano, com pínulas amarelas.'], 'Köpekbalığı':['Tubarão','Uma presa difícil. Se aparecer, você foi longe.'], 'Vatoz':['Raia','Plana com asas largas, arrastando a cauda.'], 'Çekiç balığı':['Tubarão-martelo','Os olhos ficam nas pontas do martelo.'], 'Dev kalamar':['Lula-gigante','Das profundezas, com braços maiores que um barco.'], 'Balina':['Baleia','Solta jatos de água. Muito difícil de mover.'], 'Kraken':['Kraken','A lenda das profundezas. Poucos pescadores o viram.'], 'Karides':['Camarão','Mexe as antenas e foge para trás.'], 'Denizyıldızı':['Estrela-do-mar','Gira devagar, movendo um braço de cada vez.'], 'Yengeç':['Caranguejo','Anda de lado e estala as pinças.'], 'Denizanası':['Água-viva','Flutua pulsando como um coração.'], 'Kalamar':['Lula','Foge rápido com sua tinta.'], 'Ahtapot':['Polvo','Enrola os oito braços, cada um por si.'], 'Balon balığı':['Baiacu','Estoura ao ser pego e fere as oito criaturas ao redor.'] },
+  de:{ 'Hamsi':['Sardelle','Das Silber des Schwarzen Meeres. Mit einem Treffer gefangen.'], 'İstavrit':['Stöcker','Zieht im Schwarm; seine Seitenlinie ist gelb.'], 'Sardalya':['Sardine','Erkennbar an den dunklen Flecken auf dem Rücken.'], 'Çipura':['Dorade','Benannt nach dem goldenen Band auf der Stirn.'], 'Levrek':['Wolfsbarsch','Der vorsichtige Jäger felsiger Küsten.'], 'Lüfer':['Blaubarsch','Der wildeste Fisch des Bosporus; er zieht kräftig.'], 'Palamut':['Bonito','Star der Herbstwanderung, mit Streifen auf dem Rücken.'], 'Kılıç':['Schwertfisch','Schneidet mit seinem langen Schwert durch den Schwarm.'], 'Orkinos':['Thunfisch','Der Läufer der Meere, mit gelben Flösselchen.'], 'Köpekbalığı':['Hai','Ein zäher Fang. Wenn er kommt, bist du weit gekommen.'], 'Vatoz':['Rochen','Gleitet auf breiten Flügeln, der Schwanz hinterher.'], 'Çekiç balığı':['Hammerhai','Seine Augen sitzen an den Enden des Hammers.'], 'Dev kalamar':['Riesenkalmar','Aus der Tiefe, mit Armen länger als ein Boot.'], 'Balina':['Wal','Bläst ab und zu Wasser. Kaum zu bewegen.'], 'Kraken':['Krake der Tiefe','Die Legende der Tiefsee. Wenige haben ihn gesehen.'], 'Karides':['Garnele','Wedelt mit den Fühlern und flitzt rückwärts.'], 'Denizyıldızı':['Seestern','Dreht sich langsam und bewegt einen Arm nach dem anderen.'], 'Yengeç':['Krabbe','Läuft seitwärts und klappert mit den Scheren.'], 'Denizanası':['Qualle','Treibt pulsierend wie ein Herzschlag.'], 'Kalamar':['Kalmar','Flieht schnell mit seiner Tinte.'], 'Ahtapot':['Oktopus','Rollt alle acht Arme einzeln ein.'], 'Balon balığı':['Kugelfisch','Platzt beim Fang und verletzt die acht Tiere ringsum.'] },
+  ar:{ 'Hamsi':['أنشوجة','فضة البحر الأسود. تُصاد بلمسة واحدة.'], 'İstavrit':['سمك الإسقمري','يسبح في أسراب؛ خطه الجانبي أصفر.'], 'Sardalya':['سردين','يُعرف بالبقع الداكنة على ظهره.'], 'Çipura':['دنيس','سُمي بالشريط الذهبي على جبهته.'], 'Levrek':['قاروص','الصياد الحذر للسواحل الصخرية.'], 'Lüfer':['سمك أزرق','أشرس أسماك البوسفور؛ يشد بقوة.'], 'Palamut':['بونيتو','نجم هجرة الخريف، مخطط الظهر.'], 'Kılıç':['سمك أبو سيف','يشق السرب بأنفه الطويل.'], 'Orkinos':['تونة','عدّاء المحيطات، بزعانف صفراء صغيرة قرب الذيل.'], 'Köpekbalığı':['قرش','صيد صعب. إن ظهر فقد وصلت بعيدًا.'], 'Vatoz':['سفن','ينزلق بجناحين عريضين وذيله خلفه.'], 'Çekiç balığı':['قرش المطرقة','عيناه في طرفي المطرقة.'], 'Dev kalamar':['حبار عملاق','من الأعماق، بأذرع أطول من قارب.'], 'Balina':['حوت','ينفث الماء أحيانًا. صعب التحريك جدًا.'], 'Kraken':['كراكن','أسطورة الأعماق. قلة من الصيادين رأوه.'], 'Karides':['روبيان','يحرك قرنيه ويهرب للخلف.'], 'Denizyıldızı':['نجم البحر','يدور ببطء ويحرك ذراعًا تلو الأخرى.'], 'Yengeç':['سلطعون','يمشي جانبيًا ويطقطق بكلابتيه.'], 'Denizanası':['قنديل البحر','يطفو نابضًا كالقلب.'], 'Kalamar':['حبار','يهرب بسرعة بحبره.'], 'Ahtapot':['أخطبوط','يلف أذرعه الثماني كل واحدة وحدها.'], 'Balon balığı':['السمكة المنتفخة','تنفجر عند صيدها وتؤذي المخلوقات الثمانية حولها.'] },
+};
+let LANG = (() => { try{ const s = JSON.parse(localStorage.getItem('sekme-lang')); if (LANGS[s]) return s; }catch(e){} const n = (navigator.language || 'tr').slice(0, 2).toLowerCase(); return LANGS[n] ? n : 'en'; })();
+function T(k, v){ let s = (I18N[LANG] && I18N[LANG][k]) ?? I18N.tr[k] ?? k; if (v) s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m); return s; }
+const spName = sp => LANG === 'tr' ? sp.n : ((SP_TXT[LANG] || {})[sp.n] || [sp.n])[0];
+const spNote = sp => LANG === 'tr' ? sp.note : ((SP_TXT[LANG] || {})[sp.n] || [0, sp.note])[1];
+/* 1k / 1.5k / 2M style numbers */
+function fmtN(n){
+  n = Math.floor(+n || 0); const a = Math.abs(n), sg = n < 0 ? '-' : '';
+  const u = (v, s) => { const x = a / v; return sg + (x < 10 ? (Math.floor(x * 10) / 10).toString() : Math.floor(x).toString()) + s; };
+  return a < 1000 ? String(n) : a < 1e6 ? u(1e3, 'k') : a < 1e9 ? u(1e6, 'M') : u(1e9, 'B');
+}
+
 /* ---------- Icons (24 grid, stroked) ---------- */
 const IC = {
   fire:'<path d="M12 3c.6 3.6 5 5.2 5 10a5 5 0 0 1-10 0c0-2.6 1.6-3.9 2.2-5.8 1.6 1 2.8 2.4 2.8 4.3"/>',
@@ -223,6 +479,8 @@ const IC = {
   speed:'<path d="m5 6 6 6-6 6M13 6l6 6-6 6"/>',
   reinforce:'<circle cx="8" cy="12" r="3"/><path d="M16 8v8M12 12h8"/>',
   shield:'<path d="M12 3 20 6v6c0 5-3.6 8-8 9-4.4-1-8-4-8-9V6z"/>',
+  trophy:'<path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>',
+  share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/>',
   coin:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>',
   life:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/>',
   double:'<circle cx="7.5" cy="14" r="3.5"/><circle cx="16.5" cy="14" r="3.5"/><path d="M7.5 9V3M16.5 9V3"/>',
@@ -239,31 +497,26 @@ const IC = {
 const svg = (k, color) => `<svg viewBox="0 0 24 24" fill="none" stroke="${color || 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 
 /* ---------- Power cards ---------- */
-const CARDS = {
-  fire:{ name:'Zehir', max:3, color:'#ff6c2f', desc:l => `Vurduğun balık her tur sonunda ${l} hasar daha alır.` },
-  split:{ name:'Bölünme', max:3, color:'#00a0e0', desc:l => `Her yem ilk çarpışmada ${l} kopya daha çıkarır.` },
-  pierce:{ name:'Delici', max:3, color:'#ffe800', desc:l => `Her ${[5, 3, 2][l - 1]} yemden biri balıkların arasından geçer.` },
-  blast:{ name:'Patlama', max:3, color:'#ff48b0', desc:l => `Yakalanan balık dört komşusuna ${2 * l} hasar verir.` },
-  bolt:{ name:'Şimşek', max:3, color:'#9d7fd1', desc:l => `Her vuruşta %${8 * l} ihtimalle rastgele bir balığa 3 kat hasar.` },
-  ricochet:{ name:'Rikoşe', max:3, color:'#00a95c', desc:l => `Yem duvardan her sekişte +1 hasar kazanır (en çok +${4 * l}).` },
-  power:{ name:'Güç', max:5, color:'#f2f0ea', desc:l => `Her vuruş ${1 + l} hasar verir.` },
-  magnet:{ name:'Mıknatıs', max:2, color:'#5ec4c4', desc:l => `Yüzen yemler yakından geçen atışlara ${l === 1 ? 'çekilir' : 'güçlü çekilir'}.` },
-  speed:{ name:'Hız', max:2, color:'#ffb511', desc:() => 'Yemler %25 daha hızlı uçar ve daha sık atılır.' },
-  reinforce:{ name:'Takviye', max:99, color:'#7fa8e0', desc:() => 'Hemen 4 yem kazan.' },
-  double:{ name:'Çift Atış', max:1, color:'#ff48b0', desc:() => 'Her atışta yemlerin iki katını fırlatırsın.' },
-  life:{ name:'Ekstra Can', max:2, color:'#ff8fc8', desc:() => 'Bir kalp daha: balıklar denize kaçınca oyun hemen bitmez.' },
-  shield:{ name:'Ağ', max:2, color:'#8fd19e', desc:() => 'Denize ulaşan sırayı bir kez ağ yakalar, can gitmez.' },
+const CARD_DEF = {
+  fire:{ max:3, color:'#ff6c2f', p:l => ({ n:l }) }, split:{ max:3, color:'#00a0e0', p:l => ({ n:l }) }, pierce:{ max:3, color:'#ffe800', p:l => ({ n:[5, 3, 2][l - 1] }) },
+  blast:{ max:3, color:'#ff48b0', p:l => ({ n:2 * l }) }, bolt:{ max:3, color:'#9d7fd1', p:l => ({ n:8 * l }) }, ricochet:{ max:3, color:'#00a95c', p:l => ({ n:4 * l }) },
+  power:{ max:5, color:'#f2f0ea', p:l => ({ n:1 + l }) }, magnet:{ max:2, color:'#5ec4c4', key:l => l === 1 ? 'cd_magnet1' : 'cd_magnet2' }, speed:{ max:2, color:'#ffb511' },
+  reinforce:{ max:99, color:'#7fa8e0' }, double:{ max:1, color:'#ff48b0' }, life:{ max:2, color:'#ff8fc8' }, shield:{ max:2, color:'#8fd19e' },
 };
+const CARDS = {};
+Object.keys(CARD_DEF).forEach(k => { const D = CARD_DEF[k]; CARDS[k] = { max:D.max, color:D.color, get name(){ return T('c_' + k); }, desc:l => T(D.key ? D.key(l) : 'cd_' + k, D.p ? D.p(l || 1) : null) }; });
 const WEIGHT = { fire:3, split:3, pierce:3, blast:3, bolt:3, ricochet:3, power:3, magnet:2, speed:2, reinforce:2, shield:1, double:1, life:1 };
 
 /* ---------- Workshop: permanent upgrades bought with coins (free play only) ---------- */
-const SHOP = {
-  income:{ name:'Gelir', icon:'income', color:'#ffe800', cost:[40, 120, 300, 700, 1500], val:[0, 1, 2, 3, 5, 8], desc:v => `Yakalanan her balık ${1 + v} altın verir.` },
-  damage:{ name:'Hasar', icon:'power', color:'#ff6c2f', cost:[100, 300, 700, 1500, 3000], val:[0, .2, .4, .6, .8, 1], desc:v => v ? `Yemler %${Math.round(v * 100)} daha fazla hasar verir.` : 'Yemler normal hasar verir.' },
-  balls:{ name:'Başlangıç yemi', icon:'reinforce', color:'#7fa8e0', cost:[50, 150, 350, 800, 1600], val:[0, 1, 2, 3, 4, 5], desc:v => `Oyuna ${1 + v} yemle başlarsın.` },
-  life:{ name:'Yedek kalp', icon:'life', color:'#ff8fc8', cost:[400, 1500], val:[0, 1, 2], desc:v => `Her oyuna ${3 + v} kalple başlarsın.` },
-  choice:{ name:'Geniş seçim', icon:'choice', color:'#00a95c', cost:[900], val:[0, 1], desc:v => v ? 'Güç seçiminde 4 kart görürsün.' : 'Güç seçiminde 3 kart görürsün.' },
+const SHOP_DEF = {
+  income:{ icon:'income', color:'#ffe800', cost:[40, 120, 300, 700, 1500], val:[0, 1, 2, 3, 5, 8], d:v => T('ud_income', { n:1 + v }) },
+  damage:{ icon:'power', color:'#ff6c2f', cost:[100, 300, 700, 1500, 3000], val:[0, .2, .4, .6, .8, 1], d:v => v ? T('ud_damage', { n:Math.round(v * 100) }) : T('ud_damage0') },
+  balls:{ icon:'reinforce', color:'#7fa8e0', cost:[50, 150, 350, 800, 1600], val:[0, 1, 2, 3, 4, 5], d:v => T('ud_balls', { n:1 + v }) },
+  life:{ icon:'life', color:'#ff8fc8', cost:[400, 1500], val:[0, 1, 2], d:v => T('ud_life', { n:3 + v }) },
+  choice:{ icon:'choice', color:'#00a95c', cost:[900], val:[0, 1], d:v => T('ud_choice', { n:v ? 4 : 3 }) },
 };
+const SHOP = {};
+Object.keys(SHOP_DEF).forEach(k => { const D = SHOP_DEF[k]; SHOP[k] = { icon:D.icon, color:D.color, cost:D.cost, val:D.val, get name(){ return T('u_' + k); }, desc:D.d }; });
 let ups = {}, wallet = 0;
 try{ ups = JSON.parse(localStorage.getItem('sekme-ups')) || {}; wallet = +localStorage.getItem('sekme-coins') || 0; }catch(e){}
 const upv = k => SHOP[k].val[S.up[k] || 0];
@@ -287,7 +540,7 @@ function saveRun(){ if (!S || S.phase === 'over') return; const o = Object.assig
 const dropRun = m => { try{ localStorage.removeItem('sekme-run-' + m); }catch(e){} };
 const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
-const todayLabel = () => new Date().toLocaleDateString('tr-TR', { day:'numeric', month:'long' });
+const todayLabel = () => new Date().toLocaleDateString(LOCALE[LANG], { day:'numeric', month:'long' });
 
 /* ---------- Sound: small synth, started on first touch ---------- */
 const PENTA = [0, 2, 4, 7, 9];
@@ -317,7 +570,7 @@ function newGame(m, fresh){
     if (o && o.turn > 1 && (m !== 'daily' || o.seed === today())){
       S = attachRng(o); S.blocks.forEach(b => { b.yo = 0; }); S.rings.forEach(g => { g.yo = 0; });
       parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1; hudKey = '';
-      renderHud(); renderDeck(); renderControls(); toast(`Kaldığın yerden: ${S.turn}. tur`, 2000);
+      renderHud(); renderDeck(); renderControls(); toast(T('resume', { n:fmtN(S.turn) }), 2000);
       if (S.offer) showOffer(S.offer); return;
     }
   }
@@ -336,7 +589,7 @@ function spawnRow(){
   const n = Math.min(6, 2 + Math.floor(rnd() * (t < 4 ? 2 : 4)) + (t > 20 ? 1 : 0));
   for (let i = 0; i < n; i++){
     const bomb = t > 4 && rnd() < .08, dbl = t > 3 && rnd() < .25, hp = Math.max(1, Math.round(hpFor(t) * (bomb ? .6 : dbl ? 2 : 1)));
-    const fb = { c:cols[i], r:0, hp, max:hp, type:bomb ? 'bomb' : 'n', burn:0, flash:0, yo:-CELL, dead:false, dir:rnd() < .5 ? 1 : -1, ph:rnd() * 6, v:rnd() < .45 ? 1 : 0 }; S.blocks.push(fb); meet(speciesOf(fb));
+    const fb = { c:cols[i], r:0, hp, max:hp, type:bomb ? 'bomb' : 'n', burn:0, flash:0, yo:-CELL, dead:false, dir:rnd() < .5 ? 1 : -1, ph:rnd() * 6, v:rnd() < .45 ? 1 : 0, gold:!bomb && t > 5 && rnd() < .05 }; S.blocks.push(fb); meet(speciesOf(fb));
   }
   S.rings.push({ c:cols[n], r:0, x:0, y:0, yo:-CELL, pulled:false });
   S.rings.forEach(placeRing);
@@ -351,14 +604,16 @@ function nextTurn(first){
     const low = S.blocks.filter(b => b.r >= ROWS - 1);
     if (low.length){
       const clear = msg => { low.forEach(b => { burst(b, 14); b.dead = true; }); S.blocks = S.blocks.filter(b => !b.dead); toast(msg); sBoom(); shake = 10; renderDeck(); };
-      if (S.shield > 0){ S.shield--; S.cards.shield = S.shield; clear('Ağ balıkları tuttu'); }
-      else if (S.lives > 0){ S.lives--; (S.losses = S.losses || []).push(S.turn); clear(S.lives ? 'Balıklar kaçtı' : 'Son kalbin gitti'); heartBreak(); buzz([60, 40, 90]); }
+      if (S.shield > 0){ S.shield--; S.cards.shield = S.shield; clear(T('net')); }
+      else if (S.lives > 0){ S.lives--; (S.losses = S.losses || []).push(S.turn); clear(S.lives ? T('escaped') : T('last_heart')); heartBreak(); buzz([60, 40, 90]); }
       else { gameOver(); return; }
     }
   }
   spawnRow();
   S.phase = 'aim'; renderHud();
-  if (!first && (S.turn - 1) % 5 === 0) offerCards();
+  const cardDue = !first && (S.turn - 1) % 5 === 0;
+  if (!first && S.turn > 1 && (S.turn - 1) % AD_EVERY === 0) adBreak(() => { if (cardDue) offerCards(); saveRun(); });
+  else if (cardDue) offerCards();
   saveRun();
 }
 
@@ -399,7 +654,7 @@ function damage(b, d){
   if (b.hp <= 0) destroy(b);
 }
 function destroy(b){
-  b.dead = true; S.broken++; S.vc = (S.vc || 0) + 1; if (S.vc >= 3) S.combo = { n:S.vc, life:1.4 }; coinFly(b); if (b.max >= 11 || b.type === 'bomb') floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + CELL / 2, t:speciesOf(b).n, life:.9, c:'#1f1d1a' }); const gain = 1 + upv('income'); S.coins += gain; wallet += gain; purseBump(); burst(b, b.type === 'bomb' ? 26 : 12); sBreak();
+  b.dead = true; S.broken++; S.vc = (S.vc || 0) + 1; if (S.vc >= 3) S.combo = { n:S.vc, life:1.4 }; coinFly(b); if (b.max >= 11 || b.type === 'bomb') floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + CELL / 2, t:spName(speciesOf(b)), life:.9, c:'#1f1d1a' }); const gain = (1 + upv('income')) * (b.gold ? 5 : 1); S.coins += gain; wallet += gain; if (b.gold){ toast(T('gold_catch', { s:spName(speciesOf(b)), n:gain }), 1800); sCard(); } purseBump(); burst(b, b.type === 'bomb' ? 26 : 12); sBreak();
   const near = (dc, dr) => S.blocks.find(o => !o.dead && o.c === b.c + dc && o.r === b.r + dr);
   if (b.type === 'bomb'){ shake = 9; sBoom(); for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++){ const o = near(dc, dr); if (o) damage(o, Math.ceil(b.max * .5)); } }
   if (lv('blast')) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dc, dr]) => { const o = near(dc, dr); if (o) damage(o, 2 * lv('blast')); });
@@ -444,14 +699,14 @@ function stepFire(dt){
       for (const g of S.rings){
         if (g.got) continue;
         const dx = ball.x - g.x, dy = ball.y - g.y, d = Math.hypot(dx, dy);
-        if (d < R + 13){ g.got = true; S.pending++; S.collected++; sRing(); floats.push({ x:g.x, y:g.y, t:'+1 yem', life:1, c:'#ff48b0' }); }
+        if (d < R + 13){ g.got = true; S.pending++; S.collected++; sRing(); floats.push({ x:g.x, y:g.y, t:T('bait_float'), life:1, c:'#ff48b0' }); }
         else if (mag && d < 70 * mag){ g.pulled = true; g.x += dx / d * step * .35; g.y += dy / d * step * .35; }
       }
       if (ball.y > FLOOR - R && ball.vy > 0){ ball.done = true; if (!ball.temp && S.nextX === null) S.nextX = Math.max(R, Math.min(W - R, ball.x)); }
     }
   }
   S.flying = S.flying.filter(b => !b.done); S.blocks = S.blocks.filter(b => !b.dead); S.rings = S.rings.filter(g => !g.got);
-  if (!S.blocks.length && !S.cleared && S.vc){ S.cleared = true; slowT = .9; const bonus = 10; S.coins += bonus; wallet += bonus; purseBump(); toast(`Tertemiz deniz! +${bonus} altın`, 2000); sCard(); buzz([30, 40, 30]); }
+  if (!S.blocks.length && !S.cleared && S.vc){ S.cleared = true; slowT = .9; const bonus = 10; S.coins += bonus; wallet += bonus; purseBump(); toast(T('clean', { n:bonus }), 2000); sCard(); buzz([30, 40, 30]); }
   $('recallBtn').disabled = S.volleyT < 1.5;
   if (S.toFire === 0 && !S.flying.length) endVolley();
 }
@@ -463,7 +718,7 @@ function recall(){
 function endVolley(){
   S.launchX = S.nextX ?? S.launchX; S.phase = 'settle'; S.fast = false;
   $('fastBtn').disabled = true; $('recallBtn').disabled = true; renderControls();
-  S.blocks.forEach(b => { if (b.burn && !b.dead){ damage(b, b.burn); floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + 12, t:'-' + b.burn, life:.8, c:'#ff6c2f' }); } });
+  S.blocks.forEach(b => { if (b.burn && !b.dead){ damage(b, b.burn); floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + 12, t:'-' + fmtN(b.burn), life:.8, c:'#ff6c2f' }); } });
   S.blocks = S.blocks.filter(b => !b.dead);
   S.balls += S.pending; S.pending = 0; saveWallet();
   setTimeout(() => { if (S.phase === 'settle') nextTurn(); }, 160);
@@ -482,13 +737,13 @@ function showOffer(pick){
   const L = $('layer'); L.hidden = false; L.replaceChildren();
   const sh = document.createElement('div'); sh.className = 'sheet';
   const cost = 25 * Math.pow(2, S.rerolls || 0);
-  sh.innerHTML = `<p class="sub">${S.turn - 1}. tur tamam · bir güç seç</p><h2>Hangisini alıyorsun?</h2><div class="cards"></div>
-    ${S.mode === 'free' ? `<button class="ctl reroll" type="button" id="reroll" ${wallet < cost ? 'disabled' : ''}>Kartları yenile · ${svg('coin')} ${cost}</button>` : ''}`;
+  sh.innerHTML = `<p class="sub">${T('pick_sub', { n:fmtN(S.turn - 1) })}</p><h2>${T('pick_h')}</h2><div class="cards"></div>
+    ${S.mode === 'free' ? `<button class="ctl reroll" type="button" id="reroll" ${wallet < cost ? 'disabled' : ''}>${T('reroll')} · ${svg('coin')} ${fmtN(cost)}</button>` : ''}`;
   pick.forEach(k => {
     const C = CARDS[k], cur = lv(k), l = cur + 1, b = document.createElement('button'); b.type = 'button'; b.className = 'card';
-    const lvl = C.max > 1 && C.max < 99 ? (cur ? `Seviye ${cur} → ${l} · şu an: ${C.desc(cur).replace(/\.$/, '').toLowerCase()}` : 'Yeni güç') : '';
+    const lvl = C.max > 1 && C.max < 99 ? (cur ? T('level_change', { a:cur, b:l, d:C.desc(cur) }) : T('new_power')) : '';
     const mate = (SYN[k] || []).find(o => lv(o) > 0);
-    b.innerHTML = `<div class="ic" data-ink="${k}">${svg(k)}</div><div><b>${C.name}${C.max > 1 && C.max < 99 ? `<em>Seviye ${l}</em>` : ''}</b><span>${C.desc(l)}</span>${lvl ? `<span class="lv">${lvl}</span>` : ''}${mate ? `<span class="syn">${CARDS[mate].name} ile güçlü</span>` : ''}</div>`;
+    b.innerHTML = `<div class="ic" data-ink="${k}">${svg(k)}</div><div><b>${C.name}${C.max > 1 && C.max < 99 ? `<em>${T('level', { n:l })}</em>` : ''}</b><span>${C.desc(l)}</span>${lvl ? `<span class="lv">${lvl}</span>` : ''}${mate ? `<span class="syn">${T('syn', { c:CARDS[mate].name })}</span>` : ''}</div>`;
     b.addEventListener('click', () => take(k));
     b.querySelector('.ic').style.background = C.color; sh.querySelector('.cards').appendChild(b);
   });
@@ -511,24 +766,23 @@ function gameOver(){
   const order = S.order.filter(k => k !== 'reinforce');
   let streak = ls.get('sekme-streak', { last:0, n:0 });
   if (S.mode === 'daily' && streak.last !== S.seed){ const y = new Date(); y.setDate(y.getDate() - 1); const yk = y.getFullYear() * 10000 + (y.getMonth() + 1) * 100 + y.getDate(); streak = { last:S.seed, n:streak.last === yk ? streak.n + 1 : 1 }; ls.set('sekme-streak', streak); }
-  const grid = Array.from({ length:Math.ceil(S.turn / 5) }, (_, i) => (S.losses || []).some(x => x > i * 5 && x <= i * 5 + 5) ? '🟥' : '🟦').join('');
-  const share = `Sekme · ${S.mode === 'daily' ? 'Günlük ' + todayLabel() : 'Serbest oyun'}\n🎣 ${S.turn}. tur · ${S.broken} av · ${S.balls} yem\n${grid}\n${S.mode === 'daily' ? `Seri: ${streak.n} gün` : 'Güçler: ' + (order.length ? order.map(k => CARDS[k].name).join(', ') : 'yok')}`;
+  const grid = Array.from({ length:Math.min(40, Math.ceil(S.turn / 5)) }, (_, i) => (S.losses || []).some(x => x > i * 5 && x <= i * 5 + 5) ? '🟥' : '🟦').join('');
+  const share = `Sekme · ${S.mode === 'daily' ? T('sh_daily', { d:todayLabel() }) : T('sh_free')}\n${T('sh_line', { t:fmtN(S.turn), c:fmtN(S.broken), b:fmtN(S.balls) })}\n${grid}\n${S.mode === 'daily' ? T('sh_streak', { n:streak.n }) : T('sh_powers', { p:order.length ? order.map(k => CARDS[k].name).join(', ') : T('none') })}\n${T('sh_brag', { t:fmtN(S.turn) })}` + (isApp() ? '\n' + STORE_URL : '');
   const nextUp = Object.keys(SHOP).map(k => ({ k, l:ups[k] || 0 })).filter(o => o.l < SHOP[o.k].cost.length).map(o => Object.assign(o, { cost:SHOP[o.k].cost[o.l] })).sort((a, b) => a.cost - b.cost)[0];
   const left = new Date(); left.setHours(24, 0, 0, 0); const ms = left - new Date(), hh = Math.floor(ms / 3.6e6), mm = Math.floor(ms / 6e4) % 60;
   const L = $('layer'); L.hidden = false; L.replaceChildren();
   const sh = document.createElement('div'); sh.className = 'sheet over';
-  sh.innerHTML = `<p class="sub">${S.mode === 'daily' ? 'Günün tahtası · ' + todayLabel() : 'Balıklar denize kaçtı'}</p><div class="big">${S.turn}</div><h2>${rec ? 'Yeni rekor' : 'Tur sonu'}</h2>
-    <div class="rows"><div><small>Balık</small>${S.broken}</div><div><small>Yem</small>${S.balls}</div><div><small>Tür</small>${seenCount()}</div></div>
-    ${S.mode === 'daily' ? `<p class="daily">Seri: <b>${streak.n} gün</b> · yeni tahta <b>${hh} sa ${mm} dk</b> sonra</p>` : ''}<pre id="shareTxt"></pre><div class="earn">${svg('coin')}+${S.coins} altın kazandın</div>
-    ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? `${SHOP[nextUp.k].name} ${nextUp.l + 1} için altının yetiyor!` : `${SHOP[nextUp.k].name} ${nextUp.l + 1} için ${nextUp.cost - wallet} altın kaldı`}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">Kopyala</button><button class="ctl" type="button" id="shopGo">Atölye</button><button class="ctl primary" type="button" id="againBtn">Yeniden</button></div>`;
+  sh.innerHTML = `<p class="sub">${S.mode === 'daily' ? T('over_daily', { d:todayLabel() }) : T('over_free')}</p><div class="big">${fmtN(S.turn)}</div><h2>${rec ? T('record') : T('round_end')}</h2>
+    <div class="rows"><div><small>${T('r_fish')}</small>${fmtN(S.broken)}</div><div><small>${T('r_bait')}</small>${fmtN(S.balls)}</div><div><small>${T('r_species')}</small>${seenCount()}</div></div>
+    ${S.mode === 'daily' ? `<p class="daily">${T('streak_line', { n:streak.n, h:hh, m:mm })}</p>` : ''}<p class="daily" id="rankLine" hidden></p><pre id="shareTxt"></pre><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
+    ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
   L.appendChild(sh); sh.querySelector('#shareTxt').textContent = share;
   if (nextUp){ const f = sh.querySelector('#progFill'); f.style.width = Math.min(100, wallet / nextUp.cost * 100) + '%'; if (wallet >= nextUp.cost) sh.querySelector('#shopGo').classList.add('primary'); }
   sh.querySelector('#againBtn').addEventListener('click', () => newGame(mode, true));
   sh.querySelector('#shopGo').addEventListener('click', openShop);
-  sh.querySelector('#copyBtn').addEventListener('click', e => {
-    const btn = e.currentTarget;
-    navigator.clipboard.writeText(share).then(() => { btn.textContent = 'Kopyalandı'; }).catch(() => { const r = document.createRange(); r.selectNodeContents(sh.querySelector('#shareTxt')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Metni seçtim, kopyala'; });
-  });
+  sh.querySelector('#copyBtn').addEventListener('click', e => shareText(share, e.currentTarget));
+  submitScore();
+  if (Board.kind === 'claude' && S.mode === 'free' || Board.kind === 'claude' && S.mode === 'daily') loadBoard(S.mode === 'daily' ? 'today' : 'all').then(rows => { const me = rows.find(r => r.me); const el = sh.querySelector('#rankLine'); if (me && el){ el.textContent = T('rank', { n:me.rank }); el.hidden = false; } }).catch(() => {});
   sh.querySelector('#againBtn').focus();
   renderHud(); sBoom();
 }
@@ -540,14 +794,14 @@ function openShop(){
   const L = $('layer'); shopBack = L.hidden ? null : [...L.childNodes]; L.hidden = false; L.replaceChildren();
   const sh = document.createElement('div'); sh.className = 'sheet shop';
   const draw = () => {
-    sh.innerHTML = `<div class="top"><div><p class="note">Kalıcı yükseltmeler</p><h2>Atölye</h2></div><div class="wallet">${svg('coin')}<span>${wallet}</span></div></div>
-      <div class="ups"></div><p class="note">Yükseltmeler serbest oyunda, bir sonraki oyundan itibaren geçerli. Günlük tahtada herkes eşit başlar ama altın yine kazanılır.</p>
-      <div class="acts"><button class="ctl" type="button" id="shopClose">${svg('close')}Kapat</button>${S.phase === 'over' || S.turn <= 1 ? '<button class="ctl primary" type="button" id="shopPlay">Yeni oyun</button>' : ''}</div>`;
+    sh.innerHTML = `<div class="top"><div><p class="note">${T('shop_note')}</p><h2>${T('shop_h')}</h2></div><div class="wallet">${svg('coin')}<span>${fmtN(wallet)}</span></div></div>
+      <div class="ups"></div><p class="note">${T('shop_info')}</p>
+      <div class="acts"><button class="ctl" type="button" id="shopClose">${svg('close')}${T('close')}</button>${S.phase === 'over' || S.turn <= 1 ? `<button class="ctl primary" type="button" id="shopPlay">${T('new_game')}</button>` : ''}</div>`;
     const list = sh.querySelector('.ups');
     Object.keys(SHOP).forEach(k => {
       const U = SHOP[k], l = ups[k] || 0, maxed = l >= U.cost.length, cost = U.cost[l], row = document.createElement('div'); row.className = 'up';
-      row.innerHTML = `<i>${svg(U.icon)}</i><div><b>${U.name}</b><div class="pips">${U.cost.map((_, i) => `<u class="${i < l ? 'on' : ''}"></u>`).join('')}</div><span>${maxed ? U.desc(U.val[l]) : 'Sonraki: ' + U.desc(U.val[l + 1])}</span></div>
-        <button class="buy" type="button" ${maxed || wallet < cost ? 'disabled' : ''}>${maxed ? 'Tamam' : svg('coin') + cost}</button>`;
+      row.innerHTML = `<i>${svg(U.icon)}</i><div><b>${U.name}</b><div class="pips">${U.cost.map((_, i) => `<u class="${i < l ? 'on' : ''}"></u>`).join('')}</div><span>${maxed ? U.desc(U.val[l]) : T('next') + U.desc(U.val[l + 1])}</span></div>
+        <button class="buy" type="button" ${maxed || wallet < cost ? 'disabled' : ''}>${maxed ? T('maxed') : svg('coin') + fmtN(cost)}</button>`;
       row.querySelector('i').style.background = U.color;
       row.querySelector('.buy').addEventListener('click', () => { if (maxed || wallet < cost) return; wallet -= cost; ups[k] = l + 1; saveWallet(); renderPurse(); sCard(); if (S.turn <= 1 && S.phase === 'aim' && S.mode === 'free'){ newGame('free', true); openShop(); return; } draw(); });
       list.appendChild(row);
@@ -558,9 +812,9 @@ function openShop(){
   draw(); L.appendChild(sh); sh.querySelector('button').focus();
 }
 function closeShop(){ const L = $('layer'); L.replaceChildren(); if (shopBack && shopBack.length){ shopBack.forEach(n => L.appendChild(n)); } else L.hidden = true; shopBack = null; }
-function renderPurse(){ $('purse').innerHTML = `${svg('coin')}<span>${wallet}</span>`; }
+function renderPurse(){ $('purse').innerHTML = `${svg('coin')}<span>${fmtN(wallet)}</span>`; }
 let bumpT = 0;
-function purseBump(){ const p = $('purse'); p.querySelector('span').textContent = wallet; if (!bumpT){ p.classList.add('bump'); bumpT = setTimeout(() => { p.classList.remove('bump'); bumpT = 0; }, 260); } }
+function purseBump(){ const p = $('purse'); p.querySelector('span').textContent = fmtN(wallet); if (!bumpT){ p.classList.add('bump'); bumpT = setTimeout(() => { p.classList.remove('bump'); bumpT = 0; }, 260); } }
 
 /* ---------- Hearts ---------- */
 let shownLives = -1;
@@ -570,7 +824,7 @@ function renderHearts(){
   if (shownLives < 0 || S.turn <= 1 && n !== shownLives && shownLives >= 0 && n > shownLives + 1){ h.innerHTML = Array.from({ length:n }, () => heartSVG()).join(''); }
   else if (n < shownLives){ const all = [...h.querySelectorAll('svg:not(.lost)')]; all.slice(n).forEach(el => { el.classList.add('lost'); setTimeout(() => el.remove(), 820); }); }
   else if (n > shownLives){ for (let i = shownLives; i < n; i++) h.insertAdjacentHTML('beforeend', heartSVG('gain')); }
-  shownLives = n; h.classList.toggle('last', n === 1); h.setAttribute('aria-label', `${n} kalp`);
+  shownLives = n; h.classList.toggle('last', n === 1); h.setAttribute('aria-label', T('hearts', { n }));
 }
 function heartBreak(){
   const st = $('stage'), d = document.createElement('div'); d.className = 'bigheart';
@@ -590,8 +844,15 @@ const FISH = [
   { n:'Palamut', from:81, upto:160, len:.9, hr:.32, back:'#1f4fa0', belly:'#f0f2f5', fin:'#5b84c9', mark:'stripes', mc:'#0e2350', note:'Sonbahar göçünün yıldızı, sırtı çizgili.' },
   { n:'Kılıç', from:161, upto:320, len:.68, hr:.25, back:'#3b3f8f', belly:'#dde1f3', fin:'#262a66', mark:'sword', mc:'#1f1d1a', note:'Uzun burnuyla sürünün içinden geçer.' },
   { n:'Orkinos', from:321, upto:640, len:.94, hr:.42, back:'#18346b', belly:'#e6ecf3', fin:'#ffd200', mark:'finlets', mc:'#ffd200', note:'Denizlerin koşucusu. Kuyruğa yakın sarı yüzgeçcikler.' },
-  { n:'Köpekbalığı', from:641, upto:Infinity, len:.96, hr:.32, back:'#7d8792', belly:'#f4f4f2', fin:'#5d6670', mark:'shark', mc:'#1f1d1a', note:'En dirençli av. Geldiyse oyun ilerlemiş demektir.' },
+  { n:'Köpekbalığı', from:641, upto:1500, len:.96, hr:.32, back:'#7d8792', belly:'#f4f4f2', fin:'#5d6670', mark:'shark', mc:'#1f1d1a', note:'En dirençli av. Geldiyse oyun ilerlemiş demektir.' },
 ];
+FISH.push(
+  { n:'Vatoz', kind:'ray', from:1501, upto:4000, col:'#a07e62', note:'Geniş kanatlarıyla süzülür, kuyruğu arkasından sürüklenir.' },
+  { n:'Çekiç balığı', from:4001, upto:10000, len:.96, hr:.3, back:'#6f7c8a', belly:'#f1f1ee', fin:'#4f5a66', mark:'hammer', mc:'#1f1d1a', note:'Gözleri çekicinin iki ucunda durur.' },
+  { n:'Dev kalamar', kind:'squid', from:10001, upto:25000, col:'#d9483b', note:'Derinlerden gelir, kolları bir kayıktan uzundur.' },
+  { n:'Balina', kind:'whale', from:25001, upto:60000, col:'#3d5a99', note:'Arada bir su püskürtür. Yerinden oynatmak çok zor.' },
+  { n:'Kraken', kind:'octo', from:60001, upto:Infinity, col:'#6a3a9a', note:'Derinlerin efsanesi. Onu gören balıkçı azdır.' },
+);
 const SEA = [
   { n:'Karides', kind:'shrimp', from:1, upto:2, col:'#ff8a65', note:'Bıyıklarını sallayarak geri geri kaçar.' },
   { n:'Denizyıldızı', kind:'star', from:3, upto:5, col:'#ff6c2f', note:'Yavaş döner, kollarını tek tek kıpırdatır.' },
@@ -601,28 +862,126 @@ const SEA = [
   { n:'Ahtapot', kind:'octo', from:81, upto:160, col:'#d4507a', note:'Sekiz kolu da ayrı ayrı kıvrılır.' },
 ];
 const PUFFER = { n:'Balon balığı', note:'Yakalanınca patlar, etrafındaki sekiz balığa hasar verir.' };
-const speciesOf = b => { if (b.type === 'bomb') return PUFFER; const f = FISH.find(x => b.max <= x.upto), alt = SEA.find(x => x.from === f.from); return alt && b.v ? alt : f; };
+const speciesOf = b => { if (b.type === 'bomb') return PUFFER; const f = FISH.find(x => b.max <= x.upto) || FISH[FISH.length - 1], alt = SEA.find(x => x.from === f.from); return alt && b.v ? alt : f; };
 let seen = new Set(ls.get('sekme-seen', []));
 const seenCount = () => seen.size;
-function meet(sp){ if (seen.has(sp.n)) return; seen.add(sp.n); ls.set('sekme-seen', [...seen]); if (S.turn > 1) toast('Yeni tür: ' + sp.n); }
+function meet(sp){ if (seen.has(sp.n)) return; seen.add(sp.n); ls.set('sekme-seen', [...seen]); if (S.turn > 1) toast(T('new_sp', { s:spName(sp) })); }
+
+/* ---------- Leaderboard: shared in the Claude viewer, local elsewhere ---------- */
+const Board = { kind:'local', db:null, user:null, me:null };
+(async () => {
+  try{
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user) return; const me = await user.id(); if (!me) return;
+    Object.assign(Board, { kind:'claude', db, user, me }); submitScore();
+  }catch(e){}
+})();
+const myBest = () => ls.get('sekme-best', 0), myDaily = () => ls.get('sekme-daily-' + today(), 0);
+let lastSubmit = '';
+function submitScore(){
+  if (Board.kind !== 'claude') return;
+  const row = { best:myBest(), day:today(), dayTurn:myDaily(), species:seen.size, at:Date.now() }, key = [row.best, row.day, row.dayTurn, row.species].join('|');
+  if (key === lastSubmit || (!row.best && !row.dayTurn)) return; lastSubmit = key;
+  Board.db.doc('scores/' + Board.me).set(row).catch(() => { lastSubmit = ''; });
+}
+async function loadBoard(tab){
+  const snap = await Board.db.collection('scores').orderBy(tab === 'today' ? 'dayTurn' : 'best', 'desc').limit(200).get();
+  let rows = snap.docs.map(d => ({ id:d.id, ...(d.data() || {}) }));
+  rows = tab === 'today' ? rows.filter(r => r.day === today() && r.dayTurn > 0).map(r => ({ id:r.id, v:r.dayTurn })) : rows.filter(r => r.best > 0).map(r => ({ id:r.id, v:r.best }));
+  rows.sort((a, b) => b.v - a.v); rows = rows.slice(0, 50);
+  let names = {}; try{ names = await Board.user.profiles(rows.map(r => r.id)); }catch(e){}
+  return rows.map((r, i) => ({ rank:i + 1, v:r.v, me:r.id === Board.me, name:(names[r.id] && names[r.id].name) || T('lb_anon') }));
+}
+const STORE_URL = 'https://play.google.com/store/apps/details?id=com.mrtunahan.fisherman';
+const isApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+function brag(t){ return `Sekme · ${T('sh_brag', { t:fmtN(t) })}` + (isApp() ? '\n' + STORE_URL : ''); }
+async function shareText(text, btn){
+  const P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+  try{ if (P && isApp()){ await P.share({ text }); return; } }catch(e){ return; }
+  try{ if (navigator.share){ await navigator.share({ text }); return; } }catch(e){ if (e && e.name === 'AbortError') return; }
+  try{ await navigator.clipboard.writeText(text); toast(T('copied')); if (btn) btn.lastChild.textContent = T('copied'); }catch(e){ toast(T('copy_sel')); }
+}
+let lbTab = 'all';
+function openBoard(){
+  if (S.phase === 'fire' || S.phase === 'settle') return;
+  const L = $('layer'); shopBack = L.hidden ? null : [...L.childNodes]; L.hidden = false; L.replaceChildren();
+  const sh = document.createElement('div'); sh.className = 'sheet shop';
+  const mine = lbTab === 'today' ? myDaily() : myBest();
+  sh.innerHTML = `<div class="top"><div><p class="note">${T('lb_note')}</p><h2>${T('lb_h')}</h2></div></div>
+    <div class="tabs" role="group"><button type="button" data-tab="all" aria-pressed="${lbTab === 'all'}">${T('lb_all')}</button><button type="button" data-tab="today" aria-pressed="${lbTab === 'today'}">${T('lb_today')}</button></div>
+    <div class="lb" id="lbList"><p class="lbmsg">${Board.kind === 'claude' ? T('lb_loading') : T('lb_local')}</p></div>
+    <p class="note">${lbTab === 'today' ? T('lb_dbest', { n:fmtN(mine) }) : T('lb_best', { n:fmtN(mine) })}</p>
+    <div class="acts"><button class="ctl" type="button" id="lbClose">${svg('close')}${T('close')}</button><button class="ctl primary" type="button" id="lbShare" ${mine ? '' : 'disabled'}>${svg('share')}<span>${T('share')}</span></button></div>`;
+  sh.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.tab; const back = shopBack; closeShop(); shopBack = back; openBoard(); }));
+  sh.querySelector('#lbClose').addEventListener('click', closeShop);
+  sh.querySelector('#lbShare').addEventListener('click', e => shareText(brag(mine), e.currentTarget));
+  L.appendChild(sh); sh.querySelector('#lbClose').focus();
+  if (Board.kind !== 'claude') return;
+  const box = sh.querySelector('#lbList'), timer = setTimeout(() => { box.innerHTML = `<p class="lbmsg">${T('lb_fail')}</p>`; }, 10000);
+  submitScore();
+  loadBoard(lbTab).then(rows => {
+    clearTimeout(timer); box.replaceChildren();
+    if (!rows.length){ box.innerHTML = `<p class="lbmsg">${T('lb_empty')}</p>`; return; }
+    rows.forEach(r => { const d = document.createElement('div'); d.className = 'rw' + (r.me ? ' me' : '') + (r.rank === 1 ? ' top1' : ''); d.innerHTML = '<b></b><span></span><em></em>'; d.children[0].textContent = r.rank; d.children[1].textContent = r.me ? `${r.name} (${T('lb_you')})` : r.name; d.children[2].textContent = T('lb_turn', { n:fmtN(r.v) }); box.appendChild(d); });
+  }).catch(() => { clearTimeout(timer); box.innerHTML = `<p class="lbmsg">${T('lb_fail')}</p>`; });
+}
+
+/* ---------- Ad breaks: every 10 rounds; real ads in the Android app, a placeholder elsewhere ---------- */
+const ADMOB = { interstitial:'ca-app-pub-3940256099942544/1033173712', testing:true };   // Google's test unit; replace before release
+const AD_SKIP = 30, AD_EVERY = 10;
+const Ads = { P:null, ready:false };
+async function adsInit(){
+  const P = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob; if (!P) return; Ads.P = P;
+  try{ await P.initialize({ initializeForTesting:ADMOB.testing }); }catch(e){}
+  try{ const c = await P.requestConsentInfo(); if (c && c.isConsentFormAvailable && c.status === 'REQUIRED') await P.showConsentForm(); }catch(e){}
+  adsPrepare();
+}
+function adsPrepare(){ if (!Ads.P) return; Ads.P.prepareInterstitial({ adId:ADMOB.interstitial, isTesting:ADMOB.testing }).then(() => { Ads.ready = true; }).catch(() => { Ads.ready = false; }); }
+function adBreak(done){
+  S.phase = 'ad';
+  const L = $('layer'); L.hidden = false; L.replaceChildren();
+  const sh = document.createElement('div'); sh.className = 'sheet shop';
+  sh.innerHTML = `<div class="top"><div><p class="note">${T('ad_sub', { n:fmtN(S.turn - 1) })}</p><h2>${T('ad_h')}</h2></div></div>
+    <div class="adbox" id="adBox"><b>${T('ad_ph')}</b><span>${T('ad_ph2')}</span></div>
+    <div class="acts"><button class="ctl" type="button" id="adSkip" ${wallet < AD_SKIP ? 'disabled' : ''}>${T('ad_skip')} · ${svg('coin')} ${AD_SKIP}</button><button class="ctl primary" type="button" id="adWatch">${T('ad_watch')}</button></div>`;
+  const finish = () => { L.hidden = true; L.replaceChildren(); S.phase = 'aim'; done(); };
+  sh.querySelector('#adSkip').addEventListener('click', () => { if (wallet < AD_SKIP) return; wallet -= AD_SKIP; saveWallet(); renderPurse(); blip(660, .12, 'triangle', .08); finish(); });
+  sh.querySelector('#adWatch').addEventListener('click', async e => {
+    const btn = e.currentTarget; btn.disabled = true; sh.querySelector('#adSkip').disabled = true;
+    if (Ads.P){ try{ if (!Ads.ready) await Ads.P.prepareInterstitial({ adId:ADMOB.interstitial, isTesting:ADMOB.testing }); await Ads.P.showInterstitial(); }catch(err){} Ads.ready = false; adsPrepare(); finish(); return; }
+    let n = 5; btn.textContent = T('ad_wait', { n }); const iv = setInterval(() => { n--; if (n > 0){ btn.textContent = T('ad_wait', { n }); return; } clearInterval(iv); btn.disabled = false; btn.textContent = T('ad_cont'); btn.onclick = finish; }, 1000);
+  });
+  L.appendChild(sh); sh.querySelector('#adWatch').focus();
+}
 
 /* ---------- Settings ---------- */
 function openSettings(){
   if (S.phase === 'fire' || S.phase === 'settle') return;
   const L = $('layer'); shopBack = L.hidden ? null : [...L.childNodes]; L.hidden = false; L.replaceChildren();
   const sh = document.createElement('div'); sh.className = 'sheet shop';
-  const rows = [['snd', 'Ses', 'Vuruş, yakalama ve kalp sesleri'], ['vib', 'Titreşim', 'Destekleyen telefonlarda kalp kaybı ve temiz denizde'], ['auto', 'Otomatik hızlanma', 'Uzun atışlarda yemler kendiliğinden hızlanır'], ['calm', 'Hareketi azalt', 'Sarsıntı, kabarcık ve uçan altınları kapatır']];
-  sh.innerHTML = `<div class="top"><div><p class="note">Tercihler</p><h2>Ayarlar</h2></div></div><div class="toggles"></div>
-    <div class="acts"><button class="ctl" type="button" id="sGuide">${svg('book')}Rehber</button><button class="ctl" type="button" id="sTut">Eğitimi tekrarla</button></div>
-    <div class="acts"><button class="ctl primary" type="button" id="sClose">Ava dön</button></div>`;
+  const rows = [['snd', T('s_snd'), T('s_snd_d')], ['vib', T('s_vib'), T('s_vib_d')], ['auto', T('s_auto'), T('s_auto_d')], ['calm', T('s_calm'), T('s_calm_d')]];
+  sh.innerHTML = `<div class="top"><div><p class="note">${T('set_note')}</p><h2>${T('set_h')}</h2></div></div>
+    <p class="note">${T('s_lang')}</p><div class="langs">${Object.keys(LANGS).map(k => `<button type="button" data-l="${k}" lang="${k}" aria-pressed="${k === LANG}">${LANGS[k]}</button>`).join('')}</div>
+    <div class="toggles"></div>
+    <div class="acts"><button class="ctl" type="button" id="sGuide">${svg('book')}${T('guide')}</button><button class="ctl" type="button" id="sTut">${T('tut_again')}</button></div>
+    <div class="acts"><button class="ctl primary" type="button" id="sClose">${T('back')}</button></div>`;
   const box = sh.querySelector('.toggles');
   rows.forEach(([k, name, help]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tg'; b.setAttribute('aria-pressed', SET[k] ? 'true' : 'false'); b.innerHTML = `<span>${name}<small>${help}</small></span><i aria-hidden="true"></i>`;
     b.addEventListener('click', () => { SET[k] = !SET[k]; saveSet(); b.setAttribute('aria-pressed', SET[k] ? 'true' : 'false'); if (k === 'snd'){ soundOn = SET.snd; ls.set('sekme-sound', soundOn); } if (k === 'vib') buzz(20); }); box.appendChild(b); });
+  sh.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.l); const back = shopBack; closeShop(); shopBack = back; openSettings(); }));
   sh.querySelector('#sGuide').addEventListener('click', () => { closeShop(); openGuide(); });
   sh.querySelector('#sTut').addEventListener('click', () => { tut = 0; ls.set('sekme-tut', 0); closeShop(); newGame('free', true); });
   sh.querySelector('#sClose').addEventListener('click', closeShop);
-  L.appendChild(sh); sh.querySelector('.tg').focus();
+  L.appendChild(sh); sh.querySelector('.langs button[aria-pressed="true"]').focus();
 }
+function applyLang(){
+  const r = document.documentElement; r.lang = LANG; r.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T(el.dataset.t); });
+  document.querySelectorAll('[data-ta]').forEach(el => { el.setAttribute('aria-label', T(el.dataset.ta)); el.title = T(el.dataset.ta); });
+  hudKey = ''; if (S){ renderHud(); renderDeck(); renderControls(); }
+}
+function setLang(l){ if (!LANGS[l]) return; LANG = l; ls.set('sekme-lang', l); applyLang(); }
 
 /* ---------- Guide ---------- */
 function fishThumb(sp, known){
@@ -633,7 +992,7 @@ function fishThumb(sp, known){
   cx.save(); cx.translate(w / 2, h / 2 - 2); cx.scale(1.9, 1.9);
   if (sp === PUFFER) drawPuffer(CELL - 2 * GAP, .3, { ph:0 }); else if (sp.kind) drawCreature(sp, CELL - 2 * GAP, .3, { ph:0 }); else drawFish(sp, CELL - 2 * GAP, .3, { ph:0 });
   cx.restore();
-  if (!known){ cx.globalCompositeOperation = 'source-atop'; cx.fillStyle = '#2a2826'; cx.fillRect(0, 0, w, h); cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#f2f0ea'; cx.font = '900 22px "Archivo", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('?', w / 2, h / 2); }
+  if (!known){ cx.globalCompositeOperation = 'source-atop'; cx.fillStyle = '#2a2826'; cx.fillRect(0, 0, w, h); cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#f2f0ea'; cx.font = '900 22px "Archivo", "IBM Plex Sans Arabic", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('?', w / 2, h / 2); }
   cx = keep; return c.toDataURL();
 }
 function openGuide(){
@@ -641,26 +1000,21 @@ function openGuide(){
   const L = $('layer'); shopBack = L.hidden ? null : [...L.childNodes]; L.hidden = false; L.replaceChildren();
   const sh = document.createElement('div'); sh.className = 'sheet shop guide';
   const row = (icon, color, name, text) => `<div><i data-c="${color}">${svg(icon)}</i><div><b>${name}</b><span>${text}</span></div></div>`;
-  sh.innerHTML = `<div class="top"><div><p class="note">Oyun rehberi</p><h2>Nasıl avlanılır?</h2></div></div>
-    <ol>
-      <li>Ekranın herhangi bir yerine dokun ve parmağını <b>aşağı çek</b>. Yem ters yöne, yukarı gider. Nişangah ilk sekmeleri ve vurulacak ilk canlıyı gösterir. Bırakınca balıkçı yemleri art arda fırlatır; kısa ya da yukarı çekip bırakırsan atış iptal olur.</li>
-      <li>Yem bir balığa her değdiğinde 1 hasar verir. Balığın köşesindeki <b>etiket</b> kaç vuruş kaldığını gösterir. Sıfıra inen balık yakalanır.</li>
-      <li>Bir yem 14 vuruştan ya da en üstten 3 kez sektikten sonra <b>yorulur</b>: solar ve canlıların arasından geçip kayığa döner.</li>
-      <li>Oltaya takılı <b>pembe solucanlar</b> bir sonraki atış için +1 yem verir.</li>
-      <li>Her turdan sonra balıklar bir sıra aşağı yüzer. Denize ulaşırlarsa kaçarlar ve <b>bir kalbin</b> gider. Üç kalple başlarsın, kalpler bitince av biter.</li>
-      <li>İlk yere düşen yem, kayığın bir sonraki atış yerini belirler.</li>
-    </ol>
-    <h3>Deniz canlıları</h3><p>Her canlının türü ne kadar güçlü olduğunu söyler; aynı güçte bir balık ya da bir deniz ürünü çıkabilir. Görmediğin türler kapalı durur, ilerledikçe açılırlar.</p><div class="dex"></div>
-    <h3>Güç kartları</h3><p>Her 5 turda bir üç karttan birini seçersin. Aynı kartı tekrar seçmek onu güçlendirir.</p><div class="glist" id="gCards"></div>
-    <h3>Altın ve Atölye</h3><p>Yakaladığın her balık altın verir. Altın oyunlar arasında birikir; sağ üstteki altına dokunup Atölye'den kalıcı yükseltme alırsın: daha çok altın, daha güçlü yem, daha çok başlangıç yemi, fazladan kalp ve geniş kart seçimi.</p>
-    <h3>Günlük tahta</h3><p>Herkes aynı gün aynı balık dizilişiyle oynar. Atölye yükseltmeleri burada geçmez; herkes eşit başlar. Sonucunu kopyalayıp arkadaşlarına gönderebilirsin.</p>
-    <h3>Düğmeler</h3><div class="glist">${row('fast', '#ffe800', 'Hızlandır', 'Uçuştaki yemleri üç kat hızlı oynatır. Uzun atışlarda oyun kendiliğinden de hızlanır.')}${row('recall', '#f2f0ea', 'Geri çek', 'Yemleri hemen kayığa döndürür, tur biter.')}${row('sound', '#f2f0ea', 'Ses', 'Sesleri açar ya da kapatır.')}</div>
-    <div class="acts"><button class="ctl primary" type="button" id="guideClose">Ava dön</button></div>`;
+  sh.innerHTML = `<div class="top"><div><p class="note">${T('g_note')}</p><h2>${T('g_h')}</h2></div></div>
+    <ol>${[1, 2, 3, 4, 5, 6].map(i => `<li>${T('g_li' + i)}</li>`).join('')}</ol>
+    <h3>${T('g_sea_h')}</h3><p>${T('g_sea_p')}</p><div class="dex"></div>
+    <h3>${T('g_cards_h')}</h3><p>${T('g_cards_p')}</p><div class="glist" id="gCards"></div>
+    <h3>${T('g_gold_h')}</h3><p>${T('g_gold_p')}</p>
+    <h3>${T('g_daily_h')}</h3><p>${T('g_daily_p')}</p>
+    <h3>${T('g_rank_h')}</h3><p>${T('g_rank_p')}</p>
+    <h3>${T('g_ads_h')}</h3><p>${T('g_ads_p')}</p>
+    <h3>${T('g_btn_h')}</h3><div class="glist">${row('fast', '#ffe800', T('fast'), T('g_fast_d'))}${row('recall', '#f2f0ea', T('g_recall'), T('g_recall_d'))}${row('trophy', '#f2f0ea', T('lb_h'), T('g_rank_p'))}${row('gear', '#f2f0ea', T('set_h'), T('g_set_d'))}</div>
+    <div class="acts"><button class="ctl primary" type="button" id="guideClose">${T('back')}</button></div>`;
   const dex = sh.querySelector('.dex');
   [...FISH, ...SEA, PUFFER].sort((a, c) => (a === PUFFER) - (c === PUFFER) || (a.from || 0) - (c.from || 0)).forEach(sp => {
     const known = seen.has(sp.n), d = document.createElement('div'); if (!known) d.className = 'no';
-    const range = sp === PUFFER ? 'bomba' : sp.upto === Infinity ? `${sp.from}+` : `${sp.from}–${sp.upto}`;
-    d.innerHTML = `<img alt="${known ? sp.n : 'Bilinmeyen tür'}" src="${fishThumb(sp, known)}"><b>${known ? sp.n : '???'}<em>${range}</em></b><span>${known ? sp.note : 'Henüz karşılaşmadın.'}</span>`;
+    const range = sp === PUFFER ? T('bomb') : sp.upto === Infinity ? `${fmtN(sp.from)}+` : `${fmtN(sp.from)}–${fmtN(sp.upto)}`;
+    d.innerHTML = `<img alt="${known ? spName(sp) : T('unknown')}" src="${fishThumb(sp, known)}"><b>${known ? spName(sp) : '???'}<em>${range}</em></b><span>${known ? spNote(sp) : T('not_met')}</span>`;
     dex.appendChild(d);
   });
   sh.querySelector('#gCards').innerHTML = Object.keys(CARDS).map(k => row(k, CARDS[k].color, CARDS[k].name, CARDS[k].desc(1))).join('');
@@ -675,9 +1029,9 @@ function tutStep(ev){ if (tut >= 3) return; if (ev === 'shot' && S.turn >= tut +
 function drawTutorial(t, y0){
   if (tut >= 3 || S.mode !== 'free' || S.phase !== 'aim' || S.pull || !$('layer').hidden) return;
   cx.textAlign = 'center'; cx.textBaseline = 'middle';
-  const msg = [['PARMAĞINI EKRANDA AŞAĞI ÇEK', 'BIRAKINCA YEM YUKARI GİDER'], ['PEMBE SOLUCANLAR', 'BİR SONRAKİ ATIŞA +1 YEM VERİR'], ['CANLILAR DENİZE ULAŞIRSA', 'BİR KALBİN GİDER']][tut];
+  const msg = [[T('tut1a'), T('tut1b')], [T('tut2a'), T('tut2b')], [T('tut3a'), T('tut3b')]][tut];
   cx.fillStyle = '#f2f0ea'; cx.fillRect(W / 2 - 150, y0 - 150, 300, 42); cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 2; cx.strokeRect(W / 2 - 150, y0 - 150, 300, 42);
-  cx.fillStyle = '#1f1d1a'; cx.font = '700 12px "IBM Plex Mono", monospace'; cx.fillText(msg[0], W / 2, y0 - 137); cx.fillStyle = '#5d5a53'; cx.font = '600 10.5px "IBM Plex Mono", monospace'; cx.fillText(msg[1], W / 2, y0 - 121);
+  cx.fillStyle = '#1f1d1a'; cx.font = '700 12px "IBM Plex Mono", "IBM Plex Sans Arabic", monospace'; cx.fillText(msg[0], W / 2, y0 - 137); cx.fillStyle = '#5d5a53'; cx.font = '600 10.5px "IBM Plex Mono", "IBM Plex Sans Arabic", monospace'; cx.fillText(msg[1], W / 2, y0 - 121);
   if (tut === 0){
     const k = (t % 1.8) / 1.8, e = k < .7 ? k / .7 : 1, hx = W / 2 + 10, hy = y0 - 80 + e * 70;
     cx.globalAlpha = k < .85 ? 1 : (1 - k) / .15;
@@ -771,7 +1125,7 @@ function drawSight(tr, tipX, tipY, t){
     cx.strokeStyle = '#ff48b0'; cx.lineWidth = 3; cx.lineCap = 'square'; cx.beginPath();
     cx.moveTo(x0, y0 + c); cx.lineTo(x0, y0); cx.lineTo(x0 + c, y0); cx.moveTo(x1 - c, y0); cx.lineTo(x1, y0); cx.lineTo(x1, y0 + c);
     cx.moveTo(x1, y1 - c); cx.lineTo(x1, y1); cx.lineTo(x1 - c, y1); cx.moveTo(x0 + c, y1); cx.lineTo(x0, y1); cx.lineTo(x0, y1 - c); cx.stroke(); cx.lineCap = 'round';
-    const lbl = speciesOf(tr.hit).n; cx.font = '600 9px "IBM Plex Mono", ui-monospace, monospace'; const tw = cx.measureText(lbl).width + 8, lx2 = Math.min(W - tw - 2, Math.max(2, r.x + r.w / 2 - tw / 2)), ly = y0 - 14 < 2 ? y1 + 3 : y0 - 14;
+    const lbl = spName(speciesOf(tr.hit)); cx.font = '600 9px "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace'; const tw = cx.measureText(lbl).width + 8, lx2 = Math.min(W - tw - 2, Math.max(2, r.x + r.w / 2 - tw / 2)), ly = y0 - 14 < 2 ? y1 + 3 : y0 - 14;
     cx.fillStyle = '#ff48b0'; cx.fillRect(lx2, ly, tw, 12); cx.fillStyle = '#1f1d1a'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(lbl, lx2 + tw / 2, ly + 6.5);
   }
   // ghost bobber at the end of the shown path
@@ -804,7 +1158,7 @@ function drawFish(sp, w, t, b){
   // tail and fins in the fin colour
   cx.fillStyle = sp.fin; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.3;
   cx.beginPath(); cx.moveTo(-L * .7, 0); cx.lineTo(-L * 1.1, -Hh * 1.0 + wag); cx.quadraticCurveTo(-L * .9, wag * .5, -L * 1.1, Hh * 1.0 + wag); cx.closePath(); cx.fill(); cx.stroke();
-  const dorsal = sp.mark === 'shark' ? 1.95 : sp.mark === 'fin' || sp.mark === 'finlets' ? 1.5 : 1.25;
+  const dorsal = sp.mark === 'shark' || sp.mark === 'hammer' ? 1.95 : sp.mark === 'fin' || sp.mark === 'finlets' ? 1.5 : 1.25;
   cx.beginPath(); cx.moveTo(-L * .2, -Hh * .85); cx.quadraticCurveTo(-L * .05, -Hh * dorsal, L * .22, -Hh * .85); cx.closePath(); cx.fill(); cx.stroke();
   cx.beginPath(); cx.moveTo(-L * .15, Hh * .8); cx.lineTo(-L * .3, Hh * 1.2); cx.lineTo(L * .05, Hh * .85); cx.closePath(); cx.fill();
   // body: back colour with a pale belly
@@ -817,9 +1171,11 @@ function drawFish(sp, w, t, b){
   if (sp.mark === 'dots') for (let i = 0; i < 5; i++){ cx.beginPath(); cx.arc(L * .4 - i * L * .25, -Hh * .4, 1.6, 0, 7); cx.fill(); }
   if (sp.mark === 'stripes'){ cx.lineWidth = 2.2; for (let i = 0; i < 5; i++){ const x = L * .35 - i * L * .26; cx.beginPath(); cx.moveTo(x, -Hh); cx.lineTo(x - L * .18, -Hh * .05); cx.stroke(); } }
   if (sp.mark === 'brow'){ cx.lineWidth = 3.4; cx.beginPath(); cx.moveTo(L * .66, -Hh * .58); cx.quadraticCurveTo(L * .5, -Hh * .7, L * .34, -Hh * .5); cx.stroke(); }
-  if (sp.mark === 'shark'){ cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.2; for (let i = 0; i < 3; i++){ cx.beginPath(); cx.moveTo(L * .38 - i * 4, -Hh * .35); cx.lineTo(L * .34 - i * 4, Hh * .25); cx.stroke(); } }
+  if (sp.mark === 'shark' || sp.mark === 'hammer'){ cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.2; for (let i = 0; i < 3; i++){ cx.beginPath(); cx.moveTo(L * .38 - i * 4, -Hh * .35); cx.lineTo(L * .34 - i * 4, Hh * .25); cx.stroke(); } }
   cx.restore();
   if (sp.mark === 'finlets'){ cx.fillStyle = sp.mc; for (let i = 0; i < 4; i++){ cx.beginPath(); cx.moveTo(-L * .35 - i * L * .1, -Hh * .75); cx.lineTo(-L * .4 - i * L * .1, -Hh * 1.08); cx.lineTo(-L * .45 - i * L * .1, -Hh * .7); cx.fill(); } }
+  if (sp.mark === 'hammer'){ cx.fillStyle = sp.back; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.4; cx.beginPath(); cx.ellipse(L * .9, -Hh * .05, L * .1, Hh * 1.05, 0, 0, 7); cx.fill(); cx.stroke();
+    for (const yy of [-Hh * .95, Hh * .85]){ cx.beginPath(); cx.arc(L * .92, yy, 2.4, 0, 7); cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); cx.beginPath(); cx.arc(L * .94, yy, 1.1, 0, 7); cx.fillStyle = '#1f1d1a'; cx.fill(); } }
   if (sp.mark === 'sword'){ cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 2.2; cx.beginPath(); cx.moveTo(L * .9, -Hh * .1); cx.lineTo(L * 1.6, -Hh * .14); cx.stroke(); }
   // key line printed slightly off, gill, flapping side fin
   cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.4; cx.save(); cx.translate(.9, .7); fishPath(L, Hh); cx.stroke(); cx.restore();
@@ -877,6 +1233,23 @@ function drawCreature(sp, w, t, b){
     cx.beginPath(); cx.moveTo(14, -4); cx.lineTo(24, -10 + jet * 2); cx.lineTo(20, 0); cx.lineTo(24, 10 - jet * 2); cx.lineTo(14, 4); cx.fill(); cx.stroke();
     cx.fillStyle = '#b03a6a'; for (let i = 0; i < 6; i++){ cx.beginPath(); cx.arc(-2 + i * 3.2, (i % 2 ? 2 : -2), 1, 0, 7); cx.fill(); } cx.restore();
     eye(-4, -2, 2.6);
+  } else if (sp.kind === 'ray'){
+    const flap = Math.sin(t * 3 + ph) * 4;
+    cx.strokeStyle = ink; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(-8, 0); cx.quadraticCurveTo(-18, Math.sin(t * 4 + ph) * 3, -27, 2); cx.stroke();
+    cx.fillStyle = sp.col; cx.beginPath(); cx.moveTo(16, 0); cx.quadraticCurveTo(4, -6 - flap, -2, -18 - flap); cx.quadraticCurveTo(-6, -6, -10, 0); cx.quadraticCurveTo(-6, 6, -2, 18 + flap); cx.quadraticCurveTo(4, 6 + flap, 16, 0); cx.closePath(); cx.fill();
+    cx.save(); cx.translate(.8, .6); cx.stroke(); cx.restore();
+    cx.fillStyle = 'rgba(31,29,26,.25)'; for (const [x, y] of [[0, -8], [3, 7], [-4, 3], [6, -2]]){ cx.beginPath(); cx.arc(x, y, 1.3, 0, 7); cx.fill(); }
+    eye(8, -3, 1.8); eye(8, 3, 1.8);
+  } else if (sp.kind === 'whale'){
+    const sp2 = (t * 1.2 + ph) % 3;
+    if (sp2 < 1){ cx.strokeStyle = '#5ec4c4'; cx.lineWidth = 1.6; for (const dx of [-3, 0, 3]){ cx.beginPath(); cx.moveTo(8, -12); cx.quadraticCurveTo(8 + dx * 2, -18 - sp2 * 6, 8 + dx * 3, -16 - sp2 * 8); cx.stroke(); } }
+    cx.strokeStyle = ink; cx.lineWidth = 1.4; const fl = Math.sin(t * 3 + ph) * 3;
+    cx.fillStyle = sp.col; cx.beginPath(); cx.moveTo(-14, 0); cx.lineTo(-25, -7 + fl); cx.lineTo(-22, 0); cx.lineTo(-25, 7 + fl); cx.closePath(); cx.fill(); cx.stroke();
+    cx.beginPath(); cx.moveTo(22, 2); cx.bezierCurveTo(22, -14, -4, -14, -15, -2); cx.quadraticCurveTo(-16, 0, -15, 2); cx.bezierCurveTo(-4, 13, 22, 14, 22, 2); cx.closePath(); cx.fill();
+    cx.save(); cx.clip(); cx.fillStyle = '#e6ecf3'; cx.fillRect(-16, 3, 40, 14); cx.strokeStyle = 'rgba(31,29,26,.35)'; cx.lineWidth = 1; for (let x = -6; x < 20; x += 4){ cx.beginPath(); cx.moveTo(x, 4); cx.lineTo(x + 1, 12); cx.stroke(); } cx.restore();
+    cx.save(); cx.translate(.8, .6); cx.beginPath(); cx.moveTo(22, 2); cx.bezierCurveTo(22, -14, -4, -14, -15, -2); cx.quadraticCurveTo(-16, 0, -15, 2); cx.bezierCurveTo(-4, 13, 22, 14, 22, 2); cx.closePath(); cx.stroke(); cx.restore();
+    cx.beginPath(); cx.moveTo(22, 3); cx.quadraticCurveTo(14, 5, 8, 3); cx.stroke();
+    eye(12, -2, 2.2);
   } else if (sp.kind === 'octo'){
     const sway = t * 2.4 + ph;
     cx.fillStyle = sp.col; cx.strokeStyle = ink; cx.lineWidth = 1.3;
@@ -937,9 +1310,12 @@ function draw(){
     cx.strokeStyle = 'rgba(31,29,26,.35)'; cx.lineWidth = 1; cx.strokeRect(-r.w / 2 + .5, -r.h / 2 + .5, r.w - 1, r.h - 1);
     { const mv = SET.calm ? 0 : 1, drift = Math.sin(t * 1.1 + b.ph) * 3.5 * mv, hitW = b.hit > 0 ? Math.sin(b.hit * 40) * .35 * b.hit * mv : 0, panic = b.r >= ROWS - 3 ? Math.sin(t * 22 + b.ph) * .08 * mv : 0;
       cx.save(); cx.beginPath(); cx.rect(-r.w / 2, -r.h / 2, r.w, r.h); cx.clip(); cx.translate(drift * b.dir, 0); cx.rotate(hitW + panic); cx.scale(b.dir, 1); if (b.type === 'bomb') drawPuffer(r.w, t, b); else if (sp.kind) drawCreature(sp, r.w, t, b); else drawFish(sp, r.w, t, b); cx.restore(); }
+    if (b.gold){ cx.globalCompositeOperation = 'multiply'; cx.fillStyle = 'rgba(255,200,40,.45)'; cx.fillRect(-r.w / 2, -r.h / 2, r.w, r.h); cx.globalCompositeOperation = 'source-over';
+      cx.strokeStyle = '#ffb511'; cx.lineWidth = 3; cx.strokeRect(-r.w / 2 + 1.5, -r.h / 2 + 1.5, r.w - 3, r.h - 3);
+      for (let i = 0; i < 3; i++){ const a = t * 2 + i * 2.1 + b.ph, sx = Math.cos(a) * r.w * .38, sy = Math.sin(a * 1.3) * r.h * .38, z = 2 + Math.sin(t * 6 + i) * 1.5; cx.fillStyle = '#fff6c2'; cx.beginPath(); cx.moveTo(sx, sy - z * 2); cx.lineTo(sx + z * .6, sy); cx.lineTo(sx, sy + z * 2); cx.lineTo(sx - z * .6, sy); cx.closePath(); cx.fill(); } }
     if (b.flash > 0){ cx.fillStyle = `rgba(242,240,234,${b.flash * .7})`; cx.fillRect(-r.w / 2, -r.h / 2, r.w, r.h); }
     // weight tag: hits left
-    const tag = String(b.hp); cx.font = '700 12px "IBM Plex Mono", ui-monospace, monospace'; const tw = cx.measureText(tag).width + 7;
+    const tag = fmtN(b.hp); cx.font = '700 12px "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace'; const tw = cx.measureText(tag).width + 7;
     cx.fillStyle = '#f2f0ea'; cx.fillRect(r.w / 2 - tw, r.h / 2 - 15, tw, 15); cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.4; cx.strokeRect(r.w / 2 - tw + .7, r.h / 2 - 15 + .7, tw - 1.4, 13.6);
     cx.fillStyle = '#1f1d1a'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(tag, r.w / 2 - tw / 2, r.h / 2 - 7);
     if (b.burn){ cx.setLineDash([3, 4]); cx.lineDashOffset = -t * 20; cx.strokeStyle = '#ff6c2f'; cx.lineWidth = 2.5; cx.strokeRect(-r.w / 2 - 3, -r.h / 2 - 3, r.w + 6, r.h + 6); cx.setLineDash([]); }
@@ -993,7 +1369,7 @@ function draw(){
       else { cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.1; const sway = Math.sin(t * 1.6) * 3; cx.beginPath(); cx.moveTo(tx, ty); cx.quadraticCurveTo(tx + sway, ty + 12, tx + sway * 1.5, ty + 24); cx.stroke(); hookAt(tx + sway * 1.5 + 4, ty + 26); }
     }
     const cnt = S.phase === 'fire' ? (S.toFire > 0 ? S.toFire : '') : S.balls;
-    if (cnt !== ''){ cx.font = '600 12px "IBM Plex Mono", ui-monospace, monospace'; cx.fillStyle = '#f2f0ea'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('×' + cnt, Math.max(40, Math.min(W - 40, lx + 46)), FLOOR + 4); }
+    if (cnt !== ''){ cx.font = '600 12px "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace'; cx.fillStyle = '#f2f0ea'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('×' + fmtN(cnt), Math.max(40, Math.min(W - 40, lx + 46)), FLOOR + 4); }
   }
   // thrown bait: red-and-white bobbers
   for (const b of S.flying){
@@ -1008,16 +1384,16 @@ function draw(){
   for (const p of parts){ cx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.8)); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.sz / 2, 0, 7); cx.fill(); }
   cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
   cx.textAlign = 'center'; cx.textBaseline = 'middle';
-  for (const f of floats){ cx.globalAlpha = Math.max(0, f.life); cx.fillStyle = f.c || '#1f1d1a'; cx.font = '900 16px "Archivo", sans-serif'; cx.fillText(f.t, f.x, f.y); }
+  for (const f of floats){ cx.globalAlpha = Math.max(0, f.life); cx.fillStyle = f.c || '#1f1d1a'; cx.font = '900 16px "Archivo", "IBM Plex Sans Arabic", sans-serif'; cx.fillText(f.t, f.x, f.y); }
   cx.globalAlpha = 1;
   if (S.pull){ const p = S.pull; cx.strokeStyle = p.ok ? '#1f1d1a' : 'rgba(31,29,26,.35)'; cx.lineWidth = 2; cx.setLineDash([4, 5]); cx.beginPath(); cx.moveTo(p.sx, p.sy); cx.lineTo(p.cx, p.cy); cx.stroke(); cx.setLineDash([]);
     cx.beginPath(); cx.arc(p.sx, p.sy, 12, 0, 7); cx.stroke(); cx.beginPath(); cx.arc(p.cx, p.cy, 7 + (p.pow || 0) * 6, 0, 7); cx.fillStyle = p.ok ? '#ff48b0' : 'rgba(31,29,26,.25)'; cx.fill();
-    if (!p.ok && Math.hypot(p.sx - p.cx, p.sy - p.cy) > 10){ cx.font = '700 11px "IBM Plex Mono", ui-monospace, monospace'; cx.fillStyle = '#1f1d1a'; cx.fillText('İPTAL · AŞAĞI ÇEK', p.cx, p.cy - 18); } }
+    if (!p.ok && Math.hypot(p.sx - p.cx, p.sy - p.cy) > 10){ cx.font = '700 11px "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace'; cx.fillStyle = '#1f1d1a'; cx.fillText(T('cancel'), p.cx, p.cy - 18); } }
   drawTutorial(t, y0);
   if (S.combo && S.combo.life > 0){ const c = S.combo, k = Math.min(1, (1.4 - c.life) * 6), sc = .6 + .4 * k + (c.n >= 10 ? .15 : 0);
-    cx.save(); cx.translate(W / 2, 90); cx.scale(sc, sc); cx.rotate(-.04); cx.globalAlpha = Math.min(1, c.life * 2); cx.font = '900 46px "Archivo", sans-serif';
-    cx.fillStyle = '#ff48b0'; cx.fillText(`${c.n} AV!`, 3, 2); cx.fillStyle = '#1f1d1a'; cx.fillText(`${c.n} AV!`, 0, 0);
-    cx.font = '700 11px "IBM Plex Mono", monospace'; cx.fillText(c.n >= 10 ? 'BÜYÜK VURGUN' : c.n >= 6 ? 'GÜZEL ATIŞ' : 'KOMBO', 0, 32); cx.restore(); cx.globalAlpha = 1; }
+    cx.save(); cx.translate(W / 2, 90); cx.scale(sc, sc); cx.rotate(-.04); cx.globalAlpha = Math.min(1, c.life * 2); cx.font = '900 46px "Archivo", "IBM Plex Sans Arabic", sans-serif';
+    const ct = T('combo', { n:fmtN(c.n) }); cx.fillStyle = '#ff48b0'; cx.fillText(ct, 3, 2); cx.fillStyle = '#1f1d1a'; cx.fillText(ct, 0, 0);
+    cx.font = '700 11px "IBM Plex Mono", "IBM Plex Sans Arabic", monospace'; cx.fillText(c.n >= 10 ? T('combo_big') : c.n >= 6 ? T('combo_mid') : T('combo_lo'), 0, 32); cx.restore(); cx.globalAlpha = 1; }
   cx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0); cx.globalCompositeOperation = 'multiply'; cx.fillStyle = grainPat; cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = 'source-over';
 }
 function tick(dt){
@@ -1043,20 +1419,20 @@ let hudKey = '';
 function renderHud(){
   const best = ls.get(bestKey(), 0), k = [S.turn, S.balls + S.pending, S.lives, best, S.mode].join('|');
   if (k === hudKey) return; hudKey = k;
-  $('turnN').textContent = S.turn; $('ballN').textContent = S.balls + S.pending; renderHearts(); $('bestN').textContent = best;
-  $('modeLbl').textContent = S.mode === 'daily' ? 'Tur\nGünlük · ' + todayLabel() : 'Tur\nSerbest oyun';
-  $('bestLbl').textContent = S.mode === 'daily' ? 'Bugün' : 'En iyi';
+  $('turnN').textContent = fmtN(S.turn); $('ballN').textContent = fmtN(S.balls + S.pending); renderHearts(); $('bestN').textContent = fmtN(best);
+  $('modeLbl').textContent = S.mode === 'daily' ? T('turn_daily', { d:todayLabel() }) : T('turn_free');
+  $('bestLbl').textContent = S.mode === 'daily' ? T('l_today') : T('l_best');
 }
 function renderDeck(){
   const d = $('deck'); d.replaceChildren();
   const ks = Object.keys(S.cards).filter(k => S.cards[k] > 0);
-  if (!ks.length){ const e = document.createElement('span'); e.className = 'empty'; e.textContent = 'Her 5 turda bir güç seçeceksin'; d.appendChild(e); return; }
+  if (!ks.length){ const e = document.createElement('span'); e.className = 'empty'; e.textContent = T('deck_empty'); d.appendChild(e); return; }
   ks.forEach(k => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.setAttribute('aria-label', `${CARDS[k].name}: ${CARDS[k].desc(S.cards[k])}`); c.innerHTML = `<i>${svg(k)}</i><span class="nm">${CARDS[k].name}</span>${CARDS[k].max > 1 ? `<b>${S.cards[k]}</b>` : ''}`; c.querySelector('i').style.background = CARDS[k].color; c.addEventListener('click', () => toast(`${CARDS[k].name}${CARDS[k].max > 1 ? ' ' + S.cards[k] : ''}: ${CARDS[k].desc(S.cards[k])}`, 2600)); d.appendChild(c); });
 }
 function renderControls(){
-  $('fastBtn').innerHTML = svg('fast'); $('fastBtn').setAttribute('aria-label', 'Hızlandır'); $('fastBtn').title = 'Hızlandır'; $('fastBtn').setAttribute('aria-pressed', S && S.fast ? 'true' : 'false');
-  $('recallBtn').innerHTML = svg('recall'); $('recallBtn').setAttribute('aria-label', 'Yemleri geri çek'); $('recallBtn').title = 'Yemleri geri çek';
-  $('setBtn').innerHTML = svg('gear');
+  $('fastBtn').innerHTML = svg('fast'); $('fastBtn').setAttribute('aria-label', T('fast')); $('fastBtn').title = T('fast'); $('fastBtn').setAttribute('aria-pressed', S && S.fast ? 'true' : 'false');
+  $('recallBtn').innerHTML = svg('recall'); $('recallBtn').setAttribute('aria-label', T('recall')); $('recallBtn').title = T('recall');
+  $('setBtn').innerHTML = svg('gear'); $('lbBtn').innerHTML = svg('trophy');
   const firing = !!S && S.phase === 'fire'; $('fastBtn').hidden = !firing; $('recallBtn').hidden = !firing;
 }
 
@@ -1077,6 +1453,7 @@ cv.addEventListener('pointercancel', () => { aiming = false; if (S){ S.aim = nul
 $('fastBtn').addEventListener('click', () => { if (S.phase !== 'fire') return; S.fast = !S.fast; renderControls(); });
 $('recallBtn').addEventListener('click', recall);
 $('purse').addEventListener('click', openShop);
+$('lbBtn').addEventListener('click', openBoard);
 $('setBtn').addEventListener('click', openSettings);
 const setMode = m => { if (S && S.phase !== 'fire' && S.phase !== 'settle') saveRun(); ls.set('sekme-mode', m); $('mFree').setAttribute('aria-pressed', m === 'free'); $('mDaily').setAttribute('aria-pressed', m === 'daily'); hudKey = ''; newGame(m); };
 $('mFree').addEventListener('click', () => setMode('free'));
@@ -1085,8 +1462,9 @@ addEventListener('resize', fit);
 document.addEventListener('visibilitychange', () => { if (document.hidden && S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); });
 if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 
-if (location.hash === '#debug') window.__sk = { settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
+if (location.hash === '#debug') window.__sk = { board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
+applyLang(); adsInit();
 { const m0 = ls.get('sekme-mode', 'free') === 'daily' ? 'daily' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'daily'); newGame(m0); }
 renderControls(); renderPurse(); fit(); requestAnimationFrame(loop);
 })();
