@@ -5,3 +5,5 @@ node_modules/
 android/keystore.properties
 *.jks
 *.keystore
+server/data.json
+server/*.tmp
