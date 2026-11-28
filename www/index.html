@@ -1109,7 +1109,8 @@ function hitBlock(b, ball){
   ball.n = (ball.n || 0) + 1; if (ball.n >= TIRED_AT + 6 * lv('ricochet')) tire(ball);
   S.hits++; sHit(S.hits);
   const raw = (1 + lv('power') + (lv('ricochet') ? Math.min(ball.walls, 4 * lv('ricochet')) : 0)) * (1 + upv('damage') + (S.fb.dmg || 0)), dmg = Math.floor(raw) + (Math.random() < raw % 1 ? 1 : 0);
-  if (lv('fire')) b.burn += lv('fire');
+  // poison: a creature that was hit takes the card's damage at the end of every round (it does not stack per hit)
+  if (lv('fire')) b.burn = Math.max(b.burn || 0, lv('fire'));
   if (lv('split') && !ball.temp && !ball.split && S.flying.length < 400){
     ball.split = true;
     for (let i = 0; i < lv('split'); i++){ const a = (i % 2 ? -1 : 1) * (.32 + .18 * Math.floor(i / 2)), c = Math.cos(a), s = Math.sin(a); S.flying.push({ x:ball.x, y:ball.y, vx:ball.vx * c - ball.vy * s, vy:ball.vx * s + ball.vy * c, walls:ball.walls, pierce:false, temp:true, split:true, inside:new Set() }); }
@@ -2532,7 +2533,7 @@ addEventListener('resize', fit);
 document.addEventListener('visibilitychange', () => { if (document.hidden && S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); });
 if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 
-if (location.hash === '#debug') window.__sk = { lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, draw, setWorld, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
+if (location.hash === '#debug') window.__sk = { lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, draw, setWorld, lv, speedNow, endVolley, nextTurn, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
 applyLang(); adsInit(); iapInit();
 { const m0 = ls.get('sekme-mode', 'free') === 'daily' ? 'daily' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'daily'); newGame(m0); }
