@@ -32,7 +32,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand .puff .spikes{transform-box:view-box;transform-origin:50px 54px}
 .brand .puff .lid{transform-box:fill-box;transform-origin:center top;transform:scaleY(0);animation:pblink 4.6s steps(1) infinite}
 .brand .puff:nth-of-type(2) .lid{animation-delay:.7s}.brand .puff:nth-of-type(3) .lid{animation-delay:1.9s}.brand .puff:nth-of-type(4) .lid{animation-delay:2.6s}.brand .puff:nth-of-type(5) .lid{animation-delay:3.4s}
-.brand .puff .fin{transform-box:fill-box;transform-origin:right center;animation:pflap .5s ease-in-out infinite alternate}
+.brand .puff .fin{transform-box:fill-box;transform-origin:right center}.brand.live .puff .fin{animation:pflap .5s ease-in-out infinite alternate}
 @media (max-width:389px){.over .acts .ctl svg{display:none}.over .acts .ctl{font-size:.72rem;padding:12px 2px}.stats .side{grid-template-columns:repeat(3,3.55rem)}.stats .side small{letter-spacing:.02em;font-size:.6rem}.stats .turn{gap:6px}.stats .turn small{font-size:.62rem;letter-spacing:.02em}.stats .turn span{font-size:2.5rem}.brand{font-size:24px}.seg button{padding:7px 8px}header{gap:6px}}
 @keyframes pblink{0%{transform:scaleY(0)}96%{transform:scaleY(1)}100%{transform:scaleY(0)}}
 @keyframes pflap{to{transform:rotate(18deg)}}
@@ -1362,7 +1362,7 @@ const Logo = (() => {
     if (!el.animate) return;
     running.forEach(a => a.cancel()); running = []; clearTimeout(timer);
     if (calm()){ hook.style.clipPath = 'none'; return; }
-    busy = true; const hit = 480, gap = 150;
+    busy = true; el.classList.add('live'); const hit = 480, gap = 150;
     A(H, [{ transform:'translateX(0) rotate(0)' }, { transform:'translateX(-.16em) rotate(-6deg)', offset:.4 }, { transform:'translateX(.2em) rotate(4deg)', offset:.62 }, { transform:'translateX(.05em) rotate(-2deg)', offset:.8 }, { transform:'translateX(0) rotate(0)' }], { duration:780, easing:'ease-in-out' });
     puffs.forEach((p, i) => {
       const t = hit + i * gap;
@@ -1374,7 +1374,7 @@ const Logo = (() => {
     A(K, [{ transform:'translateX(0) rotate(0)' }, { transform:'translateX(.12em) rotate(9deg)', offset:.25 }, { transform:'translateX(-.03em) rotate(-4deg)', offset:.6 }, { transform:'translateX(0) rotate(0)' }], { duration:620, delay:tk, easing:'cubic-bezier(.3,1.4,.5,1)' });
     A(hook, [{ clipPath:'inset(0 0 100% 0)', transform:'translateY(-.25em)' }, { clipPath:'inset(0 0 0% 0)', transform:'translateY(.08em)', offset:.6 }, { clipPath:'inset(0 0 0% 0)', transform:'translateY(-.03em)', offset:.8 }, { clipPath:'inset(0 0 0% 0)', transform:'translateY(0)' }], { duration:600, delay:tk + 150, easing:'ease-in' });
     running.push(hook.animate([{ rotate:'0deg' }, { rotate:'10deg' }, { rotate:'-8deg' }, { rotate:'5deg' }, { rotate:'-3deg' }, { rotate:'0deg' }], { duration:2400, delay:tk + 650, iterations:2, easing:'ease-in-out' }));
-    timer = setTimeout(() => { A(hook, [{ clipPath:'inset(0 0 0% 0)' }, { clipPath:'inset(0 0 100% 0)' }], { duration:360, easing:'ease-in' }); busy = false; }, tk + 5600);
+    timer = setTimeout(() => { A(hook, [{ clipPath:'inset(0 0 0% 0)' }, { clipPath:'inset(0 0 100% 0)' }], { duration:360, easing:'ease-in' }); busy = false; el.classList.remove('live'); }, tk + 5600);
   }
   el.addEventListener('pointerdown', () => { play(); blip(520, .08, 'triangle', .05); });
   setInterval(() => { if (!document.hidden && !busy) play(); }, 16000);
@@ -1659,6 +1659,22 @@ function fisherThumb(f){
 }
 function seaPath(y, amp, k, sp, t){ cx.beginPath(); cx.moveTo(0, H + 2); cx.lineTo(0, y); for (let x = 0; x <= W; x += 6) cx.lineTo(x, y + Math.sin(x * k + t * sp) * amp + Math.sin(x * k * 2.3 - t * sp * .7) * amp * .35); cx.lineTo(W, H + 2); cx.closePath(); }
 function hookAt(x, y){ cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.8; cx.beginPath(); cx.moveTo(x, y - 7); cx.lineTo(x, y + 3); cx.arc(x - 4, y + 3, 4, 0, Math.PI, false); cx.lineTo(x - 8, y); cx.stroke(); }
+/* Drawing a creature is many paths and strokes; doing that for every fish on every frame is what made phones stutter.
+   Each fish keeps its own small bitmap, redrawn about 12 times a second (staggered), and the frame just stamps it. */
+const SPR_STEP = 1 / 12;
+function creatureSprite(b, sp, r, t){
+  const d = scale * dpr, pad = Math.ceil(r.w * .2), w = Math.ceil((r.w + pad * 2) * d), h = Math.ceil((r.h + pad * 2) * d), key = b.type + '|' + (sp.name || '') + '|' + b.dir;
+  let o = b._spr;
+  if (!o || o.c.width !== w || o.c.height !== h){ const c = document.createElement('canvas'); c.width = w; c.height = h; o = b._spr = { c, g:c.getContext('2d'), pad, t:-1, key:'' }; Object.defineProperty(b, '_spr', { value:o, enumerable:false, writable:true, configurable:true }); }
+  const step = SET.calm ? 1e9 : LITE ? SPR_STEP * 1.6 : SPR_STEP;
+  if (o.key !== key || o.t < 0 || t - o.t >= step || t < o.t){
+    const g = o.g, keep = cx;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.setTransform(d, 0, 0, d, w / 2, h / 2); g.scale(b.dir, 1);
+    cx = g; try { if (b.type === 'bomb') drawPuffer(r.w, t, b); else if (sp.kind) drawCreature(sp, r.w, t, b); else drawFish(sp, r.w, t, b); } finally { cx = keep; }
+    o.t = o.t < 0 ? t - Math.random() * step : t; o.key = key;
+  }
+  return o;
+}
 function draw(){
   const t = performance.now() / 1000;
   if (!grainPat){ grainPat = cx.createPattern(TEX.grain, 'repeat'); dotPat = cx.createPattern(TEX.dots, 'repeat'); }
@@ -1687,7 +1703,7 @@ function draw(){
     cx.globalCompositeOperation = 'source-over';
     cx.strokeStyle = 'rgba(31,29,26,.35)'; cx.lineWidth = 1; cx.strokeRect(-r.w / 2 + .5, -r.h / 2 + .5, r.w - 1, r.h - 1);
     { const mv = SET.calm ? 0 : 1, drift = Math.sin(t * 1.1 + b.ph) * 3.5 * mv, hitW = b.hit > 0 ? Math.sin(b.hit * 40) * .35 * b.hit * mv : 0, panic = b.r >= ROWS - 3 ? Math.sin(t * 22 + b.ph) * .08 * mv : 0;
-      cx.save(); if (!LITE){ cx.beginPath(); cx.rect(-r.w / 2, -r.h / 2, r.w, r.h); cx.clip(); } cx.translate(drift * b.dir, 0); cx.rotate(hitW + panic); cx.scale(b.dir, 1); if (b.type === 'bomb') drawPuffer(r.w, t, b); else if (sp.kind) drawCreature(sp, r.w, t, b); else drawFish(sp, r.w, t, b); cx.restore(); }
+      const spr = creatureSprite(b, sp, r, t), pad = spr.pad; cx.save(); if (!LITE){ cx.beginPath(); cx.rect(-r.w / 2, -r.h / 2, r.w, r.h); cx.clip(); } cx.translate(drift * b.dir, 0); cx.rotate(hitW + panic); cx.drawImage(spr.c, -r.w / 2 - pad, -r.h / 2 - pad, r.w + pad * 2, r.h + pad * 2); cx.restore(); }
     if (b.gold){ cx.globalCompositeOperation = 'source-over'; cx.fillStyle = 'rgba(255,200,40,.45)'; cx.fillRect(-r.w / 2, -r.h / 2, r.w, r.h); cx.globalCompositeOperation = 'source-over';
       cx.strokeStyle = '#ffb511'; cx.lineWidth = 3; cx.strokeRect(-r.w / 2 + 1.5, -r.h / 2 + 1.5, r.w - 3, r.h - 3);
       for (let i = 0; i < 3; i++){ const a = t * 2 + i * 2.1 + b.ph, sx = Math.cos(a) * r.w * .38, sy = Math.sin(a * 1.3) * r.h * .38, z = 2 + Math.sin(t * 6 + i) * 1.5; cx.fillStyle = '#fff6c2'; cx.beginPath(); cx.moveTo(sx, sy - z * 2); cx.lineTo(sx + z * .6, sy); cx.lineTo(sx, sy + z * 2); cx.lineTo(sx - z * .6, sy); cx.closePath(); cx.fill(); } }
@@ -1850,7 +1866,7 @@ addEventListener('resize', fit);
 document.addEventListener('visibilitychange', () => { if (document.hidden && S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); });
 if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 
-if (location.hash === '#debug') window.__sk = { lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
+if (location.hash === '#debug') window.__sk = { lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, draw, shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
 applyLang(); adsInit(); iapInit();
 { const m0 = ls.get('sekme-mode', 'free') === 'daily' ? 'daily' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'daily'); newGame(m0); }
