@@ -2103,12 +2103,14 @@ function snapShare(text){
   setTimeout(() => {
     const L = $('layer'); L.replaceChildren(); L.hidden = false;
     const sh = document.createElement('div'); sh.className = 'sheet shop snap'; sh.dataset.nav = 'snap';
-    sh.innerHTML = `<div class="top"><div><p class="note">Hooook</p><h2>${T('snap_h')}</h2></div></div><img class="snapimg" alt=""><div class="acts"><button class="ctl" type="button" id="snapClose">${svg('close')}${T('close')}</button><button class="ctl" type="button" id="snapSave">${T('snap_save')}</button><button class="ctl primary" type="button" id="snapGo">${svg('share')}<span>${T('snap_share')}</span></button></div>`;
+    // a plain browser can save the picture; inside the app the share sheet offers saving, and the Claude viewer cannot download
+    const canSave = !isApp() && !(window.claude && window.claude.use);
+    sh.innerHTML = `<div class="top"><div><p class="note">Hooook</p><h2>${T('snap_h')}</h2></div></div><img class="snapimg" alt=""><div class="acts"><button class="ctl" type="button" id="snapClose">${svg('close')}${T('close')}</button>${canSave ? `<button class="ctl" type="button" id="snapSave">${T('snap_save')}</button>` : ''}<button class="ctl primary" type="button" id="snapGo">${svg('share')}<span>${T('snap_share')}</span></button></div>`;
     sh.querySelector('img').src = c.toDataURL('image/png');
     const close = () => { L.replaceChildren(); back.forEach(n => L.appendChild(n)); };
     sh.querySelector('#snapClose').addEventListener('click', close);
-    sh.querySelector('#snapSave').addEventListener('click', () => saveImage(c));
-    sh.querySelector('#snapGo').addEventListener('click', async e => { const ok = await shareImage(c, text); if (!ok){ saveImage(c); shareText(text + (isApp() ? '' : '\n' + STORE_URL), e.currentTarget); } });
+    sh.querySelector('#snapSave')?.addEventListener('click', () => saveImage(c));
+    sh.querySelector('#snapGo').addEventListener('click', async e => { const ok = await shareImage(c, text); if (!ok){ if (canSave) saveImage(c); shareText(text + (isApp() ? '' : '\n' + STORE_URL), e.currentTarget); } });
     L.appendChild(sh); sh.querySelector('#snapGo').focus();
   }, 260);
 }
