@@ -245,7 +245,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .langs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-bottom:1px dashed var(--ink)}
 .langs button{border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font:700 .82rem var(--display);padding:6px 10px;border-radius:3px;cursor:pointer}
 .langs button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
-.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%) rotate(-1.5deg);background:var(--yellow);border:2px solid var(--ink);padding:7px 12px;font:800 .82rem var(--display);text-transform:uppercase;pointer-events:none;white-space:nowrap;transition:opacity .3s;box-shadow:3px 3px 0 var(--ink)}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%) rotate(-1.5deg);background:var(--yellow);border:2px solid var(--ink);padding:7px 12px;font:800 .82rem var(--display);text-transform:uppercase;pointer-events:none;white-space:normal;width:max-content;max-width:calc(100% - 28px);text-align:center;transition:opacity .3s;box-shadow:3px 3px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}.card,.ctl{transition:none}}
 </style>
 </head>
@@ -624,8 +624,196 @@ const SP_TXT = {
   de:{ 'Hamsi':['Sardelle','Das Silber des Schwarzen Meeres. Mit einem Treffer gefangen.'], 'İstavrit':['Stöcker','Zieht im Schwarm; seine Seitenlinie ist gelb.'], 'Sardalya':['Sardine','Erkennbar an den dunklen Flecken auf dem Rücken.'], 'Çipura':['Dorade','Benannt nach dem goldenen Band auf der Stirn.'], 'Levrek':['Wolfsbarsch','Der vorsichtige Jäger felsiger Küsten.'], 'Lüfer':['Blaubarsch','Der wildeste Fisch des Bosporus; er zieht kräftig.'], 'Palamut':['Bonito','Star der Herbstwanderung, mit Streifen auf dem Rücken.'], 'Kılıç':['Schwertfisch','Schneidet mit seinem langen Schwert durch den Schwarm.'], 'Orkinos':['Thunfisch','Der Läufer der Meere, mit gelben Flösselchen.'], 'Köpekbalığı':['Hai','Ein zäher Fang. Wenn er kommt, bist du weit gekommen.'], 'Vatoz':['Rochen','Gleitet auf breiten Flügeln, der Schwanz hinterher.'], 'Çekiç balığı':['Hammerhai','Seine Augen sitzen an den Enden des Hammers.'], 'Dev kalamar':['Riesenkalmar','Aus der Tiefe, mit Armen länger als ein Boot.'], 'Balina':['Wal','Bläst ab und zu Wasser. Kaum zu bewegen.'], 'Kraken':['Krake der Tiefe','Die Legende der Tiefsee. Wenige haben ihn gesehen.'], 'Karides':['Garnele','Wedelt mit den Fühlern und flitzt rückwärts.'], 'Denizyıldızı':['Seestern','Dreht sich langsam und bewegt einen Arm nach dem anderen.'], 'Yengeç':['Krabbe','Läuft seitwärts und klappert mit den Scheren.'], 'Denizanası':['Qualle','Treibt pulsierend wie ein Herzschlag.'], 'Kalamar':['Kalmar','Flieht schnell mit seiner Tinte.'], 'Ahtapot':['Oktopus','Rollt alle acht Arme einzeln ein.'], 'Balon balığı':['Kugelfisch','Platzt beim Fang und verletzt die acht Tiere ringsum.'] },
   ar:{ 'Hamsi':['أنشوجة','فضة البحر الأسود. تُصاد بلمسة واحدة.'], 'İstavrit':['سمك الإسقمري','يسبح في أسراب؛ خطه الجانبي أصفر.'], 'Sardalya':['سردين','يُعرف بالبقع الداكنة على ظهره.'], 'Çipura':['دنيس','سُمي بالشريط الذهبي على جبهته.'], 'Levrek':['قاروص','الصياد الحذر للسواحل الصخرية.'], 'Lüfer':['سمك أزرق','أشرس أسماك البوسفور؛ يشد بقوة.'], 'Palamut':['بونيتو','نجم هجرة الخريف، مخطط الظهر.'], 'Kılıç':['سمك أبو سيف','يشق السرب بأنفه الطويل.'], 'Orkinos':['تونة','عدّاء المحيطات، بزعانف صفراء صغيرة قرب الذيل.'], 'Köpekbalığı':['قرش','صيد صعب. إن ظهر فقد وصلت بعيدًا.'], 'Vatoz':['سفن','ينزلق بجناحين عريضين وذيله خلفه.'], 'Çekiç balığı':['قرش المطرقة','عيناه في طرفي المطرقة.'], 'Dev kalamar':['حبار عملاق','من الأعماق، بأذرع أطول من قارب.'], 'Balina':['حوت','ينفث الماء أحيانًا. صعب التحريك جدًا.'], 'Kraken':['كراكن','أسطورة الأعماق. قلة من الصيادين رأوه.'], 'Karides':['روبيان','يحرك قرنيه ويهرب للخلف.'], 'Denizyıldızı':['نجم البحر','يدور ببطء ويحرك ذراعًا تلو الأخرى.'], 'Yengeç':['سلطعون','يمشي جانبيًا ويطقطق بكلابتيه.'], 'Denizanası':['قنديل البحر','يطفو نابضًا كالقلب.'], 'Kalamar':['حبار','يهرب بسرعة بحبره.'], 'Ahtapot':['أخطبوط','يلف أذرعه الثماني كل واحدة وحدها.'], 'Balon balığı':['السمكة المنتفخة','تنفجر عند صيدها وتؤذي المخلوقات الثمانية حولها.'] },
 };
+/* ---------- Academy world: creatures share the sea's strength tiers, so the board and the economy are unchanged ---------- */
+const MON = [
+  { arc:true, n:'Balçık', kind:'blob', from:1, upto:2, col:'#7bc950', note:'Koridorlarda süzülen yapışkan bir damla. Tek büyüyle dağılır.' },
+  { arc:true, n:'Yarasa', kind:'bat', from:3, upto:5, col:'#6a4c93', note:'Kule çatılarından iner, kanat çırparak yaklaşır.' },
+  { arc:true, n:'Gölge alevi', kind:'wisp', from:6, upto:10, col:'#4f7cff', note:'Söndürülmemiş mumlardan doğar, titreyerek ilerler.' },
+  { arc:true, n:'Hayalet', kind:'ghost', from:11, upto:20, col:'#e8ecf6', note:'Duvarlardan geçer ama büyü kürelerinden kaçamaz.' },
+  { arc:true, n:'Örümcek', kind:'spider', from:21, upto:40, col:'#2f2a3f', mc:'#e8423f', note:'Kütüphanenin tozlu köşelerinde ağ örer.' },
+  { arc:true, n:'Lanetli kitap', kind:'book', from:41, upto:80, col:'#8c2f39', note:'Kapağını açıp kapayarak ısırır. Rafına geri koymak zordur.' },
+  { arc:true, n:'Kafatası', kind:'skull', from:81, upto:160, col:'#efe6d0', mc:'#5ec4c4', note:'Göz çukurlarında soğuk bir ışık yanar.' },
+  { arc:true, n:'Şeytancık', kind:'imp', from:161, upto:320, col:'#e8423f', note:'Küçük ama hınzır; kuyruğuyla her şeyi devirir.' },
+  { arc:true, n:'Gargoyle', kind:'gargoyle', from:321, upto:640, col:'#8b8f99', c2:'#6f7380', note:'Çatı oluklarından kopup gelen taş bekçi.' },
+  { arc:true, n:'Perili zırh', kind:'armor', from:641, upto:1500, col:'#9aa6b2', note:'İçinde kimse yok, ama yine de yürüyor.' },
+  { arc:true, n:'Karanlık göz', kind:'eye', from:1501, upto:4000, col:'#7a2e8e', c2:'#3a2448', note:'Her şeyi görür, dokunaçlarıyla süzülür.' },
+  { arc:true, n:'Taş golem', kind:'golem', from:4001, upto:10000, col:'#8a8f7a', c2:'#a3a892', note:'Göğsündeki rün sönmeden durmaz.' },
+  { arc:true, n:'Kaynayan kazan', kind:'cauldron', from:10001, upto:25000, col:'#7bc950', note:'Yanlış yapılmış bir iksir. İçinden gözler bakar.' },
+  { arc:true, n:'Ejder yavrusu', kind:'dragon', from:25001, upto:60000, col:'#16a367', c2:'#0d6b45', mc:'#ffd23f', note:'Küçük ama ateşli. Burnundan duman tüter.' },
+  { arc:true, n:'Gölge ejderi', kind:'dragon', big:true, from:60001, upto:Infinity, col:'#3a2f5a', c2:'#231c3a', mc:'#9d7fd1', note:'Akademinin efsanesi. Onu gören büyücü azdır.' },
+];
+const MON_ALT = [
+  { arc:true, n:'Gece güvesi', kind:'moth', from:1, upto:2, col:'#c9a6ff', c2:'#ffd23f', note:'Işığa koşar, kanatlarından toz saçar.' },
+  { arc:true, n:'Karga', kind:'crow', from:3, upto:5, col:'#2a2826', c2:'#3d3a46', note:'Kulenin saatine tüner, gizli mesajlar taşır.' },
+  { arc:true, n:'Zehirli yılan', kind:'snake', from:6, upto:10, col:'#16a367', mc:'#ffd23f', note:'Bahçe çitlerinin arasından kıvrılarak gelir.' },
+  { arc:true, n:'Bataklık ışığı', kind:'wisp', from:11, upto:20, col:'#7bc950', note:'Yolcuları yanlış yola çeken yeşil ışık.' },
+  { arc:true, n:'Kızıl örümcek', kind:'spider', from:21, upto:40, col:'#8c1f1a', mc:'#ffd23f', note:'Sırtındaki sarı işaret tehlikeyi haber verir.' },
+  { arc:true, n:'Vampir yarasa', kind:'bat', from:81, upto:160, col:'#8c2f39', c2:'#5a1f28', note:'Gece olunca güçlenir, dişleri parlar.' },
+];
+const SHROOM = { arc:true, kind:'shroom', n:'Patlak mantar', note:'Vurulunca patlar, etrafındaki sekiz canavara hasar verir.' };
+const MAGES = [
+  { id:'nur', mage:true, cost:0, look:{ coat:'#3b4cc0', trim:'#ffd23f', hat:'pointy', hc:'#3b4cc0', skin:'#e8b48a', hair:'#3a2a20' }, fb:{} },
+  { id:'bilge', mage:true, cost:5000, gems:60, look:{ coat:'#1f2a5a', trim:'#ffe800', hat:'stars', hc:'#1f2a5a', skin:'#f2c79c', beard:'#e9e7e0', longBeard:true }, fb:{ sight:2 } },
+  { id:'baykus', mage:true, cost:9000, gems:100, look:{ coat:'#6b4a2f', trim:'#c9a6ff', hat:'hood', hc:'#8a6a4a', skin:'#d9a27a', glasses:true, owl:true }, fb:{ income:2 } },
+  { id:'zumrut', mage:true, cost:15000, gems:160, look:{ coat:'#0f7a54', trim:'#ffd23f', hat:'circlet', hc:'#ffd23f', gem:'#5ec4c4', skin:'#c98b5e', hair:'#1f1d1a', long:true, cape:'#5ec4c4' }, fb:{ gold:3 } },
+  { id:'kizil', mage:true, cost:22000, gems:240, look:{ coat:'#c0392b', trim:'#ffb511', hat:'tall', hc:'#7a1f1a', skin:'#f2c79c', beard:'#e8423f', cape:'#2a1a3a' }, fb:{ dmg:.15 } },
+];
+/* Texts that change in the academy: everything that talks about fish, the sea, bait or the boat */
+const ARC = {
+tr:{
+  l_bait:'Küre', r_bait:'Küre', r_fish:'Canavar', canvas:'Oyun alanı: ekranda aşağı çekip bırakınca büyü küreleri atılır', recall:'Küreleri geri çağır', g_recall:'Geri çağır',
+  net:'Kalkan canavarları durdurdu', escaped:'Canavarlar çemberi geçti', clean:'Avlu tertemiz! +{n} altın', new_sp:'Yeni canavar: {s}', over_free:'Canavarlar koruma çemberini aştı',
+  sh_line:'🔮 {t}. tur · {c} canavar · {b} küre', s_vib_d:'Destekleyen telefonlarda kalp kaybı ve temiz avluda', s_auto_d:'Uzun atışlarda küreler kendiliğinden hızlanır', s_calm_d:'Sarsıntı, kıvılcım ve uçan altınları kapatır', back:'Akademiye dön',
+  g_h:'Nasıl büyü yapılır?',
+  g_li1:'Ekranın herhangi bir yerine dokun ve parmağını <b>aşağı çek</b>. Küre ters yöne, yukarı gider. Nişangah ilk sekmeleri ve vurulacak ilk canavarı gösterir. Bırakınca büyücü küreleri art arda fırlatır; kısa ya da yukarı çekip bırakırsan atış iptal olur.',
+  g_li2:'Küre bir canavara her değdiğinde hasar verir. Canavarın köşesindeki <b>etiket</b> kaç vuruş kaldığını gösterir (1k = 1000). Sıfıra inen canavar yok olur.',
+  g_li3:'Bir küre 14 vuruştan ya da en üstten 3 kez sektikten sonra <b>söner</b>: solar ve canavarların arasından geçip büyücüye döner.',
+  g_li4:'Havada süzülen <b>mor kristaller</b> bir sonraki atış için +1 küre verir. Parıldayan <b>altın canavarlar</b> beş kat altın verir.',
+  g_li5:'Her turdan sonra canavarlar bir sıra aşağı iner. <b>Koruma çemberine</b> ulaşırlarsa içeri sızarlar ve bir kalbin gider. Üç kalple başlarsın, kalpler bitince oyun biter.',
+  g_li6:'İlk yere düşen küre, büyücünün bir sonraki atış yerini belirler.',
+  g_sea_h:'Karanlık canavarlar', g_sea_p:'Her canavarın türü ne kadar güçlü olduğunu söyler; aynı güçte iki farklı canavar çıkabilir. Görmediğin türler kapalı durur, ilerledikçe açılırlar.',
+  g_fast_d:'Uçuştaki küreleri üç kat hızlı oynatır. Uzun atışlarda oyun kendiliğinden de hızlanır.', g_recall_d:'Küreleri hemen büyücüye döndürür, tur biter.',
+  tut1b:'BIRAKINCA KÜRE YUKARI GİDER', tut2a:'MOR KRİSTALLER', tut2b:'BİR SONRAKİ ATIŞA +1 KÜRE VERİR', tut3a:'CANAVARLAR ÇEMBERE ULAŞIRSA',
+  combo:'{n} CANAVAR!', combo_big:'MUHTEŞEM BÜYÜ', bait_float:'+1 küre', lb_note:'En çok ilerleyen büyücüler', lb_anon:'Büyücü',
+  c_shield:'Kalkan', cd_split:'Her küre ilk çarpışmada {n} kopya daha çıkarır.', cd_pierce:'Her {n} küreden biri canavarların arasından geçer.', cd_ricochet:'Küre duvardan her sekişte +1 hasar kazanır (en çok +{n}).',
+  cd_magnet1:'Kristaller yakından geçen kürelere çekilir.', cd_magnet2:'Kristaller kürelere güçlü çekilir.', cd_speed:'Küreler %25 daha hızlı uçar ve daha sık atılır.', cd_reinforce:'Hemen 4 küre kazan.', cd_double:'Her atışta kürelerin iki katını fırlatırsın.',
+  cd_life:'Bir kalp daha: canavarlar çemberi geçince oyun hemen bitmez.', cd_shield:'Çembere ulaşan sırayı bir kez kalkan durdurur, can gitmez.',
+  ud_damage:'Küreler %{n} daha fazla hasar verir.', ud_damage0:'Küreler normal hasar verir.', u_balls:'Başlangıç küresi', ud_balls:'Oyuna {n} küreyle başlarsın.', ud_income:'Her 10 canavarda {n} altın.',
+  tab_fish:'Büyücüler', f_info:'Büyücüler kalıcıdır; istediğin kadar büyücü toplayabilir, istediğini seçebilirsin. Bonus serbest oyunda geçerli.', h_play:'Oyuna dön',
+},
+en:{
+  l_bait:'Orbs', r_bait:'Orbs', r_fish:'Beasts', canvas:'Play area: pull down on the screen and release to cast the spell orbs', recall:'Call the orbs back', g_recall:'Call back',
+  net:'The shield held them', escaped:'They crossed the circle', clean:'Courtyard cleared! +{n} gold', new_sp:'New creature: {s}', over_free:'The creatures broke the warding circle',
+  sh_line:'🔮 Round {t} · {c} beasts · {b} orbs', s_vib_d:'On supported phones, when you lose a heart or clear the courtyard', s_auto_d:'Long casts speed up by themselves', s_calm_d:'Turns off shaking, sparks and flying coins', back:'Back to the academy',
+  g_h:'How to cast',
+  g_li1:'Touch anywhere and <b>pull your finger down</b>. The orb flies the opposite way, upward. The sight shows the first bounces and the first creature you will hit. Release and the wizard casts the orbs one after another; a short or upward pull cancels the cast.',
+  g_li2:'An orb deals damage every time it touches a creature. The <b>tag</b> in its corner shows how many hits are left (1k = 1000). A creature at zero vanishes.',
+  g_li3:'After 14 hits, or 3 bounces off the top, an orb <b>burns out</b>: it fades and drifts back to the wizard through the creatures.',
+  g_li4:'Floating <b>purple crystals</b> give +1 orb for the next cast. Shining <b>golden creatures</b> give five times the gold.',
+  g_li5:'After every round the creatures move one row down. If they reach the <b>warding circle</b> they slip through and you lose a heart. You start with three hearts; when they are gone, the run ends.',
+  g_li6:'The first orb to land decides where the wizard casts from next.',
+  g_sea_h:'Dark creatures', g_sea_p:'Each species tells you how strong it is; two different creatures of the same strength can appear. Species you have not met stay locked until you reach them.',
+  g_fast_d:'Plays orbs in flight three times faster. Long casts also speed up by themselves.', g_recall_d:'Sends the orbs straight back to the wizard and ends the round.',
+  tut1b:'RELEASE AND THE ORB FLIES UP', tut2a:'PURPLE CRYSTALS', tut2b:'GIVE +1 ORB FOR THE NEXT CAST', tut3a:'IF CREATURES REACH THE CIRCLE',
+  combo:'{n} BEASTS!', combo_big:'MIGHTY SPELL', bait_float:'+1 orb', lb_note:'The wizards who went furthest', lb_anon:'Wizard',
+  c_shield:'Shield', cd_split:'Each orb makes {n} more copies on its first hit.', cd_pierce:'One in every {n} orbs passes through creatures.', cd_ricochet:'An orb gains +1 damage for each wall bounce (up to +{n}).',
+  cd_magnet1:'Crystals are drawn to orbs passing nearby.', cd_magnet2:'Crystals are strongly drawn to orbs.', cd_speed:'Orbs fly 25% faster and are cast more often.', cd_reinforce:'Gain 4 orbs right away.', cd_double:'Cast twice as many orbs every time.',
+  cd_life:'One more heart: the run does not end at once when creatures cross the circle.', cd_shield:'A shield stops one row that reaches the circle; no heart is lost.',
+  ud_damage:'Orbs deal {n}% more damage.', ud_damage0:'Orbs deal normal damage.', u_balls:'Starting orbs', ud_balls:'Start with {n} orbs.', ud_income:'{n} gold for every 10 creatures.',
+  tab_fish:'Wizards', f_info:'Wizards are yours for good; collect as many as you like and pick any one. The bonus applies in free play.', h_play:'Back to play',
+},
+es:{
+  l_bait:'Orbes', r_bait:'Orbes', r_fish:'Bestias', canvas:'Zona de juego: tira hacia abajo y suelta para lanzar los orbes', recall:'Recuperar los orbes', g_recall:'Recuperar',
+  net:'El escudo las detuvo', escaped:'Cruzaron el círculo', clean:'¡Patio despejado! +{n} de oro', new_sp:'Nueva criatura: {s}', over_free:'Las criaturas rompieron el círculo protector',
+  sh_line:'🔮 Ronda {t} · {c} bestias · {b} orbes', s_vib_d:'En teléfonos compatibles, al perder un corazón o despejar el patio', s_auto_d:'Los lanzamientos largos se aceleran solos', s_calm_d:'Quita sacudidas, chispas y monedas voladoras', back:'Volver a la academia',
+  g_h:'Cómo lanzar hechizos',
+  g_li1:'Toca en cualquier sitio y <b>tira el dedo hacia abajo</b>. El orbe sale en dirección contraria, hacia arriba. La mira muestra los primeros rebotes y la primera criatura que golpearás. Suelta y el mago lanza los orbes uno tras otro; un tirón corto o hacia arriba cancela el lanzamiento.',
+  g_li2:'Cada vez que un orbe toca una criatura le hace daño. La <b>etiqueta</b> de la esquina indica los golpes que faltan (1k = 1000). Una criatura a cero desaparece.',
+  g_li3:'Tras 14 golpes, o 3 rebotes en el techo, un orbe <b>se apaga</b>: pierde color y vuelve al mago atravesando las criaturas.',
+  g_li4:'Los <b>cristales morados</b> flotantes dan +1 orbe para el siguiente lanzamiento. Las <b>criaturas doradas</b> dan cinco veces más oro.',
+  g_li5:'Tras cada ronda las criaturas bajan una fila. Si llegan al <b>círculo protector</b> se cuelan y pierdes un corazón. Empiezas con tres; cuando se acaban, termina la partida.',
+  g_li6:'El primer orbe en caer decide desde dónde lanza el mago la próxima vez.',
+  g_sea_h:'Criaturas oscuras', g_sea_p:'Cada especie indica lo fuerte que es; pueden salir dos criaturas distintas con la misma fuerza. Las que no conoces siguen bloqueadas hasta que llegues a ellas.',
+  g_fast_d:'Acelera por tres los orbes en vuelo. Los lanzamientos largos también se aceleran solos.', g_recall_d:'Devuelve los orbes al mago y termina la ronda.',
+  tut1b:'AL SOLTAR, EL ORBE SUBE', tut2a:'CRISTALES MORADOS', tut2b:'DAN +1 ORBE PARA EL SIGUIENTE LANZAMIENTO', tut3a:'SI LAS CRIATURAS LLEGAN AL CÍRCULO',
+  combo:'¡{n} BESTIAS!', combo_big:'HECHIZO PODEROSO', bait_float:'+1 orbe', lb_note:'Los magos que más lejos llegaron', lb_anon:'Mago',
+  c_shield:'Escudo', cd_split:'Cada orbe crea {n} copias más en su primer golpe.', cd_pierce:'Uno de cada {n} orbes atraviesa a las criaturas.', cd_ricochet:'El orbe gana +1 de daño por cada rebote en la pared (hasta +{n}).',
+  cd_magnet1:'Los cristales se acercan a los orbes que pasan cerca.', cd_magnet2:'Los cristales atraen con fuerza a los orbes.', cd_speed:'Los orbes vuelan un 25 % más rápido y salen más seguido.', cd_reinforce:'Gana 4 orbes al instante.', cd_double:'Lanzas el doble de orbes cada vez.',
+  cd_life:'Un corazón más: la partida no acaba enseguida si las criaturas cruzan el círculo.', cd_shield:'Un escudo detiene una vez la fila que llega al círculo; no pierdes corazón.',
+  ud_damage:'Los orbes hacen un {n} % más de daño.', ud_damage0:'Los orbes hacen daño normal.', u_balls:'Orbes iniciales', ud_balls:'Empiezas con {n} orbes.', ud_income:'{n} de oro por cada 10 criaturas.',
+  tab_fish:'Magos', f_info:'Los magos son tuyos para siempre; reúne los que quieras y elige uno. El bonus vale en juego libre.', h_play:'Volver a jugar',
+},
+pt:{
+  l_bait:'Orbes', r_bait:'Orbes', r_fish:'Feras', canvas:'Área de jogo: puxe para baixo e solte para lançar os orbes', recall:'Chamar os orbes de volta', g_recall:'Chamar de volta',
+  net:'O escudo os segurou', escaped:'Eles cruzaram o círculo', clean:'Pátio limpo! +{n} de ouro', new_sp:'Nova criatura: {s}', over_free:'As criaturas romperam o círculo de proteção',
+  sh_line:'🔮 Rodada {t} · {c} feras · {b} orbes', s_vib_d:'Em celulares compatíveis, ao perder um coração ou limpar o pátio', s_auto_d:'Lançamentos longos aceleram sozinhos', s_calm_d:'Desliga tremores, faíscas e moedas voando', back:'Voltar à academia',
+  g_h:'Como lançar feitiços',
+  g_li1:'Toque em qualquer lugar e <b>puxe o dedo para baixo</b>. O orbe vai na direção oposta, para cima. A mira mostra os primeiros quiques e a primeira criatura atingida. Solte e o mago lança os orbes um após o outro; um puxão curto ou para cima cancela o lançamento.',
+  g_li2:'Cada vez que um orbe toca uma criatura, causa dano. A <b>etiqueta</b> no canto mostra quantos golpes faltam (1k = 1000). Uma criatura em zero desaparece.',
+  g_li3:'Depois de 14 golpes, ou 3 quiques no teto, o orbe <b>se apaga</b>: desbota e volta ao mago atravessando as criaturas.',
+  g_li4:'Os <b>cristais roxos</b> flutuantes dão +1 orbe para o próximo lançamento. As <b>criaturas douradas</b> dão cinco vezes mais ouro.',
+  g_li5:'Depois de cada rodada as criaturas descem uma fileira. Se chegarem ao <b>círculo de proteção</b>, passam e você perde um coração. Você começa com três; quando acabam, a partida termina.',
+  g_li6:'O primeiro orbe a cair define de onde o mago lança na próxima vez.',
+  g_sea_h:'Criaturas sombrias', g_sea_p:'Cada espécie mostra o quanto é forte; podem aparecer duas criaturas diferentes com a mesma força. As que você não conhece ficam bloqueadas até você chegar nelas.',
+  g_fast_d:'Acelera três vezes os orbes em voo. Lançamentos longos também aceleram sozinhos.', g_recall_d:'Devolve os orbes ao mago e encerra a rodada.',
+  tut1b:'AO SOLTAR, O ORBE SOBE', tut2a:'CRISTAIS ROXOS', tut2b:'DÃO +1 ORBE PARA O PRÓXIMO LANÇAMENTO', tut3a:'SE AS CRIATURAS CHEGAREM AO CÍRCULO',
+  combo:'{n} FERAS!', combo_big:'FEITIÇO PODEROSO', bait_float:'+1 orbe', lb_note:'Os magos que foram mais longe', lb_anon:'Mago',
+  c_shield:'Escudo', cd_split:'Cada orbe cria mais {n} cópias no primeiro golpe.', cd_pierce:'Um a cada {n} orbes atravessa as criaturas.', cd_ricochet:'O orbe ganha +1 de dano a cada quique na parede (até +{n}).',
+  cd_magnet1:'Os cristais são atraídos por orbes que passam perto.', cd_magnet2:'Os cristais são fortemente atraídos pelos orbes.', cd_speed:'Os orbes voam 25% mais rápido e saem com mais frequência.', cd_reinforce:'Ganhe 4 orbes na hora.', cd_double:'Você lança o dobro de orbes toda vez.',
+  cd_life:'Mais um coração: a partida não acaba na hora quando as criaturas cruzam o círculo.', cd_shield:'Um escudo segura uma vez a fileira que chega ao círculo; nenhum coração é perdido.',
+  ud_damage:'Os orbes causam {n}% mais dano.', ud_damage0:'Os orbes causam dano normal.', u_balls:'Orbes iniciais', ud_balls:'Comece com {n} orbes.', ud_income:'{n} de ouro a cada 10 criaturas.',
+  tab_fish:'Magos', f_info:'Os magos são seus para sempre; junte quantos quiser e escolha um. O bônus vale no jogo livre.', h_play:'Voltar ao jogo',
+},
+de:{
+  l_bait:'Kugeln', r_bait:'Kugeln', r_fish:'Wesen', canvas:'Spielfeld: nach unten ziehen und loslassen, um die Zauberkugeln zu werfen', recall:'Kugeln zurückrufen', g_recall:'Zurückrufen',
+  net:'Der Schild hat sie aufgehalten', escaped:'Sie haben den Kreis überquert', clean:'Hof geräumt! +{n} Gold', new_sp:'Neues Wesen: {s}', over_free:'Die Wesen haben den Schutzkreis durchbrochen',
+  sh_line:'🔮 Runde {t} · {c} Wesen · {b} Kugeln', s_vib_d:'Auf unterstützten Handys, wenn du ein Herz verlierst oder den Hof räumst', s_auto_d:'Lange Würfe werden von selbst schneller', s_calm_d:'Schaltet Wackeln, Funken und fliegende Münzen ab', back:'Zurück zur Akademie',
+  g_h:'So wird gezaubert',
+  g_li1:'Tippe irgendwo und <b>zieh den Finger nach unten</b>. Die Kugel fliegt in die Gegenrichtung, nach oben. Das Visier zeigt die ersten Abpraller und das erste Wesen, das du triffst. Lass los, und der Zauberer wirft die Kugeln nacheinander; ein kurzer Zug oder einer nach oben bricht ab.',
+  g_li2:'Jede Berührung einer Kugel richtet Schaden an. Das <b>Schild</b> in der Ecke zeigt die verbleibenden Treffer (1k = 1000). Ein Wesen bei null verschwindet.',
+  g_li3:'Nach 14 Treffern oder 3 Abprallern an der Decke <b>erlischt</b> eine Kugel: Sie verblasst und gleitet durch die Wesen zurück zum Zauberer.',
+  g_li4:'Schwebende <b>lila Kristalle</b> geben +1 Kugel für den nächsten Wurf. Glänzende <b>goldene Wesen</b> bringen fünfmal so viel Gold.',
+  g_li5:'Nach jeder Runde rücken die Wesen eine Reihe nach unten. Erreichen sie den <b>Schutzkreis</b>, schlüpfen sie durch und du verlierst ein Herz. Du startest mit drei Herzen; sind sie weg, endet der Lauf.',
+  g_li6:'Die erste gelandete Kugel bestimmt, von wo der Zauberer als Nächstes wirft.',
+  g_sea_h:'Dunkle Wesen', g_sea_p:'Jede Art zeigt, wie stark sie ist; zwei verschiedene Wesen gleicher Stärke können erscheinen. Arten, die du noch nicht getroffen hast, bleiben gesperrt.',
+  g_fast_d:'Spielt fliegende Kugeln dreimal so schnell ab. Lange Würfe werden auch von selbst schneller.', g_recall_d:'Schickt die Kugeln sofort zum Zauberer zurück, die Runde endet.',
+  tut1b:'LOSLASSEN, DIE KUGEL FLIEGT HOCH', tut2a:'LILA KRISTALLE', tut2b:'GEBEN +1 KUGEL FÜR DEN NÄCHSTEN WURF', tut3a:'ERREICHEN WESEN DEN KREIS',
+  combo:'{n} WESEN!', combo_big:'MÄCHTIGER ZAUBER', bait_float:'+1 Kugel', lb_note:'Die Zauberer, die am weitesten kamen', lb_anon:'Zauberer',
+  c_shield:'Schild', cd_split:'Jede Kugel erzeugt beim ersten Treffer {n} weitere Kopien.', cd_pierce:'Jede {n}. Kugel fliegt durch die Wesen hindurch.', cd_ricochet:'Eine Kugel erhält +1 Schaden pro Wandabpraller (bis +{n}).',
+  cd_magnet1:'Kristalle werden von nahen Kugeln angezogen.', cd_magnet2:'Kristalle werden stark von Kugeln angezogen.', cd_speed:'Kugeln fliegen 25 % schneller und werden öfter geworfen.', cd_reinforce:'Sofort 4 Kugeln dazu.', cd_double:'Du wirfst jedes Mal doppelt so viele Kugeln.',
+  cd_life:'Ein Herz mehr: Der Lauf endet nicht sofort, wenn Wesen den Kreis überqueren.', cd_shield:'Ein Schild hält einmal die Reihe auf, die den Kreis erreicht; kein Herz geht verloren.',
+  ud_damage:'Kugeln richten {n} % mehr Schaden an.', ud_damage0:'Kugeln richten normalen Schaden an.', u_balls:'Startkugeln', ud_balls:'Du startest mit {n} Kugeln.', ud_income:'{n} Gold pro 10 Wesen.',
+  tab_fish:'Zauberer', f_info:'Zauberer gehören dir für immer; sammle so viele du willst und wähle einen. Der Bonus gilt im freien Spiel.', h_play:'Weiterspielen',
+},
+ar:{
+  l_bait:'كرات', r_bait:'كرات', r_fish:'وحوش', canvas:'ساحة اللعب: اسحب للأسفل ثم أفلت لإطلاق كرات السحر', recall:'استدعِ الكرات', g_recall:'استدعاء',
+  net:'أوقفها الدرع', escaped:'عبرت الدائرة', clean:'الساحة نظيفة! +{n} ذهب', new_sp:'مخلوق جديد: {s}', over_free:'اخترقت المخلوقات دائرة الحماية',
+  sh_line:'🔮 الجولة {t} · {c} وحش · {b} كرة', s_vib_d:'على الهواتف المدعومة، عند فقدان قلب أو تنظيف الساحة', s_auto_d:'تتسارع الرميات الطويلة تلقائيًا', s_calm_d:'يوقف الاهتزاز والشرر والعملات الطائرة', back:'العودة إلى الأكاديمية',
+  g_h:'كيف تُطلق السحر',
+  g_li1:'المس أي مكان و<b>اسحب إصبعك للأسفل</b>. تنطلق الكرة في الاتجاه المعاكس، للأعلى. يُظهر المنظار الارتدادات الأولى وأول مخلوق ستصيبه. أفلت فيطلق الساحر الكرات تباعًا؛ السحب القصير أو للأعلى يلغي الرمية.',
+  g_li2:'تُحدث الكرة ضررًا كلما لمست مخلوقًا. تُظهر <b>البطاقة</b> في الزاوية عدد الضربات المتبقية (1k = 1000). المخلوق الذي يصل إلى الصفر يختفي.',
+  g_li3:'بعد 14 ضربة أو 3 ارتدادات من الأعلى <b>تنطفئ</b> الكرة: يبهت لونها وتعود إلى الساحر عبر المخلوقات.',
+  g_li4:'<b>البلورات البنفسجية</b> العائمة تمنح +1 كرة للرمية التالية. و<b>المخلوقات الذهبية</b> تمنح خمسة أضعاف الذهب.',
+  g_li5:'بعد كل جولة تنزل المخلوقات صفًا. إذا وصلت إلى <b>دائرة الحماية</b> تتسلل وتخسر قلبًا. تبدأ بثلاثة قلوب، وعندما تنفد تنتهي اللعبة.',
+  g_li6:'أول كرة تسقط تحدد مكان رمية الساحر التالية.',
+  g_sea_h:'مخلوقات الظلام', g_sea_p:'كل نوع يدل على مدى قوته؛ قد يظهر مخلوقان مختلفان بالقوة نفسها. الأنواع التي لم تقابلها تبقى مقفلة حتى تصل إليها.',
+  g_fast_d:'يسرّع الكرات الطائرة ثلاث مرات. وتتسارع الرميات الطويلة تلقائيًا أيضًا.', g_recall_d:'يعيد الكرات فورًا إلى الساحر وتنتهي الجولة.',
+  tut1b:'أفلت فتنطلق الكرة للأعلى', tut2a:'البلورات البنفسجية', tut2b:'تمنح +1 كرة للرمية التالية', tut3a:'إذا وصلت المخلوقات إلى الدائرة',
+  combo:'{n} وحوش!', combo_big:'تعويذة جبارة', bait_float:'+1 كرة', lb_note:'السحرة الأبعد تقدمًا', lb_anon:'ساحر',
+  c_shield:'درع', cd_split:'كل كرة تصنع {n} نسخ إضافية عند أول اصطدام.', cd_pierce:'واحدة من كل {n} كرات تمر عبر المخلوقات.', cd_ricochet:'تكسب الكرة +1 ضرر مع كل ارتداد عن الجدار (حتى +{n}).',
+  cd_magnet1:'تنجذب البلورات نحو الكرات القريبة.', cd_magnet2:'تنجذب البلورات بقوة نحو الكرات.', cd_speed:'تطير الكرات أسرع بنسبة 25% وتُطلق أكثر.', cd_reinforce:'احصل على 4 كرات فورًا.', cd_double:'تطلق ضعف عدد الكرات في كل رمية.',
+  cd_life:'قلب إضافي: لا تنتهي اللعبة فورًا عندما تعبر المخلوقات الدائرة.', cd_shield:'يوقف الدرع مرة واحدة الصف الذي يصل إلى الدائرة؛ لا تخسر قلبًا.',
+  ud_damage:'تحدث الكرات ضررًا أكبر بنسبة {n}%.', ud_damage0:'تحدث الكرات ضررًا عاديًا.', u_balls:'كرات البداية', ud_balls:'تبدأ بـ {n} كرات.', ud_income:'{n} ذهب لكل 10 مخلوقات.',
+  tab_fish:'السحرة', f_info:'السحرة لك إلى الأبد؛ اجمع منهم ما شئت واختر أيًّا منهم. المكافأة سارية في اللعب الحر.', h_play:'العودة إلى اللعب',
+},
+};
+/* Wizard names and the world switch: the same in both worlds */
+Object.assign(I18N.tr, { s_world:'Dünya', s_world_d:'Balıkçılar denizde, büyücüler akademide. Altın, elmas ve yükseltmeler iki dünyada ortak.', w_sea:'Deniz', w_arc:'Akademi', w_new:'Yeni dünya: Akademi! Ayarlar\'dan geçebilirsin.',
+  fn_nur:'Çırak Nur', fr_nur:'Akademinin çırağı', fd_nur:'Bonus yok. Koridorları en iyi o bilir.', fn_bilge:'Yıldızcı Bilge', fr_bilge:'Yıldızları okur', fd_bilge:'Nişangah 5 sekmeyi gösterir.',
+  fn_baykus:'Baykuş Hoca', fr_baykus:'Kütüphanenin bekçisi', fd_baykus:'Her 10 canavarda +2 altın.', fn_zumrut:'Simyacı Zümrüt', fr_zumrut:'İksir ustası', fd_zumrut:'Altın canavarlar 3 kat sık çıkar.', fn_kizil:'Kızıl Usta', fr_kizil:'Ateş büyücüsü', fd_kizil:'Küreler %15 daha fazla hasar verir.' });
+Object.assign(I18N.en, { s_world:'World', s_world_d:'Fishers at sea, wizards at the academy. Gold, diamonds and upgrades are shared by both worlds.', w_sea:'Sea', w_arc:'Academy', w_new:'New world: the Academy! Switch in Settings.',
+  fn_nur:'Apprentice Nur', fr_nur:'The academy\'s apprentice', fd_nur:'No bonus. Knows the corridors best.', fn_bilge:'Bilge the Stargazer', fr_bilge:'Reads the stars', fd_bilge:'The sight shows 5 bounces.',
+  fn_baykus:'Professor Owl', fr_baykus:'Keeper of the library', fd_baykus:'+2 gold for every 10 creatures.', fn_zumrut:'Zümrüt the Alchemist', fr_zumrut:'Potion master', fd_zumrut:'Golden creatures appear 3 times as often.', fn_kizil:'The Crimson Master', fr_kizil:'Fire wizard', fd_kizil:'Orbs deal 15% more damage.' });
+Object.assign(I18N.es, { s_world:'Mundo', s_world_d:'Pescadores en el mar, magos en la academia. El oro, los diamantes y las mejoras son comunes a ambos mundos.', w_sea:'Mar', w_arc:'Academia', w_new:'Nuevo mundo: ¡la Academia! Cámbialo en Ajustes.',
+  fn_nur:'Aprendiz Nur', fr_nur:'Aprendiz de la academia', fd_nur:'Sin bonus. Nadie conoce mejor los pasillos.', fn_bilge:'Bilge el Astrólogo', fr_bilge:'Lee las estrellas', fd_bilge:'La mira muestra 5 rebotes.',
+  fn_baykus:'Profesor Búho', fr_baykus:'Guardián de la biblioteca', fd_baykus:'+2 de oro cada 10 criaturas.', fn_zumrut:'Zümrüt la Alquimista', fr_zumrut:'Maestra de pociones', fd_zumrut:'Las criaturas doradas salen 3 veces más.', fn_kizil:'El Maestro Carmesí', fr_kizil:'Mago de fuego', fd_kizil:'Los orbes hacen un 15 % más de daño.' });
+Object.assign(I18N.pt, { s_world:'Mundo', s_world_d:'Pescadores no mar, magos na academia. Ouro, diamantes e melhorias valem nos dois mundos.', w_sea:'Mar', w_arc:'Academia', w_new:'Novo mundo: a Academia! Troque em Ajustes.',
+  fn_nur:'Aprendiz Nur', fr_nur:'Aprendiz da academia', fd_nur:'Sem bônus. Ninguém conhece melhor os corredores.', fn_bilge:'Bilge, o Astrólogo', fr_bilge:'Lê as estrelas', fd_bilge:'A mira mostra 5 quiques.',
+  fn_baykus:'Professor Coruja', fr_baykus:'Guardião da biblioteca', fd_baykus:'+2 de ouro a cada 10 criaturas.', fn_zumrut:'Zümrüt, a Alquimista', fr_zumrut:'Mestra das poções', fd_zumrut:'Criaturas douradas aparecem 3 vezes mais.', fn_kizil:'O Mestre Carmesim', fr_kizil:'Mago do fogo', fd_kizil:'Os orbes causam 15% mais dano.' });
+Object.assign(I18N.de, { s_world:'Welt', s_world_d:'Fischer auf dem Meer, Zauberer in der Akademie. Gold, Diamanten und Upgrades gelten in beiden Welten.', w_sea:'Meer', w_arc:'Akademie', w_new:'Neue Welt: die Akademie! Wechsle in den Einstellungen.',
+  fn_nur:'Lehrling Nur', fr_nur:'Lehrling der Akademie', fd_nur:'Kein Bonus. Kennt die Gänge am besten.', fn_bilge:'Sterndeuter Bilge', fr_bilge:'Liest die Sterne', fd_bilge:'Das Visier zeigt 5 Abpraller.',
+  fn_baykus:'Professor Eule', fr_baykus:'Hüter der Bibliothek', fd_baykus:'+2 Gold pro 10 Wesen.', fn_zumrut:'Alchemistin Zümrüt', fr_zumrut:'Meisterin der Tränke', fd_zumrut:'Goldene Wesen erscheinen dreimal so oft.', fn_kizil:'Der Purpurmeister', fr_kizil:'Feuerzauberer', fd_kizil:'Kugeln richten 15 % mehr Schaden an.' });
+Object.assign(I18N.ar, { s_world:'العالم', s_world_d:'الصيادون في البحر والسحرة في الأكاديمية. الذهب والألماس والترقيات مشتركة بين العالمين.', w_sea:'البحر', w_arc:'الأكاديمية', w_new:'عالم جديد: الأكاديمية! بدّل من الإعدادات.',
+  fn_nur:'المتدرّبة نور', fr_nur:'متدرّبة الأكاديمية', fd_nur:'بلا مكافأة. تعرف الممرات أكثر من أي أحد.', fn_bilge:'بيلغه قارئ النجوم', fr_bilge:'يقرأ النجوم', fd_bilge:'يُظهر المنظار 5 ارتدادات.',
+  fn_baykus:'الأستاذ بومة', fr_baykus:'حارس المكتبة', fd_baykus:'+2 ذهب لكل 10 مخلوقات.', fn_zumrut:'زمرّد الخيميائية', fr_zumrut:'سيدة الجرعات', fd_zumrut:'تظهر المخلوقات الذهبية 3 أضعاف.', fn_kizil:'المعلّم القرمزي', fr_kizil:'ساحر النار', fd_kizil:'تحدث الكرات ضررًا أكبر بنسبة 15%.' });
+Object.assign(SP_TXT.en, { 'Balçık':['Slime','A sticky drop sliding down the corridors. One spell scatters it.'], 'Yarasa':['Bat','Drops from the tower roofs, flapping closer.'], 'Gölge alevi':['Shadow flame','Born from candles left burning; it flickers forward.'], 'Hayalet':['Ghost','Walks through walls, but cannot dodge spell orbs.'], 'Örümcek':['Spider','Spins webs in the dusty corners of the library.'], 'Lanetli kitap':['Cursed book','Bites by snapping its covers. Hard to put back on the shelf.'], 'Kafatası':['Skull','A cold light burns in its eye sockets.'], 'Şeytancık':['Imp','Small but sly; its tail knocks everything over.'], 'Gargoyle':['Gargoyle','A stone guardian broken loose from the gutters.'], 'Perili zırh':['Haunted armour','Nobody inside, and yet it walks.'], 'Karanlık göz':['Dark eye','Sees everything and drifts on its tentacles.'], 'Taş golem':['Stone golem','Will not stop until the rune on its chest goes out.'], 'Kaynayan kazan':['Bubbling cauldron','A potion gone wrong. Eyes peer out of it.'], 'Ejder yavrusu':['Dragon hatchling','Small but fiery. Smoke puffs from its nose.'], 'Gölge ejderi':['Shadow dragon','Legend of the academy. Few wizards have seen it.'], 'Gece güvesi':['Night moth','Rushes at the light, shedding dust from its wings.'], 'Karga':['Crow','Perches on the tower clock and carries secret notes.'], 'Zehirli yılan':['Venom snake','Slithers in through the garden hedges.'], 'Bataklık ışığı':['Marsh light','A green glow that leads travellers astray.'], 'Kızıl örümcek':['Crimson spider','The yellow mark on its back is a warning.'], 'Vampir yarasa':['Vampire bat','Grows stronger at night; its fangs gleam.'], 'Patlak mantar':['Bursting mushroom','Bursts when hit and damages the eight creatures around it.'] });
+Object.assign(SP_TXT.es, { 'Balçık':['Limo','Una gota pegajosa que se desliza por los pasillos. Un hechizo la deshace.'], 'Yarasa':['Murciélago','Baja de los tejados de las torres aleteando.'], 'Gölge alevi':['Llama de sombra','Nace de velas olvidadas; avanza temblando.'], 'Hayalet':['Fantasma','Atraviesa paredes, pero no esquiva los orbes.'], 'Örümcek':['Araña','Teje telarañas en los rincones de la biblioteca.'], 'Lanetli kitap':['Libro maldito','Muerde abriendo y cerrando las tapas. Difícil de devolver a su estante.'], 'Kafatası':['Calavera','Una luz fría arde en sus cuencas.'], 'Şeytancık':['Diablillo','Pequeño pero travieso; su cola lo tira todo.'], 'Gargoyle':['Gárgola','Un guardián de piedra desprendido de los canalones.'], 'Perili zırh':['Armadura embrujada','No hay nadie dentro, y aun así camina.'], 'Karanlık göz':['Ojo oscuro','Lo ve todo y flota con sus tentáculos.'], 'Taş golem':['Gólem de piedra','No se detiene hasta que se apaga la runa de su pecho.'], 'Kaynayan kazan':['Caldero hirviente','Una poción fallida. Unos ojos asoman de ella.'], 'Ejder yavrusu':['Cría de dragón','Pequeña pero ardiente. Echa humo por la nariz.'], 'Gölge ejderi':['Dragón de sombra','La leyenda de la academia. Pocos magos lo han visto.'], 'Gece güvesi':['Polilla nocturna','Corre hacia la luz soltando polvo de sus alas.'], 'Karga':['Cuervo','Se posa en el reloj de la torre y lleva mensajes secretos.'], 'Zehirli yılan':['Serpiente venenosa','Llega serpenteando entre los setos del jardín.'], 'Bataklık ışığı':['Fuego fatuo','Una luz verde que extravía a los viajeros.'], 'Kızıl örümcek':['Araña carmesí','La marca amarilla de su lomo avisa del peligro.'], 'Vampir yarasa':['Murciélago vampiro','De noche se hace más fuerte; sus colmillos brillan.'], 'Patlak mantar':['Seta explosiva','Estalla al golpearla y daña a las ocho criaturas de alrededor.'] });
+Object.assign(SP_TXT.pt, { 'Balçık':['Gosma','Uma gota grudenta que escorre pelos corredores. Um feitiço a desfaz.'], 'Yarasa':['Morcego','Desce dos telhados das torres batendo as asas.'], 'Gölge alevi':['Chama sombria','Nasce de velas esquecidas; avança tremulando.'], 'Hayalet':['Fantasma','Atravessa paredes, mas não escapa dos orbes.'], 'Örümcek':['Aranha','Tece teias nos cantos empoeirados da biblioteca.'], 'Lanetli kitap':['Livro amaldiçoado','Morde abrindo e fechando as capas. Difícil de devolver à estante.'], 'Kafatası':['Caveira','Uma luz fria arde nas órbitas.'], 'Şeytancık':['Diabrete','Pequeno mas travesso; a cauda derruba tudo.'], 'Gargoyle':['Gárgula','Um guardião de pedra que se soltou das calhas.'], 'Perili zırh':['Armadura assombrada','Não há ninguém dentro, e mesmo assim ela anda.'], 'Karanlık göz':['Olho sombrio','Vê tudo e flutua com seus tentáculos.'], 'Taş golem':['Golem de pedra','Não para até a runa do peito se apagar.'], 'Kaynayan kazan':['Caldeirão fervente','Uma poção que deu errado. Olhos espiam de dentro.'], 'Ejder yavrusu':['Filhote de dragão','Pequeno mas ardente. Solta fumaça pelo nariz.'], 'Gölge ejderi':['Dragão sombrio','A lenda da academia. Poucos magos o viram.'], 'Gece güvesi':['Mariposa noturna','Corre para a luz soltando pó das asas.'], 'Karga':['Corvo','Pousa no relógio da torre e leva recados secretos.'], 'Zehirli yılan':['Serpente venenosa','Chega serpenteando pelas cercas do jardim.'], 'Bataklık ışığı':['Fogo-fátuo','Uma luz verde que desvia os viajantes.'], 'Kızıl örümcek':['Aranha carmesim','A marca amarela nas costas é um aviso.'], 'Vampir yarasa':['Morcego-vampiro','Fica mais forte à noite; as presas brilham.'], 'Patlak mantar':['Cogumelo explosivo','Explode ao ser atingido e fere as oito criaturas em volta.'] });
+Object.assign(SP_TXT.de, { 'Balçık':['Schleim','Ein klebriger Tropfen, der durch die Gänge rutscht. Ein Zauber zerstreut ihn.'], 'Yarasa':['Fledermaus','Kommt flatternd von den Turmdächern.'], 'Gölge alevi':['Schattenflamme','Aus vergessenen Kerzen geboren; sie flackert heran.'], 'Hayalet':['Gespenst','Geht durch Wände, aber nicht an Zauberkugeln vorbei.'], 'Örümcek':['Spinne','Webt Netze in den staubigen Ecken der Bibliothek.'], 'Lanetli kitap':['Verfluchtes Buch','Beißt, indem es die Deckel zuschlägt. Schwer zurück ins Regal zu bringen.'], 'Kafatası':['Schädel','In seinen Augenhöhlen brennt ein kaltes Licht.'], 'Şeytancık':['Kobold','Klein, aber frech; sein Schwanz wirft alles um.'], 'Gargoyle':['Wasserspeier','Ein steinerner Wächter, der sich von der Dachrinne gelöst hat.'], 'Perili zırh':['Spukrüstung','Niemand steckt darin, und doch läuft sie.'], 'Karanlık göz':['Dunkles Auge','Sieht alles und schwebt auf seinen Tentakeln.'], 'Taş golem':['Steingolem','Hält nicht an, bis die Rune auf seiner Brust erlischt.'], 'Kaynayan kazan':['Brodelnder Kessel','Ein misslungener Trank. Augen spähen heraus.'], 'Ejder yavrusu':['Drachenjunges','Klein, aber feurig. Aus der Nase steigt Rauch.'], 'Gölge ejderi':['Schattendrache','Die Legende der Akademie. Nur wenige Zauberer haben ihn gesehen.'], 'Gece güvesi':['Nachtfalter','Stürzt sich ins Licht und verliert Staub von den Flügeln.'], 'Karga':['Krähe','Sitzt auf der Turmuhr und trägt geheime Botschaften.'], 'Zehirli yılan':['Giftschlange','Schlängelt sich durch die Gartenhecken heran.'], 'Bataklık ışığı':['Irrlicht','Ein grünes Leuchten, das Reisende in die Irre führt.'], 'Kızıl örümcek':['Purpurspinne','Das gelbe Zeichen auf dem Rücken warnt vor Gefahr.'], 'Vampir yarasa':['Vampirfledermaus','Nachts wird sie stärker; ihre Zähne blitzen.'], 'Patlak mantar':['Platzpilz','Platzt bei einem Treffer und schadet den acht Wesen ringsum.'] });
+Object.assign(SP_TXT.ar, { 'Balçık':['هلام','قطرة لزجة تنزلق في الممرات. تعويذة واحدة تبددها.'], 'Yarasa':['خفاش','ينزل من أسطح الأبراج مرفرفًا.'], 'Gölge alevi':['شعلة الظل','تولد من شموع منسية وتتقدم مرتعشة.'], 'Hayalet':['شبح','يعبر الجدران لكنه لا يفلت من كرات السحر.'], 'Örümcek':['عنكبوت','ينسج شباكه في زوايا المكتبة المغبرة.'], 'Lanetli kitap':['كتاب ملعون','يعض بإغلاق غلافيه. يصعب إعادته إلى الرف.'], 'Kafatası':['جمجمة','يتقد ضوء بارد في محجريها.'], 'Şeytancık':['عفريت صغير','صغير لكنه ماكر؛ يوقع ذيله كل شيء.'], 'Gargoyle':['غرغول','حارس حجري انفصل عن مزاريب السطح.'], 'Perili zırh':['درع مسكون','لا أحد بداخله، ومع ذلك يمشي.'], 'Karanlık göz':['العين المظلمة','ترى كل شيء وتطفو بمجساتها.'], 'Taş golem':['غولم حجري','لا يتوقف حتى تنطفئ الرونية على صدره.'], 'Kaynayan kazan':['قِدر يغلي','جرعة فاشلة تطل منها عيون.'], 'Ejder yavrusu':['تنين صغير','صغير لكنه ناري. يتصاعد الدخان من أنفه.'], 'Gölge ejderi':['تنين الظل','أسطورة الأكاديمية. قلة من السحرة رأوه.'], 'Gece güvesi':['عثة الليل','تندفع نحو الضوء وينتثر الغبار من جناحيها.'], 'Karga':['غراب','يحط على ساعة البرج ويحمل رسائل سرية.'], 'Zehirli yılan':['أفعى سامة','تتلوى قادمة بين سياج الحديقة.'], 'Bataklık ışığı':['ضوء المستنقع','ضوء أخضر يضلل المسافرين.'], 'Kızıl örümcek':['عنكبوت قرمزي','العلامة الصفراء على ظهره تنذر بالخطر.'], 'Vampir yarasa':['خفاش مصاص','يزداد قوة في الليل وتلمع أنيابه.'], 'Patlak mantar':['فطر متفجر','ينفجر عند إصابته ويؤذي المخلوقات الثمانية حوله.'] });
+let WORLD = (() => { try{ return JSON.parse(localStorage.getItem('sekme-world')) === 'arcane' ? 'arcane' : 'sea'; }catch(e){ return 'sea'; } })();
 let LANG = (() => { try{ const s = JSON.parse(localStorage.getItem('sekme-lang')); if (LANGS[s]) return s; }catch(e){} const n = (navigator.language || 'tr').slice(0, 2).toLowerCase(); return LANGS[n] ? n : 'en'; })();
-function T(k, v){ let s = (I18N[LANG] && I18N[LANG][k]) ?? I18N.tr[k] ?? k; if (v) s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m); return s; }
+function T(k, v){ let s = (WORLD === 'arcane' ? (ARC[LANG] || {})[k] ?? ARC.tr[k] : undefined) ?? (I18N[LANG] && I18N[LANG][k]) ?? I18N.tr[k] ?? k; if (v) s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m); return s; }
 const spName = sp => LANG === 'tr' ? sp.n : ((SP_TXT[LANG] || {})[sp.n] || [sp.n])[0];
 const spNote = sp => LANG === 'tr' ? sp.note : ((SP_TXT[LANG] || {})[sp.n] || [0, sp.note])[1];
 /* 1k / 1.5k / 2M style numbers */
@@ -709,7 +897,12 @@ function heartsNow(){
 function setHearts(n){ if (hp.n >= heartMax() && n < heartMax()) hp.t = Date.now(); hp.n = Math.max(0, n); saveHp(); }
 const nextHeartIn = () => Math.max(0, HEART_MS - (Date.now() - hp.t));
 const mmss = ms => { const t = Math.ceil(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
-const fisherOf = id => FISHERS.find(f => f.id === id) || FISHERS[0];
+const fisherOf = id => FISHERS.find(f => f.id === id) || MAGES.find(f => f.id === id) || FISHERS[0];
+const charList = () => WORLD === 'arcane' ? MAGES : FISHERS;
+const selId = () => WORLD === 'arcane' ? fishers.msel : fishers.sel;
+const setSel = id => { if (WORLD === 'arcane') fishers.msel = id; else fishers.sel = id; };
+// the figure on screen follows the world; the bonus stays the one the run started with
+const charNow = () => { const f = fisherOf(S.fisher); return !!f.mage === (WORLD === 'arcane') ? f : fisherOf(selId()); };
 let fishers = Object.assign({ own:['ali'], sel:'ali' }, (() => { try{ return JSON.parse(localStorage.getItem('sekme-fishers')) || {}; }catch(e){ return {}; } })());
 const saveFishers = () => { try{ localStorage.setItem('sekme-fishers', JSON.stringify(fishers)); }catch(e){} };
 { // earlier fishers become captains; the one with no captain counterpart is refunded
@@ -717,6 +910,8 @@ const saveFishers = () => { try{ localStorage.setItem('sekme-fishers', JSON.stri
   fishers.own = [...new Set(fishers.own.map(id => { if (id === 'fatma'){ refund += 12000; moved = true; return null; } if (MAP[id]){ moved = true; return MAP[id]; } return id; }).filter(Boolean).concat('ali'))];
   fishers.sel = MAP[fishers.sel] || (fishers.sel === 'fatma' ? 'ali' : fishers.sel);
   if (!FISHERS.find(f => f.id === fishers.sel)) fishers.sel = 'ali';
+  if (!fishers.own.includes('nur')) fishers.own.push('nur');
+  if (!MAGES.find(f => f.id === fishers.msel)) fishers.msel = 'nur';
   if (moved){ try{ localStorage.setItem('sekme-fishers', JSON.stringify(fishers)); if (refund) localStorage.setItem('sekme-coins', String((+localStorage.getItem('sekme-coins') || 0) + refund)); }catch(e){} }
 }
 let gems = 0; try{ gems = +localStorage.getItem('sekme-gems') || 0; }catch(e){}
@@ -772,7 +967,7 @@ function newGame(m, fresh){
   if (!fresh){
     const o = ls.get('sekme-run-' + m, null);
     if (o && o.turn > 1 && (m !== 'daily' || o.seed === today())){
-      S = attachRng(o); S.lives = heartsNow(); S.fb = S.fb || {}; S.fisher = FISHERS.find(f => f.id === S.fisher) ? S.fisher : 'ali'; S.blocks.forEach(b => { b.yo = 0; }); S.rings.forEach(g => { g.yo = 0; });
+      S = attachRng(o); S.lives = heartsNow(); S.fb = S.fb || {}; S.fisher = fisherOf(S.fisher).id; S.blocks.forEach(b => { b.yo = 0; }); S.rings.forEach(g => { g.yo = 0; });
       parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1; hudKey = '';
       renderHud(); renderDeck(); renderControls(); toast(T('resume', { n:fmtN(S.turn) }), 2000);
       if (S.offer) showOffer(S.offer); return;
@@ -780,7 +975,7 @@ function newGame(m, fresh){
   }
   dropRun(m);
   const seed = m === 'daily' ? today() : (Math.random() * 2 ** 31) | 0;
-  const up = m === 'daily' ? {} : Object.assign({}, ups), fsh = fisherOf(fishers.sel), fb = m === 'daily' ? {} : Object.assign({}, fsh.fb);
+  const up = m === 'daily' ? {} : Object.assign({}, ups), fsh = fisherOf(selId()), fb = m === 'daily' ? {} : Object.assign({}, fsh.fb);
   S = { mode:m, seed, rs:seed, up, fisher:fsh.id, fb, lives:0, coins:0, turn:0, balls:1 + SHOP.balls.val[up.balls || 0], launchX:W / 2, blocks:[], rings:[], cards:{}, order:[], shield:0,
     phase:'aim', flying:[], toFire:0, fireT:0, nextX:null, volleyT:0, fast:false, idx:0, hits:0, broken:0, collected:0, pending:0, aim:null };
   attachRng(S); parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1;
@@ -1021,14 +1216,14 @@ function openShop(tab){
       });
     } else if (shopTab === 'fish'){
       info.textContent = T('f_info');
-      FISHERS.forEach(f => {
-        const own = fishers.own.includes(f.id), on = fishers.sel === f.id, row = document.createElement('div'); row.className = 'up fisher';
-        row.innerHTML = `<img alt="" src="${fisherThumb(f)}"><div><b>${T('fn_' + f.id)}</b><em class="role">${T('fr_' + f.id)}</em><span>${T('fd_' + f.id)}</span></div>
+      charList().forEach(f => {
+        const own = fishers.own.includes(f.id), on = selId() === f.id, row = document.createElement('div'); row.className = 'up fisher';
+        row.innerHTML = `<img alt="" src="${f.mage ? mageThumb(f) : fisherThumb(f)}"><div><b>${T('fn_' + f.id)}</b><em class="role">${T('fr_' + f.id)}</em><span>${T('fd_' + f.id)}</span></div>
           <div class="buys"><button class="buy${on ? ' on' : ''}" type="button" ${on || (!own && wallet < f.cost) ? 'disabled' : ''}>${on ? T('f_on') : own ? T('f_sel') : svg('coin') + fmtN(f.cost)}</button>${!own && f.gems ? `<button class="buy gemb" type="button" ${gems < f.gems ? 'disabled' : ''}>${svg('gem')}${f.gems}</button>` : ''}</div>`;
-        row.querySelector('.gemb')?.addEventListener('click', () => { if (gems < f.gems) return; gems -= f.gems; saveGems(); fishers.own.push(f.id); fishers.sel = f.id; saveFishers(); sCard(); if (S.mode === 'free' && S.phase !== 'over'){ S.fisher = f.id; if (S.turn <= 1){ restart(); return; } } draw(); });
+        row.querySelector('.gemb')?.addEventListener('click', () => { if (gems < f.gems) return; gems -= f.gems; saveGems(); fishers.own.push(f.id); setSel(f.id); saveFishers(); sCard(); if (S.mode === 'free' && S.phase !== 'over'){ S.fisher = f.id; if (S.turn <= 1){ restart(); return; } } draw(); });
         row.querySelector('.buy').addEventListener('click', () => {
           if (!own){ if (wallet < f.cost) return; wallet -= f.cost; fishers.own.push(f.id); saveWallet(); renderPurse(); sCard(); }
-          fishers.sel = f.id; saveFishers(); if (S.mode === 'free' && S.phase !== 'over'){ S.fisher = f.id; if (S.turn <= 1){ restart(); return; } } draw();
+          setSel(f.id); saveFishers(); if (S.mode === 'free' && S.phase !== 'over'){ S.fisher = f.id; if (S.turn <= 1){ restart(); return; } } draw();
         });
         list.appendChild(row);
       });
@@ -1132,7 +1327,9 @@ const SEA = [
   { n:'Ahtapot', kind:'octo', from:81, upto:160, col:'#d4507a', note:'Sekiz kolu da ayrı ayrı kıvrılır.' },
 ];
 const PUFFER = { n:'Balon balığı', note:'Yakalanınca patlar, etrafındaki sekiz balığa hasar verir.' };
-const speciesOf = b => { if (b.type === 'bomb') return PUFFER; const f = FISH.find(x => b.max <= x.upto) || FISH[FISH.length - 1], alt = SEA.find(x => x.from === f.from); return alt && b.v ? alt : f; };
+const speciesOf = b => { const A = WORLD === 'arcane'; if (b.type === 'bomb') return A ? SHROOM : PUFFER; const L1 = A ? MON : FISH, L2 = A ? MON_ALT : SEA, f = L1.find(x => b.max <= x.upto) || L1[L1.length - 1], alt = L2.find(x => x.from === f.from); return alt && b.v ? alt : f; };
+const dexList = () => WORLD === 'arcane' ? [...MON, ...MON_ALT, SHROOM] : [...FISH, ...SEA, PUFFER];
+const isBombSp = sp => sp === PUFFER || sp === SHROOM;
 let seen = new Set(ls.get('sekme-seen', []));
 const seenCount = () => seen.size;
 function meet(sp){ if (seen.has(sp.n)) return; seen.add(sp.n); ls.set('sekme-seen', [...seen]); if (S.turn > 1) toast(T('new_sp', { s:spName(sp) })); }
@@ -1248,6 +1445,7 @@ function openSettings(){
   const rows = [['snd', T('s_snd'), T('s_snd_d')], ['vib', T('s_vib'), T('s_vib_d')], ['auto', T('s_auto'), T('s_auto_d')], ['calm', T('s_calm'), T('s_calm_d')]];
   sh.innerHTML = `<div class="top"><div><p class="note">${T('set_note')}</p><h2>${T('set_h')}</h2></div></div>
     <p class="note">${T('s_lang')}</p><div class="langs">${Object.keys(LANGS).map(k => `<button type="button" data-l="${k}" lang="${k}" aria-pressed="${k === LANG}">${LANGS[k]}</button>`).join('')}</div>
+    <p class="note">${T('s_world')}</p><div class="langs worlds">${['sea', 'arcane'].map(w => `<button type="button" data-w="${w}" aria-pressed="${w === WORLD}">${T(w === 'sea' ? 'w_sea' : 'w_arc')}</button>`).join('')}</div><p class="note wnote">${T('s_world_d')}</p>
     <div class="toggles"></div>
     <div class="acts"><button class="ctl" type="button" id="sGuide">${svg('book')}${T('guide')}</button><button class="ctl" type="button" id="sTut">${T('tut_again')}</button></div>
     <div class="acts"><button class="ctl primary" type="button" id="sClose">${T('back')}</button></div>`;
@@ -1255,6 +1453,7 @@ function openSettings(){
   rows.forEach(([k, name, help]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tg'; b.setAttribute('aria-pressed', SET[k] ? 'true' : 'false'); b.innerHTML = `<span>${name}<small>${help}</small></span><i aria-hidden="true"></i>`;
     b.addEventListener('click', () => { SET[k] = !SET[k]; saveSet(); b.setAttribute('aria-pressed', SET[k] ? 'true' : 'false'); if (k === 'snd'){ soundOn = SET.snd; ls.set('sekme-sound', soundOn); } if (k === 'vib') buzz(20); }); box.appendChild(b); });
   sh.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.l); const back = shopBack; closeShop(); shopBack = back; openSettings(); }));
+  sh.querySelectorAll('.worlds button').forEach(b => b.addEventListener('click', () => { setWorld(b.dataset.w); const back = shopBack; closeShop(); shopBack = back; openSettings(); }));
   sh.querySelector('#sGuide').addEventListener('click', () => { closeShop(); openGuide(); });
   sh.querySelector('#sTut').addEventListener('click', () => { tut = 0; ls.set('sekme-tut', 0); closeShop(); newGame('free', true); });
   sh.querySelector('#sClose').addEventListener('click', closeShop);
@@ -1266,16 +1465,18 @@ function applyLang(){
   document.querySelectorAll('[data-ta]').forEach(el => { el.setAttribute('aria-label', T(el.dataset.ta)); el.title = T(el.dataset.ta); });
   hudKey = ''; if (S){ renderHud(); renderDeck(); renderControls(); }
 }
+function setWorld(w){ WORLD = w === 'arcane' ? 'arcane' : 'sea'; ls.set('sekme-world', WORLD); ls.set('sekme-wseen', true); document.documentElement.dataset.world = WORLD; bgCache = null; applyLang(); }
 function setLang(l){ if (!LANGS[l]) return; LANG = l; ls.set('sekme-lang', l); applyLang(); }
 
 /* ---------- Guide ---------- */
 function fishThumb(sp, known){
   const c = document.createElement('canvas'), w = 150, h = 80; c.width = w * 2; c.height = h * 2;
   const keep = cx; cx = c.getContext('2d'); cx.scale(2, 2);
-  cx.fillStyle = '#d9edf2'; cx.fillRect(0, 0, w, h);
-  cx.strokeStyle = 'rgba(0,120,191,.35)'; cx.lineWidth = 1; for (let i = 0; i < 3; i++){ cx.beginPath(); cx.moveTo(0, 62 + i * 6); for (let x = 0; x <= w; x += 6) cx.lineTo(x, 62 + i * 6 + Math.sin(x * .08 + i) * 2); cx.stroke(); }
+  if (sp.arc){ cx.fillStyle = '#ece8f3'; cx.fillRect(0, 0, w, h); cx.fillStyle = '#4a3f66'; cx.fillRect(0, 66, w, h - 66); cx.strokeStyle = '#c9a6ff'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, 66); cx.lineTo(w, 66); cx.stroke(); }
+  else { cx.fillStyle = '#d9edf2'; cx.fillRect(0, 0, w, h); }
+  if (!sp.arc){ cx.strokeStyle = 'rgba(0,120,191,.35)'; cx.lineWidth = 1; } if (!sp.arc) for (let i = 0; i < 3; i++){ cx.beginPath(); cx.moveTo(0, 62 + i * 6); for (let x = 0; x <= w; x += 6) cx.lineTo(x, 62 + i * 6 + Math.sin(x * .08 + i) * 2); cx.stroke(); }
   cx.save(); cx.translate(w / 2, h / 2 - 2); cx.scale(1.9, 1.9);
-  if (sp === PUFFER) drawPuffer(CELL - 2 * GAP, .3, { ph:0 }); else if (sp.kind) drawCreature(sp, CELL - 2 * GAP, .3, { ph:0 }); else drawFish(sp, CELL - 2 * GAP, .3, { ph:0 });
+  if (sp === SHROOM) drawShroom(CELL - 2 * GAP, .3, { ph:0 }); else drawSpecies(sp, CELL - 2 * GAP, .3, { ph:0 });
   cx.restore();
   if (!known){ cx.globalCompositeOperation = 'source-atop'; cx.fillStyle = '#2a2826'; cx.fillRect(0, 0, w, h); cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#f2f0ea'; cx.font = '900 22px "Archivo", "IBM Plex Sans Arabic", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('?', w / 2, h / 2); }
   cx = keep; return c.toDataURL();
@@ -1296,9 +1497,9 @@ function openGuide(){
     <h3>${T('g_btn_h')}</h3><div class="glist">${row('fast', '#ffe800', T('fast'), T('g_fast_d'))}${row('recall', '#f2f0ea', T('g_recall'), T('g_recall_d'))}${row('trophy', '#f2f0ea', T('lb_h'), T('g_rank_p'))}${row('gear', '#f2f0ea', T('set_h'), T('g_set_d'))}</div>
     <div class="acts"><button class="ctl primary" type="button" id="guideClose">${T('back')}</button></div>`;
   const dex = sh.querySelector('.dex');
-  [...FISH, ...SEA, PUFFER].sort((a, c) => (a === PUFFER) - (c === PUFFER) || (a.from || 0) - (c.from || 0)).forEach(sp => {
+  dexList().sort((a, c) => isBombSp(a) - isBombSp(c) || (a.from || 0) - (c.from || 0)).forEach(sp => {
     const known = seen.has(sp.n), d = document.createElement('div'); if (!known) d.className = 'no';
-    const range = sp === PUFFER ? T('bomb') : sp.upto === Infinity ? `${fmtN(sp.from)}+` : `${fmtN(sp.from)}–${fmtN(sp.upto)}`;
+    const range = isBombSp(sp) ? T('bomb') : sp.upto === Infinity ? `${fmtN(sp.from)}+` : `${fmtN(sp.from)}–${fmtN(sp.upto)}`;
     d.innerHTML = `<img alt="${known ? spName(sp) : T('unknown')}" src="${fishThumb(sp, known)}"><b>${known ? spName(sp) : '???'}<em>${range}</em></b><span>${known ? spNote(sp) : T('not_met')}</span>`;
     dex.appendChild(d);
   });
@@ -1413,7 +1614,7 @@ let grainPat = null, dotPat = null, bgCache = null, LITE = false;
 function buildBg(){
   const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const g = c.getContext('2d');
   g.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
-  g.fillStyle = '#f2f0ea'; g.fillRect(0, 0, W, H);
+  g.fillStyle = WORLD === 'arcane' ? '#efecf3' : '#f2f0ea'; g.fillRect(0, 0, W, H);
   g.globalCompositeOperation = 'multiply'; g.fillStyle = g.createPattern(TEX.grain, 'repeat'); g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
   g.strokeStyle = 'rgba(31,29,26,.14)'; g.lineWidth = 1;
   g.beginPath(); for (let cc = 1; cc < COLS; cc++) for (let r = 1; r < ROWS - 1; r++){ const x = cc * CELL, y = r * CELL; g.moveTo(x - 3, y); g.lineTo(x + 3, y); g.moveTo(x, y - 3); g.lineTo(x, y + 3); } g.stroke();
@@ -1659,24 +1860,304 @@ function fisherThumb(f){
 }
 function seaPath(y, amp, k, sp, t){ cx.beginPath(); cx.moveTo(0, H + 2); cx.lineTo(0, y); for (let x = 0; x <= W; x += 6) cx.lineTo(x, y + Math.sin(x * k + t * sp) * amp + Math.sin(x * k * 2.3 - t * sp * .7) * amp * .35); cx.lineTo(W, H + 2); cx.closePath(); }
 function hookAt(x, y){ cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.8; cx.beginPath(); cx.moveTo(x, y - 7); cx.lineTo(x, y + 3); cx.arc(x - 4, y + 3, 4, 0, Math.PI, false); cx.lineTo(x - 8, y); cx.stroke(); }
+/* ---------- Academy world: dark creatures, the warding circle, wizards on a stone balcony ---------- */
+function drawSpecies(sp, w, t, b){
+  if (sp.arc) drawMonster(sp, w, t, b); else if (sp === PUFFER) drawPuffer(w, t, b); else if (sp.kind) drawCreature(sp, w, t, b); else drawFish(sp, w, t, b);
+}
+function drawMonster(sp, w, t, b){
+  const ph = b.ph || 0, k = w / 54 * 1.18, ink = '#1f1d1a', c = sp.col;
+  cx.save(); cx.scale(k, k); cx.lineWidth = 1.4; cx.strokeStyle = ink; cx.lineJoin = 'round'; cx.lineCap = 'round';
+  // fill a shape, then print its key line slightly off register
+  const P = (path, fill) => { path(); cx.fillStyle = fill || c; cx.fill(); cx.save(); cx.translate(.8, .6); path(); cx.stroke(); cx.restore(); };
+  const shine = (x, y, rx, ry) => { cx.fillStyle = 'rgba(255,255,255,.32)'; cx.beginPath(); cx.ellipse(x, y, rx, ry, -.3, 0, 7); cx.fill(); };
+  const eye = (x, y, r, iris) => { const bl = (t * .7 + ph) % 4 < .08; if (bl){ cx.beginPath(); cx.moveTo(x - r, y); cx.lineTo(x + r, y); cx.stroke(); return; }
+    cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fillStyle = iris ? '#1f1d1a' : '#fff'; cx.fill(); cx.stroke();
+    cx.beginPath(); cx.arc(x + r * .25, y, r * .5, 0, 7); cx.fillStyle = iris || ink; cx.fill(); };
+  const glow = (x, y, r, col) => { cx.fillStyle = col; cx.globalAlpha = .35; cx.beginPath(); cx.arc(x, y, r * 2, 0, 7); cx.fill(); cx.globalAlpha = 1; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); };
+  const K = sp.kind;
+  if (K === 'blob'){
+    const s = Math.sin(t * 4 + ph);
+    P(() => { cx.beginPath(); cx.moveTo(-17, 11); cx.quadraticCurveTo(-19 + s, -10, 0, -13 - s * 2); cx.quadraticCurveTo(19 - s, -10, 17, 11); cx.quadraticCurveTo(12, 15, 8, 11); cx.quadraticCurveTo(3, 16, -2, 11); cx.quadraticCurveTo(-8, 15, -17, 11); cx.closePath(); });
+    shine(-7, -5, 5, 2.4); eye(-1, -2, 3.2); eye(8, -2, 3.2);
+    cx.beginPath(); cx.arc(4, 4, 3 + s * .6, .2, Math.PI - .2); cx.stroke();
+  } else if (K === 'bat'){
+    const f = Math.sin(t * 10 + ph), up = f * 7;
+    for (const sd of [-1, 1]) P(() => { cx.beginPath(); cx.moveTo(sd * 5, -3); cx.quadraticCurveTo(sd * 14, -13 - up, sd * 24, -6 - up); cx.quadraticCurveTo(sd * 20, -1 - up * .4, sd * 21, 4 - up * .3); cx.quadraticCurveTo(sd * 16, 0, sd * 13, 5); cx.quadraticCurveTo(sd * 10, 1, sd * 5, 6); cx.closePath(); }, sp.c2 || c);
+    P(() => { cx.beginPath(); cx.ellipse(0, 1, 7.5, 9, 0, 0, 7); });
+    P(() => { cx.beginPath(); cx.moveTo(-6, -5); cx.lineTo(-5, -14); cx.lineTo(-1, -7); cx.lineTo(1, -7); cx.lineTo(5, -14); cx.lineTo(6, -5); cx.closePath(); });
+    cx.fillStyle = '#ffe800'; for (const x of [-2.6, 2.6]){ cx.beginPath(); cx.ellipse(x, -1, 1.9, 2.3, 0, 0, 7); cx.fill(); cx.stroke(); }
+    cx.fillStyle = '#fff'; for (const x of [-1.6, 1.6]){ cx.beginPath(); cx.moveTo(x - 1, 4); cx.lineTo(x, 7); cx.lineTo(x + 1, 4); cx.closePath(); cx.fill(); }
+  } else if (K === 'wisp'){
+    const fl = Math.sin(t * 8 + ph) * 2.5, sw = Math.sin(t * 5 + ph) * 2;
+    const flame = s => () => { cx.beginPath(); cx.moveTo(0, 14 * s); cx.bezierCurveTo(-15 * s, 12 * s, -13 * s, -3 * s, -4 * s + sw * s, -9 * s); cx.quadraticCurveTo(-1 * s, -16 * s + fl, 3 * s + sw, -23 * s + fl); cx.quadraticCurveTo(6 * s, -13 * s, 10 * s, -8 * s); cx.bezierCurveTo(16 * s, 0, 13 * s, 12 * s, 0, 14 * s); cx.closePath(); };
+    cx.fillStyle = c; cx.globalAlpha = .25; cx.beginPath(); cx.arc(0, 2, 22, 0, 7); cx.fill(); cx.globalAlpha = 1;
+    P(flame(1)); flame(.58)(); cx.fillStyle = '#fff7c2'; cx.fill();
+    eye(-3.5, 3, 2.6); eye(4, 3, 2.6);
+  } else if (K === 'ghost'){
+    const bob = Math.sin(t * 2.4 + ph) * 2;
+    cx.translate(0, bob);
+    P(() => { cx.beginPath(); cx.moveTo(-14, 14); cx.lineTo(-14, -3); cx.arc(0, -3, 14, Math.PI, 0); cx.lineTo(14, 14); for (let i = 0; i < 4; i++){ const x = 14 - (i + 1) * 7; cx.quadraticCurveTo(x + 3.5, 9 + Math.sin(t * 6 + i + ph) * 2, x, 14); } cx.closePath(); });
+    shine(-6, -9, 4, 2);
+    cx.fillStyle = ink; for (const x of [-1, 7]){ cx.beginPath(); cx.ellipse(x, -4, 2.4, 3.4, 0, 0, 7); cx.fill(); }
+    cx.beginPath(); cx.ellipse(3, 5, 2.4, 3 + Math.sin(t * 3 + ph), 0, 0, 7); cx.fill();
+    cx.strokeStyle = c; cx.lineWidth = 2; for (const sd of [-1, 1]){ cx.beginPath(); cx.moveTo(sd * 13, 0); cx.quadraticCurveTo(sd * 19, -2 + Math.sin(t * 4 + ph) * 3, sd * 18, 5); cx.stroke(); }
+  } else if (K === 'spider'){
+    cx.strokeStyle = ink; cx.lineWidth = 1.8;
+    for (let i = 0; i < 4; i++) for (const sd of [-1, 1]){ const lift = Math.sin(t * 11 + i * 1.3 + (sd > 0 ? 1 : 0) + ph) * 2.5, x0 = -4 + i * 4; cx.beginPath(); cx.moveTo(x0, sd * 3); cx.lineTo(x0 + (i - 1.5) * 4, sd * (12 + lift)); cx.lineTo(x0 + (i - 1.5) * 6.5, sd * (17 - lift * .4)); cx.stroke(); }
+    cx.lineWidth = 1.4;
+    P(() => { cx.beginPath(); cx.ellipse(-7, 0, 10, 8.5, 0, 0, 7); });
+    cx.fillStyle = sp.mc; cx.beginPath(); cx.moveTo(-10, -4); cx.lineTo(-4, -4); cx.lineTo(-8, 0); cx.lineTo(-4, 4); cx.lineTo(-10, 4); cx.lineTo(-6, 0); cx.closePath(); cx.fill();
+    P(() => { cx.beginPath(); cx.arc(7, 0, 6.5, 0, 7); });
+    cx.fillStyle = '#ff48b0'; for (const [x, y] of [[9, -2.5], [9, 2.5], [11.5, 0]]){ cx.beginPath(); cx.arc(x, y, 1.3, 0, 7); cx.fill(); }
+  } else if (K === 'book'){
+    const a = .25 + (Math.sin(t * 5 + ph) + 1) * .22;
+    cx.translate(-12, 0);
+    cx.fillStyle = '#f6efdc'; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(Math.cos(-a) * 26, Math.sin(-a) * 26); cx.lineTo(26, 0); cx.lineTo(Math.cos(a) * 26, Math.sin(a) * 26); cx.closePath(); cx.fill(); cx.stroke();
+    cx.strokeStyle = 'rgba(31,29,26,.35)'; cx.lineWidth = 1; for (let i = 1; i < 4; i++){ const f = i / 4; cx.beginPath(); cx.moveTo(4, 0); cx.lineTo(Math.cos(-a * f) * 24, Math.sin(-a * f) * 24); cx.moveTo(4, 0); cx.lineTo(Math.cos(a * f) * 24, Math.sin(a * f) * 24); cx.stroke(); }
+    cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    cx.fillStyle = '#fff'; for (let i = 0; i < 4; i++){ const x = 10 + i * 4; for (const sd of [-1, 1]){ const yy = sd * Math.tan(a) * x * .92; cx.beginPath(); cx.moveTo(x, yy); cx.lineTo(x + 2, yy - sd * 3.4); cx.lineTo(x + 4, yy); cx.closePath(); cx.fill(); cx.stroke(); } }
+    for (const sd of [-1, 1]){ cx.save(); cx.rotate(sd * a); P(() => { cx.beginPath(); cx.rect(-1, sd > 0 ? 0 : -4.5, 29, 4.5); }); cx.restore(); }
+    cx.save(); cx.rotate(-a); cx.fillStyle = '#ffd23f'; cx.fillRect(4, -4.5, 3, 4.5); cx.restore();
+    cx.save(); cx.rotate(-a); cx.translate(17, -8); eye(0, 0, 3.6, '#ffd23f'); cx.restore();
+  } else if (K === 'skull'){
+    const bob = Math.sin(t * 2 + ph) * 2, jaw = (Math.sin(t * 5 + ph) + 1) * 1.6;
+    cx.translate(0, bob);
+    cx.fillStyle = sp.mc; cx.globalAlpha = .3; cx.beginPath(); cx.ellipse(-14, 2, 9, 5, 0, 0, 7); cx.fill(); cx.globalAlpha = 1;
+    P(() => { cx.beginPath(); cx.moveTo(-7, 8 + jaw); cx.lineTo(9, 8 + jaw); cx.lineTo(8, 13 + jaw); cx.lineTo(-6, 13 + jaw); cx.closePath(); });
+    P(() => { cx.beginPath(); cx.arc(0, -3, 13, Math.PI * .85, Math.PI * .15); cx.lineTo(9, 9); cx.lineTo(-7, 9); cx.closePath(); });
+    shine(-5, -10, 4, 2);
+    cx.fillStyle = ink; for (const x of [-4, 6]){ cx.beginPath(); cx.ellipse(x, -2, 3.6, 4, 0, 0, 7); cx.fill(); }
+    cx.fillStyle = sp.mc; for (const x of [-4, 6]){ cx.beginPath(); cx.arc(x + .6, -2, 1.5 + Math.sin(t * 6 + ph) * .4, 0, 7); cx.fill(); }
+    cx.fillStyle = ink; cx.beginPath(); cx.moveTo(1, 3); cx.lineTo(-1, 6); cx.lineTo(3, 6); cx.closePath(); cx.fill();
+    cx.lineWidth = 1; for (let i = 0; i < 4; i++){ cx.beginPath(); cx.moveTo(-4 + i * 3.6, 8.5 + jaw * .5); cx.lineTo(-4 + i * 3.6, 11 + jaw); cx.stroke(); }
+  } else if (K === 'imp'){
+    const hop = Math.abs(Math.sin(t * 5 + ph)) * -3, flap = Math.sin(t * 12 + ph) * 3;
+    cx.translate(0, hop);
+    cx.strokeStyle = c; cx.lineWidth = 2.4; cx.beginPath(); cx.moveTo(-8, 8); cx.quadraticCurveTo(-20, 12 + Math.sin(t * 4 + ph) * 3, -19, 0); cx.stroke();
+    cx.strokeStyle = ink; cx.lineWidth = 1.4; P(() => { cx.beginPath(); cx.moveTo(-19, -4); cx.lineTo(-22, 1); cx.lineTo(-16, 1); cx.closePath(); });
+    for (const sd of [-1, 1]) P(() => { cx.beginPath(); cx.moveTo(sd * 6, -4); cx.lineTo(sd * 16, -10 - flap); cx.lineTo(sd * 13, -2); cx.lineTo(sd * 16, 2 - flap * .5); cx.lineTo(sd * 7, 3); cx.closePath(); }, '#2a2440');
+    P(() => { cx.beginPath(); cx.arc(0, 1, 11, 0, 7); });
+    P(() => { cx.beginPath(); cx.moveTo(-8, -6); cx.quadraticCurveTo(-11, -13, -7, -17); cx.quadraticCurveTo(-7, -11, -4, -9); cx.closePath(); cx.moveTo(8, -6); cx.quadraticCurveTo(11, -13, 7, -17); cx.quadraticCurveTo(7, -11, 4, -9); cx.closePath(); }, '#f2f0ea');
+    eye(-3.5, -1, 2.8, '#ffe800'); eye(4.5, -1, 2.8, '#ffe800');
+    cx.beginPath(); cx.moveTo(-4, 5); cx.quadraticCurveTo(1, 9, 6, 5); cx.stroke();
+    cx.fillStyle = '#fff'; cx.beginPath(); cx.moveTo(-2, 6); cx.lineTo(-1, 8); cx.lineTo(0, 6.5); cx.closePath(); cx.fill();
+  } else if (K === 'gargoyle'){
+    const br = Math.sin(t * 2 + ph) * .8, wing = Math.sin(t * 3 + ph) * 2;
+    P(() => { cx.beginPath(); cx.moveTo(-6, -4); cx.lineTo(-20, -15 - wing); cx.lineTo(-18, -5); cx.lineTo(-22, 0 - wing * .5); cx.lineTo(-14, 2); cx.lineTo(-17, 7); cx.lineTo(-6, 6); cx.closePath(); }, sp.c2);
+    P(() => { cx.beginPath(); cx.ellipse(-2, 5, 12, 9 + br, 0, 0, 7); });
+    P(() => { cx.beginPath(); cx.rect(-12, 12, 7, 4); cx.rect(2, 12, 7, 4); });
+    P(() => { cx.beginPath(); cx.arc(9, -6, 8, 0, 7); });
+    P(() => { cx.beginPath(); cx.moveTo(4, -12); cx.lineTo(1, -20); cx.lineTo(8, -14); cx.closePath(); cx.moveTo(12, -12); cx.lineTo(15, -20); cx.lineTo(15, -11); cx.closePath(); });
+    cx.strokeStyle = 'rgba(31,29,26,.35)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(-8, 2); cx.lineTo(-4, 6); cx.lineTo(-6, 10); cx.moveTo(4, 4); cx.lineTo(1, 8); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    glow(8, -7, 1.6, '#ff6c2f'); glow(13, -7, 1.6, '#ff6c2f');
+    cx.beginPath(); cx.moveTo(6, -1); cx.lineTo(15, -1); cx.stroke();
+  } else if (K === 'armor'){
+    const bob = Math.sin(t * 2 + ph) * 1.6, pl = Math.sin(t * 4 + ph) * 2;
+    cx.translate(0, bob);
+    cx.strokeStyle = '#e8423f'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(0, -15); cx.quadraticCurveTo(-8, -24 + pl, -16, -18 + pl); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    P(() => { cx.beginPath(); cx.moveTo(-12, 14); cx.lineTo(-12, -4); cx.quadraticCurveTo(-12, -16, 0, -16); cx.quadraticCurveTo(12, -16, 12, -4); cx.lineTo(12, 14); cx.lineTo(4, 17); cx.lineTo(-4, 17); cx.closePath(); });
+    shine(-6, -9, 3, 5);
+    cx.fillStyle = ink; cx.fillRect(-9, -4, 19, 4.5);
+    glow(-3, -1.8, 1.5, '#5ec4c4'); glow(5, -1.8, 1.5, '#5ec4c4');
+    cx.strokeStyle = 'rgba(31,29,26,.5)'; cx.lineWidth = 1; for (let i = 0; i < 3; i++){ cx.beginPath(); cx.moveTo(-6 + i * 6, 5); cx.lineTo(-6 + i * 6, 12); cx.stroke(); }
+    cx.beginPath(); cx.moveTo(0, -16); cx.lineTo(0, -5); cx.stroke();
+  } else if (K === 'eye'){
+    const look = Math.sin(t * 1.3 + ph) * 2.5;
+    cx.strokeStyle = sp.c2; cx.lineWidth = 3; for (let i = 0; i < 5; i++){ const x = -8 + i * 4; cx.beginPath(); cx.moveTo(x, 8); cx.quadraticCurveTo(x + Math.sin(t * 4 + i + ph) * 5, 15, x + Math.sin(t * 3 + i * 2 + ph) * 4, 21); cx.stroke(); }
+    cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    P(() => { cx.beginPath(); cx.arc(0, -2, 13, 0, 7); }, '#f6efdc');
+    cx.strokeStyle = 'rgba(232,66,63,.6)'; cx.lineWidth = .9; for (const [a, l] of [[2.6, 6], [3.4, 5], [.4, 6], [-.3, 5]]){ cx.beginPath(); cx.moveTo(Math.cos(a) * 13, -2 + Math.sin(a) * 13); cx.lineTo(Math.cos(a) * (13 - l), -2 + Math.sin(a) * (13 - l)); cx.stroke(); }
+    cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    cx.fillStyle = c; cx.beginPath(); cx.arc(3 + look, -2, 6.5, 0, 7); cx.fill(); cx.stroke();
+    cx.fillStyle = ink; cx.beginPath(); cx.ellipse(3.5 + look, -2, 1.6, 4.6, 0, 0, 7); cx.fill();
+    cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(5.5 + look, -4.5, 1.3, 0, 7); cx.fill();
+    const lid = ((t * .5 + ph) % 5 < .15) ? 1 : 0; if (lid){ cx.fillStyle = sp.c2; cx.beginPath(); cx.arc(0, -2, 13, 0, 7); cx.fill(); cx.stroke(); }
+  } else if (K === 'golem'){
+    const sway = Math.sin(t * 2.2 + ph) * 1.2, glowA = .6 + Math.sin(t * 4 + ph) * .4;
+    cx.rotate(sway * .03);
+    P(() => { cx.beginPath(); cx.rect(-19, -4, 7, 15); cx.rect(12, -4, 7, 15); });
+    P(() => { cx.beginPath(); cx.moveTo(-12, -8); cx.lineTo(12, -8); cx.lineTo(13, 14); cx.lineTo(-13, 14); cx.closePath(); });
+    P(() => { cx.beginPath(); cx.rect(-7, -19, 15, 11); }, sp.c2);
+    cx.strokeStyle = 'rgba(31,29,26,.4)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(-12, 2); cx.lineTo(-5, 4); cx.lineTo(-7, 9); cx.moveTo(6, -6); cx.lineTo(9, 0); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    cx.globalAlpha = glowA; cx.strokeStyle = '#5ec4c4'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(-3, -2); cx.lineTo(3, -2); cx.lineTo(0, 4); cx.closePath(); cx.moveTo(0, 4); cx.lineTo(0, 8); cx.stroke(); cx.globalAlpha = 1; cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    glow(-2, -14, 1.4, '#5ec4c4'); glow(4, -14, 1.4, '#5ec4c4');
+  } else if (K === 'cauldron'){
+    const bub = t * 2 + ph;
+    cx.strokeStyle = ink; cx.lineWidth = 2; for (const x of [-9, 9]){ cx.beginPath(); cx.moveTo(x, 10); cx.lineTo(x * 1.2, 17); cx.stroke(); } cx.lineWidth = 1.4;
+    P(() => { cx.beginPath(); cx.ellipse(0, -5, 15, 4.5, 0, 0, 7); }, c);
+    for (let i = 0; i < 3; i++){ const q = (bub + i * .33) % 1, x = -8 + i * 8, y = -7 - q * 14, r = 1.6 + q * 2.4; cx.globalAlpha = 1 - q; cx.fillStyle = c; cx.beginPath(); cx.arc(x + Math.sin(q * 6 + i) * 2, y, r, 0, 7); cx.fill(); cx.stroke(); } cx.globalAlpha = 1;
+    eye(-4, -6, 2.2); eye(4, -6.5, 2.6);
+    P(() => { cx.beginPath(); cx.moveTo(-16, -4); cx.quadraticCurveTo(-18, 13, 0, 13); cx.quadraticCurveTo(18, 13, 16, -4); cx.quadraticCurveTo(0, 1, -16, -4); cx.closePath(); }, '#2a2826');
+    cx.fillStyle = 'rgba(255,255,255,.22)'; cx.beginPath(); cx.ellipse(-8, 4, 3, 5, .3, 0, 7); cx.fill();
+    cx.fillStyle = c; cx.beginPath(); cx.moveTo(10, -1); cx.quadraticCurveTo(12, 6 + Math.sin(bub * 3) * 1.5, 10, 8); cx.quadraticCurveTo(8, 4, 10, -1); cx.fill();
+  } else if (K === 'dragon'){
+    const fl = Math.sin(t * 6 + ph) * 5, breath = (t * .9 + ph) % 2;
+    if (breath < .7){ const q = breath / .7; cx.globalAlpha = 1 - q; cx.fillStyle = sp.big ? '#9d7fd1' : '#ff6c2f'; cx.beginPath(); cx.arc(22 + q * 10, -9 - q * 5, 2 + q * 5, 0, 7); cx.fill(); cx.globalAlpha = 1; }
+    cx.strokeStyle = c; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(-8, 6); cx.quadraticCurveTo(-18, 10, -21, 2 + Math.sin(t * 3 + ph) * 3); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    P(() => { cx.beginPath(); cx.moveTo(-21, -1); cx.lineTo(-25, 4); cx.lineTo(-19, 5); cx.closePath(); });
+    P(() => { cx.beginPath(); cx.moveTo(-4, -4); cx.lineTo(-10, -18 - fl); cx.lineTo(-2, -12 - fl * .6); cx.lineTo(4, -17 - fl); cx.lineTo(6, -5); cx.closePath(); }, sp.c2);
+    P(() => { cx.beginPath(); cx.ellipse(-2, 4, 12, 8, 0, 0, 7); });
+    cx.fillStyle = sp.mc; cx.beginPath(); cx.ellipse(-1, 7, 8, 4, 0, 0, 7); cx.fill();
+    P(() => { cx.beginPath(); cx.moveTo(6, -1); cx.quadraticCurveTo(10, -8, 14, -10); cx.lineTo(23, -9); cx.quadraticCurveTo(25, -5, 22, -3); cx.lineTo(14, -2); cx.quadraticCurveTo(11, 3, 8, 5); cx.closePath(); });
+    P(() => { cx.beginPath(); cx.moveTo(13, -10); cx.lineTo(10, -16); cx.lineTo(16, -11); cx.closePath(); }, sp.big ? '#ffd23f' : '#f2f0ea');
+    if (sp.big){ cx.fillStyle = '#ffd23f'; cx.beginPath(); cx.moveTo(15, -11); cx.lineTo(16, -16); cx.lineTo(18, -12); cx.lineTo(20, -16); cx.lineTo(20, -10); cx.closePath(); cx.fill(); cx.stroke(); }
+    cx.fillStyle = sp.mc; for (let i = 0; i < 4; i++){ cx.beginPath(); cx.moveTo(-12 + i * 5, -3); cx.lineTo(-10 + i * 5, -7); cx.lineTo(-8 + i * 5, -3); cx.closePath(); cx.fill(); }
+    eye(16, -7, 2.2, sp.big ? '#ffd23f' : null);
+    cx.fillStyle = ink; cx.beginPath(); cx.arc(22, -7, .8, 0, 7); cx.fill();
+  } else if (K === 'moth'){
+    const f = Math.abs(Math.sin(t * 9 + ph)), sx = .35 + f * .65;
+    for (const sd of [-1, 1]){ cx.save(); cx.scale(1, sd * sx); P(() => { cx.beginPath(); cx.moveTo(-2, -1); cx.quadraticCurveTo(-6, -18, 6, -17); cx.quadraticCurveTo(12, -10, 2, -1); cx.closePath(); cx.moveTo(-3, 0); cx.quadraticCurveTo(-16, -12, -13, -3); cx.closePath(); }); cx.fillStyle = sp.c2; cx.beginPath(); cx.arc(3, -11, 2.6, 0, 7); cx.fill(); cx.stroke(); cx.restore(); }
+    P(() => { cx.beginPath(); cx.ellipse(0, 0, 9, 3.6, 0, 0, 7); }, '#6b4a2f');
+    cx.beginPath(); cx.moveTo(8, -1); cx.quadraticCurveTo(13, -6, 15, -4); cx.moveTo(8, 1); cx.quadraticCurveTo(13, 6, 15, 4); cx.stroke();
+    cx.fillStyle = ink; cx.beginPath(); cx.arc(7, -1, 1, 0, 7); cx.fill();
+  } else if (K === 'crow'){
+    const f = Math.sin(t * 8 + ph) * 5, hopY = Math.abs(Math.sin(t * 3 + ph)) * -1.5;
+    cx.translate(0, hopY);
+    P(() => { cx.beginPath(); cx.moveTo(-10, 0); cx.lineTo(-22, -3); cx.lineTo(-21, 4); cx.closePath(); });
+    P(() => { cx.beginPath(); cx.ellipse(-2, 2, 12, 8, -.15, 0, 7); });
+    P(() => { cx.beginPath(); cx.arc(10, -5, 6.5, 0, 7); });
+    P(() => { cx.beginPath(); cx.moveTo(15, -7); cx.lineTo(23, -4); cx.lineTo(15, -2); cx.closePath(); }, '#ffd23f');
+    P(() => { cx.beginPath(); cx.moveTo(-6, -1); cx.quadraticCurveTo(-4, -12 - f, 6, -6 - f * .5); cx.quadraticCurveTo(2, 1, -6, -1); cx.closePath(); }, sp.c2);
+    cx.strokeStyle = '#ffd23f'; cx.lineWidth = 1.6; for (const x of [-3, 2]){ cx.beginPath(); cx.moveTo(x, 9); cx.lineTo(x, 14); cx.stroke(); } cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    eye(11, -6, 2.2);
+  } else if (K === 'snake'){
+    const pts = []; for (let i = 0; i <= 14; i++){ const x = -20 + i * 2.6; pts.push([x, Math.sin(i * .6 - t * 6 - ph) * 5 * (1 - i / 22)]); }
+    const line = () => { cx.beginPath(); pts.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); };
+    cx.lineWidth = 9; cx.strokeStyle = ink; line(); cx.stroke(); cx.lineWidth = 6.5; cx.strokeStyle = c; line(); cx.stroke();
+    cx.lineWidth = 2; cx.strokeStyle = sp.mc; cx.setLineDash([2, 4]); line(); cx.stroke(); cx.setLineDash([]); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    const [hx, hy] = pts[pts.length - 1];
+    if ((t * 1.5 + ph) % 1.4 < .5){ cx.strokeStyle = '#e8423f'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(hx + 8, hy + 1); cx.lineTo(hx + 13, hy + 1); cx.lineTo(hx + 15, hy - 1); cx.moveTo(hx + 13, hy + 1); cx.lineTo(hx + 15, hy + 3); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4; }
+    P(() => { cx.beginPath(); cx.ellipse(hx + 3, hy, 7.5, 5.5, 0, 0, 7); });
+    eye(hx + 4, hy - 2, 2, '#ffe800');
+  }
+  cx.restore();
+}
+function drawShroom(w, t, b){
+  const ph = b.ph || 0, k = w / 54 * 1.18 * (1 + .06 * Math.sin(t * 4 + ph)), ink = '#1f1d1a';
+  cx.save(); cx.scale(k, k); cx.strokeStyle = ink; cx.lineWidth = 1.4; cx.lineJoin = 'round';
+  const P = (path, fill) => { path(); cx.fillStyle = fill; cx.fill(); cx.save(); cx.translate(.8, .6); path(); cx.stroke(); cx.restore(); };
+  P(() => { cx.beginPath(); cx.moveTo(-8, 0); cx.quadraticCurveTo(-10, 14, -6, 16); cx.lineTo(6, 16); cx.quadraticCurveTo(10, 14, 8, 0); cx.closePath(); }, '#f6efdc');
+  P(() => { cx.beginPath(); cx.moveTo(-19, 2); cx.quadraticCurveTo(-20, -18, 0, -18); cx.quadraticCurveTo(20, -18, 19, 2); cx.quadraticCurveTo(0, -3, -19, 2); cx.closePath(); }, '#e8423f');
+  cx.fillStyle = '#f2f0ea'; for (const [x, y, r] of [[-10, -8, 3], [0, -13, 2.6], [9, -8, 3.2], [-2, -5, 1.8], [14, -2, 1.6]]){ cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); }
+  const bl = (t * .6 + ph) % 3.5 < .09;
+  for (const x of [-3, 3]){ if (bl){ cx.beginPath(); cx.moveTo(x - 1.6, 7); cx.lineTo(x + 1.6, 7); cx.stroke(); } else { cx.fillStyle = ink; cx.beginPath(); cx.arc(x, 7, 1.6, 0, 7); cx.fill(); } }
+  cx.beginPath(); cx.ellipse(0, 11.5, 1.8, 1 + Math.abs(Math.sin(t * 4 + ph)), 0, 0, 7); cx.stroke();
+  const fuse = (t * 3 + ph) % 1; cx.fillStyle = '#ffd23f'; cx.globalAlpha = 1 - fuse; cx.beginPath(); cx.arc(0, -20 - fuse * 6, 1.5 + fuse * 2, 0, 7); cx.fill(); cx.globalAlpha = 1;
+  cx.restore();
+}
+/* The courtyard: the warding circle glows where the sea used to be, the flagstones below it */
+function drawCourt(t, y0, lift){
+  const top = y0 + 6 - lift;
+  cx.fillStyle = '#4a3f66'; cx.beginPath(); cx.moveTo(0, H + 2); cx.lineTo(0, top); for (let x = 0; x <= W; x += 10) cx.lineTo(x, top + Math.sin(x * .03 + t * 1.4) * 2); cx.lineTo(W, H + 2); cx.closePath(); cx.fill();
+  cx.strokeStyle = 'rgba(242,240,234,.12)'; cx.lineWidth = 1; cx.beginPath();
+  for (let r = 0, y = top + 14; y < H; r++, y += 16){ cx.moveTo(0, y); cx.lineTo(W, y); for (let x = (r % 2) * 24; x < W; x += 48){ cx.moveTo(x, y); cx.lineTo(x, Math.min(H, y + 16)); } } cx.stroke();
+  // the ward: a glowing band of runes
+  const pulse = .55 + Math.sin(t * 3) * .2 + (lift ? .25 : 0);
+  cx.fillStyle = `rgba(157,78,221,${pulse * .35})`; cx.fillRect(0, top - 9, W, 12);
+  cx.strokeStyle = lift ? '#ff48b0' : '#c9a6ff'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(0, top); for (let x = 0; x <= W; x += 10) cx.lineTo(x, top + Math.sin(x * .03 + t * 1.4) * 2); cx.stroke();
+  cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(0, top + 2); for (let x = 0; x <= W; x += 10) cx.lineTo(x, top + 2 + Math.sin(x * .03 + t * 1.4) * 2); cx.stroke();
+  cx.strokeStyle = `rgba(242,240,234,${.5 + pulse * .4})`; cx.lineWidth = 1.3; cx.beginPath();
+  for (let i = 0; i < 12; i++){ const x = ((i * 37 + t * 14) % (W + 20)) - 10, y = top - 4, g = i % 3;
+    if (g === 0){ cx.moveTo(x - 3, y + 3); cx.lineTo(x, y - 4); cx.lineTo(x + 3, y + 3); }
+    else if (g === 1){ cx.moveTo(x, y - 4); cx.lineTo(x, y + 3); cx.moveTo(x - 3, y - 1); cx.lineTo(x + 3, y - 1); }
+    else { cx.moveTo(x - 3, y - 3); cx.lineTo(x + 3, y + 3); cx.moveTo(x + 3, y - 3); cx.lineTo(x - 3, y + 3); } }
+  cx.stroke();
+  cx.fillStyle = 'rgba(201,166,255,.7)'; for (let i = 0; i < 7; i++){ const q = ((t * .25 + i * .143) % 1), x = (i * 61 + 20) % W, y = H - q * (H - top); cx.globalAlpha = Math.sin(q * Math.PI) * .8; cx.beginPath(); cx.arc(x + Math.sin(t + i) * 4, y, 1.6, 0, 7); cx.fill(); } cx.globalAlpha = 1;
+}
+function drawCrystal(x, y, t, seed){
+  const s = 1 + Math.sin(t * 4 + seed) * .06;
+  cx.save(); cx.translate(x, y); cx.scale(s, s); cx.rotate(Math.sin(t * 1.5 + seed) * .15);
+  cx.fillStyle = 'rgba(157,78,221,.22)'; cx.beginPath(); cx.arc(0, 0, 14, 0, 7); cx.fill();
+  cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.5; cx.lineJoin = 'round';
+  cx.fillStyle = '#9d4edd'; cx.beginPath(); cx.moveTo(0, -11); cx.lineTo(7, -3); cx.lineTo(0, 11); cx.lineTo(-7, -3); cx.closePath(); cx.fill(); cx.stroke();
+  cx.fillStyle = '#c9a6ff'; cx.beginPath(); cx.moveTo(0, -11); cx.lineTo(7, -3); cx.lineTo(0, -3); cx.closePath(); cx.fill();
+  cx.fillStyle = '#ff8fc8'; cx.beginPath(); cx.moveTo(-7, -3); cx.lineTo(0, -3); cx.lineTo(0, 11); cx.closePath(); cx.fill();
+  cx.beginPath(); cx.moveTo(-7, -3); cx.lineTo(7, -3); cx.moveTo(0, -11); cx.lineTo(0, 11); cx.stroke();
+  const tw = (t * 1.2 + seed * .37) % 1; cx.fillStyle = '#fff'; cx.globalAlpha = Math.sin(tw * Math.PI); cx.beginPath(); cx.moveTo(8, -10); cx.lineTo(9, -7); cx.lineTo(12, -6); cx.lineTo(9, -5); cx.lineTo(8, -2); cx.lineTo(7, -5); cx.lineTo(4, -6); cx.lineTo(7, -7); cx.closePath(); cx.fill(); cx.globalAlpha = 1;
+  cx.restore();
+}
+/* A wizard standing behind a stone balcony; same proportions as the fisher in the boat */
+function drawMage(L, t){
+  const sx = -6, hy = -36, ink = '#1f1d1a', T0 = t || 0;
+  cx.strokeStyle = ink; cx.lineWidth = 1.5; cx.lineJoin = 'round';
+  if (L.cape){ cx.fillStyle = L.cape; cx.beginPath(); cx.moveTo(sx - 7, -27); cx.quadraticCurveTo(sx - 15, -16, sx - 14 + Math.sin(T0 * 2) * 1.5, -6); cx.lineTo(sx - 4, -6); cx.closePath(); cx.fill(); cx.stroke(); }
+  if (L.long){ cx.fillStyle = L.hair; cx.beginPath(); cx.moveTo(sx - 7, hy); cx.quadraticCurveTo(sx - 10, hy + 14, sx - 6, hy + 18); cx.lineTo(sx + 2, hy + 12); cx.closePath(); cx.fill(); cx.stroke(); }
+  cx.fillStyle = L.coat; cx.beginPath(); cx.moveTo(sx - 10, -6); cx.lineTo(sx - 7, -26); cx.quadraticCurveTo(sx, -31, sx + 7, -26); cx.lineTo(sx + 10, -6); cx.closePath(); cx.fill(); cx.stroke();
+  cx.strokeStyle = L.trim; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(sx, -29.5); cx.lineTo(sx + 1, -6); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.5;
+  cx.fillStyle = L.skin; cx.beginPath(); cx.arc(sx, hy + 3, 6.2, 0, 7); cx.fill(); cx.stroke();
+  if (L.hair && !L.long && L.hat !== 'hood'){ cx.fillStyle = L.hair; cx.beginPath(); cx.moveTo(sx - 6.5, hy + 4); cx.quadraticCurveTo(sx - 7, hy - 2, sx, hy - 3); cx.quadraticCurveTo(sx + 3, hy - 1, sx + 1, hy + 1); cx.quadraticCurveTo(sx - 3, hy, sx - 4, hy + 5); cx.closePath(); cx.fill(); cx.stroke(); }
+  cx.fillStyle = ink; cx.beginPath(); cx.arc(sx + 2.2, hy + 2.5, 1, 0, 7); cx.fill();
+  if (L.glasses){ cx.beginPath(); cx.arc(sx + 2.6, hy + 2.5, 2.3, 0, 7); cx.stroke(); }
+  if (L.beard){ cx.fillStyle = L.beard; cx.beginPath(); cx.moveTo(sx - 4, hy + 5); cx.quadraticCurveTo(sx - 2, hy + (L.longBeard ? 22 : 13), sx + 2, hy + (L.longBeard ? 20 : 12)); cx.quadraticCurveTo(sx + 6, hy + 10, sx + 5.5, hy + 5); cx.quadraticCurveTo(sx + 1, hy + 7, sx - 4, hy + 5); cx.closePath(); cx.fill(); cx.stroke(); }
+  cx.fillStyle = L.hc;
+  if (L.hat === 'pointy' || L.hat === 'stars' || L.hat === 'tall'){
+    const tip = L.hat === 'tall' ? 26 : 19, bend = L.hat === 'tall' ? 7 : 4;
+    cx.beginPath(); cx.ellipse(sx, hy - .5, 11, 2.6, -.06, 0, 7); cx.fill(); cx.stroke();
+    cx.beginPath(); cx.moveTo(sx - 6.5, hy - 1.5); cx.quadraticCurveTo(sx - 2, hy - tip * .6, sx - bend, hy - tip); cx.quadraticCurveTo(sx + 2, hy - tip * .55, sx + 6.5, hy - 1.5); cx.closePath(); cx.fill(); cx.stroke();
+    cx.fillStyle = L.trim; cx.fillRect(sx - 6, hy - 4, 12.5, 2.2);
+    if (L.hat === 'stars'){ cx.fillStyle = '#ffe800'; for (const [x, y] of [[-1, -10], [2, -15], [-3, -15]]){ cx.beginPath(); cx.arc(sx + x, hy + y, 1.1, 0, 7); cx.fill(); } }
+  }
+  if (L.hat === 'hood'){ cx.beginPath(); cx.moveTo(sx - 8, hy + 9); cx.quadraticCurveTo(sx - 10, hy - 8, sx, hy - 7); cx.quadraticCurveTo(sx + 8, hy - 7, sx + 7, hy + 1); cx.lineTo(sx + 4, hy - 1); cx.quadraticCurveTo(sx - 1, hy - 3, sx - 4, hy + 2); cx.lineTo(sx - 4, hy + 10); cx.closePath(); cx.fill(); cx.stroke(); }
+  if (L.hat === 'circlet'){ cx.strokeStyle = L.hc; cx.lineWidth = 1.8; cx.beginPath(); cx.moveTo(sx - 6.2, hy); cx.quadraticCurveTo(sx, hy - 2.5, sx + 6.2, hy); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.5; cx.fillStyle = L.gem; cx.beginPath(); cx.moveTo(sx + 1, hy - 4); cx.lineTo(sx + 2.6, hy - 1.6); cx.lineTo(sx + 1, hy + .6); cx.lineTo(sx - .6, hy - 1.6); cx.closePath(); cx.fill(); cx.stroke(); }
+  if (L.owl){ const ox = sx - 9, oy = -31, bl = (T0 * .8) % 3 < .12;
+    cx.fillStyle = '#a07e62'; cx.beginPath(); cx.ellipse(ox, oy, 4.4, 5.4, 0, 0, 7); cx.fill(); cx.stroke();
+    cx.beginPath(); cx.moveTo(ox - 4, oy - 4); cx.lineTo(ox - 3, oy - 7.5); cx.lineTo(ox - 1, oy - 4.5); cx.moveTo(ox + 4, oy - 4); cx.lineTo(ox + 3, oy - 7.5); cx.lineTo(ox + 1, oy - 4.5); cx.fill(); cx.stroke();
+    for (const x of [-1.7, 1.7]){ if (bl){ cx.beginPath(); cx.moveTo(ox + x - 1.2, oy - 2); cx.lineTo(ox + x + 1.2, oy - 2); cx.stroke(); } else { cx.fillStyle = '#ffd23f'; cx.beginPath(); cx.arc(ox + x, oy - 2, 1.5, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = ink; cx.beginPath(); cx.arc(ox + x, oy - 2, .6, 0, 7); cx.fill(); } }
+    cx.fillStyle = '#ffb511'; cx.beginPath(); cx.moveTo(ox - .8, oy); cx.lineTo(ox + .8, oy); cx.lineTo(ox, oy + 1.6); cx.closePath(); cx.fill(); }
+}
+function drawParapet(){
+  const ink = '#1f1d1a';
+  cx.fillStyle = '#9a93a8'; cx.strokeStyle = ink; cx.lineWidth = 1.6;
+  cx.beginPath(); cx.moveTo(-30, -10); cx.lineTo(30, -10); cx.lineTo(26, 10); cx.lineTo(-26, 10); cx.closePath(); cx.fill(); cx.save(); cx.translate(1, .8); cx.stroke(); cx.restore();
+  cx.fillStyle = '#b8b1c6'; cx.fillRect(-33, -14, 66, 5); cx.strokeRect(-33, -14, 66, 5);
+  cx.strokeStyle = 'rgba(31,29,26,.35)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(-28, 0); cx.lineTo(28, 0); for (const x of [-14, 6, 20]){ cx.moveTo(x, -9); cx.lineTo(x, 0); } for (const x of [-22, -4, 14]){ cx.moveTo(x, 0); cx.lineTo(x, 10); } cx.stroke();
+  cx.strokeStyle = '#9d4edd'; cx.lineWidth = 1.4; cx.beginPath(); cx.arc(0, -3, 3.2, 0, 7); cx.moveTo(0, -8); cx.lineTo(0, 2); cx.stroke();
+}
+function drawStaff(hx, hy, ang, len, t, ct){
+  const ca = Math.cos(ang), sa = Math.sin(ang), x0 = hx - ca * 14, y0 = hy - sa * 14, tx = hx + ca * len, ty = hy + sa * len;
+  cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 4.2; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(tx - ca * 4, ty - sa * 4); cx.stroke();
+  cx.strokeStyle = '#7a4a26'; cx.lineWidth = 2.4; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(tx - ca * 4, ty - sa * 4); cx.stroke();
+  const boost = ct < .45 ? 1 - ct / .45 : 0, gr = 3.6 + Math.sin(t * 5) * .5 + boost * 2;
+  cx.fillStyle = `rgba(157,78,221,${.25 + boost * .35})`; cx.beginPath(); cx.arc(tx, ty, gr * 2.4, 0, 7); cx.fill();
+  cx.fillStyle = '#c9a6ff'; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.3; cx.beginPath(); cx.moveTo(tx, ty - gr); cx.lineTo(tx + gr * .8, ty); cx.lineTo(tx, ty + gr); cx.lineTo(tx - gr * .8, ty); cx.closePath(); cx.fill(); cx.stroke();
+  cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(tx - gr * .2, ty - gr * .35, .9, 0, 7); cx.fill();
+}
+function drawOrb(b){
+  const col = b.pierce ? '#ffe800' : b.temp ? '#5ec4c4' : '#9d4edd';
+  cx.fillStyle = col; cx.globalAlpha *= .3; cx.beginPath(); cx.arc(b.x, b.y, R + 3.5, 0, 7); cx.fill(); cx.globalAlpha = b.tired ? .35 : 1;
+  cx.beginPath(); cx.arc(b.x, b.y, R, 0, 7); cx.fillStyle = col; cx.fill(); cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.5; cx.stroke();
+  cx.fillStyle = 'rgba(255,255,255,.85)'; cx.beginPath(); cx.arc(b.x - 2, b.y - 2.2, 2, 0, 7); cx.fill();
+}
+function mageThumb(f){
+  const c = document.createElement('canvas'), w = 120, h = 92; c.width = w * 2; c.height = h * 2;
+  const keep = cx; cx = c.getContext('2d'); cx.scale(2, 2);
+  cx.fillStyle = '#ece8f3'; cx.fillRect(0, 0, w, h);
+  cx.fillStyle = '#4a3f66'; cx.fillRect(0, 80, w, h - 80); cx.strokeStyle = '#c9a6ff'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(0, 80); cx.lineTo(w, 80); cx.stroke();
+  cx.save(); cx.translate(w / 2 + 2, 86); cx.scale(1.3, 1.3);
+  cx.save(); cx.translate(-6, -18); drawStaff(0, 0, -1.05, 30, 0, 9); cx.restore();
+  drawMage(f.look, 0); drawParapet();
+  cx.strokeStyle = f.look.coat; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(-6, -24); cx.lineTo(-2, -20); cx.stroke();
+  cx.restore();
+  cx = keep; return c.toDataURL();
+}
 /* Drawing a creature is many paths and strokes; doing that for every fish on every frame is what made phones stutter.
    Each fish keeps its own small bitmap, redrawn about 12 times a second (staggered), and the frame just stamps it. */
 const SPR_STEP = 1 / 12;
 function creatureSprite(b, sp, r, t){
-  const d = scale * dpr, pad = Math.ceil(r.w * .2), w = Math.ceil((r.w + pad * 2) * d), h = Math.ceil((r.h + pad * 2) * d), key = b.type + '|' + (sp.name || '') + '|' + b.dir;
+  const d = scale * dpr, pad = Math.ceil(r.w * .2), w = Math.ceil((r.w + pad * 2) * d), h = Math.ceil((r.h + pad * 2) * d), key = b.type + '|' + sp.n + '|' + b.dir;
   let o = b._spr;
   if (!o || o.c.width !== w || o.c.height !== h){ const c = document.createElement('canvas'); c.width = w; c.height = h; o = b._spr = { c, g:c.getContext('2d'), pad, t:-1, key:'' }; Object.defineProperty(b, '_spr', { value:o, enumerable:false, writable:true, configurable:true }); }
   const step = SET.calm ? 1e9 : LITE ? SPR_STEP * 1.6 : SPR_STEP;
   if (o.key !== key || o.t < 0 || t - o.t >= step || t < o.t){
     const g = o.g, keep = cx;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.setTransform(d, 0, 0, d, w / 2, h / 2); g.scale(b.dir, 1);
-    cx = g; try { if (b.type === 'bomb') drawPuffer(r.w, t, b); else if (sp.kind) drawCreature(sp, r.w, t, b); else drawFish(sp, r.w, t, b); } finally { cx = keep; }
+    cx = g; try { if (sp === SHROOM) drawShroom(r.w, t, b); else drawSpecies(sp, r.w, t, b); } finally { cx = keep; }
     o.t = o.t < 0 ? t - Math.random() * step : t; o.key = key;
   }
   return o;
 }
 function draw(){
-  const t = performance.now() / 1000;
+  const t = performance.now() / 1000, ARCW = WORLD === 'arcane';
   if (!grainPat){ grainPat = cx.createPattern(TEX.grain, 'repeat'); dotPat = cx.createPattern(TEX.dots, 'repeat'); }
   if (!bgCache || bgCache.width !== cv.width || bgCache.height !== cv.height) buildBg();
   cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'source-over'; cx.drawImage(bgCache, 0, 0);
@@ -1684,6 +2165,7 @@ function draw(){
   if (shake > 0) cx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
   // the sea: three overprinted wave layers; it rises when fish are close
   const danger = S.blocks.some(b => b.r === ROWS - 2), y0 = (ROWS - 1) * CELL, lift = danger ? 6 + 3 * Math.sin(t * 5) : 0;
+  if (ARCW) drawCourt(t, y0, lift); else {
   cx.globalCompositeOperation = 'source-over';
   cx.fillStyle = 'rgba(94,196,196,.55)'; seaPath(y0 + 4 - lift, 5, .045, 1.6, t); cx.fill();
   cx.fillStyle = 'rgba(0,120,191,.45)'; seaPath(y0 + 16 - lift * .6, 4, .06, -2.1, t); cx.fill();
@@ -1692,6 +2174,7 @@ function draw(){
   cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6; seaPath(y0 + 4 - lift, 5, .045, 1.6, t); cx.stroke();
   cx.strokeStyle = 'rgba(242,240,234,.8)'; cx.lineWidth = 1.5; cx.beginPath();
   for (let i = 0; i < 9; i++){ const x = ((i * 53 + t * 18 * (i % 2 ? 1 : -1)) % (W + 40) + W + 40) % (W + 40) - 20, y = y0 + 22 + (i % 3) * 12; cx.moveTo(x, y); cx.quadraticCurveTo(x + 6, y - 4, x + 12, y); } cx.stroke();
+  }
   // fish
   for (const b of S.blocks){
     const r = rectOf(b), y = r.y + b.yo, ink = inkOf(b), sp = speciesOf(b);
@@ -1715,10 +2198,11 @@ function draw(){
     if (b.burn){ cx.setLineDash([3, 4]); cx.lineDashOffset = -t * 20; cx.strokeStyle = '#ff6c2f'; cx.lineWidth = 2.5; cx.strokeRect(-r.w / 2 - 3, -r.h / 2 - 3, r.w + 6, r.h + 6); cx.setLineDash([]); }
     cx.restore();
   }
-  cx.strokeStyle = 'rgba(0,120,191,.55)'; cx.lineWidth = 1; for (const q of bubbles){ cx.globalAlpha = Math.min(1, q.life); cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 7); cx.stroke(); } cx.globalAlpha = 1;
+  cx.strokeStyle = ARCW ? 'rgba(157,78,221,.55)' : 'rgba(0,120,191,.55)'; cx.lineWidth = 1; for (const q of bubbles){ cx.globalAlpha = Math.min(1, q.life); cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 7); cx.stroke(); } cx.globalAlpha = 1;
   // bait: a pink worm on a small hook
   for (const g of S.rings){
     const y = g.y + g.yo + Math.sin(t * 3 + g.c) * 2;
+    if (ARCW){ drawCrystal(g.x, y, t, g.c); continue; }
     cx.strokeStyle = '#ff48b0'; cx.lineWidth = 5.5; cx.lineCap = 'round'; cx.globalCompositeOperation = 'source-over';
     cx.beginPath(); for (let i = 0; i <= 12; i++){ const f = i / 12, x = g.x - 10 + f * 20, yy = y + Math.sin(f * 7 + t * 5) * 4; i ? cx.lineTo(x, yy) : cx.moveTo(x, yy); } cx.stroke();
     cx.globalCompositeOperation = 'source-over'; hookAt(g.x + 12, y - 2);
@@ -1727,7 +2211,7 @@ function draw(){
   for (const z of bolts){ cx.strokeStyle = `rgba(118,91,167,${Math.min(1, z.life * 4)})`; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(z.x1, z.y1); for (let i = 1; i < 6; i++){ const f = i / 6; cx.lineTo(z.x1 + (z.x2 - z.x1) * f + (Math.random() - .5) * 16, z.y1 + (z.y2 - z.y1) * f + (Math.random() - .5) * 16); } cx.lineTo(z.x2, z.y2); cx.stroke(); }
   // boat with a fisherman who casts the rod
   const atStart = S.phase === 'fire' && S.toFire > 0, lx = atStart ? S.launchX : S.phase === 'fire' && S.nextX !== null ? S.nextX : S.launchX;
-  const by = FLOOR - 2 + Math.sin(t * 2.2) * 1.6, tilt = Math.sin(t * 1.7) * .045;
+  const by = FLOOR - 2 + (ARCW ? 0 : Math.sin(t * 2.2) * 1.6), tilt = ARCW ? 0 : Math.sin(t * 1.7) * .045;
   if (S.phase !== 'over'){
     const aimD = S.phase === 'aim' && S.aim ? S.aim : S.phase === 'fire' && S.dir ? S.dir : null;
     let ang = aimD ? Math.atan2(aimD.y, aimD.x) : -Math.PI / 2 + .55 + Math.sin(t * 1.3) * .05;
@@ -1736,28 +2220,32 @@ function draw(){
     const BS = 1.35;
     cx.save(); cx.translate(lx, by); cx.scale(BS, BS); cx.translate(-lx, -by);
     cx.save(); cx.translate(lx, by); cx.rotate(tilt);
-    drawFisher(fisherOf(S.fisher).look);
+    if (ARCW) drawMage(charNow().look, t); else drawFisher(charNow().look);
     cx.restore();
     // hull in front of the body
     cx.save(); cx.translate(lx, by); cx.rotate(tilt);
-    cx.fillStyle = fisherOf(S.fisher).look.boat; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6;
+    if (ARCW) drawParapet(); else {
+    cx.fillStyle = charNow().look.boat; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6;
     cx.beginPath(); cx.moveTo(-32, -10); cx.lineTo(32, -10); cx.quadraticCurveTo(28, 6, 20, 8); cx.lineTo(-20, 8); cx.quadraticCurveTo(-28, 6, -32, -10); cx.closePath(); cx.fill();
     cx.save(); cx.translate(1, .8); cx.stroke(); cx.restore();
     cx.fillStyle = '#f2f0ea'; cx.fillRect(-26, -6, 52, 3); cx.strokeRect(-26, -6, 52, 3);
+    }
     cx.restore();
     // arms and rod
     const hx = lx + 2 + Math.cos(ang) * 8, hyy = by - 19 + Math.sin(ang) * 8, len = 52, tx = hx + Math.cos(ang) * len, ty = hyy + Math.sin(ang) * len;
-    cx.strokeStyle = fisherOf(S.fisher).look.coat; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
+    cx.strokeStyle = charNow().look.coat; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
     cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
+    if (ARCW) drawStaff(hx, hyy, ang, len, t, ct); else {
     const bend = ct < .45 ? Math.sin(ct * 14) * 6 : 2;
     cx.strokeStyle = '#6b3d1f'; cx.lineWidth = 2.6; cx.beginPath(); cx.moveTo(hx - Math.cos(ang) * 8, hyy - Math.sin(ang) * 8);
     cx.quadraticCurveTo(hx + Math.cos(ang) * len * .6 - Math.sin(ang) * bend, hyy + Math.sin(ang) * len * .6 + Math.cos(ang) * bend, tx, ty); cx.stroke();
+    }
     cx.fillStyle = '#1f1d1a'; cx.beginPath(); cx.arc(hx + Math.cos(ang) * 3, hyy + Math.sin(ang) * 3, 2.6, 0, 7); cx.fill();
     cx.restore();
     const tipX = lx + (tx - lx) * BS, tipY = by + (ty - by) * BS;
     if (S.phase === 'aim'){
       if (S.aim) drawSight(aimTrace(S.aim), tipX, tipY, t);
-      else { cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.1; const sway = Math.sin(t * 1.6) * 3; cx.beginPath(); cx.moveTo(tipX, tipY); cx.quadraticCurveTo(tipX + sway, tipY + 14, tipX + sway * 1.5, tipY + 28); cx.stroke(); hookAt(tipX + sway * 1.5 + 4, tipY + 30); }
+      else if (!ARCW) { cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.1; const sway = Math.sin(t * 1.6) * 3; cx.beginPath(); cx.moveTo(tipX, tipY); cx.quadraticCurveTo(tipX + sway, tipY + 14, tipX + sway * 1.5, tipY + 28); cx.stroke(); hookAt(tipX + sway * 1.5 + 4, tipY + 30); }
     }
     const cnt = S.phase === 'fire' ? (S.toFire > 0 ? S.toFire : '') : S.balls;
     if (cnt !== ''){ cx.font = '600 12px "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace'; cx.fillStyle = '#f2f0ea'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('×' + fmtN(cnt), Math.max(40, Math.min(W - 40, lx + 60)), FLOOR + 6); }
@@ -1765,6 +2253,7 @@ function draw(){
   // thrown bait: red-and-white bobbers
   for (const b of S.flying){
     cx.globalAlpha = b.tired ? .35 : 1;
+    if (ARCW){ drawOrb(b); continue; }
     const top = b.pierce ? '#ffe800' : b.temp ? '#0078bf' : '#ff48b0';
     cx.beginPath(); cx.arc(b.x, b.y, R, 0, 7); cx.fillStyle = '#f2f0ea'; cx.fill();
     cx.beginPath(); cx.arc(b.x, b.y, R, Math.PI, 0); cx.closePath(); cx.fillStyle = top; cx.fill();
@@ -1866,11 +2355,13 @@ addEventListener('resize', fit);
 document.addEventListener('visibilitychange', () => { if (document.hidden && S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); });
 if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 
-if (location.hash === '#debug') window.__sk = { lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, draw, shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
+if (location.hash === '#debug') window.__sk = { lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, draw, setWorld, shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
 applyLang(); adsInit(); iapInit();
 { const m0 = ls.get('sekme-mode', 'free') === 'daily' ? 'daily' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'daily'); newGame(m0); }
 renderControls(); renderPurse(); fit(); requestAnimationFrame(loop);
+document.documentElement.dataset.world = WORLD;
+if (!ls.get('sekme-wseen', false) && ls.get('sekme-tut', 0) >= 3){ ls.set('sekme-wseen', true); setTimeout(() => toast(T('w_new'), 3200), 2500); }
 })();
 </script>
 
