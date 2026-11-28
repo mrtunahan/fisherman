@@ -4,5 +4,11 @@
   "webDir": "www",
   "android": {
     "backgroundColor": "#e9e7e0"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_hooook",
+      "iconColor": "#0078bf"
+    }
   }
 }
