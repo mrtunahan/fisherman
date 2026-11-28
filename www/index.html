@@ -224,6 +224,39 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   .chip .nm{display:inline}
   .bar .ctl{width:auto;align-self:flex-start;padding:0 14px}
 }
+.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.nb{border:2px solid var(--ink);background:var(--sheet);color:var(--ink);border-radius:3px;box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px 5px;min-height:48px;min-width:0;cursor:pointer;font:700 .6rem var(--mono);text-transform:uppercase;letter-spacing:.04em;transition:transform .06s,box-shadow .06s}
+.nb i{display:grid;place-items:center}.nb svg{width:19px;height:19px}
+.nb span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.side .st.hot .v{color:var(--pink)}.side .st.hot .sub{color:var(--pink);font-weight:800}
+.side .sub{overflow:hidden;white-space:nowrap;max-width:100%}
+.wlist{display:grid;gap:12px}
+.wcard{display:grid;grid-template-columns:120px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:start;border:2px solid var(--ink);background:var(--sheet);box-shadow:4px 4px 0 var(--ink);padding:8px;cursor:pointer;color:var(--ink);font:inherit;border-radius:3px}
+.wcard img{width:120px;height:92px;border:2px solid var(--ink);display:block;box-sizing:border-box}
+.wcard .wt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wcard b{font:900 1.2rem var(--display);text-transform:uppercase}
+.wcard .wt>span{font:500 .8rem/1.35 var(--display);color:var(--ink2)}
+.wcard em{font:600 .7rem var(--mono);font-style:normal}
+.wcard .wgo{font:800 .72rem var(--display);font-style:normal;text-transform:uppercase;border:2px solid var(--ink);padding:6px 8px;background:var(--pink);white-space:nowrap;text-align:center}
+.wcard.on{background:var(--yellow)}.wcard.on .wgo{background:var(--sheet)}
+.cele{position:absolute;left:50%;top:40%;z-index:6;transform:translate(-50%,-50%) rotate(-3deg);background:var(--pink);color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:10px 20px;font:900 1.7rem/1.05 var(--display);font-stretch:110%;text-transform:uppercase;text-align:center;max-width:86%;pointer-events:none;animation:cele 2.3s ease-out forwards}
+@keyframes cele{0%{transform:translate(-50%,-50%) rotate(-3deg) scale(.3);opacity:0}12%{transform:translate(-50%,-50%) rotate(-3deg) scale(1.15);opacity:1}22%{transform:translate(-50%,-50%) rotate(-3deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) rotate(-3deg)}}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bdg{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:8px;row-gap:2px;border:2px solid var(--ink);padding:8px;background:var(--sheet);opacity:.55;filter:grayscale(1)}
+.bdg.got{opacity:1;filter:none;box-shadow:3px 3px 0 var(--ink)}
+.bdg i{grid-row:1/4;width:34px;height:34px;box-sizing:border-box;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--yellow)}
+.bdg i svg{width:16px;height:16px}
+.bdg b{font:800 .72rem/1.15 var(--display);text-transform:uppercase;letter-spacing:0;overflow-wrap:break-word;min-width:0}
+.bdg span{font:500 .7rem/1.3 var(--display);color:var(--ink2)}
+.bdg em{font:700 .66rem var(--mono);font-style:normal}
+.tabs.wtabs button{font-size:.66rem;padding:6px 4px}
+.lb .rw.top1 b,.lb .rw.top2 b,.lb .rw.top3 b{display:grid;place-items:center;width:1.8em;height:1.8em;box-sizing:border-box;border:2px solid var(--ink);border-radius:50%;font-size:.85rem;color:var(--ink)}
+.lb .rw.top1 b{background:#ffd23f}.lb .rw.top2 b{background:#d9dde3}.lb .rw.top3 b{background:#e9a46a}
+.lb .rw.top1{font-size:1.05rem}.lb .rw.top1 span::after{content:" ♛";color:#d99a00}
+@media (max-width:389px){.badges{grid-template-columns:1fr}}
+@media (max-width:520px){.wcard{grid-template-columns:96px minmax(0,1fr)}.wcard img{width:96px;height:74px}.wcard .wgo{grid-column:1/-1}}
+@media (min-width:900px){.app{grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"head head" "stage stats" "stage nav" "stage bar"}.nav{grid-area:nav}}
 :root[lang="ar"] *{letter-spacing:0!important}
 :root[dir="rtl"] .turn small{text-align:right}
 :root[dir="rtl"] .deck{-webkit-mask-image:linear-gradient(to left,#000 86%,transparent);mask-image:linear-gradient(to left,#000 86%,transparent)}
@@ -264,7 +297,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
     <div class="side">
       <div class="st"><small data-t="l_bait">Yem</small><span class="v" id="ballN">1</span><small class="sub"></small></div>
       <button class="st lives" type="button" id="livesBtn"><small data-t="l_lives">Can</small><span class="v hearts" id="hearts" aria-label="Can"></span><small class="sub htimer" id="heartT" dir="ltr"></small></button>
-      <div class="st"><small id="bestLbl">En iyi</small><span class="v" id="bestN">0</span><small class="sub"></small></div>
+      <div class="st" id="bestSt"><small id="bestLbl">En iyi</small><span class="v" id="bestN">0</span><small class="sub" id="bestSub"></small></div>
     </div>
   </div>
   <div class="stage" id="stage">
@@ -276,9 +309,13 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
     <div class="deck" id="deck"></div>
     <button class="ctl" type="button" id="fastBtn" aria-pressed="false" hidden></button>
     <button class="ctl" type="button" id="recallBtn" disabled hidden></button>
-    <button class="ctl" type="button" id="lbBtn" aria-label="Sıralama" data-ta="lb_btn"></button>
-    <button class="ctl" type="button" id="setBtn" aria-label="Ayarlar ve rehber" data-ta="settings_btn"></button>
   </div>
+  <nav class="nav">
+    <button class="nb" type="button" id="mapBtn"><i></i><span data-t="nav_map">Harita</span></button>
+    <button class="nb" type="button" id="shopBtn"><i></i><span data-t="nav_shop">Atölye</span></button>
+    <button class="nb" type="button" id="lbBtn"><i></i><span data-t="nav_lb">Sıralama</span></button>
+    <button class="nb" type="button" id="setBtn"><i></i><span data-t="nav_set">Ayarlar</span></button>
+  </nav>
 </div>
 
 <script>
@@ -788,22 +825,22 @@ ar:{
 },
 };
 /* Wizard names and the world switch: the same in both worlds */
-Object.assign(I18N.tr, { s_world:'Dünya', s_world_d:'Balıkçılar denizde, büyücüler akademide. Altın, elmas ve yükseltmeler iki dünyada ortak.', w_sea:'Deniz', w_arc:'Akademi', w_new:'Yeni dünya: Akademi! Ayarlar\'dan geçebilirsin.',
+Object.assign(I18N.tr, { s_world:'Dünya', s_world_d:'Balıkçılar denizde, büyücüler akademide. Altın, elmas ve yükseltmeler iki dünyada ortak.', w_sea:'Deniz', w_arc:'Akademi', w_new:'Yeni dünya: Akademi! Alttaki Harita düğmesinden geçebilirsin.',
   fn_nur:'Çırak Nur', fr_nur:'Akademinin çırağı', fd_nur:'Bonus yok. Koridorları en iyi o bilir.', fn_bilge:'Yıldızcı Bilge', fr_bilge:'Yıldızları okur', fd_bilge:'Nişangah 5 sekmeyi gösterir.',
   fn_baykus:'Baykuş Hoca', fr_baykus:'Kütüphanenin bekçisi', fd_baykus:'Her 10 canavarda +2 altın.', fn_zumrut:'Simyacı Zümrüt', fr_zumrut:'İksir ustası', fd_zumrut:'Altın canavarlar 3 kat sık çıkar.', fn_kizil:'Kızıl Usta', fr_kizil:'Ateş büyücüsü', fd_kizil:'Küreler %15 daha fazla hasar verir.' });
-Object.assign(I18N.en, { s_world:'World', s_world_d:'Fishers at sea, wizards at the academy. Gold, diamonds and upgrades are shared by both worlds.', w_sea:'Sea', w_arc:'Academy', w_new:'New world: the Academy! Switch in Settings.',
+Object.assign(I18N.en, { s_world:'World', s_world_d:'Fishers at sea, wizards at the academy. Gold, diamonds and upgrades are shared by both worlds.', w_sea:'Sea', w_arc:'Academy', w_new:'New world: the Academy! Tap Maps below to switch.',
   fn_nur:'Apprentice Nur', fr_nur:'The academy\'s apprentice', fd_nur:'No bonus. Knows the corridors best.', fn_bilge:'Bilge the Stargazer', fr_bilge:'Reads the stars', fd_bilge:'The sight shows 5 bounces.',
   fn_baykus:'Professor Owl', fr_baykus:'Keeper of the library', fd_baykus:'+2 gold for every 10 creatures.', fn_zumrut:'Zümrüt the Alchemist', fr_zumrut:'Potion master', fd_zumrut:'Golden creatures appear 3 times as often.', fn_kizil:'The Crimson Master', fr_kizil:'Fire wizard', fd_kizil:'Orbs deal 15% more damage.' });
-Object.assign(I18N.es, { s_world:'Mundo', s_world_d:'Pescadores en el mar, magos en la academia. El oro, los diamantes y las mejoras son comunes a ambos mundos.', w_sea:'Mar', w_arc:'Academia', w_new:'Nuevo mundo: ¡la Academia! Cámbialo en Ajustes.',
+Object.assign(I18N.es, { s_world:'Mundo', s_world_d:'Pescadores en el mar, magos en la academia. El oro, los diamantes y las mejoras son comunes a ambos mundos.', w_sea:'Mar', w_arc:'Academia', w_new:'Nuevo mundo: ¡la Academia! Toca Mapas abajo para cambiar.',
   fn_nur:'Aprendiz Nur', fr_nur:'Aprendiz de la academia', fd_nur:'Sin bonus. Nadie conoce mejor los pasillos.', fn_bilge:'Bilge el Astrólogo', fr_bilge:'Lee las estrellas', fd_bilge:'La mira muestra 5 rebotes.',
   fn_baykus:'Profesor Búho', fr_baykus:'Guardián de la biblioteca', fd_baykus:'+2 de oro cada 10 criaturas.', fn_zumrut:'Zümrüt la Alquimista', fr_zumrut:'Maestra de pociones', fd_zumrut:'Las criaturas doradas salen 3 veces más.', fn_kizil:'El Maestro Carmesí', fr_kizil:'Mago de fuego', fd_kizil:'Los orbes hacen un 15 % más de daño.' });
-Object.assign(I18N.pt, { s_world:'Mundo', s_world_d:'Pescadores no mar, magos na academia. Ouro, diamantes e melhorias valem nos dois mundos.', w_sea:'Mar', w_arc:'Academia', w_new:'Novo mundo: a Academia! Troque em Ajustes.',
+Object.assign(I18N.pt, { s_world:'Mundo', s_world_d:'Pescadores no mar, magos na academia. Ouro, diamantes e melhorias valem nos dois mundos.', w_sea:'Mar', w_arc:'Academia', w_new:'Novo mundo: a Academia! Toque em Mapas abaixo para trocar.',
   fn_nur:'Aprendiz Nur', fr_nur:'Aprendiz da academia', fd_nur:'Sem bônus. Ninguém conhece melhor os corredores.', fn_bilge:'Bilge, o Astrólogo', fr_bilge:'Lê as estrelas', fd_bilge:'A mira mostra 5 quiques.',
   fn_baykus:'Professor Coruja', fr_baykus:'Guardião da biblioteca', fd_baykus:'+2 de ouro a cada 10 criaturas.', fn_zumrut:'Zümrüt, a Alquimista', fr_zumrut:'Mestra das poções', fd_zumrut:'Criaturas douradas aparecem 3 vezes mais.', fn_kizil:'O Mestre Carmesim', fr_kizil:'Mago do fogo', fd_kizil:'Os orbes causam 15% mais dano.' });
-Object.assign(I18N.de, { s_world:'Welt', s_world_d:'Fischer auf dem Meer, Zauberer in der Akademie. Gold, Diamanten und Upgrades gelten in beiden Welten.', w_sea:'Meer', w_arc:'Akademie', w_new:'Neue Welt: die Akademie! Wechsle in den Einstellungen.',
+Object.assign(I18N.de, { s_world:'Welt', s_world_d:'Fischer auf dem Meer, Zauberer in der Akademie. Gold, Diamanten und Upgrades gelten in beiden Welten.', w_sea:'Meer', w_arc:'Akademie', w_new:'Neue Welt: die Akademie! Tippe unten auf Karten.',
   fn_nur:'Lehrling Nur', fr_nur:'Lehrling der Akademie', fd_nur:'Kein Bonus. Kennt die Gänge am besten.', fn_bilge:'Sterndeuter Bilge', fr_bilge:'Liest die Sterne', fd_bilge:'Das Visier zeigt 5 Abpraller.',
   fn_baykus:'Professor Eule', fr_baykus:'Hüter der Bibliothek', fd_baykus:'+2 Gold pro 10 Wesen.', fn_zumrut:'Alchemistin Zümrüt', fr_zumrut:'Meisterin der Tränke', fd_zumrut:'Goldene Wesen erscheinen dreimal so oft.', fn_kizil:'Der Purpurmeister', fr_kizil:'Feuerzauberer', fd_kizil:'Kugeln richten 15 % mehr Schaden an.' });
-Object.assign(I18N.ar, { s_world:'العالم', s_world_d:'الصيادون في البحر والسحرة في الأكاديمية. الذهب والألماس والترقيات مشتركة بين العالمين.', w_sea:'البحر', w_arc:'الأكاديمية', w_new:'عالم جديد: الأكاديمية! بدّل من الإعدادات.',
+Object.assign(I18N.ar, { s_world:'العالم', s_world_d:'الصيادون في البحر والسحرة في الأكاديمية. الذهب والألماس والترقيات مشتركة بين العالمين.', w_sea:'البحر', w_arc:'الأكاديمية', w_new:'عالم جديد: الأكاديمية! اضغط الخرائط في الأسفل للتبديل.',
   fn_nur:'المتدرّبة نور', fr_nur:'متدرّبة الأكاديمية', fd_nur:'بلا مكافأة. تعرف الممرات أكثر من أي أحد.', fn_bilge:'بيلغه قارئ النجوم', fr_bilge:'يقرأ النجوم', fd_bilge:'يُظهر المنظار 5 ارتدادات.',
   fn_baykus:'الأستاذ بومة', fr_baykus:'حارس المكتبة', fd_baykus:'+2 ذهب لكل 10 مخلوقات.', fn_zumrut:'زمرّد الخيميائية', fr_zumrut:'سيدة الجرعات', fd_zumrut:'تظهر المخلوقات الذهبية 3 أضعاف.', fn_kizil:'المعلّم القرمزي', fr_kizil:'ساحر النار', fd_kizil:'تحدث الكرات ضررًا أكبر بنسبة 15%.' });
 Object.assign(SP_TXT.en, { 'Balçık':['Slime','A sticky drop sliding down the corridors. One spell scatters it.'], 'Yarasa':['Bat','Drops from the tower roofs, flapping closer.'], 'Gölge alevi':['Shadow flame','Born from candles left burning; it flickers forward.'], 'Hayalet':['Ghost','Walks through walls, but cannot dodge spell orbs.'], 'Örümcek':['Spider','Spins webs in the dusty corners of the library.'], 'Lanetli kitap':['Cursed book','Bites by snapping its covers. Hard to put back on the shelf.'], 'Kafatası':['Skull','A cold light burns in its eye sockets.'], 'Şeytancık':['Imp','Small but sly; its tail knocks everything over.'], 'Gargoyle':['Gargoyle','A stone guardian broken loose from the gutters.'], 'Perili zırh':['Haunted armour','Nobody inside, and yet it walks.'], 'Karanlık göz':['Dark eye','Sees everything and drifts on its tentacles.'], 'Taş golem':['Stone golem','Will not stop until the rune on its chest goes out.'], 'Kaynayan kazan':['Bubbling cauldron','A potion gone wrong. Eyes peer out of it.'], 'Ejder yavrusu':['Dragon hatchling','Small but fiery. Smoke puffs from its nose.'], 'Gölge ejderi':['Shadow dragon','Legend of the academy. Few wizards have seen it.'], 'Gece güvesi':['Night moth','Rushes at the light, shedding dust from its wings.'], 'Karga':['Crow','Perches on the tower clock and carries secret notes.'], 'Zehirli yılan':['Venom snake','Slithers in through the garden hedges.'], 'Bataklık ışığı':['Marsh light','A green glow that leads travellers astray.'], 'Kızıl örümcek':['Crimson spider','The yellow mark on its back is a warning.'], 'Vampir yarasa':['Vampire bat','Grows stronger at night; its fangs gleam.'], 'Patlak mantar':['Bursting mushroom','Bursts when hit and damages the eight creatures around it.'] });
@@ -811,6 +848,37 @@ Object.assign(SP_TXT.es, { 'Balçık':['Limo','Una gota pegajosa que se desliza 
 Object.assign(SP_TXT.pt, { 'Balçık':['Gosma','Uma gota grudenta que escorre pelos corredores. Um feitiço a desfaz.'], 'Yarasa':['Morcego','Desce dos telhados das torres batendo as asas.'], 'Gölge alevi':['Chama sombria','Nasce de velas esquecidas; avança tremulando.'], 'Hayalet':['Fantasma','Atravessa paredes, mas não escapa dos orbes.'], 'Örümcek':['Aranha','Tece teias nos cantos empoeirados da biblioteca.'], 'Lanetli kitap':['Livro amaldiçoado','Morde abrindo e fechando as capas. Difícil de devolver à estante.'], 'Kafatası':['Caveira','Uma luz fria arde nas órbitas.'], 'Şeytancık':['Diabrete','Pequeno mas travesso; a cauda derruba tudo.'], 'Gargoyle':['Gárgula','Um guardião de pedra que se soltou das calhas.'], 'Perili zırh':['Armadura assombrada','Não há ninguém dentro, e mesmo assim ela anda.'], 'Karanlık göz':['Olho sombrio','Vê tudo e flutua com seus tentáculos.'], 'Taş golem':['Golem de pedra','Não para até a runa do peito se apagar.'], 'Kaynayan kazan':['Caldeirão fervente','Uma poção que deu errado. Olhos espiam de dentro.'], 'Ejder yavrusu':['Filhote de dragão','Pequeno mas ardente. Solta fumaça pelo nariz.'], 'Gölge ejderi':['Dragão sombrio','A lenda da academia. Poucos magos o viram.'], 'Gece güvesi':['Mariposa noturna','Corre para a luz soltando pó das asas.'], 'Karga':['Corvo','Pousa no relógio da torre e leva recados secretos.'], 'Zehirli yılan':['Serpente venenosa','Chega serpenteando pelas cercas do jardim.'], 'Bataklık ışığı':['Fogo-fátuo','Uma luz verde que desvia os viajantes.'], 'Kızıl örümcek':['Aranha carmesim','A marca amarela nas costas é um aviso.'], 'Vampir yarasa':['Morcego-vampiro','Fica mais forte à noite; as presas brilham.'], 'Patlak mantar':['Cogumelo explosivo','Explode ao ser atingido e fere as oito criaturas em volta.'] });
 Object.assign(SP_TXT.de, { 'Balçık':['Schleim','Ein klebriger Tropfen, der durch die Gänge rutscht. Ein Zauber zerstreut ihn.'], 'Yarasa':['Fledermaus','Kommt flatternd von den Turmdächern.'], 'Gölge alevi':['Schattenflamme','Aus vergessenen Kerzen geboren; sie flackert heran.'], 'Hayalet':['Gespenst','Geht durch Wände, aber nicht an Zauberkugeln vorbei.'], 'Örümcek':['Spinne','Webt Netze in den staubigen Ecken der Bibliothek.'], 'Lanetli kitap':['Verfluchtes Buch','Beißt, indem es die Deckel zuschlägt. Schwer zurück ins Regal zu bringen.'], 'Kafatası':['Schädel','In seinen Augenhöhlen brennt ein kaltes Licht.'], 'Şeytancık':['Kobold','Klein, aber frech; sein Schwanz wirft alles um.'], 'Gargoyle':['Wasserspeier','Ein steinerner Wächter, der sich von der Dachrinne gelöst hat.'], 'Perili zırh':['Spukrüstung','Niemand steckt darin, und doch läuft sie.'], 'Karanlık göz':['Dunkles Auge','Sieht alles und schwebt auf seinen Tentakeln.'], 'Taş golem':['Steingolem','Hält nicht an, bis die Rune auf seiner Brust erlischt.'], 'Kaynayan kazan':['Brodelnder Kessel','Ein misslungener Trank. Augen spähen heraus.'], 'Ejder yavrusu':['Drachenjunges','Klein, aber feurig. Aus der Nase steigt Rauch.'], 'Gölge ejderi':['Schattendrache','Die Legende der Akademie. Nur wenige Zauberer haben ihn gesehen.'], 'Gece güvesi':['Nachtfalter','Stürzt sich ins Licht und verliert Staub von den Flügeln.'], 'Karga':['Krähe','Sitzt auf der Turmuhr und trägt geheime Botschaften.'], 'Zehirli yılan':['Giftschlange','Schlängelt sich durch die Gartenhecken heran.'], 'Bataklık ışığı':['Irrlicht','Ein grünes Leuchten, das Reisende in die Irre führt.'], 'Kızıl örümcek':['Purpurspinne','Das gelbe Zeichen auf dem Rücken warnt vor Gefahr.'], 'Vampir yarasa':['Vampirfledermaus','Nachts wird sie stärker; ihre Zähne blitzen.'], 'Patlak mantar':['Platzpilz','Platzt bei einem Treffer und schadet den acht Wesen ringsum.'] });
 Object.assign(SP_TXT.ar, { 'Balçık':['هلام','قطرة لزجة تنزلق في الممرات. تعويذة واحدة تبددها.'], 'Yarasa':['خفاش','ينزل من أسطح الأبراج مرفرفًا.'], 'Gölge alevi':['شعلة الظل','تولد من شموع منسية وتتقدم مرتعشة.'], 'Hayalet':['شبح','يعبر الجدران لكنه لا يفلت من كرات السحر.'], 'Örümcek':['عنكبوت','ينسج شباكه في زوايا المكتبة المغبرة.'], 'Lanetli kitap':['كتاب ملعون','يعض بإغلاق غلافيه. يصعب إعادته إلى الرف.'], 'Kafatası':['جمجمة','يتقد ضوء بارد في محجريها.'], 'Şeytancık':['عفريت صغير','صغير لكنه ماكر؛ يوقع ذيله كل شيء.'], 'Gargoyle':['غرغول','حارس حجري انفصل عن مزاريب السطح.'], 'Perili zırh':['درع مسكون','لا أحد بداخله، ومع ذلك يمشي.'], 'Karanlık göz':['العين المظلمة','ترى كل شيء وتطفو بمجساتها.'], 'Taş golem':['غولم حجري','لا يتوقف حتى تنطفئ الرونية على صدره.'], 'Kaynayan kazan':['قِدر يغلي','جرعة فاشلة تطل منها عيون.'], 'Ejder yavrusu':['تنين صغير','صغير لكنه ناري. يتصاعد الدخان من أنفه.'], 'Gölge ejderi':['تنين الظل','أسطورة الأكاديمية. قلة من السحرة رأوه.'], 'Gece güvesi':['عثة الليل','تندفع نحو الضوء وينتثر الغبار من جناحيها.'], 'Karga':['غراب','يحط على ساعة البرج ويحمل رسائل سرية.'], 'Zehirli yılan':['أفعى سامة','تتلوى قادمة بين سياج الحديقة.'], 'Bataklık ışığı':['ضوء المستنقع','ضوء أخضر يضلل المسافرين.'], 'Kızıl örümcek':['عنكبوت قرمزي','العلامة الصفراء على ظهره تنذر بالخطر.'], 'Vampir yarasa':['خفاش مصاص','يزداد قوة في الليل وتلمع أنيابه.'], 'Patlak mantar':['فطر متفجر','ينفجر عند إصابته ويؤذي المخلوقات الثمانية حوله.'] });
+/* Maps menu, badges and the record chase */
+Object.assign(I18N.tr, { nav_map:'Harita', nav_shop:'Atölye', nav_lb:'Sıralama', nav_set:'Ayarlar',
+  wm_note:'Nerede oynamak istersin?', wm_h:'Haritalar', w_sea_d:'Kaptanlar, balıklar ve dalgalı deniz.', w_arc_d:'Büyücüler, karanlık canavarlar ve koruma çemberi.', wm_best:'Rekorun: {n}. tur', wm_new:'Henüz oynamadın', wm_play:'Oyna', wm_on:'Buradasın', wm_info:'Her haritanın kendi oyunu ve rekoru var. Altın, elmas, yükseltmeler ve kalpler ortak.',
+  lb_w_all:'Genel', lb_badges:'Rozetler', b_note:'{a}/{b} rozet', b_got:'Rozet: {s} · +{n} altın', rec_live:'Yeni rekor!', top_live:'Zirvedesin!', passed:'{s} geride kaldı! Şimdi {n}. sıradasın', passed_n:'Bu oyunda {n} oyuncuyu geçtin', hud_rec:'REKOR!', hud_goal:'HEDEF {n}', lb_wbest:'Deniz: {a} · Akademi: {b}',
+  b_t10:'Çaylak', b_t25:'Sabırlı', b_t50:'Usta', b_t100:'Efsane', b_t200:'Ölümsüz', b_c100:'İlk yüz', b_c1000:'Bin av', b_c10000:'On bin', b_k10:'Zincirleme', b_k25:'Kıyamet', b_g10:'Altın göz', b_dexs:'Deniz bilgini', b_dexa:'Canavar bilgini', b_both:'İki dünya', b_s3:'Sadık', b_s7:'Haftanın yıldızı', b_top:'Zirve',
+  bd_turn:'{n}. tura ulaş', bd_catch:'Toplam {n} canlı yakala', bd_combo:'Tek atışta {n} canlı yakala', bd_gold:'{n} altın canlı yakala', bd_dexs:'Denizdeki tüm türleri keşfet', bd_dexa:'Akademideki tüm canavarları keşfet', bd_both:'İki haritada da 10. tura ulaş', bd_streak:'Günlük tahtada {n} gün üst üste oyna', bd_top:'Bir sıralamada 1. ol' });
+Object.assign(I18N.en, { nav_map:'Maps', nav_shop:'Workshop', nav_lb:'Ranks', nav_set:'Settings',
+  wm_note:'Where do you want to play?', wm_h:'Maps', w_sea_d:'Captains, fish and a rolling sea.', w_arc_d:'Wizards, dark creatures and the warding circle.', wm_best:'Your best: round {n}', wm_new:'Not played yet', wm_play:'Play', wm_on:'You are here', wm_info:'Each map has its own run and records. Gold, diamonds, upgrades and hearts are shared.',
+  lb_w_all:'Overall', lb_badges:'Badges', b_note:'{a}/{b} badges', b_got:'Badge: {s} · +{n} gold', rec_live:'New record!', top_live:'You are on top!', passed:'You passed {s}! Now #{n}', passed_n:'You passed {n} players this run', hud_rec:'RECORD!', hud_goal:'GOAL {n}', lb_wbest:'Sea: {a} · Academy: {b}',
+  b_t10:'Rookie', b_t25:'Patient', b_t50:'Master', b_t100:'Legend', b_t200:'Immortal', b_c100:'First hundred', b_c1000:'A thousand', b_c10000:'Ten thousand', b_k10:'Chain reaction', b_k25:'Doomsday', b_g10:'Golden eye', b_dexs:'Sea scholar', b_dexa:'Monster scholar', b_both:'Two worlds', b_s3:'Loyal', b_s7:'Star of the week', b_top:'Summit',
+  bd_turn:'Reach round {n}', bd_catch:'Catch {n} creatures in total', bd_combo:'Catch {n} creatures in one throw', bd_gold:'Catch {n} golden creatures', bd_dexs:'Discover every species at sea', bd_dexa:'Discover every creature at the academy', bd_both:'Reach round 10 on both maps', bd_streak:'Play the daily board {n} days in a row', bd_top:'Be #1 on a leaderboard' });
+Object.assign(I18N.es, { nav_map:'Mapas', nav_shop:'Taller', nav_lb:'Ranking', nav_set:'Ajustes',
+  wm_note:'¿Dónde quieres jugar?', wm_h:'Mapas', w_sea_d:'Capitanes, peces y un mar movido.', w_arc_d:'Magos, criaturas oscuras y el círculo protector.', wm_best:'Tu récord: ronda {n}', wm_new:'Aún no has jugado', wm_play:'Jugar', wm_on:'Estás aquí', wm_info:'Cada mapa tiene su propia partida y sus récords. El oro, los diamantes, las mejoras y los corazones son comunes.',
+  lb_w_all:'General', lb_badges:'Insignias', b_note:'{a}/{b} insignias', b_got:'Insignia: {s} · +{n} de oro', rec_live:'¡Nuevo récord!', top_live:'¡Estás en la cima!', passed:'¡Superaste a {s}! Ahora eres el n.º {n}', passed_n:'Superaste a {n} jugadores en esta partida', hud_rec:'¡RÉCORD!', hud_goal:'META {n}', lb_wbest:'Mar: {a} · Academia: {b}',
+  b_t10:'Novato', b_t25:'Paciente', b_t50:'Maestro', b_t100:'Leyenda', b_t200:'Inmortal', b_c100:'Los primeros cien', b_c1000:'Mil capturas', b_c10000:'Diez mil', b_k10:'Reacción en cadena', b_k25:'Apocalipsis', b_g10:'Ojo de oro', b_dexs:'Sabio del mar', b_dexa:'Sabio de monstruos', b_both:'Dos mundos', b_s3:'Fiel', b_s7:'Estrella de la semana', b_top:'Cumbre',
+  bd_turn:'Llega a la ronda {n}', bd_catch:'Atrapa {n} criaturas en total', bd_combo:'Atrapa {n} criaturas en un lanzamiento', bd_gold:'Atrapa {n} criaturas doradas', bd_dexs:'Descubre todas las especies del mar', bd_dexa:'Descubre todas las criaturas de la academia', bd_both:'Llega a la ronda 10 en los dos mapas', bd_streak:'Juega el tablero diario {n} días seguidos', bd_top:'Sé el n.º 1 en un ranking' });
+Object.assign(I18N.pt, { nav_map:'Mapas', nav_shop:'Oficina', nav_lb:'Ranking', nav_set:'Ajustes',
+  wm_note:'Onde você quer jogar?', wm_h:'Mapas', w_sea_d:'Capitães, peixes e um mar agitado.', w_arc_d:'Magos, criaturas sombrias e o círculo de proteção.', wm_best:'Seu recorde: rodada {n}', wm_new:'Ainda não jogou', wm_play:'Jogar', wm_on:'Você está aqui', wm_info:'Cada mapa tem sua própria partida e recordes. Ouro, diamantes, melhorias e corações são compartilhados.',
+  lb_w_all:'Geral', lb_badges:'Medalhas', b_note:'{a}/{b} medalhas', b_got:'Medalha: {s} · +{n} de ouro', rec_live:'Novo recorde!', top_live:'Você está no topo!', passed:'Você passou {s}! Agora é o nº {n}', passed_n:'Você passou {n} jogadores nesta partida', hud_rec:'RECORDE!', hud_goal:'META {n}', lb_wbest:'Mar: {a} · Academia: {b}',
+  b_t10:'Novato', b_t25:'Paciente', b_t50:'Mestre', b_t100:'Lenda', b_t200:'Imortal', b_c100:'Os primeiros cem', b_c1000:'Mil capturas', b_c10000:'Dez mil', b_k10:'Reação em cadeia', b_k25:'Apocalipse', b_g10:'Olho de ouro', b_dexs:'Sábio do mar', b_dexa:'Sábio dos monstros', b_both:'Dois mundos', b_s3:'Fiel', b_s7:'Estrela da semana', b_top:'Topo',
+  bd_turn:'Chegue à rodada {n}', bd_catch:'Capture {n} criaturas no total', bd_combo:'Capture {n} criaturas em um lançamento', bd_gold:'Capture {n} criaturas douradas', bd_dexs:'Descubra todas as espécies do mar', bd_dexa:'Descubra todas as criaturas da academia', bd_both:'Chegue à rodada 10 nos dois mapas', bd_streak:'Jogue o tabuleiro diário {n} dias seguidos', bd_top:'Seja o nº 1 em um ranking' });
+Object.assign(I18N.de, { nav_map:'Karten', nav_shop:'Werkstatt', nav_lb:'Rangliste', nav_set:'Optionen',
+  wm_note:'Wo möchtest du spielen?', wm_h:'Karten', w_sea_d:'Kapitäne, Fische und ein wogendes Meer.', w_arc_d:'Zauberer, dunkle Wesen und der Schutzkreis.', wm_best:'Dein Rekord: Runde {n}', wm_new:'Noch nicht gespielt', wm_play:'Spielen', wm_on:'Du bist hier', wm_info:'Jede Karte hat ihren eigenen Lauf und Rekord. Gold, Diamanten, Upgrades und Herzen sind gemeinsam.',
+  lb_w_all:'Gesamt', lb_badges:'Abzeichen', b_note:'{a}/{b} Abzeichen', b_got:'Abzeichen: {s} · +{n} Gold', rec_live:'Neuer Rekord!', top_live:'Du bist ganz oben!', passed:'{s} überholt! Jetzt Platz {n}', passed_n:'Du hast in diesem Lauf {n} Spieler überholt', hud_rec:'REKORD!', hud_goal:'ZIEL {n}', lb_wbest:'Meer: {a} · Akademie: {b}',
+  b_t10:'Neuling', b_t25:'Geduldig', b_t50:'Meister', b_t100:'Legende', b_t200:'Unsterblich', b_c100:'Die ersten hundert', b_c1000:'Tausend Fänge', b_c10000:'Zehntausend', b_k10:'Kettenreaktion', b_k25:'Weltuntergang', b_g10:'Goldauge', b_dexs:'Meereskundler', b_dexa:'Monsterkundler', b_both:'Zwei Welten', b_s3:'Treu', b_s7:'Star der Woche', b_top:'Gipfel',
+  bd_turn:'Erreiche Runde {n}', bd_catch:'Fange insgesamt {n} Wesen', bd_combo:'Fange {n} Wesen mit einem Wurf', bd_gold:'Fange {n} goldene Wesen', bd_dexs:'Entdecke alle Arten im Meer', bd_dexa:'Entdecke alle Wesen der Akademie', bd_both:'Erreiche Runde 10 auf beiden Karten', bd_streak:'Spiele das Tagesbrett {n} Tage am Stück', bd_top:'Werde Erster in einer Rangliste' });
+Object.assign(I18N.ar, { nav_map:'الخرائط', nav_shop:'الورشة', nav_lb:'الترتيب', nav_set:'الإعدادات',
+  wm_note:'أين تريد أن تلعب؟', wm_h:'الخرائط', w_sea_d:'قباطنة وأسماك وبحر متموج.', w_arc_d:'سحرة ومخلوقات مظلمة ودائرة الحماية.', wm_best:'رقمك القياسي: الجولة {n}', wm_new:'لم تلعب بعد', wm_play:'العب', wm_on:'أنت هنا', wm_info:'لكل خريطة لعبتها وأرقامها القياسية. الذهب والألماس والترقيات والقلوب مشتركة.',
+  lb_w_all:'الكل', lb_badges:'الأوسمة', b_note:'{a}/{b} أوسمة', b_got:'وسام: {s} · +{n} ذهب', rec_live:'رقم قياسي جديد!', top_live:'أنت في القمة!', passed:'تجاوزت {s}! أنت الآن رقم {n}', passed_n:'تجاوزت {n} لاعبين في هذه اللعبة', hud_rec:'رقم قياسي!', hud_goal:'الهدف {n}', lb_wbest:'البحر: {a} · الأكاديمية: {b}',
+  b_t10:'مبتدئ', b_t25:'صبور', b_t50:'محترف', b_t100:'أسطورة', b_t200:'خالد', b_c100:'المئة الأولى', b_c1000:'ألف صيدة', b_c10000:'عشرة آلاف', b_k10:'تفاعل متسلسل', b_k25:'يوم القيامة', b_g10:'العين الذهبية', b_dexs:'عالم البحر', b_dexa:'عالم الوحوش', b_both:'عالمان', b_s3:'وفيّ', b_s7:'نجم الأسبوع', b_top:'القمة',
+  bd_turn:'صل إلى الجولة {n}', bd_catch:'اصطد {n} مخلوقًا إجمالًا', bd_combo:'اصطد {n} مخلوقات في رمية واحدة', bd_gold:'اصطد {n} مخلوقات ذهبية', bd_dexs:'اكتشف كل أنواع البحر', bd_dexa:'اكتشف كل مخلوقات الأكاديمية', bd_both:'صل إلى الجولة 10 في الخريطتين', bd_streak:'العب اللوحة اليومية {n} أيام متتالية', bd_top:'كن الأول في أحد الترتيبات' });
 let WORLD = (() => { try{ return JSON.parse(localStorage.getItem('sekme-world')) === 'arcane' ? 'arcane' : 'sea'; }catch(e){ return 'sea'; } })();
 let LANG = (() => { try{ const s = JSON.parse(localStorage.getItem('sekme-lang')); if (LANGS[s]) return s; }catch(e){} const n = (navigator.language || 'tr').slice(0, 2).toLowerCase(); return LANGS[n] ? n : 'en'; })();
 function T(k, v){ let s = (WORLD === 'arcane' ? (ARC[LANG] || {})[k] ?? ARC.tr[k] : undefined) ?? (I18N[LANG] && I18N[LANG][k]) ?? I18N.tr[k] ?? k; if (v) s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m); return s; }
@@ -850,6 +918,9 @@ const IC = {
   sound:'<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
   mute:'<path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/>',
   fast:'<path d="m4 6 7 6-7 6zM13 6l7 6-7 6z"/>',
+  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+  crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+  hammer:'<path d="M11 6.5 14.5 3l6.5 6.5-3.5 3.5zM13 9.5 3.5 19a1.5 1.5 0 0 0 2 2.1L15 11.5"/>',
   recall:'<path d="M12 4v12M6 10l6 6 6-6M5 20h14"/>',
 };
 const svg = (k, color) => `<svg viewBox="0 0 24 24" fill="none" stroke="${color || 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
@@ -935,8 +1006,8 @@ const ls = { get(k, d){ try{ const v = localStorage.getItem(k); return v == null
 
 /* ---------- Seeded random for the daily board ---------- */
 function attachRng(o){ o.rng = () => { let a = o.rs = (o.rs + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; return o; }
-function saveRun(){ if (!S || S.phase === 'over') return; const o = Object.assign({}, S, { flying:[], aim:null, pull:null, combo:null, phase:S.offer ? 'card' : 'aim' }); delete o.rng; ls.set('sekme-run-' + S.mode, o); }
-const dropRun = m => { try{ localStorage.removeItem('sekme-run-' + m); }catch(e){} };
+function saveRun(){ if (!S || S.phase === 'over') return; const o = Object.assign({}, S, { flying:[], aim:null, pull:null, combo:null, phase:S.offer ? 'card' : 'aim' }); delete o.rng; ls.set(runKey(S.mode, S.world), o); }
+const dropRun = m => { try{ localStorage.removeItem(runKey(m)); }catch(e){} };
 const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
 const todayLabel = () => new Date().toLocaleDateString(LOCALE[LANG], { day:'numeric', month:'long' });
@@ -965,22 +1036,22 @@ const lv = k => S.cards[k] || 0;
 function newGame(m, fresh){
   mode = m;
   if (!fresh){
-    const o = ls.get('sekme-run-' + m, null);
+    const o = ls.get(runKey(m), null);
     if (o && o.turn > 1 && (m !== 'daily' || o.seed === today())){
-      S = attachRng(o); S.lives = heartsNow(); S.fb = S.fb || {}; S.fisher = fisherOf(S.fisher).id; S.blocks.forEach(b => { b.yo = 0; }); S.rings.forEach(g => { g.yo = 0; });
+      S = attachRng(o); S.world = WORLD; S.lives = heartsNow(); S.fb = S.fb || {}; S.fisher = fisherOf(S.fisher).id; S.blocks.forEach(b => { b.yo = 0; }); S.rings.forEach(g => { g.yo = 0; });
       parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1; hudKey = '';
       renderHud(); renderDeck(); renderControls(); toast(T('resume', { n:fmtN(S.turn) }), 2000);
-      if (S.offer) showOffer(S.offer); return;
+      refreshRivals(); if (S.offer) showOffer(S.offer); return;
     }
   }
   dropRun(m);
   const seed = m === 'daily' ? today() : (Math.random() * 2 ** 31) | 0;
   const up = m === 'daily' ? {} : Object.assign({}, ups), fsh = fisherOf(selId()), fb = m === 'daily' ? {} : Object.assign({}, fsh.fb);
-  S = { mode:m, seed, rs:seed, up, fisher:fsh.id, fb, lives:0, coins:0, turn:0, balls:1 + SHOP.balls.val[up.balls || 0], launchX:W / 2, blocks:[], rings:[], cards:{}, order:[], shield:0,
+  S = { mode:m, world:WORLD, seed, rs:seed, up, fisher:fsh.id, fb, lives:0, coins:0, turn:0, balls:1 + SHOP.balls.val[up.balls || 0], launchX:W / 2, blocks:[], rings:[], cards:{}, order:[], shield:0,
     phase:'aim', flying:[], toFire:0, fireT:0, nextX:null, volleyT:0, fast:false, idx:0, hits:0, broken:0, collected:0, pending:0, aim:null };
   attachRng(S); parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1;
   const pool = heartsNow(); S.lives = m === 'daily' ? Math.min(pool, 3) : pool;
-  nextTurn(true); renderHud(); renderDeck(); renderControls();
+  nextTurn(true); refreshRivals(); renderHud(); renderDeck(); renderControls();
   if (S.lives < 1){ S.phase = 'nohearts'; setTimeout(openHearts, 60); }
 }
 function hpFor(t){ return Math.round(t * Math.pow(1.03, t) * (t > 40 ? Math.pow(1.045, t - 40) : 1)); }
@@ -1011,7 +1082,7 @@ function nextTurn(first){
     }
   }
   spawnRow();
-  S.phase = 'aim'; renderHud();
+  S.phase = 'aim'; if (!first) chase(); renderHud();
   const cardDue = !first && (S.turn - 1) % 5 === 0;
   if (!first && S.turn > 1 && (S.turn - 1) % AD_EVERY === 0) adBreak(() => { if (cardDue) offerCards(); saveRun(); });
   else if (cardDue) offerCards();
@@ -1055,7 +1126,7 @@ function damage(b, d){
   if (b.hp <= 0) destroy(b);
 }
 function destroy(b){
-  b.dead = true; S.broken++; S.vc = (S.vc || 0) + 1; if (S.vc >= 3) S.combo = { n:S.vc, life:1.4 }; if (b.max >= 11 || b.type === 'bomb') floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + CELL / 2, t:spName(speciesOf(b)), life:.9, c:'#1f1d1a' }); S.cf = (S.cf || 0) + (upv('income') + (S.fb.income || 0)) / 10 + (b.gold ? 15 : 0); const gain = Math.floor(S.cf); S.cf -= gain; S.coins += gain; wallet += gain; if (gain) coinFly(b); if (b.gold){ toast(T('gold_catch', { s:spName(speciesOf(b)), n:15 }), 1800); sCard(); } purseBump(); burst(b, b.type === 'bomb' ? 26 : 12); sBreak();
+  b.dead = true; S.broken++; S.vc = (S.vc || 0) + 1; stats.catch++; if (b.gold) stats.goldc++; if (S.vc > stats.combo) stats.combo = S.vc; if (S.vc >= 3) S.combo = { n:S.vc, life:1.4 }; if (b.max >= 11 || b.type === 'bomb') floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + CELL / 2, t:spName(speciesOf(b)), life:.9, c:'#1f1d1a' }); S.cf = (S.cf || 0) + (upv('income') + (S.fb.income || 0)) / 10 + (b.gold ? 15 : 0); const gain = Math.floor(S.cf); S.cf -= gain; S.coins += gain; wallet += gain; if (gain) coinFly(b); if (b.gold){ toast(T('gold_catch', { s:spName(speciesOf(b)), n:15 }), 1800); sCard(); } purseBump(); burst(b, b.type === 'bomb' ? 26 : 12); sBreak();
   const near = (dc, dr) => S.blocks.find(o => !o.dead && o.c === b.c + dc && o.r === b.r + dr);
   if (b.type === 'bomb'){ shake = 9; sBoom(); for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++){ const o = near(dc, dr); if (o) damage(o, Math.ceil(b.max * .5)); } }
   if (lv('blast')) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dc, dr]) => { const o = near(dc, dr); if (o) damage(o, 2 * lv('blast')); });
@@ -1121,7 +1192,7 @@ function endVolley(){
   $('fastBtn').disabled = true; $('recallBtn').disabled = true; renderControls();
   S.blocks.forEach(b => { if (b.burn && !b.dead){ damage(b, b.burn); floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + 12, t:'-' + fmtN(b.burn), life:.8, c:'#ff6c2f' }); } });
   S.blocks = S.blocks.filter(b => !b.dead);
-  S.balls += S.pending; S.pending = 0; saveWallet();
+  S.balls += S.pending; S.pending = 0; saveWallet(); saveStats(); checkBadges();
   setTimeout(() => { if (S.phase === 'settle') nextTurn(); }, 160);
 }
 
@@ -1160,7 +1231,7 @@ function take(k){
 }
 
 /* ---------- Game over and sharing ---------- */
-function bestKey(){ return S.mode === 'daily' ? 'sekme-daily-' + S.seed : 'sekme-best'; }
+function bestKey(){ const a = (S.world || WORLD) === 'arcane'; return S.mode === 'daily' ? (a ? 'sekme-daily-arc-' : 'sekme-daily-') + S.seed : a ? 'sekme-best-arc' : 'sekme-best'; }
 function gameOver(){
   S.phase = 'over'; saveWallet(); dropRun(S.mode);
   const prev = ls.get(bestKey(), 0), rec = S.turn > prev; if (rec){ ls.set(bestKey(), S.turn); setTimeout(() => Logo.play(), 400); }
@@ -1175,15 +1246,15 @@ function gameOver(){
   const sh = document.createElement('div'); sh.className = 'sheet over';
   sh.innerHTML = `<p class="sub">${S.mode === 'daily' ? T('over_daily', { d:todayLabel() }) : T('over_free')}</p><div class="big">${fmtN(S.turn)}</div><h2>${rec ? T('record') : T('round_end')}</h2>
     <div class="rows"><div><small>${T('r_fish')}</small>${fmtN(S.broken)}</div><div><small>${T('r_bait')}</small>${fmtN(S.balls)}</div><div><small>${T('r_species')}</small>${seenCount()}</div></div>
-    ${S.mode === 'daily' ? `<p class="daily">${T('streak_line', { n:streak.n, h:hh, m:mm })}</p>` : ''}<p class="daily" id="rankLine" hidden></p><pre id="shareTxt"></pre><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
+    ${S.mode === 'daily' ? `<p class="daily">${T('streak_line', { n:streak.n, h:hh, m:mm })}</p>` : ''}<p class="daily" id="rankLine" hidden></p>${S.beat ? `<p class="daily">${T('passed_n', { n:fmtN(S.beat) })}</p>` : ''}<pre id="shareTxt"></pre><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
     ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
   L.appendChild(sh); sh.querySelector('#shareTxt').textContent = share;
   if (nextUp){ const f = sh.querySelector('#progFill'); f.style.width = Math.min(100, wallet / nextUp.cost * 100) + '%'; if (wallet >= nextUp.cost) sh.querySelector('#shopGo').classList.add('primary'); }
   sh.querySelector('#againBtn').addEventListener('click', () => { if (heartsNow() < 1) openHearts(); else newGame(mode, true); });
   sh.querySelector('#shopGo').addEventListener('click', openShop);
   sh.querySelector('#copyBtn').addEventListener('click', e => shareText(share, e.currentTarget));
-  submitScore();
-  if (Board.kind === 'claude' && S.mode === 'free' || Board.kind === 'claude' && S.mode === 'daily') loadBoard(S.mode === 'daily' ? 'today' : 'all').then(rows => { const me = rows.find(r => r.me); const el = sh.querySelector('#rankLine'); if (me && el){ el.textContent = T('rank', { n:me.rank }); el.hidden = false; } }).catch(() => {});
+  saveStats(); checkBadges(); submitScore();
+  if (Board.kind === 'claude' && S.mode === 'free' || Board.kind === 'claude' && S.mode === 'daily') loadBoard(S.mode === 'daily' ? 'today' : 'all', S.world).then(rows => { const me = rows.find(r => r.me); const el = sh.querySelector('#rankLine'); if (me && el){ el.textContent = T('rank', { n:me.rank }); el.hidden = false; } }).catch(() => {});
   sh.querySelector('#againBtn').focus();
   renderHud(); sBoom();
 }
@@ -1332,7 +1403,7 @@ const dexList = () => WORLD === 'arcane' ? [...MON, ...MON_ALT, SHROOM] : [...FI
 const isBombSp = sp => sp === PUFFER || sp === SHROOM;
 let seen = new Set(ls.get('sekme-seen', []));
 const seenCount = () => seen.size;
-function meet(sp){ if (seen.has(sp.n)) return; seen.add(sp.n); ls.set('sekme-seen', [...seen]); if (S.turn > 1) toast(T('new_sp', { s:spName(sp) })); }
+function meet(sp){ if (seen.has(sp.n)) return; seen.add(sp.n); ls.set('sekme-seen', [...seen]); checkBadges(); if (S.turn > 1) toast(T('new_sp', { s:spName(sp) })); }
 
 /* ---------- Leaderboard: shared in the Claude viewer, local elsewhere ---------- */
 const Board = { kind:'local', db:null, user:null, me:null };
@@ -1344,21 +1415,120 @@ const Board = { kind:'local', db:null, user:null, me:null };
     Object.assign(Board, { kind:'claude', db, user, me }); submitScore();
   }catch(e){}
 })();
-const myBest = () => ls.get('sekme-best', 0), myDaily = () => ls.get('sekme-daily-' + today(), 0);
+const myBest = () => bestOf('all'), myDaily = () => dailyOf('all');
 let lastSubmit = '';
 function submitScore(){
   if (Board.kind !== 'claude') return;
-  const row = { best:myBest(), day:today(), dayTurn:myDaily(), species:seen.size, at:Date.now() }, key = [row.best, row.day, row.dayTurn, row.species].join('|');
+  const row = { best:bestOf('all'), bestSea:bestOf('sea'), bestArc:bestOf('arcane'), day:today(), dayTurn:dailyOf('all'), daySea:dailyOf('sea'), dayArc:dailyOf('arcane'), species:seen.size, at:Date.now() }, key = [row.best, row.bestSea, row.bestArc, row.day, row.dayTurn, row.daySea, row.dayArc, row.species].join('|');
   if (key === lastSubmit || (!row.best && !row.dayTurn)) return; lastSubmit = key;
   Board.db.doc('scores/' + Board.me).set(row).catch(() => { lastSubmit = ''; });
 }
-async function loadBoard(tab){
+async function loadBoard(tab, w){
+  w = w || 'all';
   const snap = await Board.db.collection('scores').orderBy(tab === 'today' ? 'dayTurn' : 'best', 'desc').limit(200).get();
   let rows = snap.docs.map(d => ({ id:d.id, ...(d.data() || {}) }));
-  rows = tab === 'today' ? rows.filter(r => r.day === today() && r.dayTurn > 0).map(r => ({ id:r.id, v:r.dayTurn })) : rows.filter(r => r.best > 0).map(r => ({ id:r.id, v:r.best }));
+  // older rows only had one record, which was always the sea
+  const val = r => tab === 'today' ? (r.day !== today() ? 0 : w === 'all' ? r.dayTurn : w === 'arcane' ? r.dayArc : (r.daySea ?? (r.dayArc == null ? r.dayTurn : 0))) : (w === 'all' ? r.best : w === 'arcane' ? r.bestArc : (r.bestSea ?? (r.bestArc == null ? r.best : 0)));
+  rows = rows.map(r => ({ id:r.id, v:+val(r) || 0 })).filter(r => r.v > 0);
   rows.sort((a, b) => b.v - a.v); rows = rows.slice(0, 50);
   let names = {}; try{ names = await Board.user.profiles(rows.map(r => r.id)); }catch(e){}
   return rows.map((r, i) => ({ rank:i + 1, v:r.v, me:r.id === Board.me, name:(names[r.id] && names[r.id].name) || T('lb_anon') }));
+}
+/* ---------- Maps: each world keeps its own run and records ---------- */
+const runKey = (m, w) => 'sekme-run-' + m + ((w || WORLD) === 'arcane' ? '-arc' : '');
+const bestOf = w => w === 'all' ? Math.max(ls.get('sekme-best', 0), ls.get('sekme-best-arc', 0)) : ls.get(w === 'arcane' ? 'sekme-best-arc' : 'sekme-best', 0);
+const dailyOf = w => w === 'all' ? Math.max(ls.get('sekme-daily-' + today(), 0), ls.get('sekme-daily-arc-' + today(), 0)) : ls.get((w === 'arcane' ? 'sekme-daily-arc-' : 'sekme-daily-') + today(), 0);
+function openWorlds(){
+  if (S.phase === 'fire' || S.phase === 'settle') return;
+  const L = $('layer'); shopBack = L.hidden ? null : [...L.childNodes]; L.hidden = false; L.replaceChildren();
+  const sh = document.createElement('div'); sh.className = 'sheet shop maps';
+  const card = w => { const on = w === WORLD, f = fisherOf(w === 'arcane' ? fishers.msel : fishers.sel), b = bestOf(w);
+    return `<button type="button" class="wcard${on ? ' on' : ''}" data-w="${w}" aria-pressed="${on}"><img alt="" src="${w === 'arcane' ? mageThumb(f) : fisherThumb(f)}"><span class="wt"><b>${T(w === 'arcane' ? 'w_arc' : 'w_sea')}</b><span>${T(w === 'arcane' ? 'w_arc_d' : 'w_sea_d')}</span><em>${b ? T('wm_best', { n:fmtN(b) }) : T('wm_new')}</em></span><i class="wgo">${on ? T('wm_on') : T('wm_play')}</i></button>`; };
+  sh.innerHTML = `<div class="top"><div><p class="note">${T('wm_note')}</p><h2>${T('wm_h')}</h2></div></div>
+    <div class="wlist">${card('sea')}${card('arcane')}</div><p class="note">${T('wm_info')}</p>
+    <div class="acts"><button class="ctl" type="button" id="wClose">${svg('close')}${T('close')}</button></div>`;
+  sh.querySelectorAll('.wcard').forEach(b => b.addEventListener('click', () => { const w = b.dataset.w; closeShop(); shopBack = null; $('layer').hidden = true; if (w !== WORLD) switchWorld(w); }));
+  sh.querySelector('#wClose').addEventListener('click', closeShop);
+  L.appendChild(sh); sh.querySelector('.wcard.on').focus();
+}
+function switchWorld(w){
+  if (S && S.phase !== 'over' && S.phase !== 'nohearts' && S.phase !== 'fire' && S.phase !== 'settle') saveRun();
+  setWorld(w); newGame(mode); blip(523, .1, 'triangle', .06); setTimeout(() => blip(784, .14, 'triangle', .06), 90);
+}
+
+/* ---------- Glory: live records, rivals to chase, badges ---------- */
+let stats = Object.assign({ catch:0, goldc:0, combo:0 }, ls.get('sekme-stats', {}));
+const saveStats = () => ls.set('sekme-stats', stats);
+let badges = new Set(ls.get('sekme-badges', []));
+const allSeen = list => list.every(sp => seen.has(sp.n));
+const BADGES = [
+  { id:'t10', ic:'trophy', g:50, ok:() => topTurn() >= 10, d:['bd_turn', { n:10 }] },
+  { id:'t25', ic:'trophy', g:120, ok:() => topTurn() >= 25, d:['bd_turn', { n:25 }] },
+  { id:'t50', ic:'trophy', g:300, ok:() => topTurn() >= 50, d:['bd_turn', { n:50 }] },
+  { id:'t100', ic:'trophy', g:800, ok:() => topTurn() >= 100, d:['bd_turn', { n:100 }] },
+  { id:'t200', ic:'crown', g:2000, ok:() => topTurn() >= 200, d:['bd_turn', { n:200 }] },
+  { id:'c100', ic:'income', g:60, ok:() => stats.catch >= 100, d:['bd_catch', { n:'100' }] },
+  { id:'c1000', ic:'income', g:250, ok:() => stats.catch >= 1000, d:['bd_catch', { n:'1k' }] },
+  { id:'c10000', ic:'income', g:1000, ok:() => stats.catch >= 10000, d:['bd_catch', { n:'10k' }] },
+  { id:'k10', ic:'blast', g:100, ok:() => stats.combo >= 10, d:['bd_combo', { n:10 }] },
+  { id:'k25', ic:'blast', g:400, ok:() => stats.combo >= 25, d:['bd_combo', { n:25 }] },
+  { id:'g10', ic:'coin', g:150, ok:() => stats.goldc >= 10, d:['bd_gold', { n:10 }] },
+  { id:'dexs', ic:'book', g:500, ok:() => allSeen([...FISH, ...SEA, PUFFER]), d:['bd_dexs'] },
+  { id:'dexa', ic:'book', g:500, ok:() => allSeen([...MON, ...MON_ALT, SHROOM]), d:['bd_dexa'] },
+  { id:'both', ic:'map', g:200, ok:() => turnIn('sea') >= 10 && turnIn('arcane') >= 10, d:['bd_both'] },
+  { id:'s3', ic:'life', g:150, ok:() => ls.get('sekme-streak', { n:0 }).n >= 3, d:['bd_streak', { n:3 }] },
+  { id:'s7', ic:'life', g:500, ok:() => ls.get('sekme-streak', { n:0 }).n >= 7, d:['bd_streak', { n:7 }] },
+  { id:'top', ic:'crown', g:300, ok:() => !!Board.wasTop, d:['bd_top'], online:true },
+];
+const turnIn = w => Math.max(bestOf(w), S && S.world === w ? S.turn : 0);
+const topTurn = () => Math.max(turnIn('sea'), turnIn('arcane'));
+const bq = []; let bqBusy = false;
+function pumpBadges(){ if (bqBusy || !bq.length) return; bqBusy = true; toast('🏅 ' + bq.shift(), 2600); sCard(); purseBump(); setTimeout(() => { bqBusy = false; pumpBadges(); }, 2900); }
+function checkBadges(){
+  let got = 0;
+  BADGES.forEach(B => { if (badges.has(B.id) || (B.online && Board.kind !== 'claude') || !B.ok()) return;
+    badges.add(B.id); wallet += B.g; got++; bq.push(T('b_got', { s:T('b_' + B.id), n:fmtN(B.g) })); });
+  if (got){ ls.set('sekme-badges', [...badges]); saveWallet(); setTimeout(pumpBadges, 500); }
+}
+let rivals = [], rivalsFor = '';
+function refreshRivals(){
+  const key = S.mode + '|' + S.world + '|' + S.seed; rivalsFor = key; rivals = []; hudKey = '';
+  if (Board.kind !== 'claude') return;
+  loadBoard(S.mode === 'daily' ? 'today' : 'all', S.world).then(rows => {
+    if (rivalsFor !== key) return;
+    rivals = rows.filter(r => !r.me).map(r => ({ name:r.name, v:r.v })).sort((a, b) => a.v - b.v);
+    if (rows[0] && rows[0].me){ Board.wasTop = true; checkBadges(); }
+    hudKey = ''; renderHud();
+  }).catch(() => {});
+}
+const myRank = () => rivals.filter(x => x.v >= S.turn).length + 1;
+function celebrate(text){
+  const st = $('stage'), el = document.createElement('div'); el.className = 'cele'; el.textContent = text; st.appendChild(el); setTimeout(() => el.remove(), 2300);
+  if (!SET.calm){ const cols = ['#ff48b0', '#ffe800', '#0078bf', '#00a95c', '#ff6c2f', '#9d7fd1']; for (let i = 0; i < 70; i++){ const a = -Math.PI / 2 + (Math.random() - .5) * 1.6, s = 260 + Math.random() * 320; parts.push({ x:W / 2 + (Math.random() - .5) * 120, y:FLOOR * .45, vx:Math.cos(a) * s, vy:Math.sin(a) * s, life:1.2 + Math.random() * .6, c:cols[i % cols.length], sz:5 + Math.random() * 6 }); } }
+  sCard(); setTimeout(() => blip(1047, .2, 'triangle', .07), 280); buzz([30, 40, 70]); Logo.play();
+}
+function chase(){
+  const best = ls.get(bestKey(), 0);
+  if (!S.recLive && best > 0 && S.turn > best){ S.recLive = true; celebrate(T('rec_live')); }
+  const now = rivals.filter(x => x.v === S.turn - 1);
+  if (now.length){ S.beat = (S.beat || 0) + now.length; const r = myRank();
+    if (r === 1){ Board.wasTop = true; setTimeout(() => celebrate(T('top_live')), S.recLive && S.turn - 1 === best ? 2400 : 0); }
+    else toast(T('passed', { s:now[now.length - 1].name, n:r }), 2400); }
+  checkBadges();
+}
+const MILESTONES = [10, 25, 50, 75, 100, 150, 200, 300, 500, 750, 1000, 1500, 2000];
+function hudChase(best){
+  if (S.recLive) return { t:T('hud_rec'), hot:true };
+  if (rivals.length){ const r = myRank(); if (r === 1) return { t:'#1 ♛', hot:true }; const up = rivals.find(x => x.v >= S.turn); return { t:`#${r} ▲${fmtN(up.v)}` }; }
+  if (best > S.turn) return { t:'' };
+  const m = MILESTONES.find(v => v > S.turn); return { t:m ? T('hud_goal', { n:fmtN(m) }) : '' };
+}
+function badgeList(){
+  const box = document.createElement('div'); box.className = 'badges';
+  const vis = BADGES.filter(B => !B.online || Board.kind === 'claude');
+  vis.forEach(B => { const got = badges.has(B.id), d = document.createElement('div'); d.className = 'bdg' + (got ? ' got' : '');
+    d.innerHTML = `<i>${svg(B.ic)}</i><b></b><span></span><em>${got ? '✓' : '+' + fmtN(B.g)}</em>`; d.children[1].textContent = T('b_' + B.id); d.children[2].textContent = T(B.d[0], B.d[1]); box.appendChild(d); });
+  return { box, n:vis.filter(B => badges.has(B.id)).length, of:vis.length };
 }
 const STORE_URL = 'https://play.google.com/store/apps/details?id=com.mrtunahan.fisherman';
 const isApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -1369,28 +1539,35 @@ async function shareText(text, btn){
   try{ if (navigator.share){ await navigator.share({ text }); return; } }catch(e){ if (e && e.name === 'AbortError') return; }
   try{ await navigator.clipboard.writeText(text); toast(T('copied')); if (btn) btn.lastChild.textContent = T('copied'); }catch(e){ toast(T('copy_sel')); }
 }
-let lbTab = 'all';
+let lbTab = 'all', lbWorld = null;
 function openBoard(){
   if (S.phase === 'fire' || S.phase === 'settle') return;
   const L = $('layer'); shopBack = L.hidden ? null : [...L.childNodes]; L.hidden = false; L.replaceChildren();
   const sh = document.createElement('div'); sh.className = 'sheet shop';
-  const mine = lbTab === 'today' ? myDaily() : myBest();
-  sh.innerHTML = `<div class="top"><div><p class="note">${T('lb_note')}</p><h2>${T('lb_h')}</h2></div></div>
-    <div class="tabs" role="group"><button type="button" data-tab="all" aria-pressed="${lbTab === 'all'}">${T('lb_all')}</button><button type="button" data-tab="today" aria-pressed="${lbTab === 'today'}">${T('lb_today')}</button></div>
-    <div class="lb" id="lbList"><p class="lbmsg">${Board.kind === 'claude' ? T('lb_loading') : T('lb_local')}</p></div>
-    <p class="note">${lbTab === 'today' ? T('lb_dbest', { n:fmtN(mine) }) : T('lb_best', { n:fmtN(mine) })}</p>
-    <div class="acts"><button class="ctl" type="button" id="lbClose">${svg('close')}${T('close')}</button><button class="ctl primary" type="button" id="lbShare" ${mine ? '' : 'disabled'}>${svg('share')}<span>${T('share')}</span></button></div>`;
-  sh.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.tab; const back = shopBack; closeShop(); shopBack = back; openBoard(); }));
+  const w = lbWorld || WORLD, badgeTab = lbTab === 'badges', mine = lbTab === 'today' ? dailyOf(w) : bestOf(w);
+  const tabs = [['all', T('lb_all')], ['today', T('lb_today')], ['badges', T('lb_badges')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${lbTab === k}">${n}</button>`).join('');
+  const wtabs = badgeTab ? '' : `<div class="tabs wtabs" role="group">${[['all', 'lb_w_all'], ['sea', 'w_sea'], ['arcane', 'w_arc']].map(([k, n]) => `<button type="button" data-w="${k}" aria-pressed="${w === k}">${T(n)}</button>`).join('')}</div>`;
+  const BL = badgeTab ? badgeList() : null;
+  sh.innerHTML = `<div class="top"><div><p class="note">${badgeTab ? T('b_note', { a:BL.n, b:BL.of }) : T('lb_note')}</p><h2>${badgeTab ? T('lb_badges') : T('lb_h')}</h2></div></div>
+    <div class="tabs" role="group">${tabs}</div>${wtabs}
+    ${badgeTab ? '<div id="bdBox"></div>' : `<div class="lb" id="lbList"><p class="lbmsg">${Board.kind === 'claude' ? T('lb_loading') : T('lb_local')}</p></div>
+    <p class="note">${lbTab === 'today' ? T('lb_dbest', { n:fmtN(mine) }) : T('lb_best', { n:fmtN(mine) })}</p><p class="note">${T('lb_wbest', { a:fmtN(lbTab === 'today' ? dailyOf('sea') : bestOf('sea')), b:fmtN(lbTab === 'today' ? dailyOf('arcane') : bestOf('arcane')) })}</p>`}
+    <div class="acts"><button class="ctl" type="button" id="lbClose">${svg('close')}${T('close')}</button>${badgeTab ? '' : `<button class="ctl primary" type="button" id="lbShare" ${mine ? '' : 'disabled'}>${svg('share')}<span>${T('share')}</span></button>`}</div>`;
+  const again = () => { const back = shopBack; closeShop(); shopBack = back; openBoard(); };
+  sh.querySelectorAll('.tabs button[data-tab]').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.tab; again(); }));
+  sh.querySelectorAll('.tabs button[data-w]').forEach(b => b.addEventListener('click', () => { lbWorld = b.dataset.w; again(); }));
   sh.querySelector('#lbClose').addEventListener('click', closeShop);
-  sh.querySelector('#lbShare').addEventListener('click', e => shareText(brag(mine), e.currentTarget));
+  sh.querySelector('#lbShare')?.addEventListener('click', e => shareText(brag(mine), e.currentTarget));
+  if (badgeTab) sh.querySelector('#bdBox').replaceWith(BL.box);
   L.appendChild(sh); sh.querySelector('#lbClose').focus();
-  if (Board.kind !== 'claude') return;
+  if (badgeTab || Board.kind !== 'claude') return;
   const box = sh.querySelector('#lbList'), timer = setTimeout(() => { box.innerHTML = `<p class="lbmsg">${T('lb_fail')}</p>`; }, 10000);
   submitScore();
-  loadBoard(lbTab).then(rows => {
+  loadBoard(lbTab, w).then(rows => {
     clearTimeout(timer); box.replaceChildren();
     if (!rows.length){ box.innerHTML = `<p class="lbmsg">${T('lb_empty')}</p>`; return; }
-    rows.forEach(r => { const d = document.createElement('div'); d.className = 'rw' + (r.me ? ' me' : '') + (r.rank === 1 ? ' top1' : ''); d.innerHTML = '<b></b><span></span><em></em>'; d.children[0].textContent = r.rank; d.children[1].textContent = r.me ? `${r.name} (${T('lb_you')})` : r.name; d.children[2].textContent = T('lb_turn', { n:fmtN(r.v) }); box.appendChild(d); });
+    if (rows[0].me){ Board.wasTop = true; checkBadges(); }
+    rows.forEach(r => { const d = document.createElement('div'); d.className = 'rw' + (r.me ? ' me' : '') + (r.rank <= 3 ? ' top' + r.rank : ''); d.innerHTML = '<b></b><span></span><em></em>'; d.children[0].textContent = r.rank; d.children[1].textContent = r.me ? `${r.name} (${T('lb_you')})` : r.name; d.children[2].textContent = T('lb_turn', { n:fmtN(r.v) }); box.appendChild(d); });
   }).catch(() => { clearTimeout(timer); box.innerHTML = `<p class="lbmsg">${T('lb_fail')}</p>`; });
 }
 
@@ -1445,7 +1622,6 @@ function openSettings(){
   const rows = [['snd', T('s_snd'), T('s_snd_d')], ['vib', T('s_vib'), T('s_vib_d')], ['auto', T('s_auto'), T('s_auto_d')], ['calm', T('s_calm'), T('s_calm_d')]];
   sh.innerHTML = `<div class="top"><div><p class="note">${T('set_note')}</p><h2>${T('set_h')}</h2></div></div>
     <p class="note">${T('s_lang')}</p><div class="langs">${Object.keys(LANGS).map(k => `<button type="button" data-l="${k}" lang="${k}" aria-pressed="${k === LANG}">${LANGS[k]}</button>`).join('')}</div>
-    <p class="note">${T('s_world')}</p><div class="langs worlds">${['sea', 'arcane'].map(w => `<button type="button" data-w="${w}" aria-pressed="${w === WORLD}">${T(w === 'sea' ? 'w_sea' : 'w_arc')}</button>`).join('')}</div><p class="note wnote">${T('s_world_d')}</p>
     <div class="toggles"></div>
     <div class="acts"><button class="ctl" type="button" id="sGuide">${svg('book')}${T('guide')}</button><button class="ctl" type="button" id="sTut">${T('tut_again')}</button></div>
     <div class="acts"><button class="ctl primary" type="button" id="sClose">${T('back')}</button></div>`;
@@ -1453,7 +1629,6 @@ function openSettings(){
   rows.forEach(([k, name, help]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tg'; b.setAttribute('aria-pressed', SET[k] ? 'true' : 'false'); b.innerHTML = `<span>${name}<small>${help}</small></span><i aria-hidden="true"></i>`;
     b.addEventListener('click', () => { SET[k] = !SET[k]; saveSet(); b.setAttribute('aria-pressed', SET[k] ? 'true' : 'false'); if (k === 'snd'){ soundOn = SET.snd; ls.set('sekme-sound', soundOn); } if (k === 'vib') buzz(20); }); box.appendChild(b); });
   sh.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.l); const back = shopBack; closeShop(); shopBack = back; openSettings(); }));
-  sh.querySelectorAll('.worlds button').forEach(b => b.addEventListener('click', () => { setWorld(b.dataset.w); const back = shopBack; closeShop(); shopBack = back; openSettings(); }));
   sh.querySelector('#sGuide').addEventListener('click', () => { closeShop(); openGuide(); });
   sh.querySelector('#sTut').addEventListener('click', () => { tut = 0; ls.set('sekme-tut', 0); closeShop(); newGame('free', true); });
   sh.querySelector('#sClose').addEventListener('click', closeShop);
@@ -2309,9 +2484,9 @@ function loop(now){
 /* ---------- HUD ---------- */
 let hudKey = '';
 function renderHud(){
-  const best = ls.get(bestKey(), 0), k = [S.turn, S.balls + S.pending, S.lives, best, S.mode].join('|');
+  const best = ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.balls + S.pending, S.lives, best, S.mode, ch.t, WORLD].join('|');
   if (k === hudKey) return; hudKey = k;
-  $('turnN').textContent = fmtN(S.turn); $('ballN').textContent = fmtN(S.balls + S.pending); renderHearts(); $('bestN').textContent = fmtN(best);
+  $('turnN').textContent = fmtN(S.turn); $('ballN').textContent = fmtN(S.balls + S.pending); renderHearts(); $('bestN').textContent = fmtN(S.recLive ? Math.max(best, S.turn) : best); $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
   $('modeLbl').textContent = T('l_turn') + '\n' + (S.mode === 'daily' ? T('mode_daily') : T('mode_free'));
   $('bestLbl').textContent = S.mode === 'daily' ? T('l_today') : T('l_best');
 }
@@ -2324,7 +2499,7 @@ function renderDeck(){
 function renderControls(){
   $('fastBtn').innerHTML = svg('fast'); $('fastBtn').setAttribute('aria-label', T('fast')); $('fastBtn').title = T('fast'); $('fastBtn').setAttribute('aria-pressed', S && S.fast ? 'true' : 'false');
   $('recallBtn').innerHTML = svg('recall'); $('recallBtn').setAttribute('aria-label', T('recall')); $('recallBtn').title = T('recall');
-  $('setBtn').innerHTML = svg('gear'); $('lbBtn').innerHTML = svg('trophy');
+  [['mapBtn', 'map'], ['shopBtn', 'hammer'], ['lbBtn', 'trophy'], ['setBtn', 'gear']].forEach(([id, ic]) => { $(id).querySelector('i').innerHTML = svg(ic); });
   const firing = !!S && S.phase === 'fire'; $('fastBtn').hidden = !firing; $('recallBtn').hidden = !firing;
 }
 
@@ -2346,6 +2521,8 @@ $('fastBtn').addEventListener('click', () => { if (S.phase !== 'fire') return; S
 $('recallBtn').addEventListener('click', recall);
 $('purse').addEventListener('click', openShop);
 $('lbBtn').addEventListener('click', openBoard);
+$('mapBtn').addEventListener('click', openWorlds);
+$('shopBtn').addEventListener('click', () => openShop('up'));
 $('livesBtn').addEventListener('click', openHearts);
 $('setBtn').addEventListener('click', openSettings);
 const setMode = m => { if (S && S.phase !== 'fire' && S.phase !== 'settle') saveRun(); ls.set('sekme-mode', m); $('mFree').setAttribute('aria-pressed', m === 'free'); $('mDaily').setAttribute('aria-pressed', m === 'daily'); hudKey = ''; newGame(m); };
@@ -2355,7 +2532,7 @@ addEventListener('resize', fit);
 document.addEventListener('visibilitychange', () => { if (document.hidden && S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); });
 if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 
-if (location.hash === '#debug') window.__sk = { lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, draw, setWorld, shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
+if (location.hash === '#debug') window.__sk = { lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, draw, setWorld, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
 applyLang(); adsInit(); iapInit();
 { const m0 = ls.get('sekme-mode', 'free') === 'daily' ? 'daily' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'daily'); newGame(m0); }
