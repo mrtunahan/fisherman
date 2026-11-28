@@ -256,7 +256,19 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .lb .rw.top1{font-size:1.05rem}.lb .rw.top1 span::after{content:" ♛";color:#d99a00}
 @media (max-width:389px){.badges{grid-template-columns:1fr}}
 @media (max-width:520px){.wcard{grid-template-columns:96px minmax(0,1fr)}.wcard img{width:96px;height:74px}.wcard .wgo{grid-column:1/-1}}
-@media (min-width:900px){.app{grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"head head" "stage stats" "stage nav" "stage bar"}.nav{grid-area:nav}}
+html{overflow-x:hidden}
+@media (min-width:900px){.stats{grid-template-columns:auto minmax(0,1fr)}.side{grid-template-columns:repeat(3,minmax(0,1fr))}.app{grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"head head" "stage stats" "stage nav" "stage bar"}.nav{grid-area:nav}}
+.duel{border:2px dashed var(--ink);padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:var(--sheet);min-width:0}
+.duel h3{display:flex;align-items:center;gap:8px;margin:0;font:900 1rem var(--display);text-transform:uppercase}.duel h3 svg{width:18px;height:18px}
+.duel p{margin:0;font:500 .8rem/1.4 var(--display);color:var(--ink2)}
+.duel .drow{display:flex;gap:8px}.duel input{flex:1;min-width:0;border:2px solid var(--ink);border-radius:3px;padding:10px;font:700 .9rem var(--mono);text-transform:uppercase;background:#fff;color:var(--ink)}
+.duel .ctl{justify-content:center}.duel .drow .ctl{flex:none;padding:10px}
+.ctl.duelb{width:100%;justify-content:center;background:var(--yellow);font-size:.78rem;margin-bottom:10px;overflow-wrap:anywhere}
+.ctl.duelb svg{width:16px;height:16px}
+.duelres{font-weight:800!important;color:var(--ink)!important}
+.wipe{position:absolute;inset:0;z-index:7;pointer-events:none;background:var(--wc,#1f1d1a);animation:wipe .65s ease-in-out forwards}
+@keyframes wipe{0%{clip-path:circle(0% at 50% 92%)}45%{clip-path:circle(140% at 50% 92%);opacity:1}100%{clip-path:circle(140% at 50% 92%);opacity:0}}
+.tabs.wtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs.wtabs button + button{border-inline-start:0}.tabs.wtabs button{border:1px solid var(--ink)!important}
 :root[lang="ar"] *{letter-spacing:0!important}
 :root[dir="rtl"] .turn small{text-align:right}
 :root[dir="rtl"] .deck{-webkit-mask-image:linear-gradient(to left,#000 86%,transparent);mask-image:linear-gradient(to left,#000 86%,transparent)}
@@ -879,9 +891,106 @@ Object.assign(I18N.ar, { nav_map:'الخرائط', nav_shop:'الورشة', nav_
   lb_w_all:'الكل', lb_badges:'الأوسمة', b_note:'{a}/{b} أوسمة', b_got:'وسام: {s} · +{n} ذهب', rec_live:'رقم قياسي جديد!', top_live:'أنت في القمة!', passed:'تجاوزت {s}! أنت الآن رقم {n}', passed_n:'تجاوزت {n} لاعبين في هذه اللعبة', hud_rec:'رقم قياسي!', hud_goal:'الهدف {n}', lb_wbest:'البحر: {a} · الأكاديمية: {b}',
   b_t10:'مبتدئ', b_t25:'صبور', b_t50:'محترف', b_t100:'أسطورة', b_t200:'خالد', b_c100:'المئة الأولى', b_c1000:'ألف صيدة', b_c10000:'عشرة آلاف', b_k10:'تفاعل متسلسل', b_k25:'يوم القيامة', b_g10:'العين الذهبية', b_dexs:'عالم البحر', b_dexa:'عالم الوحوش', b_both:'عالمان', b_s3:'وفيّ', b_s7:'نجم الأسبوع', b_top:'القمة',
   bd_turn:'صل إلى الجولة {n}', bd_catch:'اصطد {n} مخلوقًا إجمالًا', bd_combo:'اصطد {n} مخلوقات في رمية واحدة', bd_gold:'اصطد {n} مخلوقات ذهبية', bd_dexs:'اكتشف كل أنواع البحر', bd_dexa:'اكتشف كل مخلوقات الأكاديمية', bd_both:'صل إلى الجولة 10 في الخريطتين', bd_streak:'العب اللوحة اليومية {n} أيام متتالية', bd_top:'كن الأول في أحد الترتيبات' });
-let WORLD = (() => { try{ return JSON.parse(localStorage.getItem('sekme-world')) === 'arcane' ? 'arcane' : 'sea'; }catch(e){ return 'sea'; } })();
+/* ---------- Texts for Space, Dino Valley and Candy Land, plus friend challenges ---------- */
+// On the three new maps the thing you throw is simply a ball; these keys replace the sea's "bait" wording there.
+const NEUTRAL = {
+tr:{ l_bait:'Top', r_bait:'Top', canvas:'Oyun alanı: ekranda aşağı çekip bırakınca toplar atılır', recall:'Topları geri çağır', g_recall:'Geri çağır', bait_float:'+1 top', tut1b:'BIRAKINCA TOP YUKARI GİDER', tut2b:'BİR SONRAKİ ATIŞA +1 TOP VERİR', new_sp:'Yeni tür: {s}', back:'Oyuna dön', h_play:'Oyuna dön',
+  g_li1:'Ekranın herhangi bir yerine dokun ve parmağını <b>aşağı çek</b>. Top ters yöne, yukarı gider. Nişangah ilk sekmeleri ve vurulacak ilk hedefi gösterir. Bırakınca toplar art arda fırlar; kısa ya da yukarı çekip bırakırsan atış iptal olur.',
+  g_li2:'Top bir hedefe her değdiğinde hasar verir. Köşedeki <b>etiket</b> kaç vuruş kaldığını gösterir (1k = 1000). Sıfıra inen hedef yakalanır.', g_li3:'Bir top 14 vuruştan ya da en üstten 3 kez sektikten sonra <b>yorulur</b>: solar ve hedeflerin arasından geçip geri döner.', g_li6:'İlk yere düşen top, bir sonraki atış yerini belirler.',
+  g_sea_p:'Her türün adı ne kadar güçlü olduğunu söyler; aynı güçte iki farklı tür çıkabilir. Görmediğin türler kapalı durur, ilerledikçe açılırlar.', g_fast_d:'Uçuştaki topları üç kat hızlı oynatır. Uzun atışlarda oyun kendiliğinden de hızlanır.', g_recall_d:'Topları hemen geri çağırır, tur biter.', s_auto_d:'Uzun atışlarda toplar kendiliğinden hızlanır.', s_vib_d:'Destekleyen telefonlarda kalp kaybı ve temiz tahtada', s_calm_d:'Sarsıntı, parıltı ve uçan altınları kapatır',
+  c_shield:'Kalkan', cd_split:'Her top ilk çarpışmada {n} kopya daha çıkarır.', cd_pierce:'Her {n} toptan biri hedeflerin arasından geçer.', cd_ricochet:'Top duvardan her sekişte +1 hasar kazanır (en çok +{n}).', cd_magnet1:'Bonuslar yakından geçen toplara çekilir.', cd_magnet2:'Bonuslar toplara güçlü çekilir.', cd_speed:'Toplar %25 daha hızlı uçar ve daha sık atılır.', cd_reinforce:'Hemen 4 top kazan.', cd_double:'Her atışta topların iki katını fırlatırsın.', cd_shield:'Sona ulaşan sırayı bir kez kalkan durdurur, can gitmez.', cd_life:'Bir kalp daha: sona ulaşan sıra oyunu hemen bitirmez.',
+  ud_damage:'Toplar %{n} daha fazla hasar verir.', ud_damage0:'Toplar normal hasar verir.', u_balls:'Başlangıç topu', ud_balls:'Oyuna {n} topla başlarsın.', ud_income:'Her 10 yakalamada {n} altın.' },
+en:{ l_bait:'Balls', r_bait:'Balls', canvas:'Play area: pull down on the screen and release to throw the balls', recall:'Call the balls back', g_recall:'Call back', bait_float:'+1 ball', tut1b:'RELEASE AND THE BALL FLIES UP', tut2b:'GIVE +1 BALL FOR THE NEXT THROW', new_sp:'New species: {s}', back:'Back to the game', h_play:'Back to play',
+  g_li1:'Touch anywhere and <b>pull your finger down</b>. The ball flies the opposite way, upward. The sight shows the first bounces and the first target you will hit. Release and the balls fly one after another; a short or upward pull cancels the throw.',
+  g_li2:'A ball deals damage every time it touches a target. The <b>tag</b> in the corner shows how many hits are left (1k = 1000). A target at zero is caught.', g_li3:'After 14 hits, or 3 bounces off the top, a ball <b>tires</b>: it fades and drifts back through the targets.', g_li6:'The first ball to land decides where you throw from next.',
+  g_sea_p:'Each species tells you how strong it is; two different species of the same strength can appear. Species you have not met stay locked until you reach them.', g_fast_d:'Plays balls in flight three times faster. Long throws also speed up by themselves.', g_recall_d:'Calls the balls straight back and ends the round.', s_auto_d:'Long throws speed up by themselves', s_vib_d:'On supported phones, when you lose a heart or clear the board', s_calm_d:'Turns off shaking, sparkles and flying coins',
+  c_shield:'Shield', cd_split:'Each ball makes {n} more copies on its first hit.', cd_pierce:'One in every {n} balls passes through targets.', cd_ricochet:'A ball gains +1 damage for each wall bounce (up to +{n}).', cd_magnet1:'Bonuses are drawn to balls passing nearby.', cd_magnet2:'Bonuses are strongly drawn to balls.', cd_speed:'Balls fly 25% faster and are thrown more often.', cd_reinforce:'Gain 4 balls right away.', cd_double:'Throw twice as many balls every time.', cd_shield:'A shield stops one row that reaches the end; no heart is lost.', cd_life:'One more heart: a row reaching the end does not end the run at once.',
+  ud_damage:'Balls deal {n}% more damage.', ud_damage0:'Balls deal normal damage.', u_balls:'Starting balls', ud_balls:'Start with {n} balls.', ud_income:'{n} gold for every 10 catches.' },
+es:{ l_bait:'Bolas', r_bait:'Bolas', canvas:'Zona de juego: tira hacia abajo y suelta para lanzar las bolas', recall:'Recuperar las bolas', g_recall:'Recuperar', bait_float:'+1 bola', tut1b:'AL SOLTAR, LA BOLA SUBE', tut2b:'DAN +1 BOLA PARA EL SIGUIENTE LANZAMIENTO', new_sp:'Nueva especie: {s}', back:'Volver al juego', h_play:'Volver a jugar',
+  g_li1:'Toca en cualquier sitio y <b>tira el dedo hacia abajo</b>. La bola sale hacia arriba. La mira muestra los primeros rebotes y el primer objetivo. Suelta y las bolas salen una tras otra; un tirón corto o hacia arriba cancela el lanzamiento.',
+  g_li2:'Cada vez que una bola toca un objetivo le hace daño. La <b>etiqueta</b> de la esquina indica los golpes que faltan (1k = 1000). Un objetivo a cero queda atrapado.', g_li3:'Tras 14 golpes, o 3 rebotes en el techo, la bola <b>se cansa</b>: pierde color y vuelve atravesando los objetivos.', g_li6:'La primera bola en caer decide desde dónde lanzas la próxima vez.',
+  g_sea_p:'Cada especie indica lo fuerte que es; pueden salir dos especies distintas con la misma fuerza. Las que no conoces siguen bloqueadas hasta que llegues a ellas.', g_fast_d:'Acelera por tres las bolas en vuelo. Los lanzamientos largos también se aceleran solos.', g_recall_d:'Recupera las bolas al instante y termina la ronda.', s_auto_d:'Los lanzamientos largos se aceleran solos', s_vib_d:'En teléfonos compatibles, al perder un corazón o despejar el tablero', s_calm_d:'Quita sacudidas, destellos y monedas voladoras',
+  c_shield:'Escudo', cd_split:'Cada bola crea {n} copias más en su primer golpe.', cd_pierce:'Una de cada {n} bolas atraviesa los objetivos.', cd_ricochet:'La bola gana +1 de daño por cada rebote en la pared (hasta +{n}).', cd_magnet1:'Los bonus se acercan a las bolas que pasan cerca.', cd_magnet2:'Los bonus atraen con fuerza a las bolas.', cd_speed:'Las bolas vuelan un 25 % más rápido y salen más seguido.', cd_reinforce:'Gana 4 bolas al instante.', cd_double:'Lanzas el doble de bolas cada vez.', cd_shield:'Un escudo detiene una vez la fila que llega al final; no pierdes corazón.', cd_life:'Un corazón más: la fila que llega al final no acaba la partida enseguida.',
+  ud_damage:'Las bolas hacen un {n} % más de daño.', ud_damage0:'Las bolas hacen daño normal.', u_balls:'Bolas iniciales', ud_balls:'Empiezas con {n} bolas.', ud_income:'{n} de oro cada 10 capturas.' },
+pt:{ l_bait:'Bolas', r_bait:'Bolas', canvas:'Área de jogo: puxe para baixo e solte para lançar as bolas', recall:'Chamar as bolas de volta', g_recall:'Chamar de volta', bait_float:'+1 bola', tut1b:'AO SOLTAR, A BOLA SOBE', tut2b:'DÃO +1 BOLA PARA O PRÓXIMO LANÇAMENTO', new_sp:'Nova espécie: {s}', back:'Voltar ao jogo', h_play:'Voltar ao jogo',
+  g_li1:'Toque em qualquer lugar e <b>puxe o dedo para baixo</b>. A bola vai para cima. A mira mostra os primeiros quiques e o primeiro alvo. Solte e as bolas saem uma após a outra; um puxão curto ou para cima cancela o lançamento.',
+  g_li2:'Cada vez que uma bola toca um alvo, causa dano. A <b>etiqueta</b> no canto mostra quantos golpes faltam (1k = 1000). Um alvo em zero é capturado.', g_li3:'Depois de 14 golpes, ou 3 quiques no teto, a bola <b>cansa</b>: desbota e volta atravessando os alvos.', g_li6:'A primeira bola a cair define de onde você lança na próxima vez.',
+  g_sea_p:'Cada espécie mostra o quanto é forte; podem aparecer duas espécies diferentes com a mesma força. As que você não conhece ficam bloqueadas até você chegar nelas.', g_fast_d:'Acelera três vezes as bolas em voo. Lançamentos longos também aceleram sozinhos.', g_recall_d:'Chama as bolas de volta na hora e encerra a rodada.', s_auto_d:'Lançamentos longos aceleram sozinhos', s_vib_d:'Em celulares compatíveis, ao perder um coração ou limpar o tabuleiro', s_calm_d:'Desliga tremores, brilhos e moedas voando',
+  c_shield:'Escudo', cd_split:'Cada bola cria mais {n} cópias no primeiro golpe.', cd_pierce:'Uma a cada {n} bolas atravessa os alvos.', cd_ricochet:'A bola ganha +1 de dano a cada quique na parede (até +{n}).', cd_magnet1:'Os bônus são atraídos por bolas que passam perto.', cd_magnet2:'Os bônus são fortemente atraídos pelas bolas.', cd_speed:'As bolas voam 25% mais rápido e saem com mais frequência.', cd_reinforce:'Ganhe 4 bolas na hora.', cd_double:'Você lança o dobro de bolas toda vez.', cd_shield:'Um escudo segura uma vez a fileira que chega ao fim; nenhum coração é perdido.', cd_life:'Mais um coração: a fileira que chega ao fim não encerra a partida na hora.',
+  ud_damage:'As bolas causam {n}% mais dano.', ud_damage0:'As bolas causam dano normal.', u_balls:'Bolas iniciais', ud_balls:'Comece com {n} bolas.', ud_income:'{n} de ouro a cada 10 capturas.' },
+de:{ l_bait:'Bälle', r_bait:'Bälle', canvas:'Spielfeld: nach unten ziehen und loslassen, um die Bälle zu werfen', recall:'Bälle zurückrufen', g_recall:'Zurückrufen', bait_float:'+1 Ball', tut1b:'LOSLASSEN, DER BALL FLIEGT HOCH', tut2b:'GEBEN +1 BALL FÜR DEN NÄCHSTEN WURF', new_sp:'Neue Art: {s}', back:'Zurück zum Spiel', h_play:'Weiterspielen',
+  g_li1:'Tippe irgendwo und <b>zieh den Finger nach unten</b>. Der Ball fliegt nach oben. Das Visier zeigt die ersten Abpraller und das erste Ziel. Lass los, und die Bälle fliegen nacheinander; ein kurzer Zug oder einer nach oben bricht ab.',
+  g_li2:'Jede Berührung eines Balls richtet Schaden an. Das <b>Schild</b> in der Ecke zeigt die verbleibenden Treffer (1k = 1000). Ein Ziel bei null ist gefangen.', g_li3:'Nach 14 Treffern oder 3 Abprallern an der Decke wird ein Ball <b>müde</b>: Er verblasst und gleitet durch die Ziele zurück.', g_li6:'Der erste gelandete Ball bestimmt, von wo du als Nächstes wirfst.',
+  g_sea_p:'Jede Art zeigt, wie stark sie ist; zwei verschiedene Arten gleicher Stärke können erscheinen. Arten, die du noch nicht getroffen hast, bleiben gesperrt.', g_fast_d:'Spielt fliegende Bälle dreimal so schnell ab. Lange Würfe werden auch von selbst schneller.', g_recall_d:'Ruft die Bälle sofort zurück, die Runde endet.', s_auto_d:'Lange Würfe werden von selbst schneller', s_vib_d:'Auf unterstützten Handys, wenn du ein Herz verlierst oder das Brett räumst', s_calm_d:'Schaltet Wackeln, Glitzer und fliegende Münzen ab',
+  c_shield:'Schild', cd_split:'Jeder Ball erzeugt beim ersten Treffer {n} weitere Kopien.', cd_pierce:'Jeder {n}. Ball fliegt durch die Ziele hindurch.', cd_ricochet:'Ein Ball erhält +1 Schaden pro Wandabpraller (bis +{n}).', cd_magnet1:'Boni werden von nahen Bällen angezogen.', cd_magnet2:'Boni werden stark von Bällen angezogen.', cd_speed:'Bälle fliegen 25 % schneller und werden öfter geworfen.', cd_reinforce:'Sofort 4 Bälle dazu.', cd_double:'Du wirfst jedes Mal doppelt so viele Bälle.', cd_shield:'Ein Schild hält einmal die Reihe auf, die das Ende erreicht; kein Herz geht verloren.', cd_life:'Ein Herz mehr: Eine Reihe am Ende beendet den Lauf nicht sofort.',
+  ud_damage:'Bälle richten {n} % mehr Schaden an.', ud_damage0:'Bälle richten normalen Schaden an.', u_balls:'Startbälle', ud_balls:'Du startest mit {n} Bällen.', ud_income:'{n} Gold pro 10 Fänge.' },
+ar:{ l_bait:'كرات', r_bait:'كرات', canvas:'ساحة اللعب: اسحب للأسفل ثم أفلت لرمي الكرات', recall:'استدعِ الكرات', g_recall:'استدعاء', bait_float:'+1 كرة', tut1b:'أفلت فتنطلق الكرة للأعلى', tut2b:'تمنح +1 كرة للرمية التالية', new_sp:'نوع جديد: {s}', back:'العودة إلى اللعبة', h_play:'العودة إلى اللعب',
+  g_li1:'المس أي مكان و<b>اسحب إصبعك للأسفل</b>. تنطلق الكرة للأعلى. يُظهر المنظار الارتدادات الأولى وأول هدف. أفلت فتنطلق الكرات تباعًا؛ السحب القصير أو للأعلى يلغي الرمية.',
+  g_li2:'تُحدث الكرة ضررًا كلما لمست هدفًا. تُظهر <b>البطاقة</b> في الزاوية عدد الضربات المتبقية (1k = 1000). الهدف الذي يصل إلى الصفر يُصطاد.', g_li3:'بعد 14 ضربة أو 3 ارتدادات من الأعلى <b>تتعب</b> الكرة: يبهت لونها وتعود عبر الأهداف.', g_li6:'أول كرة تسقط تحدد مكان رميتك التالية.',
+  g_sea_p:'كل نوع يدل على مدى قوته؛ قد يظهر نوعان مختلفان بالقوة نفسها. الأنواع التي لم تقابلها تبقى مقفلة حتى تصل إليها.', g_fast_d:'يسرّع الكرات الطائرة ثلاث مرات. وتتسارع الرميات الطويلة تلقائيًا أيضًا.', g_recall_d:'يستدعي الكرات فورًا وتنتهي الجولة.', s_auto_d:'تتسارع الرميات الطويلة تلقائيًا', s_vib_d:'على الهواتف المدعومة، عند فقدان قلب أو تنظيف اللوحة', s_calm_d:'يوقف الاهتزاز واللمعان والعملات الطائرة',
+  c_shield:'درع', cd_split:'كل كرة تصنع {n} نسخ إضافية عند أول اصطدام.', cd_pierce:'واحدة من كل {n} كرات تمر عبر الأهداف.', cd_ricochet:'تكسب الكرة +1 ضرر مع كل ارتداد عن الجدار (حتى +{n}).', cd_magnet1:'تنجذب المكافآت نحو الكرات القريبة.', cd_magnet2:'تنجذب المكافآت بقوة نحو الكرات.', cd_speed:'تطير الكرات أسرع بنسبة 25% وتُرمى أكثر.', cd_reinforce:'احصل على 4 كرات فورًا.', cd_double:'ترمي ضعف عدد الكرات في كل مرة.', cd_shield:'يوقف الدرع مرة واحدة الصف الذي يصل إلى النهاية؛ لا تخسر قلبًا.', cd_life:'قلب إضافي: الصف الذي يصل إلى النهاية لا ينهي اللعبة فورًا.',
+  ud_damage:'تحدث الكرات ضررًا أكبر بنسبة {n}%.', ud_damage0:'تحدث الكرات ضررًا عاديًا.', u_balls:'كرات البداية', ud_balls:'تبدأ بـ {n} كرات.', ud_income:'{n} ذهب لكل 10 صيدات.' },
+};
+const MT = (o) => o;   // map-specific texts: zone, pickups, creatures, heroes
+const SPACE_T = MT({
+tr:{ r_fish:'Yaratık', g_h:'Uzayda nasıl oynanır?', g_li4:'Süzülen <b>altın yıldızlar</b> bir sonraki atış için +1 top verir. Parıldayan <b>altın yaratıklar</b> beş kat altın verir.', g_li5:'Her turdan sonra yaratıklar bir sıra aşağı iner. <b>Atmosfere</b> ulaşırlarsa gezegene sızarlar ve bir kalbin gider. Üç kalple başlarsın, kalpler bitince oyun biter.', g_sea_h:'Uzay yaratıkları', tut2a:'ALTIN YILDIZLAR', tut3a:'YARATIKLAR ATMOSFERE ULAŞIRSA', escaped:'Yaratıklar atmosfere girdi', net:'Kalkan yaratıkları durdurdu', clean:'Uzay tertemiz! +{n} altın', over_free:'Yaratıklar gezegene ulaştı', sh_line:'🚀 {t}. tur · {c} yaratık · {b} top', combo:'{n} YARATIK!', combo_big:'SÜPERNOVA', lb_note:'En çok ilerleyen astronotlar', lb_anon:'Astronot', tab_fish:'Astronotlar', f_info:'Astronotlar kalıcıdır; istediğin kadar toplayıp istediğini seçebilirsin. Bonus serbest oyunda geçerli.' },
+en:{ r_fish:'Aliens', g_h:'How to play in space', g_li4:'Floating <b>gold stars</b> give +1 ball for the next throw. Shining <b>golden aliens</b> give five times the gold.', g_li5:'After every round the aliens move one row down. If they reach the <b>atmosphere</b> they slip onto the planet and you lose a heart. You start with three hearts; when they are gone, the run ends.', g_sea_h:'Space creatures', tut2a:'GOLD STARS', tut3a:'IF ALIENS REACH THE ATMOSPHERE', escaped:'Aliens entered the atmosphere', net:'The shield held them', clean:'Space is clear! +{n} gold', over_free:'The aliens reached the planet', sh_line:'🚀 Round {t} · {c} aliens · {b} balls', combo:'{n} ALIENS!', combo_big:'SUPERNOVA', lb_note:'The astronauts who went furthest', lb_anon:'Astronaut', tab_fish:'Astronauts', f_info:'Astronauts are yours for good; collect as many as you like and pick any one. The bonus applies in free play.' },
+es:{ r_fish:'Alienígenas', g_h:'Cómo jugar en el espacio', g_li4:'Las <b>estrellas doradas</b> flotantes dan +1 bola para el siguiente lanzamiento. Los <b>alienígenas dorados</b> dan cinco veces más oro.', g_li5:'Tras cada ronda los alienígenas bajan una fila. Si llegan a la <b>atmósfera</b> aterrizan en el planeta y pierdes un corazón. Empiezas con tres; cuando se acaban, termina la partida.', g_sea_h:'Criaturas del espacio', tut2a:'ESTRELLAS DORADAS', tut3a:'SI LOS ALIENÍGENAS LLEGAN A LA ATMÓSFERA', escaped:'Los alienígenas entraron en la atmósfera', net:'El escudo los detuvo', clean:'¡Espacio despejado! +{n} de oro', over_free:'Los alienígenas llegaron al planeta', sh_line:'🚀 Ronda {t} · {c} alienígenas · {b} bolas', combo:'¡{n} ALIENÍGENAS!', combo_big:'SUPERNOVA', lb_note:'Los astronautas que más lejos llegaron', lb_anon:'Astronauta', tab_fish:'Astronautas', f_info:'Los astronautas son tuyos para siempre; reúne los que quieras y elige uno. El bonus vale en juego libre.' },
+pt:{ r_fish:'Alienígenas', g_h:'Como jogar no espaço', g_li4:'As <b>estrelas douradas</b> flutuantes dão +1 bola para o próximo lançamento. Os <b>alienígenas dourados</b> dão cinco vezes mais ouro.', g_li5:'Depois de cada rodada os alienígenas descem uma fileira. Se chegarem à <b>atmosfera</b>, pousam no planeta e você perde um coração. Você começa com três; quando acabam, a partida termina.', g_sea_h:'Criaturas do espaço', tut2a:'ESTRELAS DOURADAS', tut3a:'SE OS ALIENÍGENAS CHEGAREM À ATMOSFERA', escaped:'Os alienígenas entraram na atmosfera', net:'O escudo os segurou', clean:'Espaço limpo! +{n} de ouro', over_free:'Os alienígenas chegaram ao planeta', sh_line:'🚀 Rodada {t} · {c} alienígenas · {b} bolas', combo:'{n} ALIENÍGENAS!', combo_big:'SUPERNOVA', lb_note:'Os astronautas que foram mais longe', lb_anon:'Astronauta', tab_fish:'Astronautas', f_info:'Os astronautas são seus para sempre; junte quantos quiser e escolha um. O bônus vale no jogo livre.' },
+de:{ r_fish:'Aliens', g_h:'So spielst du im All', g_li4:'Schwebende <b>Goldsterne</b> geben +1 Ball für den nächsten Wurf. Glänzende <b>goldene Aliens</b> bringen fünfmal so viel Gold.', g_li5:'Nach jeder Runde rücken die Aliens eine Reihe nach unten. Erreichen sie die <b>Atmosphäre</b>, landen sie auf dem Planeten und du verlierst ein Herz. Du startest mit drei Herzen; sind sie weg, endet der Lauf.', g_sea_h:'Weltraumwesen', tut2a:'GOLDSTERNE', tut3a:'ERREICHEN ALIENS DIE ATMOSPHÄRE', escaped:'Aliens sind in die Atmosphäre eingedrungen', net:'Der Schild hat sie aufgehalten', clean:'Das All ist frei! +{n} Gold', over_free:'Die Aliens haben den Planeten erreicht', sh_line:'🚀 Runde {t} · {c} Aliens · {b} Bälle', combo:'{n} ALIENS!', combo_big:'SUPERNOVA', lb_note:'Die Astronauten, die am weitesten kamen', lb_anon:'Astronaut', tab_fish:'Astronauten', f_info:'Astronauten gehören dir für immer; sammle so viele du willst und wähle einen. Der Bonus gilt im freien Spiel.' },
+ar:{ r_fish:'كائنات', g_h:'كيف تلعب في الفضاء', g_li4:'<b>النجوم الذهبية</b> العائمة تمنح +1 كرة للرمية التالية. و<b>الكائنات الذهبية</b> تمنح خمسة أضعاف الذهب.', g_li5:'بعد كل جولة تنزل الكائنات صفًا. إذا وصلت إلى <b>الغلاف الجوي</b> تهبط على الكوكب وتخسر قلبًا. تبدأ بثلاثة قلوب، وعندما تنفد تنتهي اللعبة.', g_sea_h:'كائنات الفضاء', tut2a:'النجوم الذهبية', tut3a:'إذا وصلت الكائنات إلى الغلاف الجوي', escaped:'دخلت الكائنات الغلاف الجوي', net:'أوقفها الدرع', clean:'الفضاء نظيف! +{n} ذهب', over_free:'وصلت الكائنات إلى الكوكب', sh_line:'🚀 الجولة {t} · {c} كائن · {b} كرة', combo:'{n} كائنات!', combo_big:'مستعر أعظم', lb_note:'رواد الفضاء الأبعد تقدمًا', lb_anon:'رائد فضاء', tab_fish:'رواد الفضاء', f_info:'رواد الفضاء لك إلى الأبد؛ اجمع منهم ما شئت واختر أيًّا منهم. المكافأة سارية في اللعب الحر.' },
+});
+const DINO_T = MT({
+tr:{ r_fish:'Dino', g_h:'Dino Vadisi\'nde nasıl oynanır?', g_li4:'Çimenlerdeki <b>benekli yumurtalar</b> bir sonraki atış için +1 top verir. Parıldayan <b>altın dinolar</b> beş kat altın verir.', g_li5:'Her turdan sonra dinolar bir sıra yaklaşır. <b>Çite</b> ulaşırlarsa kampa dalarlar ve bir kalbin gider. Üç kalple başlarsın, kalpler bitince oyun biter.', g_sea_h:'Vadinin dinoları', tut2a:'BENEKLİ YUMURTALAR', tut3a:'DİNOLAR ÇİTE ULAŞIRSA', escaped:'Dinolar çiti aştı', net:'Kalkan dinoları durdurdu', clean:'Vadi sakinleşti! +{n} altın', over_free:'Dinolar kampı bastı', sh_line:'🦖 {t}. tur · {c} dino · {b} top', combo:'{n} DİNO!', combo_big:'VADİ SARSILDI', lb_note:'En çok ilerleyen kaşifler', lb_anon:'Kaşif', tab_fish:'Kaşifler', f_info:'Kaşifler kalıcıdır; istediğin kadar toplayıp istediğini seçebilirsin. Bonus serbest oyunda geçerli.' },
+en:{ r_fish:'Dinos', g_h:'How to play in Dino Valley', g_li4:'Spotted <b>eggs</b> in the grass give +1 ball for the next throw. Shining <b>golden dinos</b> give five times the gold.', g_li5:'After every round the dinos come one row closer. If they reach the <b>fence</b> they storm the camp and you lose a heart. You start with three hearts; when they are gone, the run ends.', g_sea_h:'Dinos of the valley', tut2a:'SPOTTED EGGS', tut3a:'IF DINOS REACH THE FENCE', escaped:'The dinos jumped the fence', net:'The shield held them', clean:'The valley is calm! +{n} gold', over_free:'The dinos stormed the camp', sh_line:'🦖 Round {t} · {c} dinos · {b} balls', combo:'{n} DINOS!', combo_big:'VALLEY QUAKE', lb_note:'The explorers who went furthest', lb_anon:'Explorer', tab_fish:'Explorers', f_info:'Explorers are yours for good; collect as many as you like and pick any one. The bonus applies in free play.' },
+es:{ r_fish:'Dinos', g_h:'Cómo jugar en el Valle Dino', g_li4:'Los <b>huevos moteados</b> de la hierba dan +1 bola para el siguiente lanzamiento. Los <b>dinos dorados</b> dan cinco veces más oro.', g_li5:'Tras cada ronda los dinos se acercan una fila. Si llegan a la <b>valla</b> invaden el campamento y pierdes un corazón. Empiezas con tres; cuando se acaban, termina la partida.', g_sea_h:'Dinos del valle', tut2a:'HUEVOS MOTEADOS', tut3a:'SI LOS DINOS LLEGAN A LA VALLA', escaped:'Los dinos saltaron la valla', net:'El escudo los detuvo', clean:'¡El valle está en calma! +{n} de oro', over_free:'Los dinos invadieron el campamento', sh_line:'🦖 Ronda {t} · {c} dinos · {b} bolas', combo:'¡{n} DINOS!', combo_big:'TERREMOTO EN EL VALLE', lb_note:'Los exploradores que más lejos llegaron', lb_anon:'Explorador', tab_fish:'Exploradores', f_info:'Los exploradores son tuyos para siempre; reúne los que quieras y elige uno. El bonus vale en juego libre.' },
+pt:{ r_fish:'Dinos', g_h:'Como jogar no Vale Dino', g_li4:'Os <b>ovos pintados</b> na grama dão +1 bola para o próximo lançamento. Os <b>dinos dourados</b> dão cinco vezes mais ouro.', g_li5:'Depois de cada rodada os dinos chegam uma fileira mais perto. Se alcançarem a <b>cerca</b>, invadem o acampamento e você perde um coração. Você começa com três; quando acabam, a partida termina.', g_sea_h:'Dinos do vale', tut2a:'OVOS PINTADOS', tut3a:'SE OS DINOS CHEGAREM À CERCA', escaped:'Os dinos pularam a cerca', net:'O escudo os segurou', clean:'O vale está calmo! +{n} de ouro', over_free:'Os dinos invadiram o acampamento', sh_line:'🦖 Rodada {t} · {c} dinos · {b} bolas', combo:'{n} DINOS!', combo_big:'TERREMOTO NO VALE', lb_note:'Os exploradores que foram mais longe', lb_anon:'Explorador', tab_fish:'Exploradores', f_info:'Os exploradores são seus para sempre; junte quantos quiser e escolha um. O bônus vale no jogo livre.' },
+de:{ r_fish:'Dinos', g_h:'So spielst du im Dino-Tal', g_li4:'Gefleckte <b>Eier</b> im Gras geben +1 Ball für den nächsten Wurf. Glänzende <b>goldene Dinos</b> bringen fünfmal so viel Gold.', g_li5:'Nach jeder Runde kommen die Dinos eine Reihe näher. Erreichen sie den <b>Zaun</b>, stürmen sie das Lager und du verlierst ein Herz. Du startest mit drei Herzen; sind sie weg, endet der Lauf.', g_sea_h:'Dinos des Tals', tut2a:'GEFLECKTE EIER', tut3a:'ERREICHEN DINOS DEN ZAUN', escaped:'Die Dinos sind über den Zaun', net:'Der Schild hat sie aufgehalten', clean:'Das Tal ist ruhig! +{n} Gold', over_free:'Die Dinos haben das Lager gestürmt', sh_line:'🦖 Runde {t} · {c} Dinos · {b} Bälle', combo:'{n} DINOS!', combo_big:'TALBEBEN', lb_note:'Die Entdecker, die am weitesten kamen', lb_anon:'Entdecker', tab_fish:'Entdecker', f_info:'Entdecker gehören dir für immer; sammle so viele du willst und wähle einen. Der Bonus gilt im freien Spiel.' },
+ar:{ r_fish:'ديناصورات', g_h:'كيف تلعب في وادي الديناصورات', g_li4:'<b>البيض المنقّط</b> في العشب يمنح +1 كرة للرمية التالية. و<b>الديناصورات الذهبية</b> تمنح خمسة أضعاف الذهب.', g_li5:'بعد كل جولة تقترب الديناصورات صفًا. إذا وصلت إلى <b>السياج</b> تقتحم المخيم وتخسر قلبًا. تبدأ بثلاثة قلوب، وعندما تنفد تنتهي اللعبة.', g_sea_h:'ديناصورات الوادي', tut2a:'البيض المنقّط', tut3a:'إذا وصلت الديناصورات إلى السياج', escaped:'قفزت الديناصورات فوق السياج', net:'أوقفها الدرع', clean:'الوادي هادئ! +{n} ذهب', over_free:'اقتحمت الديناصورات المخيم', sh_line:'🦖 الجولة {t} · {c} ديناصور · {b} كرة', combo:'{n} ديناصورات!', combo_big:'زلزال الوادي', lb_note:'المستكشفون الأبعد تقدمًا', lb_anon:'مستكشف', tab_fish:'المستكشفون', f_info:'المستكشفون لك إلى الأبد؛ اجمع منهم ما شئت واختر أيًّا منهم. المكافأة سارية في اللعب الحر.' },
+});
+const CANDY_T = MT({
+tr:{ r_fish:'Tatlı', g_h:'Şeker Diyarı\'nda nasıl oynanır?', g_li4:'Havada süzülen <b>sarılı şekerler</b> bir sonraki atış için +1 top verir. Parıldayan <b>altın tatlılar</b> beş kat altın verir.', g_li5:'Her turdan sonra yaramaz tatlılar bir sıra aşağı kayar. <b>Kurabiye duvarına</b> ulaşırlarsa kaçarlar ve bir kalbin gider. Üç kalple başlarsın, kalpler bitince oyun biter.', g_sea_h:'Yaramaz tatlılar', tut2a:'SARILI ŞEKERLER', tut3a:'TATLILAR DUVARA ULAŞIRSA', escaped:'Tatlılar duvarı aştı', net:'Kalkan tatlıları durdurdu', clean:'Tabak tertemiz! +{n} altın', over_free:'Tatlılar kurabiye duvarını aştı', sh_line:'🍭 {t}. tur · {c} tatlı · {b} top', combo:'{n} TATLI!', combo_big:'ŞEKER FIRTINASI', lb_note:'En çok ilerleyen şekerciler', lb_anon:'Şekerci', tab_fish:'Şekerciler', f_info:'Şekerciler kalıcıdır; istediğin kadar toplayıp istediğini seçebilirsin. Bonus serbest oyunda geçerli.' },
+en:{ r_fish:'Sweets', g_h:'How to play in Candy Land', g_li4:'Floating <b>wrapped candies</b> give +1 ball for the next throw. Shining <b>golden sweets</b> give five times the gold.', g_li5:'After every round the cheeky sweets slide one row down. If they reach the <b>cookie wall</b> they get away and you lose a heart. You start with three hearts; when they are gone, the run ends.', g_sea_h:'Cheeky sweets', tut2a:'WRAPPED CANDIES', tut3a:'IF SWEETS REACH THE WALL', escaped:'The sweets got over the wall', net:'The shield held them', clean:'Plate licked clean! +{n} gold', over_free:'The sweets got over the cookie wall', sh_line:'🍭 Round {t} · {c} sweets · {b} balls', combo:'{n} SWEETS!', combo_big:'SUGAR STORM', lb_note:'The candy makers who went furthest', lb_anon:'Candy maker', tab_fish:'Candy makers', f_info:'Candy makers are yours for good; collect as many as you like and pick any one. The bonus applies in free play.' },
+es:{ r_fish:'Dulces', g_h:'Cómo jugar en el País de los Dulces', g_li4:'Los <b>caramelos envueltos</b> flotantes dan +1 bola para el siguiente lanzamiento. Los <b>dulces dorados</b> dan cinco veces más oro.', g_li5:'Tras cada ronda los dulces traviesos bajan una fila. Si llegan al <b>muro de galletas</b> se escapan y pierdes un corazón. Empiezas con tres; cuando se acaban, termina la partida.', g_sea_h:'Dulces traviesos', tut2a:'CARAMELOS ENVUELTOS', tut3a:'SI LOS DULCES LLEGAN AL MURO', escaped:'Los dulces saltaron el muro', net:'El escudo los detuvo', clean:'¡Plato limpio! +{n} de oro', over_free:'Los dulces saltaron el muro de galletas', sh_line:'🍭 Ronda {t} · {c} dulces · {b} bolas', combo:'¡{n} DULCES!', combo_big:'TORMENTA DE AZÚCAR', lb_note:'Los confiteros que más lejos llegaron', lb_anon:'Confitero', tab_fish:'Confiteros', f_info:'Los confiteros son tuyos para siempre; reúne los que quieras y elige uno. El bonus vale en juego libre.' },
+pt:{ r_fish:'Doces', g_h:'Como jogar na Terra dos Doces', g_li4:'As <b>balas embrulhadas</b> flutuantes dão +1 bola para o próximo lançamento. Os <b>doces dourados</b> dão cinco vezes mais ouro.', g_li5:'Depois de cada rodada os doces travessos descem uma fileira. Se chegarem ao <b>muro de biscoitos</b>, escapam e você perde um coração. Você começa com três; quando acabam, a partida termina.', g_sea_h:'Doces travessos', tut2a:'BALAS EMBRULHADAS', tut3a:'SE OS DOCES CHEGAREM AO MURO', escaped:'Os doces pularam o muro', net:'O escudo os segurou', clean:'Prato limpo! +{n} de ouro', over_free:'Os doces pularam o muro de biscoitos', sh_line:'🍭 Rodada {t} · {c} doces · {b} bolas', combo:'{n} DOCES!', combo_big:'TEMPESTADE DE AÇÚCAR', lb_note:'Os confeiteiros que foram mais longe', lb_anon:'Confeiteiro', tab_fish:'Confeiteiros', f_info:'Os confeiteiros são seus para sempre; junte quantos quiser e escolha um. O bônus vale no jogo livre.' },
+de:{ r_fish:'Süßes', g_h:'So spielst du im Zuckerland', g_li4:'Schwebende <b>Bonbons</b> geben +1 Ball für den nächsten Wurf. Glänzende <b>goldene Süßigkeiten</b> bringen fünfmal so viel Gold.', g_li5:'Nach jeder Runde rutschen die frechen Süßigkeiten eine Reihe nach unten. Erreichen sie die <b>Kekswand</b>, entwischen sie und du verlierst ein Herz. Du startest mit drei Herzen; sind sie weg, endet der Lauf.', g_sea_h:'Freche Süßigkeiten', tut2a:'BONBONS', tut3a:'ERREICHEN SÜSSIGKEITEN DIE WAND', escaped:'Die Süßigkeiten sind über die Wand', net:'Der Schild hat sie aufgehalten', clean:'Teller blitzblank! +{n} Gold', over_free:'Die Süßigkeiten sind über die Kekswand', sh_line:'🍭 Runde {t} · {c} Süße · {b} Bälle', combo:'{n} SÜSSE!', combo_big:'ZUCKERSTURM', lb_note:'Die Zuckerbäcker, die am weitesten kamen', lb_anon:'Zuckerbäcker', tab_fish:'Zuckerbäcker', f_info:'Zuckerbäcker gehören dir für immer; sammle so viele du willst und wähle einen. Der Bonus gilt im freien Spiel.' },
+ar:{ r_fish:'حلويات', g_h:'كيف تلعب في أرض الحلوى', g_li4:'<b>الحلوى المغلّفة</b> العائمة تمنح +1 كرة للرمية التالية. و<b>الحلويات الذهبية</b> تمنح خمسة أضعاف الذهب.', g_li5:'بعد كل جولة تنزلق الحلويات المشاكسة صفًا. إذا وصلت إلى <b>جدار البسكويت</b> تهرب وتخسر قلبًا. تبدأ بثلاثة قلوب، وعندما تنفد تنتهي اللعبة.', g_sea_h:'حلويات مشاكسة', tut2a:'الحلوى المغلّفة', tut3a:'إذا وصلت الحلويات إلى الجدار', escaped:'قفزت الحلويات فوق الجدار', net:'أوقفها الدرع', clean:'الطبق نظيف! +{n} ذهب', over_free:'قفزت الحلويات فوق جدار البسكويت', sh_line:'🍭 الجولة {t} · {c} حلوى · {b} كرة', combo:'{n} حلويات!', combo_big:'عاصفة سكر', lb_note:'صانعو الحلوى الأبعد تقدمًا', lb_anon:'صانع حلوى', tab_fish:'صانعو الحلوى', f_info:'صانعو الحلوى لك إلى الأبد؛ اجمع منهم ما شئت واختر أيًّا منهم. المكافأة سارية في اللعب الحر.' },
+});
+Object.assign(I18N.tr, { w_space:'Uzay', w_space_d:'Astronotlar, sevimli uzaylılar ve parlayan atmosfer.', w_dino:'Dino Vadisi', w_dino_d:'Kaşifler, yaramaz dinolar ve ahşap çit.', w_candy:'Şeker Diyarı', w_candy_d:'Şekerciler, yaramaz tatlılar ve kurabiye duvarı.', b_maps:'Gezgin', bd_maps:'Beş haritada da 10. tura ulaş',
+  mode_duel:'Düello', duel_btn:'Meydan oku', duel_h:'Arkadaşına meydan oku', duel_p:'Aynı tahtayı arkadaşına gönder. Atölye yükseltmeleri ve kaptan bonusları kapalıdır; herkes eşit başlar.', duel_new:'Yeni düello başlat', duel_code:'Meydan okuma kodu', duel_go:'Kabul et', duel_bad:'Kod geçersiz', duel_vs:'Hedef: {n}. tur', duel_win:'Kazandın! {a} turu geçtin: {b}', duel_lose:'{a} tura ulaşamadın: {b}', duel_tie:'Berabere: {b}', duel_share:'Hooook düellosu! {t}. tura geldim. Aynı tahtada beni geç: {c}', duel_won:'Düelloyu kazandın!',
+  fn_ece:'Astronot Ece', fr_ece:'Uzay çırağı', fd_ece:'Bonus yok. Fırlatma rampasını en iyi o bilir.', fn_nova:'Kaptan Nova', fr_nova:'Yıldız haritacısı', fd_nova:'Nişangah 5 sekmeyi gösterir.', fn_r7:'Robot R-7', fr_r7:'Hesap makinesi', fd_r7:'Her 10 yakalamada +2 altın.', fn_zip:'Uzaylı Zip', fr_zip:'Dost uzaylı', fd_zip:'Altın yaratıklar 3 kat sık çıkar.', fn_yildiz:'Komutan Yıldız', fr_yildiz:'Filo komutanı', fd_yildiz:'Toplar %15 daha fazla hasar verir.',
+  fn_can:'Kaşif Can', fr_can:'Genç kaşif', fd_can:'Bonus yok. Vadinin yollarını en iyi o bilir.', fn_fosil:'Profesör Fosil', fr_fosil:'Fosil uzmanı', fd_fosil:'Nişangah 5 sekmeyi gösterir.', fn_mert:'Bekçi Mert', fr_mert:'Vadi bekçisi', fd_mert:'Her 10 yakalamada +2 altın.', fn_lal:'Mağara Kızı Lal', fr_lal:'Taş devri dostu', fd_lal:'Altın dinolar 3 kat sık çıkar.', fn_efe:'Dino Efe', fr_efe:'Dino kostümlü çocuk', fd_efe:'Toplar %15 daha fazla hasar verir.',
+  fn_pelin:'Aşçı Pelin', fr_pelin:'Tatlı aşçısı', fd_pelin:'Bonus yok. Fırının yerini en iyi o bilir.', fn_dede:'Şekerci Dede', fr_dede:'Eski şekerci', fd_dede:'Nişangah 5 sekmeyi gösterir.', fn_leo:'Lolipop Leo', fr_leo:'Şeker satıcısı', fd_leo:'Her 10 yakalamada +2 altın.', fn_lale:'Prenses Lale', fr_lale:'Şeker sarayının prensesi', fd_lale:'Altın tatlılar 3 kat sık çıkar.', fn_kakao:'Usta Kakao', fr_kakao:'Çikolata ustası', fd_kakao:'Toplar %15 daha fazla hasar verir.' });
+Object.assign(I18N.en, { w_space:'Space', w_space_d:'Astronauts, cute aliens and a glowing atmosphere.', w_dino:'Dino Valley', w_dino_d:'Explorers, cheeky dinos and a wooden fence.', w_candy:'Candy Land', w_candy_d:'Candy makers, naughty sweets and a cookie wall.', b_maps:'Globetrotter', bd_maps:'Reach round 10 on all five maps',
+  mode_duel:'Duel', duel_btn:'Challenge', duel_h:'Challenge a friend', duel_p:'Send the same board to a friend. Workshop upgrades and captain bonuses are off; everyone starts equal.', duel_new:'Start a new duel', duel_code:'Challenge code', duel_go:'Accept', duel_bad:'Invalid code', duel_vs:'Target: round {n}', duel_win:'You won! You beat round {a}: {b}', duel_lose:'You did not reach round {a}: {b}', duel_tie:'A tie: {b}', duel_share:'Hooook duel! I reached round {t}. Beat me on the same board: {c}', duel_won:'You won the duel!',
+  fn_ece:'Astronaut Ece', fr_ece:'Space cadet', fd_ece:'No bonus. Knows the launch pad best.', fn_nova:'Captain Nova', fr_nova:'Star mapper', fd_nova:'The sight shows 5 bounces.', fn_r7:'Robot R-7', fr_r7:'Calculator', fd_r7:'+2 gold for every 10 catches.', fn_zip:'Zip the Alien', fr_zip:'Friendly alien', fd_zip:'Golden aliens appear 3 times as often.', fn_yildiz:'Commander Yıldız', fr_yildiz:'Fleet commander', fd_yildiz:'Balls deal 15% more damage.',
+  fn_can:'Explorer Can', fr_can:'Young explorer', fd_can:'No bonus. Knows the valley paths best.', fn_fosil:'Professor Fossil', fr_fosil:'Fossil expert', fd_fosil:'The sight shows 5 bounces.', fn_mert:'Ranger Mert', fr_mert:'Valley ranger', fd_mert:'+2 gold for every 10 catches.', fn_lal:'Lal of the Caves', fr_lal:'Stone age friend', fd_lal:'Golden dinos appear 3 times as often.', fn_efe:'Dino Efe', fr_efe:'Kid in a dino suit', fd_efe:'Balls deal 15% more damage.',
+  fn_pelin:'Chef Pelin', fr_pelin:'Pastry chef', fd_pelin:'No bonus. Knows the oven best.', fn_dede:'Grandpa Sweets', fr_dede:'Old confectioner', fd_dede:'The sight shows 5 bounces.', fn_leo:'Lollipop Leo', fr_leo:'Candy seller', fd_leo:'+2 gold for every 10 catches.', fn_lale:'Princess Lale', fr_lale:'Princess of the candy palace', fd_lale:'Golden sweets appear 3 times as often.', fn_kakao:'Master Cocoa', fr_kakao:'Chocolatier', fd_kakao:'Balls deal 15% more damage.' });
+Object.assign(I18N.es, { w_space:'Espacio', w_space_d:'Astronautas, alienígenas simpáticos y una atmósfera brillante.', w_dino:'Valle Dino', w_dino_d:'Exploradores, dinos traviesos y una valla de madera.', w_candy:'País de los Dulces', w_candy_d:'Confiteros, dulces traviesos y un muro de galletas.', b_maps:'Trotamundos', bd_maps:'Llega a la ronda 10 en los cinco mapas',
+  mode_duel:'Duelo', duel_btn:'Desafiar', duel_h:'Desafía a un amigo', duel_p:'Envía el mismo tablero a un amigo. Las mejoras del taller y los bonus están desactivados; todos empiezan igual.', duel_new:'Empezar un duelo nuevo', duel_code:'Código de desafío', duel_go:'Aceptar', duel_bad:'Código no válido', duel_vs:'Meta: ronda {n}', duel_win:'¡Ganaste! Superaste la ronda {a}: {b}', duel_lose:'No llegaste a la ronda {a}: {b}', duel_tie:'Empate: {b}', duel_share:'¡Duelo en Hooook! Llegué a la ronda {t}. Supérame en el mismo tablero: {c}', duel_won:'¡Ganaste el duelo!',
+  fn_ece:'Astronauta Ece', fr_ece:'Cadete espacial', fd_ece:'Sin bonus. Nadie conoce mejor la plataforma.', fn_nova:'Capitana Nova', fr_nova:'Cartógrafa estelar', fd_nova:'La mira muestra 5 rebotes.', fn_r7:'Robot R-7', fr_r7:'Calculadora', fd_r7:'+2 de oro cada 10 capturas.', fn_zip:'Zip el Alienígena', fr_zip:'Alienígena amigable', fd_zip:'Los alienígenas dorados salen 3 veces más.', fn_yildiz:'Comandante Yıldız', fr_yildiz:'Comandante de la flota', fd_yildiz:'Las bolas hacen un 15 % más de daño.',
+  fn_can:'Explorador Can', fr_can:'Joven explorador', fd_can:'Sin bonus. Nadie conoce mejor el valle.', fn_fosil:'Profesor Fósil', fr_fosil:'Experto en fósiles', fd_fosil:'La mira muestra 5 rebotes.', fn_mert:'Guardabosques Mert', fr_mert:'Guardián del valle', fd_mert:'+2 de oro cada 10 capturas.', fn_lal:'Lal de las Cuevas', fr_lal:'Amiga de la edad de piedra', fd_lal:'Los dinos dorados salen 3 veces más.', fn_efe:'Dino Efe', fr_efe:'Niño disfrazado de dino', fd_efe:'Las bolas hacen un 15 % más de daño.',
+  fn_pelin:'Chef Pelin', fr_pelin:'Repostera', fd_pelin:'Sin bonus. Nadie conoce mejor el horno.', fn_dede:'Abuelo Dulce', fr_dede:'Viejo confitero', fd_dede:'La mira muestra 5 rebotes.', fn_leo:'Leo Piruleta', fr_leo:'Vendedor de golosinas', fd_leo:'+2 de oro cada 10 capturas.', fn_lale:'Princesa Lale', fr_lale:'Princesa del palacio de caramelo', fd_lale:'Los dulces dorados salen 3 veces más.', fn_kakao:'Maestro Cacao', fr_kakao:'Chocolatero', fd_kakao:'Las bolas hacen un 15 % más de daño.' });
+Object.assign(I18N.pt, { w_space:'Espaço', w_space_d:'Astronautas, alienígenas fofos e uma atmosfera brilhante.', w_dino:'Vale Dino', w_dino_d:'Exploradores, dinos travessos e uma cerca de madeira.', w_candy:'Terra dos Doces', w_candy_d:'Confeiteiros, doces travessos e um muro de biscoitos.', b_maps:'Viajante', bd_maps:'Chegue à rodada 10 nos cinco mapas',
+  mode_duel:'Duelo', duel_btn:'Desafiar', duel_h:'Desafie um amigo', duel_p:'Envie o mesmo tabuleiro a um amigo. As melhorias da oficina e os bônus ficam desligados; todos começam iguais.', duel_new:'Começar um novo duelo', duel_code:'Código do desafio', duel_go:'Aceitar', duel_bad:'Código inválido', duel_vs:'Meta: rodada {n}', duel_win:'Você venceu! Passou da rodada {a}: {b}', duel_lose:'Você não chegou à rodada {a}: {b}', duel_tie:'Empate: {b}', duel_share:'Duelo no Hooook! Cheguei à rodada {t}. Me supere no mesmo tabuleiro: {c}', duel_won:'Você venceu o duelo!',
+  fn_ece:'Astronauta Ece', fr_ece:'Cadete espacial', fd_ece:'Sem bônus. Ninguém conhece melhor a plataforma.', fn_nova:'Capitã Nova', fr_nova:'Cartógrafa estelar', fd_nova:'A mira mostra 5 quiques.', fn_r7:'Robô R-7', fr_r7:'Calculadora', fd_r7:'+2 de ouro a cada 10 capturas.', fn_zip:'Zip, o Alienígena', fr_zip:'Alienígena amigo', fd_zip:'Alienígenas dourados aparecem 3 vezes mais.', fn_yildiz:'Comandante Yıldız', fr_yildiz:'Comandante da frota', fd_yildiz:'As bolas causam 15% mais dano.',
+  fn_can:'Explorador Can', fr_can:'Jovem explorador', fd_can:'Sem bônus. Ninguém conhece melhor o vale.', fn_fosil:'Professor Fóssil', fr_fosil:'Especialista em fósseis', fd_fosil:'A mira mostra 5 quiques.', fn_mert:'Guarda Mert', fr_mert:'Guarda do vale', fd_mert:'+2 de ouro a cada 10 capturas.', fn_lal:'Lal das Cavernas', fr_lal:'Amiga da idade da pedra', fd_lal:'Dinos dourados aparecem 3 vezes mais.', fn_efe:'Dino Efe', fr_efe:'Criança fantasiada de dino', fd_efe:'As bolas causam 15% mais dano.',
+  fn_pelin:'Chef Pelin', fr_pelin:'Confeiteira', fd_pelin:'Sem bônus. Ninguém conhece melhor o forno.', fn_dede:'Vovô Doce', fr_dede:'Velho confeiteiro', fd_dede:'A mira mostra 5 quiques.', fn_leo:'Leo Pirulito', fr_leo:'Vendedor de doces', fd_leo:'+2 de ouro a cada 10 capturas.', fn_lale:'Princesa Lale', fr_lale:'Princesa do palácio de doces', fd_lale:'Doces dourados aparecem 3 vezes mais.', fn_kakao:'Mestre Cacau', fr_kakao:'Chocolateiro', fd_kakao:'As bolas causam 15% mais dano.' });
+Object.assign(I18N.de, { w_space:'Weltall', w_space_d:'Astronauten, niedliche Aliens und eine leuchtende Atmosphäre.', w_dino:'Dino-Tal', w_dino_d:'Entdecker, freche Dinos und ein Holzzaun.', w_candy:'Zuckerland', w_candy_d:'Zuckerbäcker, freche Süßigkeiten und eine Kekswand.', b_maps:'Weltenbummler', bd_maps:'Erreiche Runde 10 auf allen fünf Karten',
+  mode_duel:'Duell', duel_btn:'Herausfordern', duel_h:'Fordere einen Freund heraus', duel_p:'Schick einem Freund dasselbe Brett. Werkstatt-Upgrades und Boni sind aus; alle starten gleich.', duel_new:'Neues Duell starten', duel_code:'Herausforderungscode', duel_go:'Annehmen', duel_bad:'Ungültiger Code', duel_vs:'Ziel: Runde {n}', duel_win:'Gewonnen! Du hast Runde {a} übertroffen: {b}', duel_lose:'Runde {a} nicht erreicht: {b}', duel_tie:'Unentschieden: {b}', duel_share:'Hooook-Duell! Ich habe Runde {t} erreicht. Schlag mich auf demselben Brett: {c}', duel_won:'Duell gewonnen!',
+  fn_ece:'Astronautin Ece', fr_ece:'Raumkadettin', fd_ece:'Kein Bonus. Kennt die Startrampe am besten.', fn_nova:'Kapitänin Nova', fr_nova:'Sternkartografin', fd_nova:'Das Visier zeigt 5 Abpraller.', fn_r7:'Roboter R-7', fr_r7:'Rechenkünstler', fd_r7:'+2 Gold pro 10 Fänge.', fn_zip:'Alien Zip', fr_zip:'Freundliches Alien', fd_zip:'Goldene Aliens erscheinen dreimal so oft.', fn_yildiz:'Kommandant Yıldız', fr_yildiz:'Flottenkommandant', fd_yildiz:'Bälle richten 15 % mehr Schaden an.',
+  fn_can:'Entdecker Can', fr_can:'Junger Entdecker', fd_can:'Kein Bonus. Kennt die Wege im Tal am besten.', fn_fosil:'Professor Fossil', fr_fosil:'Fossilienexperte', fd_fosil:'Das Visier zeigt 5 Abpraller.', fn_mert:'Ranger Mert', fr_mert:'Talwächter', fd_mert:'+2 Gold pro 10 Fänge.', fn_lal:'Höhlenmädchen Lal', fr_lal:'Freundin aus der Steinzeit', fd_lal:'Goldene Dinos erscheinen dreimal so oft.', fn_efe:'Dino Efe', fr_efe:'Kind im Dinokostüm', fd_efe:'Bälle richten 15 % mehr Schaden an.',
+  fn_pelin:'Köchin Pelin', fr_pelin:'Konditorin', fd_pelin:'Kein Bonus. Kennt den Ofen am besten.', fn_dede:'Bonbon-Opa', fr_dede:'Alter Zuckerbäcker', fd_dede:'Das Visier zeigt 5 Abpraller.', fn_leo:'Lutscher-Leo', fr_leo:'Süßwarenverkäufer', fd_leo:'+2 Gold pro 10 Fänge.', fn_lale:'Prinzessin Lale', fr_lale:'Prinzessin des Zuckerpalasts', fd_lale:'Goldene Süßigkeiten erscheinen dreimal so oft.', fn_kakao:'Meister Kakao', fr_kakao:'Chocolatier', fd_kakao:'Bälle richten 15 % mehr Schaden an.' });
+Object.assign(I18N.ar, { w_space:'الفضاء', w_space_d:'رواد فضاء وكائنات لطيفة وغلاف جوي متوهج.', w_dino:'وادي الديناصورات', w_dino_d:'مستكشفون وديناصورات مشاكسة وسياج خشبي.', w_candy:'أرض الحلوى', w_candy_d:'صانعو حلوى وحلويات مشاكسة وجدار بسكويت.', b_maps:'الرحّالة', bd_maps:'صل إلى الجولة 10 في الخرائط الخمس',
+  mode_duel:'مبارزة', duel_btn:'تحدَّ', duel_h:'تحدَّ صديقًا', duel_p:'أرسل اللوحة نفسها إلى صديق. ترقيات الورشة والمكافآت معطلة؛ الجميع يبدأ بالتساوي.', duel_new:'ابدأ مبارزة جديدة', duel_code:'رمز التحدي', duel_go:'اقبل', duel_bad:'الرمز غير صالح', duel_vs:'الهدف: الجولة {n}', duel_win:'فزت! تجاوزت الجولة {a}: {b}', duel_lose:'لم تصل إلى الجولة {a}: {b}', duel_tie:'تعادل: {b}', duel_share:'مبارزة في Hooook! وصلت إلى الجولة {t}. تغلّب عليّ في اللوحة نفسها: {c}', duel_won:'فزت بالمبارزة!',
+  fn_ece:'رائدة الفضاء إيجه', fr_ece:'متدرّبة فضاء', fd_ece:'بلا مكافأة. تعرف منصة الإطلاق أكثر من أي أحد.', fn_nova:'القبطانة نوفا', fr_nova:'راسمة خرائط النجوم', fd_nova:'يُظهر المنظار 5 ارتدادات.', fn_r7:'الروبوت R-7', fr_r7:'آلة حاسبة', fd_r7:'+2 ذهب لكل 10 صيدات.', fn_zip:'الكائن زِب', fr_zip:'كائن ودود', fd_zip:'تظهر الكائنات الذهبية 3 أضعاف.', fn_yildiz:'القائد يلدز', fr_yildiz:'قائد الأسطول', fd_yildiz:'تحدث الكرات ضررًا أكبر بنسبة 15%.',
+  fn_can:'المستكشف جان', fr_can:'مستكشف شاب', fd_can:'بلا مكافأة. يعرف دروب الوادي أكثر من أي أحد.', fn_fosil:'البروفيسور أحفور', fr_fosil:'خبير الأحافير', fd_fosil:'يُظهر المنظار 5 ارتدادات.', fn_mert:'الحارس مرت', fr_mert:'حارس الوادي', fd_mert:'+2 ذهب لكل 10 صيدات.', fn_lal:'لال فتاة الكهف', fr_lal:'صديقة العصر الحجري', fd_lal:'تظهر الديناصورات الذهبية 3 أضعاف.', fn_efe:'دينو إفه', fr_efe:'طفل بزي ديناصور', fd_efe:'تحدث الكرات ضررًا أكبر بنسبة 15%.',
+  fn_pelin:'الطاهية بيلين', fr_pelin:'طاهية حلويات', fd_pelin:'بلا مكافأة. تعرف الفرن أكثر من أي أحد.', fn_dede:'جدّو الحلوى', fr_dede:'حلواني قديم', fd_dede:'يُظهر المنظار 5 ارتدادات.', fn_leo:'ليو المصاصة', fr_leo:'بائع حلوى', fd_leo:'+2 ذهب لكل 10 صيدات.', fn_lale:'الأميرة لاله', fr_lale:'أميرة قصر الحلوى', fd_lale:'تظهر الحلويات الذهبية 3 أضعاف.', fn_kakao:'المعلّم كاكاو', fr_kakao:'صانع شوكولاتة', fd_kakao:'تحدث الكرات ضررًا أكبر بنسبة 15%.' });
+let MAPTXT_ = null;
+let WORLD = (() => { try{ const v = JSON.parse(localStorage.getItem('sekme-world')); return ['sea', 'arcane', 'space', 'dino', 'candy'].includes(v) ? v : 'sea'; }catch(e){ return 'sea'; } })();
+function mapTxt(k){ if (WORLD === 'sea' || !MAPTXT_) return undefined; const D = MAPTXT_[WORLD]; let v = D ? ((D[LANG] || {})[k] ?? D.tr[k]) : undefined; if (v === undefined && WORLD !== 'arcane') v = (NEUTRAL[LANG] || {})[k] ?? NEUTRAL.tr[k]; return v; }
 let LANG = (() => { try{ const s = JSON.parse(localStorage.getItem('sekme-lang')); if (LANGS[s]) return s; }catch(e){} const n = (navigator.language || 'tr').slice(0, 2).toLowerCase(); return LANGS[n] ? n : 'en'; })();
-function T(k, v){ let s = (WORLD === 'arcane' ? (ARC[LANG] || {})[k] ?? ARC.tr[k] : undefined) ?? (I18N[LANG] && I18N[LANG][k]) ?? I18N.tr[k] ?? k; if (v) s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m); return s; }
+function T(k, v){ let s = mapTxt(k) ?? (I18N[LANG] && I18N[LANG][k]) ?? I18N.tr[k] ?? k; if (v) s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m); return s; }
 const spName = sp => LANG === 'tr' ? sp.n : ((SP_TXT[LANG] || {})[sp.n] || [sp.n])[0];
 const spNote = sp => LANG === 'tr' ? sp.note : ((SP_TXT[LANG] || {})[sp.n] || [0, sp.note])[1];
 /* 1k / 1.5k / 2M style numbers */
@@ -968,12 +1077,16 @@ function heartsNow(){
 function setHearts(n){ if (hp.n >= heartMax() && n < heartMax()) hp.t = Date.now(); hp.n = Math.max(0, n); saveHp(); }
 const nextHeartIn = () => Math.max(0, HEART_MS - (Date.now() - hp.t));
 const mmss = ms => { const t = Math.ceil(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
-const fisherOf = id => FISHERS.find(f => f.id === id) || MAGES.find(f => f.id === id) || FISHERS[0];
-const charList = () => WORLD === 'arcane' ? MAGES : FISHERS;
-const selId = () => WORLD === 'arcane' ? fishers.msel : fishers.sel;
-const setSel = id => { if (WORLD === 'arcane') fishers.msel = id; else fishers.sel = id; };
+const allChars = () => MAPS.flatMap(m => MAPDEF[m].chars);
+const fisherOf = id => allChars().find(f => f.id === id) || FISHERS[0];
+const charList = () => MAPDEF[WORLD].chars;
+const selFor = w => w === 'sea' ? fishers.sel : w === 'arcane' ? fishers.msel : ((fishers.pick || {})[w] || MAPDEF[w].chars[0].id);
+const selId = () => selFor(WORLD);
+const setSel = id => { if (WORLD === 'sea') fishers.sel = id; else if (WORLD === 'arcane') fishers.msel = id; else (fishers.pick = fishers.pick || {})[WORLD] = id; };
+const mapOfChar = f => MAPS.find(m => MAPDEF[m].chars.includes(f)) || 'sea';
+const charThumb = f => { const m = mapOfChar(f); return m === 'sea' ? fisherThumb(f) : m === 'arcane' ? mageThumb(f) : heroThumb(f, m); };
 // the figure on screen follows the world; the bonus stays the one the run started with
-const charNow = () => { const f = fisherOf(S.fisher); return !!f.mage === (WORLD === 'arcane') ? f : fisherOf(selId()); };
+const charNow = () => { const f = fisherOf(S.fisher); return charList().includes(f) ? f : fisherOf(selId()); };
 let fishers = Object.assign({ own:['ali'], sel:'ali' }, (() => { try{ return JSON.parse(localStorage.getItem('sekme-fishers')) || {}; }catch(e){ return {}; } })());
 const saveFishers = () => { try{ localStorage.setItem('sekme-fishers', JSON.stringify(fishers)); }catch(e){} };
 { // earlier fishers become captains; the one with no captain counterpart is refunded
@@ -1033,7 +1146,7 @@ const sCard = () => [0, 4, 7, 12].forEach((s, i) => setTimeout(() => blip(523 * 
 /* ---------- State ---------- */
 let S = null, mode = 'free';
 const lv = k => S.cards[k] || 0;
-function newGame(m, fresh){
+function newGame(m, fresh, opt){
   mode = m;
   if (!fresh){
     const o = ls.get(runKey(m), null);
@@ -1045,12 +1158,13 @@ function newGame(m, fresh){
     }
   }
   dropRun(m);
-  const seed = m === 'daily' ? today() : (Math.random() * 2 ** 31) | 0;
-  const up = m === 'daily' ? {} : Object.assign({}, ups), fsh = fisherOf(selId()), fb = m === 'daily' ? {} : Object.assign({}, fsh.fb);
-  S = { mode:m, world:WORLD, seed, rs:seed, up, fisher:fsh.id, fb, lives:0, coins:0, turn:0, balls:1 + SHOP.balls.val[up.balls || 0], launchX:W / 2, blocks:[], rings:[], cards:{}, order:[], shield:0,
+  const seed = m === 'daily' ? today() : m === 'duel' && opt ? opt.seed : (Math.random() * 2 ** 31) | 0, fair = m !== 'free';
+  const up = fair ? {} : Object.assign({}, ups), fsh = fisherOf(selId()), fb = fair ? {} : Object.assign({}, fsh.fb);
+  S = { mode:m, world:WORLD, seed, rs:seed, target:opt && opt.target || 0, up, fisher:fsh.id, fb, lives:0, coins:0, turn:0, balls:1 + SHOP.balls.val[up.balls || 0], launchX:W / 2, blocks:[], rings:[], cards:{}, order:[], shield:0,
     phase:'aim', flying:[], toFire:0, fireT:0, nextX:null, volleyT:0, fast:false, idx:0, hits:0, broken:0, collected:0, pending:0, aim:null };
   attachRng(S); parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1;
-  const pool = heartsNow(); S.lives = m === 'daily' ? Math.min(pool, 3) : pool;
+  const pool = heartsNow(); S.lives = fair ? Math.min(pool, 3) : pool;
+  $('mFree').setAttribute('aria-pressed', m === 'free'); $('mDaily').setAttribute('aria-pressed', m === 'daily');
   nextTurn(true); refreshRivals(); renderHud(); renderDeck(); renderControls();
   if (S.lives < 1){ S.phase = 'nohearts'; setTimeout(openHearts, 60); }
 }
@@ -1232,26 +1346,29 @@ function take(k){
 }
 
 /* ---------- Game over and sharing ---------- */
-function bestKey(){ const a = (S.world || WORLD) === 'arcane'; return S.mode === 'daily' ? (a ? 'sekme-daily-arc-' : 'sekme-daily-') + S.seed : a ? 'sekme-best-arc' : 'sekme-best'; }
+function bestKey(){ const D = MAPDEF[S.world || WORLD]; return S.mode === 'daily' ? 'sekme-daily-' + D.day + S.seed : S.mode === 'duel' ? 'sekme-duel-' + S.seed : 'sekme-best' + D.key; }
 function gameOver(){
   S.phase = 'over'; saveWallet(); dropRun(S.mode);
-  const prev = ls.get(bestKey(), 0), rec = S.turn > prev; if (rec){ ls.set(bestKey(), S.turn); setTimeout(() => Logo.play(), 400); }
+  const prev = ls.get(bestKey(), 0), rec = S.mode !== 'duel' && S.turn > prev; if (rec){ ls.set(bestKey(), S.turn); setTimeout(() => Logo.play(), 400); }
   const order = S.order.filter(k => k !== 'reinforce');
   let streak = ls.get('sekme-streak', { last:0, n:0 });
   if (S.mode === 'daily' && streak.last !== S.seed){ const y = new Date(); y.setDate(y.getDate() - 1); const yk = y.getFullYear() * 10000 + (y.getMonth() + 1) * 100 + y.getDate(); streak = { last:S.seed, n:streak.last === yk ? streak.n + 1 : 1 }; ls.set('sekme-streak', streak); }
   const grid = Array.from({ length:Math.min(40, Math.ceil(S.turn / 5)) }, (_, i) => (S.losses || []).some(x => x > i * 5 && x <= i * 5 + 5) ? '🟥' : '🟦').join('');
-  const share = `Hooook · ${S.mode === 'daily' ? T('sh_daily', { d:todayLabel() }) : T('sh_free')}\n${T('sh_line', { t:fmtN(S.turn), c:fmtN(S.broken), b:fmtN(S.balls) })}\n${grid}\n${S.mode === 'daily' ? T('sh_streak', { n:streak.n }) : T('sh_powers', { p:order.length ? order.map(k => CARDS[k].name).join(', ') : T('none') })}\n${T('sh_brag', { t:fmtN(S.turn) })}` + (isApp() ? '\n' + STORE_URL : '');
+  const share = `Hooook · ${S.mode === 'daily' ? T('sh_daily', { d:todayLabel() }) : S.mode === 'duel' ? T('mode_duel') : T('sh_free')}\n${T('sh_line', { t:fmtN(S.turn), c:fmtN(S.broken), b:fmtN(S.balls) })}\n${grid}\n${S.mode === 'daily' ? T('sh_streak', { n:streak.n }) : T('sh_powers', { p:order.length ? order.map(k => CARDS[k].name).join(', ') : T('none') })}\n${T('sh_brag', { t:fmtN(S.turn) })}` + (isApp() ? '\n' + STORE_URL : '');
   const nextUp = Object.keys(SHOP).map(k => ({ k, l:ups[k] || 0 })).filter(o => o.l < SHOP[o.k].cost.length).map(o => Object.assign(o, { cost:SHOP[o.k].cost[o.l] })).sort((a, b) => a.cost - b.cost)[0];
   const left = new Date(); left.setHours(24, 0, 0, 0); const ms = left - new Date(), hh = Math.floor(ms / 3.6e6), mm = Math.floor(ms / 6e4) % 60;
   const L = $('layer'); L.hidden = false; L.replaceChildren();
   const sh = document.createElement('div'); sh.className = 'sheet over';
-  sh.innerHTML = `<p class="sub">${S.mode === 'daily' ? T('over_daily', { d:todayLabel() }) : T('over_free')}</p><div class="big">${fmtN(S.turn)}</div><h2>${rec ? T('record') : T('round_end')}</h2>
+  const duelRes = S.mode === 'duel' && S.target ? (S.turn > S.target ? 'duel_win' : S.turn === S.target ? 'duel_tie' : 'duel_lose') : '';
+  if (duelRes === 'duel_win') setTimeout(() => celebrate(T('duel_won')), 300);
+  sh.innerHTML = `<p class="sub">${S.mode === 'daily' ? T('over_daily', { d:todayLabel() }) : S.mode === 'duel' ? T('mode_duel') : T('over_free')}</p><div class="big">${fmtN(S.turn)}</div><h2>${rec ? T('record') : T('round_end')}</h2>
     <div class="rows"><div><small>${T('r_fish')}</small>${fmtN(S.broken)}</div><div><small>${T('r_bait')}</small>${fmtN(S.balls)}</div><div><small>${T('r_species')}</small>${seenCount()}</div></div>
-    ${S.mode === 'daily' ? `<p class="daily">${T('streak_line', { n:streak.n, h:hh, m:mm })}</p>` : ''}<p class="daily" id="rankLine" hidden></p>${S.beat ? `<p class="daily">${T('passed_n', { n:fmtN(S.beat) })}</p>` : ''}<pre id="shareTxt"></pre><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
-    ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
+    ${S.mode === 'daily' ? `<p class="daily">${T('streak_line', { n:streak.n, h:hh, m:mm })}</p>` : ''}${duelRes ? `<p class="daily duelres">${T(duelRes, { a:fmtN(S.target), b:fmtN(S.turn) })}</p>` : ''}<p class="daily" id="rankLine" hidden></p>${S.beat ? `<p class="daily">${T('passed_n', { n:fmtN(S.beat) })}</p>` : ''}<pre id="shareTxt"></pre><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
+    ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}${S.mode !== 'daily' ? `<button class="ctl duelb" type="button" id="duelBtn">${svg('blast')}${T('duel_btn')} · ${duelCode(S.seed, S.turn, S.world)}</button>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
   L.appendChild(sh); sh.querySelector('#shareTxt').textContent = share;
   if (nextUp){ const f = sh.querySelector('#progFill'); f.style.width = Math.min(100, wallet / nextUp.cost * 100) + '%'; if (wallet >= nextUp.cost) sh.querySelector('#shopGo').classList.add('primary'); }
-  sh.querySelector('#againBtn').addEventListener('click', () => { if (heartsNow() < 1) openHearts(); else newGame(mode, true); });
+  sh.querySelector('#againBtn').addEventListener('click', () => { if (heartsNow() < 1) openHearts(); else newGame(mode, true, S.mode === 'duel' ? { seed:S.seed, target:S.target } : null); });
+  sh.querySelector('#duelBtn')?.addEventListener('click', e => duelShare(e.currentTarget));
   sh.querySelector('#shopGo').addEventListener('click', openShop);
   sh.querySelector('#copyBtn').addEventListener('click', e => shareText(share, e.currentTarget));
   saveStats(); checkBadges(); submitScore();
@@ -1289,8 +1406,8 @@ function openShop(tab){
     } else if (shopTab === 'fish'){
       info.textContent = T('f_info');
       charList().forEach(f => {
-        const own = fishers.own.includes(f.id), on = selId() === f.id, row = document.createElement('div'); row.className = 'up fisher';
-        row.innerHTML = `<img alt="" src="${f.mage ? mageThumb(f) : fisherThumb(f)}"><div><b>${T('fn_' + f.id)}</b><em class="role">${T('fr_' + f.id)}</em><span>${T('fd_' + f.id)}</span></div>
+        const own = !f.cost || fishers.own.includes(f.id), on = selId() === f.id, row = document.createElement('div'); row.className = 'up fisher';
+        row.innerHTML = `<img alt="" src="${charThumb(f)}"><div><b>${T('fn_' + f.id)}</b><em class="role">${T('fr_' + f.id)}</em><span>${T('fd_' + f.id)}</span></div>
           <div class="buys"><button class="buy${on ? ' on' : ''}" type="button" ${on || (!own && wallet < f.cost) ? 'disabled' : ''}>${on ? T('f_on') : own ? T('f_sel') : svg('coin') + fmtN(f.cost)}</button>${!own && f.gems ? `<button class="buy gemb" type="button" ${gems < f.gems ? 'disabled' : ''}>${svg('gem')}${f.gems}</button>` : ''}</div>`;
         row.querySelector('.gemb')?.addEventListener('click', () => { if (gems < f.gems) return; gems -= f.gems; saveGems(); fishers.own.push(f.id); setSel(f.id); saveFishers(); sCard(); if (S.mode === 'free' && S.phase !== 'over'){ S.fisher = f.id; if (S.turn <= 1){ restart(); return; } } draw(); });
         row.querySelector('.buy').addEventListener('click', () => {
@@ -1350,7 +1467,7 @@ function openHearts(){
     sh.querySelector('#hOne').addEventListener('click', () => buy(1, HEART_COST));
     sh.querySelector('#hAll').addEventListener('click', () => buy(miss, fill));
     sh.querySelector('#hClose').addEventListener('click', () => { clearInterval(iv); closeShop(); });
-    sh.querySelector('#hPlay')?.addEventListener('click', () => { clearInterval(iv); if (S.phase === 'nohearts'){ const pool = heartsNow(); S.lives = S.mode === 'daily' ? Math.min(pool, 3) : pool; S.phase = 'aim'; $('layer').hidden = true; hudKey = ''; renderHud(); } else newGame(mode, true); });
+    sh.querySelector('#hPlay')?.addEventListener('click', () => { clearInterval(iv); if (S.phase === 'nohearts'){ const pool = heartsNow(); S.lives = S.mode !== 'free' ? Math.min(pool, 3) : pool; S.phase = 'aim'; $('layer').hidden = true; hudKey = ''; renderHud(); } else newGame(mode, true); });
   };
   draw(); L.appendChild(sh); sh.querySelector('#hClose').focus();
   let last = heartsNow();
@@ -1399,9 +1516,197 @@ const SEA = [
   { n:'Ahtapot', kind:'octo', from:81, upto:160, col:'#d4507a', note:'Sekiz kolu da ayrı ayrı kıvrılır.' },
 ];
 const PUFFER = { n:'Balon balığı', note:'Yakalanınca patlar, etrafındaki sekiz balığa hasar verir.' };
-const speciesOf = b => { const A = WORLD === 'arcane'; if (b.type === 'bomb') return A ? SHROOM : PUFFER; const L1 = A ? MON : FISH, L2 = A ? MON_ALT : SEA, f = L1.find(x => b.max <= x.upto) || L1[L1.length - 1], alt = L2.find(x => x.from === f.from); return alt && b.v ? alt : f; };
-const dexList = () => WORLD === 'arcane' ? [...MON, ...MON_ALT, SHROOM] : [...FISH, ...SEA, PUFFER];
-const isBombSp = sp => sp === PUFFER || sp === SHROOM;
+/* ---------- Space, Dino Valley and Candy Land: species on the same strength tiers as the sea ---------- */
+const sp3 = (set, rows) => rows.map(([n, kind, from, upto, col, note, extra]) => Object.assign({ set, n, kind, from, upto, col, note }, extra || {}));
+const SPACE = sp3('space', [
+  ['Mini uzaylı', 'alien', 1, 2, '#7bc950', 'Tek gözüyle her şeye merakla bakar.'],
+  ['Göktaşı', 'rock', 3, 5, '#a39b8f', 'Kaşlarını çatmış, yavaşça döner.'],
+  ['Uçan daire', 'ufo', 6, 10, '#b8c4cf', 'Işıkları sırayla yanıp söner.'],
+  ['Uzay denizanası', 'sjelly', 11, 20, '#c9a6ff', 'Yıldızların arasında süzülür.'],
+  ['Robot', 'robot', 21, 40, '#9aa6b2', 'Kolunu sallayıp selam verir.', { c2:'#6f7c8a' }],
+  ['Kuyruklu yıldız', 'comet', 41, 80, '#e9f2f8', 'Arkasında renkli bir iz bırakır.'],
+  ['Mor gezegen', 'planet', 81, 160, '#9d7fd1', 'Küçük ama kendine ait bir ayı var.', { c2:'#6a4c93' }],
+  ['Kızıl uzaylı', 'alien', 161, 320, '#e8423f', 'Mini uzaylının büyük kuzeni.', { big:true }],
+  ['Ana gemi', 'ufo', 321, 640, '#ffd23f', 'Uçan dairelerin komuta gemisi.', { big:true }],
+  ['Dev robot', 'robot', 641, 1500, '#ff6c2f', 'Antenindeki ışık hiç sönmez.', { c2:'#8a8f7a', big:true }],
+  ['Halkalı gezegen', 'planet', 1501, 4000, '#ffb511', 'Halkasını hula hop gibi çevirir.', { c2:'#e0a060', ring:true }],
+  ['Uzay balinası', 'swhale', 4001, 10000, '#3d5a99', 'Püskürttüğü su yıldız tozuna döner.', { c2:'#7fb6e6' }],
+  ['Buz gezegeni', 'planet', 10001, 25000, '#7fb6e6', 'Yüzeyi kaygan, gülümsemesi soğuk.', { c2:'#e9f2f8', ring:true, big:true }],
+  ['Dev göktaşı', 'rock', 25001, 60000, '#6f7380', 'Yörüngesinden çıkmış, çok inatçı.', { big:true }],
+  ['Kara delik', 'hole', 60001, Infinity, '#151320', 'Uzayın efsanesi. Işığı bile yutar.', { crown:true }],
+]);
+const SPACE_ALT = sp3('space', [
+  ['Pembe uzaylı', 'alien', 1, 2, '#ff8fc8', 'Antenini sallayarak selam verir.'],
+  ['Buz kuyrukluyıldız', 'comet', 3, 5, '#c9f0ff', 'Küçük ama çok hızlı.'],
+  ['Mini robot', 'robot', 6, 10, '#5ec4c4', 'Gözleri sürekli bir şey tarar.', { c2:'#3d8f8f' }],
+  ['Mavi gezegen', 'planet', 11, 20, '#4f7cff', 'Okyanuslarla kaplı, utangaç bir gezegen.', { c2:'#9fc3ff' }],
+  ['Turuncu denizanası', 'sjelly', 21, 40, '#ff8a65', 'Dokunaçlarıyla dans eder.'],
+  ['Keşif gemisi', 'ufo', 81, 160, '#9d7fd1', 'Her gezegenin fotoğrafını çeker.'],
+]);
+const NOVA = { set:'space', kind:'nova', n:'Süpernova', note:'Vurulunca patlar, etrafındaki sekiz yaratığa hasar verir.' };
+const DINO = sp3('dino', [
+  ['Yavru dino', 'baby', 1, 2, '#7bc950', 'Yumurtasından yeni çıktı, her şeye şaşırır.', { c2:'#16a367' }],
+  ['Kertenkele', 'lizard', 3, 5, '#16a367', 'Dilini çıkarıp kuyruğunu sallar.', { c2:'#ffd23f' }],
+  ['Pterodaktil', 'ptero', 6, 10, '#e0a060', 'Kanat çırparak vadinin üstünde süzülür.', { c2:'#c06a3a' }],
+  ['Raptor', 'raptor', 11, 20, '#5d7d68', 'Çok hızlı koşar, hiç yerinde durmaz.', { c2:'#3e5546' }],
+  ['Stegozor', 'stego', 21, 40, '#7fb6e6', 'Sırtındaki plakalar güneşte parlar.', { c2:'#ff6c2f' }],
+  ['Triseratops', 'trice', 41, 80, '#9d7fd1', 'Üç boynuzu var ama çok uysaldır.', { c2:'#ff8fc8' }],
+  ['Ankilozor', 'ankylo', 81, 160, '#a07e62', 'Kuyruğundaki topuzu bir davul gibi çalar.', { c2:'#6b4a2f' }],
+  ['Diplodokus', 'longneck', 161, 320, '#5ec4c4', 'Uzun boynuyla ağaç tepelerine uzanır.', { c2:'#3d8f8f' }],
+  ['Mamut', 'mammoth', 321, 640, '#8a5a36', 'Kalın tüyleriyle hiç üşümez.', { c2:'#5a3a20' }],
+  ['T-Rex', 'trex', 641, 1500, '#16a367', 'Kolları kısa ama kükremesi çok güçlü.', { c2:'#0d6b45' }],
+  ['Spinozor', 'trex', 1501, 4000, '#e8423f', 'Sırtında rengarenk bir yelken taşır.', { c2:'#ffb511', sail:true }],
+  ['Brakiyozor', 'longneck', 4001, 10000, '#7bc950', 'Vadinin en uzun dinosu.', { c2:'#16a367', big:true }],
+  ['Dev pterodaktil', 'ptero', 10001, 25000, '#6a4c93', 'Kanatları bulutları dağıtır.', { c2:'#9d7fd1', big:true }],
+  ['Buz mamutu', 'mammoth', 25001, 60000, '#e9e7e0', 'Buzul çağından kalma, bembeyaz bir dev.', { c2:'#b8b4a8', big:true }],
+  ['Dino Kral', 'trex', 60001, Infinity, '#ffd23f', 'Vadinin efsanesi. Taçını hiç çıkarmaz.', { c2:'#ffb511', crown:true, big:true }],
+]);
+const DINO_ALT = sp3('dino', [
+  ['Mor yavru', 'baby', 1, 2, '#c9a6ff', 'Kardeşinden biraz daha cesur.', { c2:'#9d7fd1' }],
+  ['Benekli kertenkele', 'lizard', 3, 5, '#ff6c2f', 'Benekleri ona gizlenme şansı verir.', { c2:'#1f1d1a' }],
+  ['Yeşil pterodaktil', 'ptero', 6, 10, '#7bc950', 'Ağaçların arasında saklanmayı sever.', { c2:'#16a367' }],
+  ['Mavi raptor', 'raptor', 11, 20, '#4f7cff', 'Sürünün en meraklısı.', { c2:'#2f4fa0' }],
+  ['Pembe stegozor', 'stego', 21, 40, '#ff8fc8', 'Plakaları sarıya boyalı gibi.', { c2:'#ffd23f' }],
+  ['Taş ankilozor', 'ankylo', 81, 160, '#8b8f99', 'Zırhı kaya kadar sert.', { c2:'#6f7380' }],
+]);
+const COCO = { set:'dino', kind:'coco', n:'Hindistan cevizi', note:'Vurulunca patlar, etrafındaki sekiz dinoya hasar verir.' };
+const CANDY = sp3('candy', [
+  ['Şeker damlası', 'drop', 1, 2, '#ff8fc8', 'Üstü pudra şekeriyle kaplı.'],
+  ['Jelibon ayı', 'bear', 3, 5, '#ff6c2f', 'Zıplayarak gelir, çok yumuşaktır.'],
+  ['Marshmallow', 'mallow', 6, 10, '#fff6f0', 'Sıkınca hemen eski haline döner.', { c2:'#ffb3d1' }],
+  ['Kurabiye', 'cookie', 11, 20, '#e0a060', 'Damla çikolatalarıyla gülümser.'],
+  ['Donut', 'donut', 21, 40, '#ff8fc8', 'Rengarenk şekerlemeleri var.'],
+  ['Kapkek', 'cupcake', 41, 80, '#ffd1e6', 'Tepesinde bir kiraz taşır.', { c2:'#5ec4c4' }],
+  ['Lolipop', 'lolly', 81, 160, '#ff48b0', 'Baktıkça başın döner.', { c2:'#fff' }],
+  ['Dondurma', 'icecream', 161, 320, '#ff8fc8', 'Erimeden yakalaman lazım.', { c2:'#7bc950' }],
+  ['Jöle', 'jello', 321, 640, '#e8423f', 'Her dokunuşta titrer.', { c2:'#ff8fc8' }],
+  ['Pasta', 'cake', 641, 1500, '#ffd1e6', 'Üstünde yanan bir mum var.', { c2:'#9d7fd1' }],
+  ['Çikolata', 'choco', 1501, 4000, '#6b3d1f', 'Paketinden kaçmış, çok neşeli.', { c2:'#e8423f' }],
+  ['Dev donut', 'donut', 4001, 10000, '#7bc950', 'Yeşil kreması nanelidir.', { big:true }],
+  ['Kat pastası', 'cake', 10001, 25000, '#fff6c2', 'Üç katlı, düğün pastası kadar büyük.', { c2:'#ff8fc8', big:true }],
+  ['Dondurma kulesi', 'icecream', 25001, 60000, '#c9a6ff', 'Üç top birden, hiç devrilmiyor.', { c2:'#5ec4c4', big:true }],
+  ['Şeker Kral', 'drop', 60001, Infinity, '#ffd23f', 'Şeker diyarının efsanesi.', { crown:true, big:true }],
+]);
+const CANDY_ALT = sp3('candy', [
+  ['Nane damlası', 'drop', 1, 2, '#7bc950', 'Ferah ve serin.'],
+  ['Mavi jelibon', 'bear', 3, 5, '#4f7cff', 'Böğürtlen tadında.'],
+  ['Çilekli marshmallow', 'mallow', 6, 10, '#ffb3d1', 'Pembe ve pofuduk.', { c2:'#fff' }],
+  ['Çikolatalı kurabiye', 'cookie', 11, 20, '#8a5a36', 'Fırından yeni çıktı.'],
+  ['Limonlu jöle', 'jello', 21, 40, '#ffe800', 'Biraz ekşi, çok titrek.', { c2:'#fff6c2' }],
+  ['Nane lolipop', 'lolly', 81, 160, '#7bc950', 'Yeşil çizgileri döner durur.', { c2:'#fff' }],
+]);
+const POP = { set:'candy', kind:'popcorn', n:'Patlamış mısır', note:'Vurulunca patlar, etrafındaki sekiz tatlıya hasar verir.' };
+const hero = (id, cost, gems, look, fb) => ({ id, cost, gems, look, fb, hero:true });
+const ASTROS = [
+  hero('ece', 0, 0, { coat:'#f2f0ea', trim:'#ff6c2f', hat:'helmet', hc:'#b8c4cf', skin:'#e8b48a', hair:'#3a2a20' }, {}),
+  hero('nova', 5000, 60, { coat:'#1f3f7a', trim:'#ffe800', hat:'helmet', hc:'#ffd23f', skin:'#c98b5e', hair:'#1f1d1a', long:true }, { sight:2 }),
+  hero('r7', 9000, 100, { coat:'#9aa6b2', trim:'#5ec4c4', hat:'helmet', hc:'#6f7c8a', skin:'#b8c4cf', ant:true }, { income:2 }),
+  hero('zip', 15000, 160, { coat:'#6a4c93', trim:'#ffd23f', hat:'none', skin:'#7bc950', ant:true }, { gold:3 }),
+  hero('yildiz', 22000, 240, { coat:'#c0392b', trim:'#ffd23f', hat:'helmet', hc:'#1f1d1a', skin:'#f2c79c', beard:'#6b3d1f', cape:'#1f2a5a' }, { dmg:.15 }),
+];
+const RANGERS = [
+  hero('can', 0, 0, { coat:'#a07e62', trim:'#ffd23f', hat:'safari', hc:'#e0c890', skin:'#e8b48a', hair:'#3a2a20' }, {}),
+  hero('fosil', 5000, 60, { coat:'#6b4a2f', trim:'#e8423f', hat:'safari', hc:'#c9b27a', skin:'#f2c79c', beard:'#e9e7e0', glasses:true }, { sight:2 }),
+  hero('mert', 9000, 100, { coat:'#5d7d68', trim:'#ffd23f', hat:'ranger', hc:'#8a6a4a', skin:'#c98b5e', hair:'#1f1d1a' }, { income:2 }),
+  hero('lal', 15000, 160, { coat:'#e0a060', trim:'#6b4a2f', hat:'bone', hc:'#e8423f', hair:'#e8423f', skin:'#e8b48a' }, { gold:3 }),
+  hero('efe', 22000, 240, { coat:'#16a367', trim:'#ffd23f', hat:'dinohood', hc:'#16a367', skin:'#f2c79c' }, { dmg:.15 }),
+];
+const CHEFS = [
+  hero('pelin', 0, 0, { coat:'#ffffff', trim:'#ff48b0', hat:'chef', hc:'#fff', skin:'#e8b48a', hair:'#6b3d1f' }, {}),
+  hero('dede', 5000, 60, { coat:'#8c2f39', trim:'#ffd23f', hat:'bowler', hc:'#3a2a20', skin:'#f2c79c', beard:'#e9e7e0', longBeard:true }, { sight:2 }),
+  hero('leo', 9000, 100, { coat:'#5ec4c4', trim:'#ff48b0', hat:'pom', hc:'#ff8fc8', skin:'#c98b5e' }, { income:2 }),
+  hero('lale', 15000, 160, { coat:'#ff8fc8', trim:'#ffd23f', hat:'crown', hc:'#ffd23f', skin:'#e8b48a', hair:'#ffd23f', long:true, cape:'#c9a6ff' }, { gold:3 }),
+  hero('kakao', 22000, 240, { coat:'#6b3d1f', trim:'#fff6c2', hat:'bandana', hc:'#e8423f', skin:'#d9a27a', beard:'#3a2a20' }, { dmg:.15 }),
+];
+/* The map registry: everything that differs between maps lives here */
+const MAPS = ['sea', 'arcane', 'space', 'dino', 'candy'];
+const MAPDEF = {
+  sea:{ key:'', day:'', fld:'Sea', name:'w_sea', desc:'w_sea_d', list:FISH, alt:SEA, bomb:PUFFER, chars:FISHERS, paper:'#f2f0ea', thumb:'#d9edf2', floor:'#0078bf', line:'#5ec4c4', spark:'rgba(0,120,191,.55)' },
+  arcane:{ key:'-arc', day:'arc-', fld:'Arc', name:'w_arc', desc:'w_arc_d', list:MON, alt:MON_ALT, bomb:SHROOM, chars:MAGES, paper:'#efecf3', thumb:'#ece8f3', floor:'#4a3f66', line:'#c9a6ff', spark:'rgba(157,78,221,.55)' },
+  space:{ key:'-space', day:'space-', fld:'Space', name:'w_space', desc:'w_space_d', list:SPACE, alt:SPACE_ALT, bomb:NOVA, chars:ASTROS, paper:'#eceef5', thumb:'#e6e9f3', floor:'#26305a', line:'#5ec4c4', spark:'rgba(94,196,196,.6)' },
+  dino:{ key:'-dino', day:'dino-', fld:'Dino', name:'w_dino', desc:'w_dino_d', list:DINO, alt:DINO_ALT, bomb:COCO, chars:RANGERS, paper:'#f1efe2', thumb:'#eef3e0', floor:'#5aa04a', line:'#8fd19e', spark:'rgba(22,163,103,.5)' },
+  candy:{ key:'-candy', day:'candy-', fld:'Candy', name:'w_candy', desc:'w_candy_d', list:CANDY, alt:CANDY_ALT, bomb:POP, chars:CHEFS, paper:'#f8eef0', thumb:'#fbe9ef', floor:'#6b3d1f', line:'#f6efdc', spark:'rgba(255,72,176,.5)' },
+};
+const MAPTXT = { arcane:ARC, space:SPACE_T, dino:DINO_T, candy:CANDY_T };
+const mapOf = sp => sp.set || (sp.arc ? 'arcane' : 'sea');
+MAPTXT_ = MAPTXT;
+/* species names and notes for the three new maps: [en, es, pt, de, ar] each as [name, note] */
+{
+const ROWS = {
+'Mini uzaylı':[['Mini alien','Looks at everything with its one curious eye.'],['Mini alienígena','Lo mira todo con su único ojo curioso.'],['Mini alienígena','Olha tudo com seu único olho curioso.'],['Mini-Alien','Schaut alles mit seinem neugierigen Auge an.'],['كائن صغير','ينظر إلى كل شيء بعينه الفضولية.']],
+'Göktaşı':[['Asteroid','Frowns and slowly spins.'],['Asteroide','Frunce el ceño y gira despacio.'],['Asteroide','Franze a testa e gira devagar.'],['Asteroid','Runzelt die Stirn und dreht sich langsam.'],['كويكب','عابس ويدور ببطء.']],
+'Uçan daire':[['Flying saucer','Its lights blink in turn.'],['Platillo volante','Sus luces parpadean por turnos.'],['Disco voador','Suas luzes piscam em sequência.'],['Fliegende Untertasse','Ihre Lichter blinken der Reihe nach.'],['صحن طائر','تومض أضواؤه بالتناوب.']],
+'Uzay denizanası':[['Space jelly','Drifts between the stars.'],['Medusa espacial','Flota entre las estrellas.'],['Água-viva espacial','Flutua entre as estrelas.'],['Weltraumqualle','Schwebt zwischen den Sternen.'],['قنديل فضائي','يطفو بين النجوم.']],
+'Robot':[['Robot','Waves its arm to say hello.'],['Robot','Saluda moviendo el brazo.'],['Robô','Acena com o braço para dizer oi.'],['Roboter','Winkt zur Begrüßung.'],['روبوت','يلوّح بذراعه للتحية.']],
+'Kuyruklu yıldız':[['Comet','Leaves a colourful trail behind.'],['Cometa','Deja una estela de colores.'],['Cometa','Deixa um rastro colorido.'],['Komet','Zieht eine bunte Spur hinter sich her.'],['مذنب','يترك خلفه أثرًا ملونًا.']],
+'Mor gezegen':[['Purple planet','Small, but it has a moon of its own.'],['Planeta morado','Pequeño, pero con luna propia.'],['Planeta roxo','Pequeno, mas tem sua própria lua.'],['Lila Planet','Klein, aber mit eigenem Mond.'],['كوكب بنفسجي','صغير لكن له قمره الخاص.']],
+'Kızıl uzaylı':[['Red alien','The mini alien\'s big cousin.'],['Alienígena rojo','El primo grande del mini alienígena.'],['Alienígena vermelho','O primo grande do mini alienígena.'],['Rotes Alien','Der große Cousin des Mini-Aliens.'],['كائن أحمر','ابن عم الكائن الصغير الكبير.']],
+'Ana gemi':[['Mothership','Command ship of the saucers.'],['Nave nodriza','La nave de mando de los platillos.'],['Nave-mãe','A nave de comando dos discos.'],['Mutterschiff','Das Kommandoschiff der Untertassen.'],['السفينة الأم','سفينة قيادة الصحون.']],
+'Dev robot':[['Giant robot','The light on its antenna never goes out.'],['Robot gigante','La luz de su antena nunca se apaga.'],['Robô gigante','A luz da antena nunca se apaga.'],['Riesenroboter','Das Licht an seiner Antenne erlischt nie.'],['روبوت عملاق','ضوء هوائيه لا ينطفئ أبدًا.']],
+'Halkalı gezegen':[['Ringed planet','Spins its ring like a hula hoop.'],['Planeta con anillos','Gira su anillo como un aro.'],['Planeta com anéis','Gira o anel como um bambolê.'],['Ringplanet','Dreht seinen Ring wie einen Hula-Hoop.'],['كوكب ذو حلقات','يدير حلقته مثل الطوق.']],
+'Uzay balinası':[['Space whale','Its spout turns into stardust.'],['Ballena espacial','Su chorro se vuelve polvo de estrellas.'],['Baleia espacial','Seu jato vira poeira de estrelas.'],['Weltraumwal','Seine Fontäne wird zu Sternenstaub.'],['حوت فضائي','تتحول نافورته إلى غبار نجوم.']],
+'Buz gezegeni':[['Ice planet','Slippery surface, chilly smile.'],['Planeta de hielo','Superficie resbaladiza, sonrisa fría.'],['Planeta de gelo','Superfície escorregadia, sorriso frio.'],['Eisplanet','Glatte Oberfläche, kühles Lächeln.'],['كوكب جليدي','سطح زلق وابتسامة باردة.']],
+'Dev göktaşı':[['Giant asteroid','Knocked out of orbit, very stubborn.'],['Asteroide gigante','Salido de su órbita, muy terco.'],['Asteroide gigante','Saiu da órbita, muito teimoso.'],['Riesenasteroid','Aus der Bahn geraten, sehr stur.'],['كويكب عملاق','خرج من مداره، عنيد جدًا.']],
+'Kara delik':[['Black hole','Legend of space. Swallows even light.'],['Agujero negro','La leyenda del espacio. Se traga hasta la luz.'],['Buraco negro','A lenda do espaço. Engole até a luz.'],['Schwarzes Loch','Die Legende des Alls. Verschluckt sogar Licht.'],['ثقب أسود','أسطورة الفضاء. يبتلع حتى الضوء.']],
+'Pembe uzaylı':[['Pink alien','Waves hello with its antenna.'],['Alienígena rosa','Saluda con su antena.'],['Alienígena rosa','Acena com a antena.'],['Rosa Alien','Winkt mit seiner Antenne.'],['كائن وردي','يلوّح بهوائيه للتحية.']],
+'Buz kuyrukluyıldız':[['Ice comet','Small but very fast.'],['Cometa de hielo','Pequeño pero muy rápido.'],['Cometa de gelo','Pequeno, mas muito rápido.'],['Eiskomet','Klein, aber sehr schnell.'],['مذنب جليدي','صغير لكنه سريع جدًا.']],
+'Mini robot':[['Mini robot','Its eyes keep scanning.'],['Mini robot','Sus ojos no dejan de escanear.'],['Mini robô','Seus olhos não param de escanear.'],['Mini-Roboter','Seine Augen scannen ständig.'],['روبوت صغير','عيناه تمسحان كل شيء.']],
+'Mavi gezegen':[['Blue planet','Covered in oceans, a little shy.'],['Planeta azul','Cubierto de océanos, algo tímido.'],['Planeta azul','Coberto de oceanos, meio tímido.'],['Blauer Planet','Voller Ozeane, ein bisschen schüchtern.'],['كوكب أزرق','تغطيه المحيطات، خجول قليلًا.']],
+'Turuncu denizanası':[['Orange jelly','Dances with its tentacles.'],['Medusa naranja','Baila con sus tentáculos.'],['Água-viva laranja','Dança com os tentáculos.'],['Orange Qualle','Tanzt mit ihren Tentakeln.'],['قنديل برتقالي','يرقص بمجساته.']],
+'Keşif gemisi':[['Scout ship','Takes a photo of every planet.'],['Nave exploradora','Le hace una foto a cada planeta.'],['Nave exploradora','Tira foto de cada planeta.'],['Erkundungsschiff','Fotografiert jeden Planeten.'],['سفينة استكشاف','تلتقط صورة لكل كوكب.']],
+'Süpernova':[['Supernova','Bursts when hit and damages the eight around it.'],['Supernova','Estalla al golpearla y daña a las ocho de alrededor.'],['Supernova','Explode ao ser atingida e fere as oito em volta.'],['Supernova','Platzt bei einem Treffer und schadet den acht ringsum.'],['مستعر أعظم','ينفجر عند إصابته ويؤذي الثمانية حوله.']],
+'Yavru dino':[['Baby dino','Just hatched and amazed by everything.'],['Dino bebé','Recién salido del huevo, todo le asombra.'],['Dino bebê','Acabou de nascer e tudo o espanta.'],['Dino-Baby','Gerade geschlüpft und über alles erstaunt.'],['ديناصور صغير','خرج للتو من البيضة ويتعجب من كل شيء.']],
+'Kertenkele':[['Lizard','Flicks its tongue and wags its tail.'],['Lagartija','Saca la lengua y mueve la cola.'],['Lagarto','Mostra a língua e balança o rabo.'],['Eidechse','Züngelt und wedelt mit dem Schwanz.'],['سحلية','تُخرج لسانها وتهز ذيلها.']],
+'Pterodaktil':[['Pterodactyl','Glides over the valley, flapping.'],['Pterodáctilo','Planea sobre el valle aleteando.'],['Pterodáctilo','Plana sobre o vale batendo as asas.'],['Pterodaktylus','Gleitet flatternd über das Tal.'],['تيروداكتيل','يحلّق فوق الوادي مرفرفًا.']],
+'Raptor':[['Raptor','Runs fast and never stands still.'],['Raptor','Corre rápido y nunca se está quieto.'],['Raptor','Corre rápido e nunca fica parado.'],['Raptor','Rennt schnell und steht nie still.'],['رابتور','يركض بسرعة ولا يهدأ أبدًا.']],
+'Stegozor':[['Stegosaurus','The plates on its back shine in the sun.'],['Estegosaurio','Las placas de su lomo brillan al sol.'],['Estegossauro','As placas das costas brilham ao sol.'],['Stegosaurus','Die Platten auf dem Rücken glänzen in der Sonne.'],['ستيغوسورس','تلمع الصفائح على ظهره في الشمس.']],
+'Triseratops':[['Triceratops','Three horns, but very gentle.'],['Tricerátops','Tres cuernos, pero muy manso.'],['Tricerátopo','Três chifres, mas muito manso.'],['Triceratops','Drei Hörner, aber ganz sanft.'],['ترايسيراتوبس','له ثلاثة قرون لكنه وديع جدًا.']],
+'Ankilozor':[['Ankylosaurus','Beats its tail club like a drum.'],['Anquilosaurio','Toca la maza de su cola como un tambor.'],['Anquilossauro','Bate a clava da cauda como um tambor.'],['Ankylosaurus','Trommelt mit seiner Schwanzkeule.'],['أنكيلوصور','يقرع ذيله كالطبل.']],
+'Diplodokus':[['Diplodocus','Reaches the treetops with its long neck.'],['Diplodocus','Llega a las copas con su largo cuello.'],['Diplódoco','Alcança as copas com o pescoço longo.'],['Diplodocus','Erreicht mit dem langen Hals die Baumkronen.'],['ديبلودوكس','يصل إلى قمم الأشجار برقبته الطويلة.']],
+'Mamut':[['Mammoth','Never cold under its thick fur.'],['Mamut','Nunca pasa frío con su pelaje.'],['Mamute','Nunca sente frio com sua pelagem.'],['Mammut','Friert nie unter seinem dicken Fell.'],['ماموث','لا يبرد أبدًا بفروه الكثيف.']],
+'T-Rex':[['T-Rex','Short arms, mighty roar.'],['T-Rex','Brazos cortos, rugido enorme.'],['T-Rex','Braços curtos, rugido enorme.'],['T-Rex','Kurze Arme, gewaltiges Brüllen.'],['تي ركس','ذراعان قصيرتان وزئير هائل.']],
+'Spinozor':[['Spinosaurus','Carries a colourful sail on its back.'],['Espinosaurio','Lleva una vela de colores en el lomo.'],['Espinossauro','Leva uma vela colorida nas costas.'],['Spinosaurus','Trägt ein buntes Segel auf dem Rücken.'],['سبينوصور','يحمل شراعًا ملونًا على ظهره.']],
+'Brakiyozor':[['Brachiosaurus','The tallest dino in the valley.'],['Braquiosaurio','El dino más alto del valle.'],['Braquiossauro','O dino mais alto do vale.'],['Brachiosaurus','Der größte Dino im Tal.'],['براكيوصور','أطول ديناصور في الوادي.']],
+'Dev pterodaktil':[['Giant pterodactyl','Its wings scatter the clouds.'],['Pterodáctilo gigante','Sus alas dispersan las nubes.'],['Pterodáctilo gigante','Suas asas espalham as nuvens.'],['Riesen-Pterodaktylus','Seine Flügel vertreiben die Wolken.'],['تيروداكتيل عملاق','تبدد أجنحته الغيوم.']],
+'Buz mamutu':[['Ice mammoth','A snow-white giant from the ice age.'],['Mamut de hielo','Un gigante blanco de la era glacial.'],['Mamute de gelo','Um gigante branco da era do gelo.'],['Eismammut','Ein schneeweißer Riese aus der Eiszeit.'],['ماموث جليدي','عملاق أبيض من العصر الجليدي.']],
+'Dino Kral':[['Dino King','Legend of the valley. Never takes off its crown.'],['Rey Dino','La leyenda del valle. Nunca se quita la corona.'],['Rei Dino','A lenda do vale. Nunca tira a coroa.'],['Dino-König','Die Legende des Tals. Nimmt nie die Krone ab.'],['ملك الديناصورات','أسطورة الوادي. لا يخلع تاجه أبدًا.']],
+'Mor yavru':[['Purple baby','A little braver than its sibling.'],['Bebé morado','Un poco más valiente que su hermano.'],['Bebê roxo','Um pouco mais corajoso que o irmão.'],['Lila Baby','Ein bisschen mutiger als sein Geschwister.'],['صغير بنفسجي','أشجع قليلًا من أخيه.']],
+'Benekli kertenkele':[['Spotted lizard','Its spots help it hide.'],['Lagartija moteada','Sus manchas le ayudan a esconderse.'],['Lagarto pintado','As manchas o ajudam a se esconder.'],['Gefleckte Eidechse','Ihre Flecken helfen beim Verstecken.'],['سحلية منقطة','تساعدها بقعها على الاختباء.']],
+'Yeşil pterodaktil':[['Green pterodactyl','Loves hiding among the trees.'],['Pterodáctilo verde','Le encanta esconderse entre los árboles.'],['Pterodáctilo verde','Adora se esconder entre as árvores.'],['Grüner Pterodaktylus','Versteckt sich gern zwischen Bäumen.'],['تيروداكتيل أخضر','يحب الاختباء بين الأشجار.']],
+'Mavi raptor':[['Blue raptor','The most curious of the pack.'],['Raptor azul','El más curioso de la manada.'],['Raptor azul','O mais curioso do bando.'],['Blauer Raptor','Der Neugierigste im Rudel.'],['رابتور أزرق','أكثر أفراد القطيع فضولًا.']],
+'Pembe stegozor':[['Pink stegosaurus','Its plates look painted yellow.'],['Estegosaurio rosa','Sus placas parecen pintadas de amarillo.'],['Estegossauro rosa','As placas parecem pintadas de amarelo.'],['Rosa Stegosaurus','Seine Platten sehen gelb bemalt aus.'],['ستيغوسورس وردي','تبدو صفائحه مطلية بالأصفر.']],
+'Taş ankilozor':[['Stone ankylosaurus','Its armour is hard as rock.'],['Anquilosaurio de piedra','Su armadura es dura como la roca.'],['Anquilossauro de pedra','Sua armadura é dura como rocha.'],['Stein-Ankylosaurus','Sein Panzer ist hart wie Fels.'],['أنكيلوصور حجري','درعه صلب كالصخر.']],
+'Hindistan cevizi':[['Coconut','Bursts when hit and damages the eight dinos around it.'],['Coco','Estalla al golpearlo y daña a los ocho dinos de alrededor.'],['Coco','Explode ao ser atingido e fere os oito dinos em volta.'],['Kokosnuss','Platzt bei einem Treffer und schadet den acht Dinos ringsum.'],['جوز الهند','ينفجر عند إصابته ويؤذي الديناصورات الثمانية حوله.']],
+'Şeker damlası':[['Gumdrop','Dusted with powdered sugar.'],['Gominola','Cubierta de azúcar glas.'],['Jujuba','Coberta de açúcar de confeiteiro.'],['Gummitropfen','Mit Puderzucker bestäubt.'],['حلوى الهلام','مغطاة بالسكر الناعم.']],
+'Jelibon ayı':[['Gummy bear','Bounces in, very soft.'],['Osito de goma','Llega dando saltos, muy blandito.'],['Ursinho de goma','Chega pulando, bem macio.'],['Gummibär','Hüpft herein, ganz weich.'],['دب الجيلي','يأتي قافزًا وهو طري جدًا.']],
+'Marshmallow':[['Marshmallow','Squish it and it bounces right back.'],['Malvavisco','Lo aprietas y vuelve a su forma.'],['Marshmallow','Aperte e ele volta ao normal.'],['Marshmallow','Drück ihn, und er springt zurück.'],['مارشميلو','اضغطه فيعود إلى شكله فورًا.']],
+'Kurabiye':[['Cookie','Smiles with its chocolate chips.'],['Galleta','Sonríe con sus pepitas de chocolate.'],['Biscoito','Sorri com suas gotas de chocolate.'],['Keks','Lächelt mit seinen Schokostückchen.'],['بسكويتة','تبتسم بقطع الشوكولاتة.']],
+'Donut':[['Donut','Covered in colourful sprinkles.'],['Dónut','Cubierto de virutas de colores.'],['Donut','Coberto de confeitos coloridos.'],['Donut','Voller bunter Streusel.'],['دونات','مغطاة برشات ملونة.']],
+'Kapkek':[['Cupcake','Carries a cherry on top.'],['Magdalena','Lleva una cereza encima.'],['Cupcake','Tem uma cereja no topo.'],['Cupcake','Trägt eine Kirsche obendrauf.'],['كب كيك','تحمل كرزة في الأعلى.']],
+'Lolipop':[['Lollipop','Makes you dizzy just looking.'],['Piruleta','Marea solo con mirarla.'],['Pirulito','Dá tontura só de olhar.'],['Lutscher','Macht schon beim Hinsehen schwindelig.'],['مصاصة','تُصيبك بالدوار بمجرد النظر.']],
+'Dondurma':[['Ice cream','Catch it before it melts.'],['Helado','Atrápalo antes de que se derrita.'],['Sorvete','Pegue antes que derreta.'],['Eiscreme','Fang es, bevor es schmilzt.'],['آيس كريم','اصطده قبل أن يذوب.']],
+'Jöle':[['Jelly','Wobbles at every touch.'],['Gelatina','Tiembla con cada toque.'],['Gelatina','Treme a cada toque.'],['Wackelpudding','Wackelt bei jeder Berührung.'],['جيلي','يرتجف مع كل لمسة.']],
+'Pasta':[['Cake','A candle burns on top.'],['Pastel','Arde una vela encima.'],['Bolo','Uma vela queima em cima.'],['Torte','Oben brennt eine Kerze.'],['كعكة','تشتعل فوقها شمعة.']],
+'Çikolata':[['Chocolate bar','Escaped its wrapper, very cheerful.'],['Tableta de chocolate','Se escapó del envoltorio, muy alegre.'],['Barra de chocolate','Fugiu da embalagem, muito alegre.'],['Schokoriegel','Aus der Verpackung entwischt, sehr fröhlich.'],['لوح شوكولاتة','هرب من غلافه، مرح جدًا.']],
+'Dev donut':[['Giant donut','Its green icing is mint.'],['Dónut gigante','Su glaseado verde es de menta.'],['Donut gigante','A cobertura verde é de menta.'],['Riesendonut','Seine grüne Glasur ist Minze.'],['دونات عملاقة','كريمتها الخضراء بالنعناع.']],
+'Kat pastası':[['Layer cake','Three tiers, big as a wedding cake.'],['Tarta de pisos','Tres pisos, grande como una tarta de boda.'],['Bolo de andares','Três andares, grande como bolo de casamento.'],['Etagentorte','Drei Etagen, groß wie eine Hochzeitstorte.'],['كعكة طبقات','ثلاث طبقات بحجم كعكة زفاف.']],
+'Dondurma kulesi':[['Ice cream tower','Three scoops and never topples.'],['Torre de helado','Tres bolas y nunca se cae.'],['Torre de sorvete','Três bolas e nunca cai.'],['Eisturm','Drei Kugeln und kippt nie um.'],['برج آيس كريم','ثلاث كرات ولا يسقط أبدًا.']],
+'Şeker Kral':[['Candy King','Legend of Candy Land.'],['Rey Caramelo','La leyenda del País de los Dulces.'],['Rei Doce','A lenda da Terra dos Doces.'],['Zuckerkönig','Die Legende des Zuckerlands.'],['ملك الحلوى','أسطورة أرض الحلوى.']],
+'Nane damlası':[['Mint drop','Fresh and cool.'],['Gota de menta','Fresca y suave.'],['Gota de menta','Fresca e suave.'],['Minztropfen','Frisch und kühl.'],['قطرة نعناع','منعشة وباردة.']],
+'Mavi jelibon':[['Blue gummy','Tastes of blackberry.'],['Gominola azul','Sabe a mora.'],['Bala azul','Tem gosto de amora.'],['Blaues Gummi','Schmeckt nach Brombeere.'],['جيلي أزرق','بطعم التوت الأسود.']],
+'Çilekli marshmallow':[['Strawberry marshmallow','Pink and fluffy.'],['Malvavisco de fresa','Rosa y esponjoso.'],['Marshmallow de morango','Rosa e fofinho.'],['Erdbeer-Marshmallow','Rosa und flauschig.'],['مارشميلو بالفراولة','وردي ومنفوش.']],
+'Çikolatalı kurabiye':[['Chocolate cookie','Fresh from the oven.'],['Galleta de chocolate','Recién salida del horno.'],['Biscoito de chocolate','Saído do forno.'],['Schokokeks','Frisch aus dem Ofen.'],['بسكويت شوكولاتة','خرج للتو من الفرن.']],
+'Limonlu jöle':[['Lemon jelly','A little sour, very wobbly.'],['Gelatina de limón','Un poco ácida, muy temblorosa.'],['Gelatina de limão','Um pouco azeda, muito trêmula.'],['Zitronengelee','Ein bisschen sauer, sehr wackelig.'],['جيلي الليمون','حامض قليلًا ويرتجف كثيرًا.']],
+'Nane lolipop':[['Mint lollipop','Its green stripes keep spinning.'],['Piruleta de menta','Sus rayas verdes no paran de girar.'],['Pirulito de menta','As listras verdes não param de girar.'],['Minzlutscher','Seine grünen Streifen drehen sich ständig.'],['مصاصة نعناع','خطوطها الخضراء تدور بلا توقف.']],
+'Patlamış mısır':[['Popcorn','Bursts when hit and damages the eight sweets around it.'],['Palomitas','Estallan al golpearlas y dañan a los ocho dulces de alrededor.'],['Pipoca','Explode ao ser atingida e fere os oito doces em volta.'],['Popcorn','Platzt bei einem Treffer und schadet den acht Süßigkeiten ringsum.'],['فشار','ينفجر عند إصابته ويؤذي الحلويات الثمانية حوله.']],
+};
+const L5 = ['en', 'es', 'pt', 'de', 'ar'];
+Object.keys(ROWS).forEach(n => ROWS[n].forEach((v, i) => { SP_TXT[L5[i]][n] = v; }));
+}
+
+const speciesOf = b => { const D = MAPDEF[WORLD]; if (b.type === 'bomb') return D.bomb; const f = D.list.find(x => b.max <= x.upto) || D.list[D.list.length - 1], alt = D.alt.find(x => x.from === f.from); return alt && b.v ? alt : f; };
+const dexList = () => { const D = MAPDEF[WORLD]; return [...D.list, ...D.alt, D.bomb]; };
+const isBombSp = sp => MAPS.some(m => MAPDEF[m].bomb === sp);
 let seen = new Set(ls.get('sekme-seen', []));
 const seenCount = () => seen.size;
 function meet(sp){ if (seen.has(sp.n)) return; seen.add(sp.n); ls.set('sekme-seen', [...seen]); checkBadges(); if (S.turn > 1) toast(T('new_sp', { s:spName(sp) })); }
@@ -1420,7 +1725,7 @@ const myBest = () => bestOf('all'), myDaily = () => dailyOf('all');
 let lastSubmit = '';
 function submitScore(){
   if (Board.kind !== 'claude') return;
-  const row = { best:bestOf('all'), bestSea:bestOf('sea'), bestArc:bestOf('arcane'), day:today(), dayTurn:dailyOf('all'), daySea:dailyOf('sea'), dayArc:dailyOf('arcane'), species:seen.size, at:Date.now() }, key = [row.best, row.bestSea, row.bestArc, row.day, row.dayTurn, row.daySea, row.dayArc, row.species].join('|');
+  const row = { best:bestOf('all'), day:today(), dayTurn:dailyOf('all'), species:seen.size, at:Date.now() }; MAPS.forEach(m => { row['best' + MAPDEF[m].fld] = bestOf(m); row['day' + MAPDEF[m].fld] = dailyOf(m); }); const key = JSON.stringify(Object.assign({}, row, { at:0 }));
   if (key === lastSubmit || (!row.best && !row.dayTurn)) return; lastSubmit = key;
   Board.db.doc('scores/' + Board.me).set(row).catch(() => { lastSubmit = ''; });
 }
@@ -1429,32 +1734,36 @@ async function loadBoard(tab, w){
   const snap = await Board.db.collection('scores').orderBy(tab === 'today' ? 'dayTurn' : 'best', 'desc').limit(200).get();
   let rows = snap.docs.map(d => ({ id:d.id, ...(d.data() || {}) }));
   // older rows only had one record, which was always the sea
-  const val = r => tab === 'today' ? (r.day !== today() ? 0 : w === 'all' ? r.dayTurn : w === 'arcane' ? r.dayArc : (r.daySea ?? (r.dayArc == null ? r.dayTurn : 0))) : (w === 'all' ? r.best : w === 'arcane' ? r.bestArc : (r.bestSea ?? (r.bestArc == null ? r.best : 0)));
+  const val = r => { if (tab === 'today' && r.day !== today()) return 0; const p = tab === 'today' ? 'day' : 'best', all = tab === 'today' ? r.dayTurn : r.best; if (w === 'all') return all; const v = r[p + MAPDEF[w].fld]; if (v != null) return v; return w === 'sea' && r[p + 'Arc'] == null ? all : 0; };
   rows = rows.map(r => ({ id:r.id, v:+val(r) || 0 })).filter(r => r.v > 0);
   rows.sort((a, b) => b.v - a.v); rows = rows.slice(0, 50);
   let names = {}; try{ names = await Board.user.profiles(rows.map(r => r.id)); }catch(e){}
   return rows.map((r, i) => ({ rank:i + 1, v:r.v, me:r.id === Board.me, name:(names[r.id] && names[r.id].name) || T('lb_anon') }));
 }
 /* ---------- Maps: each world keeps its own run and records ---------- */
-const runKey = (m, w) => 'sekme-run-' + m + ((w || WORLD) === 'arcane' ? '-arc' : '');
-const bestOf = w => w === 'all' ? Math.max(ls.get('sekme-best', 0), ls.get('sekme-best-arc', 0)) : ls.get(w === 'arcane' ? 'sekme-best-arc' : 'sekme-best', 0);
-const dailyOf = w => w === 'all' ? Math.max(ls.get('sekme-daily-' + today(), 0), ls.get('sekme-daily-arc-' + today(), 0)) : ls.get((w === 'arcane' ? 'sekme-daily-arc-' : 'sekme-daily-') + today(), 0);
+const runKey = (m, w) => 'sekme-run-' + m + MAPDEF[w || WORLD].key;
+const bestOf = w => w === 'all' ? Math.max(...MAPS.map(bestOf)) : ls.get('sekme-best' + MAPDEF[w].key, 0);
+const dailyOf = w => w === 'all' ? Math.max(...MAPS.map(dailyOf)) : ls.get('sekme-daily-' + MAPDEF[w].day + today(), 0);
 function openWorlds(){
   if (S.phase === 'fire' || S.phase === 'settle') return;
   const L = $('layer'); shopBack = L.hidden ? null : [...L.childNodes]; L.hidden = false; L.replaceChildren();
   const sh = document.createElement('div'); sh.className = 'sheet shop maps';
-  const card = w => { const on = w === WORLD, f = fisherOf(w === 'arcane' ? fishers.msel : fishers.sel), b = bestOf(w);
-    return `<button type="button" class="wcard${on ? ' on' : ''}" data-w="${w}" aria-pressed="${on}"><img alt="" src="${w === 'arcane' ? mageThumb(f) : fisherThumb(f)}"><span class="wt"><b>${T(w === 'arcane' ? 'w_arc' : 'w_sea')}</b><span>${T(w === 'arcane' ? 'w_arc_d' : 'w_sea_d')}</span><em>${b ? T('wm_best', { n:fmtN(b) }) : T('wm_new')}</em></span><i class="wgo">${on ? T('wm_on') : T('wm_play')}</i></button>`; };
+  const card = w => { const on = w === WORLD, f = fisherOf(selFor(w)), b = bestOf(w);
+    return `<button type="button" class="wcard${on ? ' on' : ''}" data-w="${w}" aria-pressed="${on}"><img alt="" src="${charThumb(f)}"><span class="wt"><b>${T(MAPDEF[w].name)}</b><span>${T(MAPDEF[w].desc)}</span><em>${b ? T('wm_best', { n:fmtN(b) }) : T('wm_new')}</em></span><i class="wgo">${on ? T('wm_on') : T('wm_play')}</i></button>`; };
   sh.innerHTML = `<div class="top"><div><p class="note">${T('wm_note')}</p><h2>${T('wm_h')}</h2></div></div>
-    <div class="wlist">${card('sea')}${card('arcane')}</div><p class="note">${T('wm_info')}</p>
+    <div class="wlist">${MAPS.map(card).join('')}</div><p class="note">${T('wm_info')}</p>
+    <div class="duel"><h3>${svg('blast')}${T('duel_h')}</h3><p>${T('duel_p')}</p><div class="drow"><input id="duelIn" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${T('duel_code')}" aria-label="${T('duel_code')}"><button class="ctl primary" type="button" id="duelGo">${T('duel_go')}</button></div><button class="ctl" type="button" id="duelNew">${T('duel_new')}</button></div>
     <div class="acts"><button class="ctl" type="button" id="wClose">${svg('close')}${T('close')}</button></div>`;
   sh.querySelectorAll('.wcard').forEach(b => b.addEventListener('click', () => { const w = b.dataset.w; closeShop(); shopBack = null; $('layer').hidden = true; if (w !== WORLD) switchWorld(w); }));
   sh.querySelector('#wClose').addEventListener('click', closeShop);
+  sh.querySelector('#duelGo').addEventListener('click', () => { const d = parseDuel(sh.querySelector('#duelIn').value); if (!d){ toast(T('duel_bad')); return; } startDuel(d); });
+  sh.querySelector('#duelIn').addEventListener('keydown', e => { if (e.key === 'Enter') sh.querySelector('#duelGo').click(); });
+  sh.querySelector('#duelNew').addEventListener('click', () => startDuel({ w:WORLD, seed:(Math.random() * 2 ** 31) | 0, target:0 }));
   L.appendChild(sh); sh.querySelector('.wcard.on').focus();
 }
 function switchWorld(w){
   if (S && S.phase !== 'over' && S.phase !== 'nohearts' && S.phase !== 'fire' && S.phase !== 'settle') saveRun();
-  setWorld(w); newGame(mode); blip(523, .1, 'triangle', .06); setTimeout(() => blip(784, .14, 'triangle', .06), 90);
+  setWorld(w); wipe(); newGame(mode === 'duel' ? 'free' : mode); blip(523, .1, 'triangle', .06); setTimeout(() => blip(784, .14, 'triangle', .06), 90);
 }
 
 /* ---------- Glory: live records, rivals to chase, badges ---------- */
@@ -1477,12 +1786,13 @@ const BADGES = [
   { id:'dexs', ic:'book', g:500, ok:() => allSeen([...FISH, ...SEA, PUFFER]), d:['bd_dexs'] },
   { id:'dexa', ic:'book', g:500, ok:() => allSeen([...MON, ...MON_ALT, SHROOM]), d:['bd_dexa'] },
   { id:'both', ic:'map', g:200, ok:() => turnIn('sea') >= 10 && turnIn('arcane') >= 10, d:['bd_both'] },
+  { id:'maps', ic:'map', g:600, ok:() => MAPS.every(m => turnIn(m) >= 10), d:['bd_maps'] },
   { id:'s3', ic:'life', g:150, ok:() => ls.get('sekme-streak', { n:0 }).n >= 3, d:['bd_streak', { n:3 }] },
   { id:'s7', ic:'life', g:500, ok:() => ls.get('sekme-streak', { n:0 }).n >= 7, d:['bd_streak', { n:7 }] },
   { id:'top', ic:'crown', g:300, ok:() => !!Board.wasTop, d:['bd_top'], online:true },
 ];
 const turnIn = w => Math.max(bestOf(w), S && S.world === w ? S.turn : 0);
-const topTurn = () => Math.max(turnIn('sea'), turnIn('arcane'));
+const topTurn = () => Math.max(...MAPS.map(turnIn));
 const bq = []; let bqBusy = false;
 function pumpBadges(){ if (bqBusy || !bq.length) return; bqBusy = true; toast('🏅 ' + bq.shift(), 2600); sCard(); purseBump(); setTimeout(() => { bqBusy = false; pumpBadges(); }, 2900); }
 function checkBadges(){
@@ -1494,7 +1804,7 @@ function checkBadges(){
 let rivals = [], rivalsFor = '';
 function refreshRivals(){
   const key = S.mode + '|' + S.world + '|' + S.seed; rivalsFor = key; rivals = []; hudKey = '';
-  if (Board.kind !== 'claude') return;
+  if (Board.kind !== 'claude' || S.mode === 'duel') return;
   loadBoard(S.mode === 'daily' ? 'today' : 'all', S.world).then(rows => {
     if (rivalsFor !== key) return;
     rivals = rows.filter(r => !r.me).map(r => ({ name:r.name, v:r.v })).sort((a, b) => a.v - b.v);
@@ -1509,8 +1819,8 @@ function celebrate(text){
   sCard(); setTimeout(() => blip(1047, .2, 'triangle', .07), 280); buzz([30, 40, 70]); Logo.play();
 }
 function chase(){
-  const best = ls.get(bestKey(), 0);
-  if (!S.recLive && best > 0 && S.turn > best){ S.recLive = true; celebrate(T('rec_live')); }
+  const best = S.mode === 'duel' ? S.target : ls.get(bestKey(), 0);
+  if (!S.recLive && best > 0 && S.turn > best){ S.recLive = true; celebrate(T(S.mode === 'duel' ? 'duel_won' : 'rec_live')); }
   const now = rivals.filter(x => x.v === S.turn - 1);
   if (now.length){ S.beat = (S.beat || 0) + now.length; const r = myRank();
     if (r === 1){ Board.wasTop = true; setTimeout(() => celebrate(T('top_live')), S.recLive && S.turn - 1 === best ? 2400 : 0); }
@@ -1519,7 +1829,7 @@ function chase(){
 }
 const MILESTONES = [10, 25, 50, 75, 100, 150, 200, 300, 500, 750, 1000, 1500, 2000];
 function hudChase(best){
-  if (S.recLive) return { t:T('hud_rec'), hot:true };
+  if (S.recLive) return { t:S.mode === 'duel' ? '✓' : T('hud_rec'), hot:true };
   if (rivals.length){ const r = myRank(); if (r === 1) return { t:'#1 ♛', hot:true }; const up = rivals.find(x => x.v >= S.turn); return { t:`#${r} ▲${fmtN(up.v)}` }; }
   if (best > S.turn) return { t:'' };
   const m = MILESTONES.find(v => v > S.turn); return { t:m ? T('hud_goal', { n:fmtN(m) }) : '' };
@@ -1531,6 +1841,22 @@ function badgeList(){
     d.innerHTML = `<i>${svg(B.ic)}</i><b></b><span></span><em>${got ? '✓' : '+' + fmtN(B.g)}</em>`; d.children[1].textContent = T('b_' + B.id); d.children[2].textContent = T(B.d[0], B.d[1]); box.appendChild(d); });
   return { box, n:vis.filter(B => badges.has(B.id)).length, of:vis.length };
 }
+/* ---------- Friend challenges: the same board, sent as a short code ---------- */
+const duelCode = (seed, turn, w) => 'HK' + MAPS.indexOf(w || WORLD) + (seed >>> 0).toString(36).toUpperCase() + 'T' + turn;
+function parseDuel(s){
+  const m = String(s || '').toUpperCase().replace(/[\s\-_.·]/g, '').match(/HK([0-4])([0-9A-Z]{1,7})T(\d{1,5})/);
+  if (!m) return null; const seed = parseInt(m[2], 36); if (!(seed >= 0) || seed > 2 ** 32) return null;
+  return { w:MAPS[+m[1]], seed, target:+m[3] };
+}
+function startDuel(d){
+  if (S && S.phase !== 'over' && S.phase !== 'nohearts' && S.phase !== 'fire' && S.phase !== 'settle') saveRun();
+  if (d.w !== WORLD){ setWorld(d.w); wipe(); }
+  closeShop(); shopBack = null; $('layer').hidden = true;
+  newGame('duel', true, { seed:d.seed, target:d.target });
+  toast(d.target ? T('duel_vs', { n:fmtN(d.target) }) : T('mode_duel'), 2400);
+}
+function duelShare(btn){ shareText(T('duel_share', { t:fmtN(S.turn), c:duelCode(S.seed, S.turn, S.world) }) + (isApp() ? '\n' + STORE_URL : ''), btn); }
+function wipe(){ const st = $('stage'), el = document.createElement('div'); el.className = 'wipe'; el.style.setProperty('--wc', MAPDEF[WORLD].floor); st.appendChild(el); setTimeout(() => el.remove(), 700); }
 const STORE_URL = 'https://play.google.com/store/apps/details?id=com.mrtunahan.fisherman';
 const isApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 function brag(t){ return `Hooook · ${T('sh_brag', { t:fmtN(t) })}` + (isApp() ? '\n' + STORE_URL : ''); }
@@ -1547,12 +1873,12 @@ function openBoard(){
   const sh = document.createElement('div'); sh.className = 'sheet shop';
   const w = lbWorld || WORLD, badgeTab = lbTab === 'badges', mine = lbTab === 'today' ? dailyOf(w) : bestOf(w);
   const tabs = [['all', T('lb_all')], ['today', T('lb_today')], ['badges', T('lb_badges')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${lbTab === k}">${n}</button>`).join('');
-  const wtabs = badgeTab ? '' : `<div class="tabs wtabs" role="group">${[['all', 'lb_w_all'], ['sea', 'w_sea'], ['arcane', 'w_arc']].map(([k, n]) => `<button type="button" data-w="${k}" aria-pressed="${w === k}">${T(n)}</button>`).join('')}</div>`;
+  const wtabs = badgeTab ? '' : `<div class="tabs wtabs" role="group">${[['all', 'lb_w_all'], ...MAPS.map(m => [m, MAPDEF[m].name])].map(([k, n]) => `<button type="button" data-w="${k}" aria-pressed="${w === k}">${T(n)}</button>`).join('')}</div>`;
   const BL = badgeTab ? badgeList() : null;
   sh.innerHTML = `<div class="top"><div><p class="note">${badgeTab ? T('b_note', { a:BL.n, b:BL.of }) : T('lb_note')}</p><h2>${badgeTab ? T('lb_badges') : T('lb_h')}</h2></div></div>
     <div class="tabs" role="group">${tabs}</div>${wtabs}
     ${badgeTab ? '<div id="bdBox"></div>' : `<div class="lb" id="lbList"><p class="lbmsg">${Board.kind === 'claude' ? T('lb_loading') : T('lb_local')}</p></div>
-    <p class="note">${lbTab === 'today' ? T('lb_dbest', { n:fmtN(mine) }) : T('lb_best', { n:fmtN(mine) })}</p><p class="note">${T('lb_wbest', { a:fmtN(lbTab === 'today' ? dailyOf('sea') : bestOf('sea')), b:fmtN(lbTab === 'today' ? dailyOf('arcane') : bestOf('arcane')) })}</p>`}
+    <p class="note">${lbTab === 'today' ? T('lb_dbest', { n:fmtN(mine) }) : T('lb_best', { n:fmtN(mine) })}</p><p class="note">${MAPS.map(m => `${T(MAPDEF[m].name)}: ${fmtN(lbTab === 'today' ? dailyOf(m) : bestOf(m))}`).join(' · ')}</p>`}
     <div class="acts"><button class="ctl" type="button" id="lbClose">${svg('close')}${T('close')}</button>${badgeTab ? '' : `<button class="ctl primary" type="button" id="lbShare" ${mine ? '' : 'disabled'}>${svg('share')}<span>${T('share')}</span></button>`}</div>`;
   const again = () => { const back = shopBack; closeShop(); shopBack = back; openBoard(); };
   sh.querySelectorAll('.tabs button[data-tab]').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.tab; again(); }));
@@ -1641,16 +1967,17 @@ function applyLang(){
   document.querySelectorAll('[data-ta]').forEach(el => { el.setAttribute('aria-label', T(el.dataset.ta)); el.title = T(el.dataset.ta); });
   hudKey = ''; if (S){ renderHud(); renderDeck(); renderControls(); }
 }
-function setWorld(w){ WORLD = w === 'arcane' ? 'arcane' : 'sea'; ls.set('sekme-world', WORLD); ls.set('sekme-wseen', true); document.documentElement.dataset.world = WORLD; bgCache = null; applyLang(); }
+function setWorld(w){ WORLD = MAPS.includes(w) ? w : 'sea'; ls.set('sekme-world', WORLD); ls.set('sekme-wseen', true); document.documentElement.dataset.world = WORLD; bgCache = null; applyLang(); }
 function setLang(l){ if (!LANGS[l]) return; LANG = l; ls.set('sekme-lang', l); applyLang(); }
 
 /* ---------- Guide ---------- */
 function fishThumb(sp, known){
   const c = document.createElement('canvas'), w = 150, h = 80; c.width = w * 2; c.height = h * 2;
   const keep = cx; cx = c.getContext('2d'); cx.scale(2, 2);
-  if (sp.arc){ cx.fillStyle = '#ece8f3'; cx.fillRect(0, 0, w, h); cx.fillStyle = '#4a3f66'; cx.fillRect(0, 66, w, h - 66); cx.strokeStyle = '#c9a6ff'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, 66); cx.lineTo(w, 66); cx.stroke(); }
+  const TM = mapOf(sp), TD = MAPDEF[TM];
+  if (TM !== 'sea'){ cx.fillStyle = TD.thumb; cx.fillRect(0, 0, w, h); cx.fillStyle = TD.floor; cx.fillRect(0, 66, w, h - 66); cx.strokeStyle = TD.line; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, 66); cx.lineTo(w, 66); cx.stroke(); }
   else { cx.fillStyle = '#d9edf2'; cx.fillRect(0, 0, w, h); }
-  if (!sp.arc){ cx.strokeStyle = 'rgba(0,120,191,.35)'; cx.lineWidth = 1; } if (!sp.arc) for (let i = 0; i < 3; i++){ cx.beginPath(); cx.moveTo(0, 62 + i * 6); for (let x = 0; x <= w; x += 6) cx.lineTo(x, 62 + i * 6 + Math.sin(x * .08 + i) * 2); cx.stroke(); }
+  if (TM === 'sea'){ cx.strokeStyle = 'rgba(0,120,191,.35)'; cx.lineWidth = 1; } if (TM === 'sea') for (let i = 0; i < 3; i++){ cx.beginPath(); cx.moveTo(0, 62 + i * 6); for (let x = 0; x <= w; x += 6) cx.lineTo(x, 62 + i * 6 + Math.sin(x * .08 + i) * 2); cx.stroke(); }
   cx.save(); cx.translate(w / 2, h / 2 - 2); cx.scale(1.9, 1.9);
   if (sp === SHROOM) drawShroom(CELL - 2 * GAP, .3, { ph:0 }); else drawSpecies(sp, CELL - 2 * GAP, .3, { ph:0 });
   cx.restore();
@@ -1790,10 +2117,11 @@ let grainPat = null, dotPat = null, bgCache = null, LITE = false;
 function buildBg(){
   const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const g = c.getContext('2d');
   g.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
-  g.fillStyle = WORLD === 'arcane' ? '#efecf3' : '#f2f0ea'; g.fillRect(0, 0, W, H);
+  g.fillStyle = MAPDEF[WORLD].paper; g.fillRect(0, 0, W, H);
   g.globalCompositeOperation = 'multiply'; g.fillStyle = g.createPattern(TEX.grain, 'repeat'); g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
   g.strokeStyle = 'rgba(31,29,26,.14)'; g.lineWidth = 1;
   g.beginPath(); for (let cc = 1; cc < COLS; cc++) for (let r = 1; r < ROWS - 1; r++){ const x = cc * CELL, y = r * CELL; g.moveTo(x - 3, y); g.lineTo(x + 3, y); g.moveTo(x, y - 3); g.lineTo(x, y + 3); } g.stroke();
+  decorBg(g, WORLD);
   bgCache = c;
 }
 let scale = 1, dpr = 1;
@@ -2038,7 +2366,7 @@ function seaPath(y, amp, k, sp, t){ cx.beginPath(); cx.moveTo(0, H + 2); cx.line
 function hookAt(x, y){ cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.8; cx.beginPath(); cx.moveTo(x, y - 7); cx.lineTo(x, y + 3); cx.arc(x - 4, y + 3, 4, 0, Math.PI, false); cx.lineTo(x - 8, y); cx.stroke(); }
 /* ---------- Academy world: dark creatures, the warding circle, wizards on a stone balcony ---------- */
 function drawSpecies(sp, w, t, b){
-  if (sp.arc) drawMonster(sp, w, t, b); else if (sp === PUFFER) drawPuffer(w, t, b); else if (sp.kind) drawCreature(sp, w, t, b); else drawFish(sp, w, t, b);
+  if (sp.set) drawMore(sp, w, t, b); else if (sp.arc) drawMonster(sp, w, t, b); else if (sp === PUFFER) drawPuffer(w, t, b); else if (sp.kind) drawCreature(sp, w, t, b); else drawFish(sp, w, t, b);
 }
 function drawMonster(sp, w, t, b){
   const ph = b.ph || 0, k = w / 54 * 1.18, ink = '#1f1d1a', c = sp.col;
@@ -2316,6 +2644,350 @@ function mageThumb(f){
   cx.restore();
   cx = keep; return c.toDataURL();
 }
+/* ---------- Three more maps: Space, Dino Valley, Candy Land (drawings) ---------- */
+function drawMore(sp, w, t, b){
+  const ph = b.ph || 0, k = w / 54 * 1.18, ink = '#1f1d1a', c = sp.col, K = sp.kind;
+  cx.save(); cx.scale(k, k); cx.lineWidth = 1.4; cx.strokeStyle = ink; cx.lineJoin = 'round'; cx.lineCap = 'round';
+  const P = (path, fill) => { path(); cx.fillStyle = fill || c; cx.fill(); cx.save(); cx.translate(.8, .6); path(); cx.stroke(); cx.restore(); };
+  const shine = (x, y, rx, ry) => { cx.fillStyle = 'rgba(255,255,255,.4)'; cx.beginPath(); cx.ellipse(x, y, rx, ry, -.3, 0, 7); cx.fill(); };
+  const eye = (x, y, r) => { const bl = (t * .7 + ph) % 4 < .08; if (bl){ cx.beginPath(); cx.moveTo(x - r, y); cx.lineTo(x + r, y); cx.stroke(); return; } cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); cx.beginPath(); cx.arc(x + r * .25, y + r * .1, r * .5, 0, 7); cx.fillStyle = ink; cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(x + r * .4, y - r * .2, r * .17, 0, 7); cx.fill(); };
+  const smile = (x, y, r) => { cx.beginPath(); cx.arc(x, y, r, .25, Math.PI - .25); cx.stroke(); };
+  const cheek = (x, y) => { cx.fillStyle = 'rgba(255,72,176,.45)'; cx.beginPath(); cx.ellipse(x, y, 2.4, 1.5, 0, 0, 7); cx.fill(); };
+  const crown = (x, y) => P(() => { cx.beginPath(); cx.moveTo(x - 6, y); cx.lineTo(x - 6, y - 6); cx.lineTo(x - 3, y - 3); cx.lineTo(x, y - 8); cx.lineTo(x + 3, y - 3); cx.lineTo(x + 6, y - 6); cx.lineTo(x + 6, y); cx.closePath(); }, '#ffd23f');
+  const bob = Math.sin(t * 2.2 + ph) * 1.6;
+  if (sp.big) cx.scale(1.12, 1.12);
+  /* space */
+  if (K === 'alien'){
+    cx.translate(0, bob);
+    cx.strokeStyle = ink; cx.beginPath(); cx.moveTo(0, -10); cx.quadraticCurveTo(3 + Math.sin(t * 5 + ph) * 3, -17, 1, -20); cx.stroke(); cx.fillStyle = '#ffe800'; cx.beginPath(); cx.arc(1, -20, 2.4, 0, 7); cx.fill(); cx.stroke();
+    for (const x of [-6, 6]){ cx.beginPath(); cx.moveTo(x, 9); cx.lineTo(x + Math.sin(t * 8 + x) * 2, 14); cx.stroke(); }
+    P(() => { cx.beginPath(); cx.ellipse(0, 0, 13, 11, 0, 0, 7); }); shine(-5, -5, 4, 2);
+    eye(1, -2, 5); smile(1, 4, 3);
+  } else if (K === 'rock'){
+    cx.rotate(Math.sin(t * .8 + ph) * .25);
+    P(() => { cx.beginPath(); const pts = [[-14, -4], [-9, -13], [2, -14], [12, -9], [15, 2], [9, 12], [-3, 13], [-13, 7]]; pts.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.closePath(); });
+    cx.fillStyle = 'rgba(31,29,26,.25)'; for (const [x, y, r] of [[-7, 5, 3], [7, 6, 2.2], [-2, -8, 2]]){ cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); }
+    eye(-3, -2, 2.8); eye(5, -2, 2.8); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(-7, -7); cx.lineTo(-1, -5); cx.moveTo(9, -7); cx.lineTo(3, -5); cx.stroke();
+  } else if (K === 'ufo'){
+    cx.translate(0, bob); cx.rotate(Math.sin(t * 2 + ph) * .08);
+    P(() => { cx.beginPath(); cx.arc(0, -3, 8, Math.PI, 0); cx.closePath(); }, 'rgba(94,196,196,.65)');
+    cx.fillStyle = '#7bc950'; cx.beginPath(); cx.arc(0, -3, 4, Math.PI, 0); cx.fill(); cx.fillStyle = ink; cx.beginPath(); cx.arc(-1.5, -5, .9, 0, 7); cx.arc(1.5, -5, .9, 0, 7); cx.fill();
+    P(() => { cx.beginPath(); cx.ellipse(0, 0, 18, 5.5, 0, 0, 7); });
+    for (let i = 0; i < 5; i++){ const on = Math.floor(t * 6 + i) % 2; cx.fillStyle = on ? '#ffe800' : '#fff'; cx.beginPath(); cx.arc(-12 + i * 6, 1, 1.6, 0, 7); cx.fill(); cx.stroke(); }
+  } else if (K === 'sjelly'){
+    cx.translate(0, bob);
+    cx.strokeStyle = c; cx.lineWidth = 2; for (let i = 0; i < 4; i++){ const x = -7 + i * 4.6; cx.beginPath(); cx.moveTo(x, 4); cx.quadraticCurveTo(x + Math.sin(t * 4 + i) * 4, 11, x + Math.sin(t * 3 + i) * 3, 17); cx.stroke(); } cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    cx.globalAlpha = .85; P(() => { cx.beginPath(); cx.arc(0, 2, 13, Math.PI, 0); cx.quadraticCurveTo(7, 7, 0, 5); cx.quadraticCurveTo(-7, 7, -13, 2); cx.closePath(); }); cx.globalAlpha = 1;
+    cx.fillStyle = '#fff'; for (const [x, y] of [[-6, -6], [4, -8], [7, -3]]){ cx.beginPath(); cx.arc(x, y, .9, 0, 7); cx.fill(); }
+    eye(-3, -2, 2.4); eye(4, -2, 2.4);
+  } else if (K === 'robot'){
+    const wave = Math.sin(t * 6 + ph) * .5;
+    cx.beginPath(); cx.moveTo(0, -14); cx.lineTo(0, -19); cx.stroke(); cx.fillStyle = Math.floor(t * 3 + ph) % 2 ? '#ff48b0' : '#ffe800'; cx.beginPath(); cx.arc(0, -20, 2, 0, 7); cx.fill(); cx.stroke();
+    cx.save(); cx.translate(10, 2); cx.rotate(-.6 + wave); P(() => { cx.beginPath(); cx.rect(0, -1.5, 8, 3); }, sp.c2); cx.restore();
+    cx.save(); cx.translate(-10, 2); cx.rotate(.6 - wave * .5); P(() => { cx.beginPath(); cx.rect(-8, -1.5, 8, 3); }, sp.c2); cx.restore();
+    P(() => { cx.beginPath(); cx.rect(-8, 1, 16, 12); }, sp.c2);
+    P(() => { cx.beginPath(); cx.rect(-10, -14, 20, 15); });
+    cx.fillStyle = '#1f1d1a'; cx.fillRect(-7, -10, 14, 6); cx.fillStyle = '#5ec4c4'; const sc = (t * 2 + ph) % 2 < 1.9; if (sc){ cx.fillRect(-5.5, -8.6, 3, 3); cx.fillRect(2.5, -8.6, 3, 3); }
+    cx.fillStyle = '#ffe800'; cx.fillRect(-3, 5, 6, 3); cx.strokeRect(-3, 5, 6, 3);
+  } else if (K === 'comet'){
+    for (let i = 0; i < 3; i++){ cx.strokeStyle = ['#5ec4c4', '#7fb6e6', '#c9a6ff'][i]; cx.lineWidth = 4 - i; cx.globalAlpha = .7; cx.beginPath(); cx.moveTo(-4, -3 + i * 3); cx.quadraticCurveTo(-14, -6 + i * 4 + Math.sin(t * 6 + i) * 2, -24, -2 + i * 5); cx.stroke(); } cx.globalAlpha = 1; cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    P(() => { cx.beginPath(); cx.arc(4, 0, 10, 0, 7); }); shine(0, -4, 3.6, 2);
+    eye(1, -1, 2.4); eye(8, -1, 2.4); smile(4.5, 3, 2.5);
+  } else if (K === 'planet'){
+    cx.rotate(Math.sin(t * .6 + ph) * .1);
+    if (sp.ring){ cx.strokeStyle = sp.c2; cx.lineWidth = 3.5; cx.beginPath(); cx.ellipse(0, 1, 21, 6, -.2, Math.PI, 0); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4; }
+    P(() => { cx.beginPath(); cx.arc(0, 0, 13, 0, 7); });
+    cx.save(); cx.beginPath(); cx.arc(0, 0, 13, 0, 7); cx.clip(); cx.fillStyle = sp.c2; cx.globalAlpha = .55; cx.fillRect(-14, -5, 28, 3); cx.fillRect(-14, 4, 28, 2.5); cx.globalAlpha = 1; cx.restore();
+    if (sp.ring){ cx.strokeStyle = sp.c2; cx.lineWidth = 3.5; cx.beginPath(); cx.ellipse(0, 1, 21, 6, -.2, 0, Math.PI); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4; }
+    shine(-5, -6, 4, 2); eye(-4, -1, 2.6); eye(4, -1, 2.6); smile(0, 4, 3); cheek(-8, 3); cheek(8, 3);
+    if (sp.crown) crown(0, -12);
+  } else if (K === 'swhale'){
+    const fl = Math.sin(t * 3 + ph) * 3;
+    P(() => { cx.beginPath(); cx.moveTo(-14, 0); cx.lineTo(-22, -6 + fl); cx.lineTo(-21, 6 + fl); cx.closePath(); });
+    P(() => { cx.beginPath(); cx.ellipse(1, 1, 16, 10, 0, 0, 7); });
+    cx.fillStyle = sp.c2; cx.beginPath(); cx.ellipse(3, 6, 12, 4, 0, 0, Math.PI); cx.fill();
+    cx.fillStyle = '#ffe800'; for (const [x, y] of [[-6, -4], [2, -6], [8, -3]]){ cx.beginPath(); cx.arc(x, y, 1.2, 0, 7); cx.fill(); }
+    eye(11, -1, 2.4);
+    const sp2 = (t * .8 + ph) % 2; if (sp2 < .8){ cx.fillStyle = '#c9a6ff'; for (let i = 0; i < 3; i++){ cx.beginPath(); cx.arc(4 + (i - 1) * 4 * sp2, -11 - sp2 * 6, 1.4, 0, 7); cx.fill(); } }
+  } else if (K === 'hole'){
+    cx.rotate(t * 1.2 + ph);
+    for (let i = 0; i < 3; i++){ cx.strokeStyle = ['#ff6c2f', '#ffb511', '#ff48b0'][i]; cx.lineWidth = 2.4; cx.beginPath(); cx.arc(0, 0, 13 + i * 2.5, i * 2, i * 2 + 4.2); cx.stroke(); }
+    cx.rotate(-(t * 1.2 + ph)); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    P(() => { cx.beginPath(); cx.arc(0, 0, 11, 0, 7); }, '#151320');
+    cx.fillStyle = '#ffd23f'; for (const x of [-4, 4]){ cx.beginPath(); cx.ellipse(x, -1, 2.2, 2.8, 0, 0, 7); cx.fill(); }
+    cx.fillStyle = '#151320'; for (const x of [-4, 4]){ cx.beginPath(); cx.arc(x + .6, -.6, 1, 0, 7); cx.fill(); }
+    if (sp.crown) crown(0, -12);
+  } else if (K === 'nova'){
+    const s = 1 + .08 * Math.sin(t * 6 + ph); cx.scale(s, s);
+    P(() => { cx.beginPath(); for (let i = 0; i < 16; i++){ const a = i / 16 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 9 : 17; cx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } cx.closePath(); }, '#ffd23f');
+    P(() => { cx.beginPath(); cx.arc(0, 0, 8, 0, 7); }, '#ff6c2f');
+    eye(-3, -1, 2); eye(3, -1, 2); cx.beginPath(); cx.ellipse(0, 3.5, 1.6, 1 + Math.abs(Math.sin(t * 5 + ph)), 0, 0, 7); cx.stroke();
+  }
+  /* dino valley */
+  else if (K === 'baby'){
+    cx.translate(0, Math.abs(Math.sin(t * 4 + ph)) * -2);
+    P(() => { cx.beginPath(); cx.arc(0, -1, 11, 0, 7); });
+    cx.fillStyle = sp.c2; for (let i = 0; i < 4; i++){ const a = -2.6 + i * .45; cx.beginPath(); cx.moveTo(Math.cos(a) * 10, -1 + Math.sin(a) * 10); cx.lineTo(Math.cos(a + .2) * 15, -1 + Math.sin(a + .2) * 15); cx.lineTo(Math.cos(a + .4) * 10, -1 + Math.sin(a + .4) * 10); cx.fill(); cx.stroke(); }
+    P(() => { cx.beginPath(); cx.moveTo(-13, 3); cx.lineTo(-9, 1); cx.lineTo(-6, 5); cx.lineTo(-2, 1); cx.lineTo(2, 5); cx.lineTo(6, 1); cx.lineTo(9, 5); cx.lineTo(13, 3); cx.quadraticCurveTo(12, 14, 0, 14); cx.quadraticCurveTo(-12, 14, -13, 3); cx.closePath(); }, '#f6efdc');
+    eye(-1, -5, 3); eye(6, -5, 3); cheek(-5, 0); cheek(10, 0);
+  } else if (K === 'lizard'){
+    const wig = Math.sin(t * 7 + ph);
+    cx.strokeStyle = c; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(-8, 2); cx.quadraticCurveTo(-16, 2 + wig * 4, -23, -2 - wig * 3); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    for (const [x, s] of [[-5, 1], [5, -1]]){ cx.beginPath(); cx.moveTo(x, 4); cx.lineTo(x + wig * s * 2, 9); cx.lineTo(x + 2 + wig * s * 2, 9); cx.stroke(); }
+    P(() => { cx.beginPath(); cx.ellipse(-1, 1, 11, 5.5, 0, 0, 7); });
+    P(() => { cx.beginPath(); cx.ellipse(12, -1, 6.5, 4.5, -.1, 0, 7); });
+    cx.fillStyle = sp.c2; for (let i = 0; i < 4; i++){ cx.beginPath(); cx.arc(-7 + i * 4, -2, 1.2, 0, 7); cx.fill(); }
+    eye(13, -3, 2.2); if ((t * 1.3 + ph) % 1.6 < .3){ cx.strokeStyle = '#e8423f'; cx.beginPath(); cx.moveTo(18, 0); cx.lineTo(23, 0); cx.stroke(); cx.strokeStyle = ink; }
+  } else if (K === 'ptero'){
+    const f = Math.sin(t * 7 + ph) * 6; cx.translate(0, bob);
+    for (const sd of [-1, 1]) P(() => { cx.beginPath(); cx.moveTo(sd * 3, -1); cx.quadraticCurveTo(sd * 12, -10 - f, sd * 23, -4 - f); cx.lineTo(sd * 15, 1); cx.lineTo(sd * 10, 4); cx.closePath(); }, sp.c2);
+    P(() => { cx.beginPath(); cx.ellipse(0, 1, 5.5, 7, 0, 0, 7); });
+    P(() => { cx.beginPath(); cx.moveTo(2, -6); cx.lineTo(16, -5); cx.lineTo(4, -2); cx.closePath(); }, '#ffb511');
+    P(() => { cx.beginPath(); cx.moveTo(-1, -6); cx.lineTo(-10, -11); cx.lineTo(-2, -9); cx.closePath(); });
+    P(() => { cx.beginPath(); cx.arc(1, -6, 4.5, 0, 7); }); eye(2.5, -7, 1.9);
+  } else if (K === 'raptor'){
+    const run = Math.sin(t * 9 + ph);
+    cx.strokeStyle = c; cx.lineWidth = 3.5; cx.beginPath(); cx.moveTo(-6, 0); cx.quadraticCurveTo(-15, -2, -22, -6 + run * 2); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.6;
+    for (const s of [1, -1]){ cx.beginPath(); cx.moveTo(-1, 6); cx.lineTo(-1 + run * s * 3, 12); cx.lineTo(2 + run * s * 3, 13); cx.stroke(); }
+    P(() => { cx.beginPath(); cx.ellipse(-1, 1, 9, 6.5, -.2, 0, 7); });
+    cx.fillStyle = sp.c2; for (let i = 0; i < 3; i++){ cx.fillRect(-6 + i * 4, -3, 2, 5); }
+    P(() => { cx.beginPath(); cx.moveTo(5, -4); cx.quadraticCurveTo(8, -12, 14, -12); cx.lineTo(21, -10); cx.quadraticCurveTo(22, -7, 19, -6); cx.lineTo(12, -6); cx.quadraticCurveTo(10, -2, 8, 1); cx.closePath(); });
+    cx.beginPath(); cx.moveTo(6, 2); cx.lineTo(10, 4); cx.lineTo(9, 6); cx.stroke();
+    eye(14, -10, 2); cx.fillStyle = '#fff'; cx.beginPath(); cx.moveTo(17, -6); cx.lineTo(18, -4); cx.lineTo(19, -6); cx.closePath(); cx.fill();
+  } else if (K === 'stego'){
+    const sw = Math.sin(t * 3 + ph) * 2;
+    cx.fillStyle = sp.c2; for (let i = 0; i < 5; i++){ const x = -11 + i * 5.5, h = 8 - Math.abs(i - 2) * 1.5; cx.beginPath(); cx.moveTo(x - 3, -4); cx.lineTo(x, -4 - h); cx.lineTo(x + 3, -4); cx.closePath(); cx.fill(); cx.stroke(); }
+    cx.strokeStyle = c; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(-12, 3); cx.quadraticCurveTo(-19, 2, -23, -2 + sw); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    cx.beginPath(); cx.moveTo(-23, -2 + sw); cx.lineTo(-25, -6 + sw); cx.moveTo(-22, -3 + sw); cx.lineTo(-21, -7 + sw); cx.stroke();
+    for (const x of [-8, 6]) P(() => { cx.beginPath(); cx.rect(x, 6, 4, 6); });
+    P(() => { cx.beginPath(); cx.ellipse(-1, 2, 14, 7.5, 0, Math.PI, 0); cx.lineTo(13, 7); cx.lineTo(-15, 7); cx.closePath(); });
+    P(() => { cx.beginPath(); cx.ellipse(16, 3, 5, 3.6, 0, 0, 7); }); eye(17, 2, 1.7);
+  } else if (K === 'trice'){
+    P(() => { cx.beginPath(); cx.ellipse(-3, 3, 13, 8, 0, 0, 7); });
+    for (const x of [-10, 2]) P(() => { cx.beginPath(); cx.rect(x, 8, 5, 5); });
+    P(() => { cx.beginPath(); cx.moveTo(6, 6); cx.quadraticCurveTo(4, -12, 13, -13); cx.quadraticCurveTo(18, -8, 14, 4); cx.closePath(); }, sp.c2);
+    cx.fillStyle = '#ffe800'; for (const [x, y] of [[9, -8], [12, -10], [15, -6]]){ cx.beginPath(); cx.arc(x, y, 1.1, 0, 7); cx.fill(); }
+    P(() => { cx.beginPath(); cx.ellipse(15, 2, 7, 5.5, 0, 0, 7); });
+    cx.fillStyle = '#f6efdc'; for (const [x, y, a] of [[14, -2, -1.2], [19, -1, -.9], [21, 3, -.2]]){ cx.save(); cx.translate(x, y); cx.rotate(a); cx.beginPath(); cx.moveTo(-1.6, 0); cx.lineTo(0, -6); cx.lineTo(1.6, 0); cx.closePath(); cx.fill(); cx.stroke(); cx.restore(); }
+    eye(14, 1, 1.8);
+  } else if (K === 'ankylo'){
+    const sw = Math.sin(t * 4 + ph);
+    cx.strokeStyle = c; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(-11, 3); cx.quadraticCurveTo(-17, 4 + sw * 2, -20, 1 + sw * 3); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    P(() => { cx.beginPath(); cx.arc(-21, 1 + sw * 3, 3.6, 0, 7); }, sp.c2);
+    for (const x of [-8, 5]) P(() => { cx.beginPath(); cx.rect(x, 6, 4, 6); });
+    P(() => { cx.beginPath(); cx.ellipse(-2, 3, 13, 8, 0, Math.PI, 0); cx.lineTo(11, 7); cx.lineTo(-15, 7); cx.closePath(); });
+    cx.fillStyle = sp.c2; for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++){ cx.beginPath(); cx.arc(-11 + i * 4.5 + j * 2, -1 + j * 4, 1.6, 0, 7); cx.fill(); cx.stroke(); }
+    P(() => { cx.beginPath(); cx.ellipse(14, 4, 5, 3.6, 0, 0, 7); }); eye(15, 3, 1.7);
+  } else if (K === 'longneck'){
+    const nk = Math.sin(t * 1.6 + ph) * 2;
+    cx.strokeStyle = c; cx.lineWidth = 3.5; cx.beginPath(); cx.moveTo(-10, 4); cx.quadraticCurveTo(-18, 6, -24, 3); cx.stroke();
+    cx.lineWidth = 6.5; cx.strokeStyle = ink; cx.beginPath(); cx.moveTo(6, 0); cx.quadraticCurveTo(10, -10, 13 + nk, -17); cx.stroke(); cx.lineWidth = 4.5; cx.strokeStyle = c; cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    for (const x of [-8, -2, 3]) P(() => { cx.beginPath(); cx.rect(x, 6, 3.6, 7); });
+    P(() => { cx.beginPath(); cx.ellipse(-2, 2, 12, 7, 0, 0, 7); });
+    cx.fillStyle = sp.c2; for (let i = 0; i < 3; i++){ cx.beginPath(); cx.ellipse(-7 + i * 5, -1, 2, 1.4, 0, 0, 7); cx.fill(); }
+    P(() => { cx.beginPath(); cx.ellipse(15 + nk, -19, 5.5, 3.6, .1, 0, 7); }); eye(16 + nk, -20, 1.7);
+  } else if (K === 'mammoth'){
+    const tr = Math.sin(t * 3 + ph) * 3;
+    for (const x of [-9, -3, 4, 9]) P(() => { cx.beginPath(); cx.rect(x - 2, 6, 4.5, 7); });
+    P(() => { cx.beginPath(); cx.moveTo(-15, 7); cx.quadraticCurveTo(-17, -12, -2, -13); cx.quadraticCurveTo(14, -14, 15, 2); cx.lineTo(13, 8); cx.closePath(); });
+    cx.strokeStyle = sp.c2; cx.lineWidth = 1; for (let i = 0; i < 8; i++){ cx.beginPath(); cx.moveTo(-12 + i * 3.4, -6 + (i % 2) * 2); cx.lineTo(-13 + i * 3.4, 0 + (i % 2) * 2); cx.stroke(); } cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    cx.lineWidth = 3.5; cx.beginPath(); cx.moveTo(14, 0); cx.quadraticCurveTo(19, 6, 18 + tr, 14); cx.stroke(); cx.strokeStyle = sp.col; cx.lineWidth = 2; cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    cx.strokeStyle = '#f6efdc'; cx.lineWidth = 2.6; cx.beginPath(); cx.moveTo(12, 4); cx.quadraticCurveTo(20, 10, 23, 4); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    eye(9, -4, 2);
+  } else if (K === 'trex'){
+    const jaw = (Math.sin(t * 4 + ph) + 1) * 1.6;
+    cx.strokeStyle = c; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(-6, 2); cx.quadraticCurveTo(-16, 4, -23, -2); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    for (const x of [-5, 2]) P(() => { cx.beginPath(); cx.rect(x, 7, 5, 7); });
+    P(() => { cx.beginPath(); cx.ellipse(-2, 2, 10, 8, -.3, 0, 7); });
+    if (sp.sail){ P(() => { cx.beginPath(); cx.moveTo(-10, -3); cx.quadraticCurveTo(-5, -16, 3, -6); cx.closePath(); }, sp.c2); }
+    P(() => { cx.beginPath(); cx.moveTo(4, -3); cx.lineTo(20, -3 + jaw); cx.lineTo(20, 1 + jaw); cx.lineTo(6, 3); cx.closePath(); });
+    P(() => { cx.beginPath(); cx.moveTo(2, -4); cx.quadraticCurveTo(4, -15, 14, -14); cx.lineTo(22, -11); cx.quadraticCurveTo(23, -5, 20, -4); cx.lineTo(4, -2); cx.closePath(); });
+    cx.fillStyle = '#fff'; for (let i = 0; i < 4; i++){ cx.beginPath(); cx.moveTo(9 + i * 3, -4); cx.lineTo(10 + i * 3, -2); cx.lineTo(11 + i * 3, -4); cx.closePath(); cx.fill(); }
+    cx.beginPath(); cx.moveTo(6, 3); cx.lineTo(9, 5); cx.moveTo(6, 3); cx.lineTo(8, 7); cx.stroke();
+    eye(13, -10, 2.2); if (sp.crown) crown(11, -14);
+  } else if (K === 'coco'){
+    const s = 1 + .07 * Math.sin(t * 5 + ph); cx.scale(s, s);
+    P(() => { cx.beginPath(); cx.arc(0, 2, 12, 0, 7); }, '#7a4a26');
+    cx.strokeStyle = 'rgba(31,29,26,.4)'; cx.lineWidth = 1; for (let i = 0; i < 4; i++){ cx.beginPath(); cx.arc(0, 2, 12, -2.4 + i * .5, -2.1 + i * .5); cx.stroke(); } cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    cx.fillStyle = '#16a367'; for (const a of [-2.2, -1.6, -1]){ cx.beginPath(); cx.ellipse(Math.cos(a) * 12, 2 + Math.sin(a) * 12 - 3, 6, 2.4, a + 1.5, 0, 7); cx.fill(); cx.stroke(); }
+    eye(-3.5, 2, 2.2); eye(3.5, 2, 2.2); cx.beginPath(); cx.ellipse(0, 7, 1.8, 1 + Math.abs(Math.sin(t * 4 + ph)), 0, 0, 7); cx.stroke();
+    const fz = (t * 3 + ph) % 1; cx.fillStyle = '#ffd23f'; cx.globalAlpha = 1 - fz; cx.beginPath(); cx.arc(0, -14 - fz * 6, 1.5 + fz * 2, 0, 7); cx.fill(); cx.globalAlpha = 1;
+  }
+  /* candy land */
+  else if (K === 'drop'){
+    const sq = Math.sin(t * 4 + ph) * .06; cx.scale(1 + sq, 1 - sq);
+    P(() => { cx.beginPath(); cx.moveTo(-13, 11); cx.quadraticCurveTo(-13, -14, 0, -14); cx.quadraticCurveTo(13, -14, 13, 11); cx.closePath(); });
+    cx.fillStyle = 'rgba(255,255,255,.7)'; for (const [x, y] of [[-6, -6], [3, -9], [7, -1], [-8, 3], [1, 0]]){ cx.fillRect(x, y, 1.6, 1.6); }
+    eye(-4, 1, 2.6); eye(4, 1, 2.6); smile(0, 5, 2.4); if (sp.crown) crown(0, -13);
+  } else if (K === 'bear'){
+    cx.translate(0, Math.abs(Math.sin(t * 4 + ph)) * -2); cx.globalAlpha = .9;
+    P(() => { cx.beginPath(); cx.arc(-7, -11, 3.6, 0, 7); cx.moveTo(10.6, -11); cx.arc(7, -11, 3.6, 0, 7); });
+    P(() => { cx.beginPath(); cx.ellipse(0, 6, 10, 8, 0, 0, 7); });
+    for (const sd of [-1, 1]) P(() => { cx.beginPath(); cx.ellipse(sd * 10, 3, 3, 4.5, sd * .5, 0, 7); });
+    P(() => { cx.beginPath(); cx.arc(0, -5, 9, 0, 7); }); cx.globalAlpha = 1;
+    shine(-4, -9, 3, 1.6); eye(-3.5, -6, 2); eye(3.5, -6, 2);
+    cx.fillStyle = 'rgba(255,255,255,.5)'; cx.beginPath(); cx.ellipse(0, -1.5, 3.6, 2.6, 0, 0, 7); cx.fill(); cx.fillStyle = ink; cx.beginPath(); cx.arc(0, -2.4, 1, 0, 7); cx.fill();
+  } else if (K === 'mallow'){
+    const sq = Math.sin(t * 3 + ph) * .05; cx.scale(1 - sq, 1 + sq);
+    P(() => { cx.beginPath(); cx.ellipse(0, 11, 12, 3.5, 0, 0, 7); cx.rect(-12, -9, 24, 20); });
+    P(() => { cx.beginPath(); cx.ellipse(0, -9, 12, 3.5, 0, 0, 7); }, sp.c2);
+    eye(-4, 1, 2.4); eye(4, 1, 2.4); smile(0, 5, 2.2); cheek(-8, 4); cheek(8, 4);
+  } else if (K === 'cookie'){
+    cx.rotate(Math.sin(t * 1.6 + ph) * .2);
+    P(() => { cx.beginPath(); for (let i = 0; i < 14; i++){ const a = i / 14 * Math.PI * 2, r = 14 + (i % 2) * .8; cx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } cx.closePath(); });
+    cx.fillStyle = '#4a2a14'; for (const [x, y] of [[-8, -6], [6, -8], [9, 4], [-9, 6], [-1, 9], [2, -3]]){ cx.beginPath(); cx.ellipse(x, y, 1.8, 1.4, x, 0, 7); cx.fill(); }
+    eye(-4, -1, 2.4); eye(4, -1, 2.4); smile(0, 3, 2.4);
+  } else if (K === 'donut'){
+    cx.rotate(Math.sin(t * 1.3 + ph) * .15);
+    P(() => { cx.beginPath(); cx.arc(0, 0, 14, 0, 7); cx.moveTo(5, 0); cx.arc(0, 0, 5, 0, 7, true); }, '#e0a060');
+    P(() => { cx.beginPath(); for (let i = 0; i <= 16; i++){ const a = i / 16 * Math.PI * 2, r = 11.5 + (i % 2) * 1.6; cx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } cx.moveTo(5.5, 0); cx.arc(0, 0, 5.5, 0, 7, true); });
+    const sc = ['#ffe800', '#5ec4c4', '#fff', '#00a95c']; for (let i = 0; i < 10; i++){ const a = i * .63, r = 8.5; cx.save(); cx.translate(Math.cos(a) * r, Math.sin(a) * r); cx.rotate(a * 3); cx.fillStyle = sc[i % 4]; cx.fillRect(-1.6, -.6, 3.2, 1.2); cx.restore(); }
+    eye(-5, -8, 2); eye(5, -8, 2);
+  } else if (K === 'cupcake'){
+    P(() => { cx.beginPath(); cx.moveTo(-10, 2); cx.lineTo(10, 2); cx.lineTo(7, 14); cx.lineTo(-7, 14); cx.closePath(); }, sp.c2);
+    cx.strokeStyle = 'rgba(31,29,26,.35)'; cx.lineWidth = 1; for (let i = -2; i <= 2; i++){ cx.beginPath(); cx.moveTo(i * 3.5, 3); cx.lineTo(i * 2.6, 13); cx.stroke(); } cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    P(() => { cx.beginPath(); cx.moveTo(-12, 3); cx.quadraticCurveTo(-14, -6, -6, -6); cx.quadraticCurveTo(-6, -13, 1, -12); cx.quadraticCurveTo(8, -13, 7, -6); cx.quadraticCurveTo(14, -6, 12, 3); cx.closePath(); });
+    P(() => { cx.beginPath(); cx.arc(2, -14, 3, 0, 7); }, '#e8423f'); cx.beginPath(); cx.moveTo(2, -17); cx.quadraticCurveTo(4, -21, 7, -21); cx.stroke();
+    eye(-3.5, -3, 2.2); eye(4, -3, 2.2); smile(0, 0, 2);
+  } else if (K === 'lolly'){
+    cx.strokeStyle = '#f6efdc'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(0, 6); cx.lineTo(0, 20); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1; cx.strokeRect(-1.5, 6, 3, 14); cx.lineWidth = 1.4;
+    P(() => { cx.beginPath(); cx.arc(0, -4, 12, 0, 7); });
+    cx.save(); cx.rotate(t * 1.5 + ph); cx.strokeStyle = sp.c2; cx.lineWidth = 3; cx.beginPath(); for (let a = 0; a < 12; a += .3){ const r = a * .85; cx.lineTo(Math.cos(a) * r, -4 + Math.sin(a) * r); } cx.stroke(); cx.restore(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    eye(-4, -5, 2.2); eye(4, -5, 2.2);
+  } else if (K === 'icecream'){
+    const n = sp.big ? 3 : 2;
+    P(() => { cx.beginPath(); cx.moveTo(-8, 2); cx.lineTo(8, 2); cx.lineTo(0, 19); cx.closePath(); }, '#e0a060');
+    cx.strokeStyle = 'rgba(31,29,26,.4)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(-5, 4); cx.lineTo(3, 13); cx.moveTo(4, 4); cx.lineTo(-3, 12); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    const cols = [c, sp.c2, '#fff6c2']; for (let i = 0; i < n; i++){ const y = -2 - i * 8, wob = Math.sin(t * 3 + i + ph) * .8; P(() => { cx.beginPath(); cx.arc(wob, y, 8.5 - i, Math.PI * .95, Math.PI * .05); cx.quadraticCurveTo(4, y + 4, wob, y + 2); cx.quadraticCurveTo(-4, y + 4, -8.5 + i, y + 1); cx.closePath(); }, cols[i]); }
+    eye(-3, -3, 2); eye(3, -3, 2);
+    P(() => { cx.beginPath(); cx.arc(1, -8 - (n - 1) * 8, 2.6, 0, 7); }, '#e8423f');
+  } else if (K === 'jello'){
+    const wob = Math.sin(t * 6 + ph) * 1.6;
+    cx.globalAlpha = .85; P(() => { cx.beginPath(); cx.moveTo(-14, 12); cx.lineTo(-11 + wob, -9); cx.quadraticCurveTo(0, -13, 11 + wob, -9); cx.lineTo(14, 12); cx.closePath(); }); cx.globalAlpha = 1;
+    P(() => { cx.beginPath(); cx.ellipse(wob, -9, 11, 3, 0, 0, 7); }, sp.c2);
+    shine(-7 + wob, -3, 2, 5); eye(-3, 2, 2.4); eye(5, 2, 2.4); smile(1, 6, 2);
+    P(() => { cx.beginPath(); cx.rect(-16, 12, 32, 2.5); }, '#f6efdc');
+  } else if (K === 'cake'){
+    const tiers = sp.big ? 3 : 2;
+    for (let i = 0; i < tiers; i++){ const wdt = 26 - i * 7, y = 12 - (i + 1) * 9; P(() => { cx.beginPath(); cx.rect(-wdt / 2, y, wdt, 9); }, i % 2 ? sp.c2 : c);
+      cx.fillStyle = '#fff'; cx.beginPath(); cx.moveTo(-wdt / 2, y); for (let x = -wdt / 2; x <= wdt / 2; x += 4) cx.quadraticCurveTo(x + 2, y + 4, x + 4, y); cx.closePath(); cx.fill(); }
+    const top = 12 - tiers * 9; P(() => { cx.beginPath(); cx.arc(0, top - 2, 2.4, 0, 7); }, '#e8423f');
+    cx.strokeStyle = '#ffd23f'; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(5, top); cx.lineTo(5, top - 6); cx.stroke(); cx.fillStyle = '#ff6c2f'; cx.beginPath(); cx.ellipse(5, top - 8 + Math.sin(t * 9) * .5, 1.2, 2, 0, 0, 7); cx.fill(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    eye(-4, 6, 2.2); eye(4, 6, 2.2);
+  } else if (K === 'choco'){
+    cx.rotate(Math.sin(t * 2 + ph) * .1);
+    P(() => { cx.beginPath(); cx.rect(-10, -14, 20, 28); }, '#6b3d1f');
+    cx.strokeStyle = 'rgba(0,0,0,.35)'; cx.lineWidth = 1; for (let i = 1; i < 4; i++){ cx.beginPath(); cx.moveTo(-10, -14 + i * 7); cx.lineTo(10, -14 + i * 7); cx.stroke(); } cx.beginPath(); cx.moveTo(0, -14); cx.lineTo(0, 14); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+    P(() => { cx.beginPath(); cx.rect(-11, 2, 22, 12); }, sp.c2);
+    cx.fillStyle = '#fff'; cx.font = '900 5px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('★', 0, 8);
+    eye(-4, -8, 2.4); eye(4, -8, 2.4); smile(0, -4, 2);
+  } else if (K === 'popcorn'){
+    const s = 1 + .08 * Math.sin(t * 6 + ph); cx.scale(s, s);
+    P(() => { cx.beginPath(); for (const [x, y, r] of [[-7, -4, 6], [0, -8, 7], [7, -4, 6], [-4, 3, 6.5], [5, 3, 6.5]]){ cx.moveTo(x + r, y); cx.arc(x, y, r, 0, 7); } }, '#fff6c2');
+    cx.fillStyle = '#ffb511'; for (const [x, y] of [[-6, -1], [4, -6], [6, 5]]){ cx.beginPath(); cx.arc(x, y, 1.6, 0, 7); cx.fill(); }
+    eye(-3, -1, 2.2); eye(3, -1, 2.2); cx.beginPath(); cx.ellipse(0, 4, 1.6, 1 + Math.abs(Math.sin(t * 5 + ph)), 0, 0, 7); cx.stroke();
+  }
+  cx.restore();
+}
+/* grounds, pickups, shots, stands and tools for the three maps */
+function drawGround(map, t, y0, lift){
+  const top = y0 + 6 - lift, wave = x => top + Math.sin(x * .03 + t * 1.4) * 2;
+  const band = (fill, line, glow) => { cx.fillStyle = fill; cx.beginPath(); cx.moveTo(0, H + 2); cx.lineTo(0, top); for (let x = 0; x <= W; x += 10) cx.lineTo(x, wave(x)); cx.lineTo(W, H + 2); cx.closePath(); cx.fill();
+    if (glow){ cx.fillStyle = glow; cx.fillRect(0, top - 9, W, 12); }
+    cx.strokeStyle = lift ? '#ff48b0' : line; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(0, top); for (let x = 0; x <= W; x += 10) cx.lineTo(x, wave(x)); cx.stroke();
+    cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(0, top + 2); for (let x = 0; x <= W; x += 10) cx.lineTo(x, wave(x) + 2); cx.stroke(); };
+  if (map === 'space'){
+    band('#26305a', '#5ec4c4', `rgba(94,196,196,${.18 + Math.sin(t * 3) * .08})`);
+    cx.fillStyle = 'rgba(242,240,234,.12)'; for (const [x, y, r] of [[40, 40, 14], [150, 70, 9], [260, 30, 18], [360, 85, 11]]){ cx.beginPath(); cx.ellipse(x, top + y, r, r * .4, 0, 0, 7); cx.fill(); }
+    for (let i = 0; i < 14; i++){ const x = (i * 71 + 13) % W, y = top + 18 + (i * 37) % Math.max(20, H - top - 24); cx.globalAlpha = .4 + .5 * Math.abs(Math.sin(t * 2 + i)); cx.fillStyle = '#fff'; cx.fillRect(x, y, 1.6, 1.6); } cx.globalAlpha = 1;
+  } else if (map === 'dino'){
+    band('#5aa04a', '#8fd19e');
+    cx.strokeStyle = 'rgba(31,29,26,.25)'; cx.lineWidth = 1.2; cx.beginPath(); for (let i = 0; i < 26; i++){ const x = (i * 29 + 7) % W, y = top + 16 + (i * 23) % Math.max(20, H - top - 20); cx.moveTo(x, y); cx.lineTo(x - 2, y - 5); cx.moveTo(x, y); cx.lineTo(x + 2, y - 5); } cx.stroke();
+    for (let i = 0; i < 6; i++){ const x = (i * 83 + 30) % W, y = top + 30 + (i * 41) % Math.max(20, H - top - 40); cx.fillStyle = ['#ffe800', '#ff8fc8', '#fff'][i % 3]; cx.beginPath(); cx.arc(x, y, 2.4, 0, 7); cx.fill(); }
+    cx.fillStyle = '#a0703c'; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.3; for (let x = 6; x < W; x += 22){ cx.beginPath(); cx.moveTo(x - 3, top + 10); cx.lineTo(x - 3, top - 8); cx.lineTo(x, top - 12); cx.lineTo(x + 3, top - 8); cx.lineTo(x + 3, top + 10); cx.closePath(); cx.fill(); cx.stroke(); }
+    cx.fillStyle = '#c08a50'; cx.fillRect(0, top - 5, W, 3); cx.strokeRect(-1, top - 5, W + 2, 3);
+  } else if (map === 'candy'){
+    band('#6b3d1f', '#f6efdc');
+    cx.fillStyle = '#e0a060'; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.3; for (let x = 0; x < W + 20; x += 26){ cx.beginPath(); cx.arc(x, top - 1, 10, Math.PI, 0); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#4a2a14'; cx.beginPath(); cx.arc(x - 3, top - 5, 1.3, 0, 7); cx.arc(x + 4, top - 3, 1.2, 0, 7); cx.fill(); cx.fillStyle = '#e0a060'; }
+    const sc = ['#ff48b0', '#ffe800', '#5ec4c4', '#fff']; for (let i = 0; i < 30; i++){ const x = (i * 47 + 11) % W, y = top + 16 + (i * 31) % Math.max(20, H - top - 20); cx.save(); cx.translate(x, y); cx.rotate(i); cx.fillStyle = sc[i % 4]; cx.fillRect(-2, -.7, 4, 1.4); cx.restore(); }
+  }
+}
+function drawPickup(map, x, y, t, seed){
+  cx.save(); cx.translate(x, y); cx.rotate(Math.sin(t * 1.5 + seed) * .15); const s = 1 + Math.sin(t * 4 + seed) * .06; cx.scale(s, s);
+  cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.5; cx.lineJoin = 'round';
+  if (map === 'space'){ cx.fillStyle = 'rgba(255,210,63,.25)'; cx.beginPath(); cx.arc(0, 0, 14, 0, 7); cx.fill(); cx.fillStyle = '#ffd23f'; cx.beginPath(); for (let i = 0; i < 10; i++){ const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 4.5 : 10; cx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } cx.closePath(); cx.fill(); cx.stroke(); }
+  else if (map === 'dino'){ cx.fillStyle = '#f6efdc'; cx.beginPath(); cx.ellipse(0, 1, 8, 10.5, 0, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#16a367'; for (const [a, b2, r] of [[-3, -3, 2.2], [3, 2, 2.6], [-2, 5, 1.6], [3, -6, 1.4]]){ cx.beginPath(); cx.arc(a, b2, r, 0, 7); cx.fill(); } }
+  else { cx.fillStyle = '#ff48b0'; for (const sd of [-1, 1]){ cx.beginPath(); cx.moveTo(sd * 6, 0); cx.lineTo(sd * 13, -5); cx.lineTo(sd * 13, 5); cx.closePath(); cx.fill(); cx.stroke(); } cx.beginPath(); cx.ellipse(0, 0, 7.5, 6, 0, 0, 7); cx.fill(); cx.stroke(); cx.strokeStyle = '#fff'; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(-4, -3); cx.lineTo(1, 4); cx.moveTo(0, -4); cx.lineTo(4, 2); cx.stroke(); }
+  cx.restore();
+}
+function drawShot(map, b){
+  const col = b.pierce ? '#ffe800' : b.temp ? '#5ec4c4' : map === 'space' ? '#5ec4c4' : map === 'dino' ? '#ff6c2f' : '#ff48b0';
+  if (map === 'space'){ cx.fillStyle = col; cx.globalAlpha *= .3; cx.beginPath(); cx.arc(b.x, b.y, R + 3.5, 0, 7); cx.fill(); cx.globalAlpha = b.tired ? .35 : 1; }
+  cx.beginPath(); cx.arc(b.x, b.y, R, 0, 7); cx.fillStyle = col; cx.fill(); cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.5; cx.stroke();
+  if (map === 'dino'){ cx.strokeStyle = '#fff'; cx.lineWidth = 1.6; cx.beginPath(); cx.arc(b.x, b.y, R - 2.5, -1, 1.2); cx.stroke(); }
+  cx.fillStyle = 'rgba(255,255,255,.85)'; cx.beginPath(); cx.arc(b.x - 2, b.y - 2.2, 1.8, 0, 7); cx.fill();
+}
+function drawStand(map, t){
+  const ink = '#1f1d1a'; cx.strokeStyle = ink; cx.lineWidth = 1.6;
+  if (map === 'space'){
+    cx.fillStyle = '#b8c4cf'; cx.beginPath(); cx.moveTo(-30, -10); cx.lineTo(30, -10); cx.lineTo(24, 8); cx.lineTo(-24, 8); cx.closePath(); cx.fill(); cx.stroke();
+    cx.save(); cx.beginPath(); cx.rect(-28, -10, 56, 5); cx.clip(); cx.fillStyle = '#ffe800'; cx.fillRect(-28, -10, 56, 5); cx.fillStyle = ink; for (let x = -30; x < 30; x += 7){ cx.beginPath(); cx.moveTo(x, -5); cx.lineTo(x + 3.5, -10); cx.lineTo(x + 6, -10); cx.lineTo(x + 2.5, -5); cx.fill(); } cx.restore(); cx.strokeRect(-28, -10, 56, 5);
+    for (const x of [-20, 20]){ cx.fillStyle = Math.floor((t || 0) * 2 + (x > 0 ? 1 : 0)) % 2 ? '#ff48b0' : '#5ec4c4'; cx.beginPath(); cx.arc(x, 2, 2.4, 0, 7); cx.fill(); cx.stroke(); }
+  } else if (map === 'dino'){
+    cx.fillStyle = '#a0703c'; for (let x = -28; x <= 22; x += 10){ cx.beginPath(); cx.rect(x, -14, 9, 24); cx.fill(); cx.stroke(); cx.strokeStyle = 'rgba(31,29,26,.3)'; cx.beginPath(); cx.moveTo(x + 3, -10); cx.lineTo(x + 3, 6); cx.stroke(); cx.strokeStyle = ink; }
+    cx.fillStyle = '#c08a50'; cx.fillRect(-31, -6, 62, 4); cx.strokeRect(-31, -6, 62, 4);
+    cx.fillStyle = '#16a367'; cx.beginPath(); cx.ellipse(-26, -14, 6, 3, -.4, 0, 7); cx.fill(); cx.stroke();
+  } else {
+    cx.fillStyle = '#ffb3d1'; cx.beginPath(); cx.rect(-30, -10, 60, 20); cx.fill(); cx.stroke();
+    cx.fillStyle = '#fff'; cx.beginPath(); cx.moveTo(-30, -10); for (let x = -30; x <= 30; x += 7.5) cx.quadraticCurveTo(x + 3.75, -2, x + 7.5, -10); cx.closePath(); cx.fill(); cx.stroke();
+    const sc = ['#ffe800', '#5ec4c4', '#ff48b0', '#00a95c']; for (let i = 0; i < 9; i++){ cx.save(); cx.translate(-24 + i * 6, 3 + (i % 2) * 3); cx.rotate(i); cx.fillStyle = sc[i % 4]; cx.fillRect(-1.6, -.6, 3.2, 1.2); cx.restore(); }
+  }
+}
+function drawTool(map, hx, hy, ang, len, t, ct){
+  const ca = Math.cos(ang), sa = Math.sin(ang), x0 = hx - ca * 12, y0 = hy - sa * 12, tx = hx + ca * len, ty = hy + sa * len;
+  const rod = (w, col) => { cx.strokeStyle = '#1f1d1a'; cx.lineWidth = w + 1.8; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(tx - ca * 4, ty - sa * 4); cx.stroke(); cx.strokeStyle = col; cx.lineWidth = w; cx.stroke(); };
+  const boost = ct < .45 ? 1 - ct / .45 : 0;
+  if (map === 'space'){ rod(2.6, '#b8c4cf'); cx.fillStyle = `rgba(94,196,196,${.25 + boost * .4})`; cx.beginPath(); cx.arc(tx, ty, 7 + boost * 4, 0, 7); cx.fill(); cx.fillStyle = '#5ec4c4'; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.3; cx.beginPath(); cx.arc(tx, ty, 3.6, 0, 7); cx.fill(); cx.stroke(); }
+  else if (map === 'dino'){ rod(2.6, '#7a4a26'); const px = -sa, py = ca; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 3.6; cx.beginPath(); cx.moveTo(tx - ca * 4, ty - sa * 4); cx.lineTo(tx + px * 6 + ca * 3, ty + py * 6 + sa * 3); cx.moveTo(tx - ca * 4, ty - sa * 4); cx.lineTo(tx - px * 6 + ca * 3, ty - py * 6 + sa * 3); cx.stroke(); cx.strokeStyle = '#7a4a26'; cx.lineWidth = 2; cx.stroke();
+    cx.strokeStyle = '#e8423f'; cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(tx + px * 6 + ca * 3, ty + py * 6 + sa * 3); cx.lineTo(tx - ca * (1 + boost * 6), ty - sa * (1 + boost * 6)); cx.lineTo(tx - px * 6 + ca * 3, ty - py * 6 + sa * 3); cx.stroke(); }
+  else { cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 4.4; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(tx, ty); cx.stroke(); cx.strokeStyle = '#fff'; cx.lineWidth = 2.6; cx.stroke(); cx.strokeStyle = '#e8423f'; cx.setLineDash([3, 3]); cx.stroke(); cx.setLineDash([]);
+    cx.fillStyle = '#ff48b0'; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.3; cx.beginPath(); cx.arc(tx, ty, 4 + boost * 1.5, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(tx - 1.2, ty - 1.4, 1.1, 0, 7); cx.fill(); }
+}
+/* extra headwear for the new heroes, drawn over drawMage's body and face */
+function drawHero(L, t){
+  drawMage(L, t);
+  const sx = -6, hy = -36, ink = '#1f1d1a'; cx.strokeStyle = ink; cx.lineWidth = 1.5; cx.fillStyle = L.hc;
+  if (L.hat === 'helmet'){ cx.fillStyle = 'rgba(190,230,240,.35)'; cx.beginPath(); cx.arc(sx, hy + 2, 9.5, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = 'rgba(255,255,255,.7)'; cx.beginPath(); cx.ellipse(sx - 4, hy - 3, 2, 3.4, .5, 0, 7); cx.fill(); cx.fillStyle = L.hc; cx.fillRect(sx - 8, hy + 9, 16, 3); cx.strokeRect(sx - 8, hy + 9, 16, 3); }
+  if (L.ant){ for (const x of [-3, 3]){ cx.beginPath(); cx.moveTo(sx + x, hy - 3); cx.lineTo(sx + x * 2, hy - 11); cx.stroke(); cx.fillStyle = '#ff48b0'; cx.beginPath(); cx.arc(sx + x * 2, hy - 11, 1.8, 0, 7); cx.fill(); cx.stroke(); } }
+  if (L.hat === 'safari'){ cx.beginPath(); cx.ellipse(sx, hy - .5, 11, 2.6, -.05, 0, 7); cx.fill(); cx.stroke(); cx.beginPath(); cx.arc(sx, hy - 1, 6.5, Math.PI, 0); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = L.trim; cx.fillRect(sx - 6, hy - 3, 12.5, 2); }
+  if (L.hat === 'ranger'){ cx.beginPath(); cx.ellipse(sx, hy, 12, 2.6, 0, 0, 7); cx.fill(); cx.stroke(); cx.beginPath(); cx.moveTo(sx - 6, hy - 1); cx.lineTo(sx - 4, hy - 8); cx.lineTo(sx, hy - 6); cx.lineTo(sx + 4, hy - 8); cx.lineTo(sx + 6, hy - 1); cx.closePath(); cx.fill(); cx.stroke(); }
+  if (L.hat === 'bone'){ cx.fillStyle = L.hair; cx.beginPath(); for (let i = 0; i < 7; i++){ const a = Math.PI + i * Math.PI / 6; cx.lineTo(sx + Math.cos(a) * (8 + (i % 2) * 2.5), hy + 2 + Math.sin(a) * (8 + (i % 2) * 2.5)); } cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#f6efdc'; cx.beginPath(); cx.rect(sx - 5, hy - 7, 10, 2); cx.arc(sx - 5, hy - 7, 1.6, 0, 7); cx.arc(sx - 5, hy - 5, 1.6, 0, 7); cx.arc(sx + 5, hy - 7, 1.6, 0, 7); cx.arc(sx + 5, hy - 5, 1.6, 0, 7); cx.fill(); }
+  if (L.hat === 'dinohood'){ cx.beginPath(); cx.moveTo(sx - 8, hy + 8); cx.quadraticCurveTo(sx - 10, hy - 8, sx, hy - 8); cx.quadraticCurveTo(sx + 9, hy - 8, sx + 8, hy + 1); cx.lineTo(sx + 4, hy - 1); cx.quadraticCurveTo(sx - 1, hy - 3, sx - 4, hy + 2); cx.lineTo(sx - 4, hy + 9); cx.closePath(); cx.fill(); cx.stroke();
+    cx.fillStyle = L.trim; for (let i = 0; i < 4; i++){ const a = -2.8 + i * .45; cx.beginPath(); cx.moveTo(sx + Math.cos(a) * 8, hy + Math.sin(a) * 8); cx.lineTo(sx + Math.cos(a + .2) * 12.5, hy + Math.sin(a + .2) * 12.5); cx.lineTo(sx + Math.cos(a + .4) * 8, hy + Math.sin(a + .4) * 8); cx.fill(); cx.stroke(); } }
+  if (L.hat === 'chef'){ cx.fillStyle = '#fff'; cx.beginPath(); cx.rect(sx - 6, hy - 4, 12, 4); cx.fill(); cx.stroke(); cx.beginPath(); cx.arc(sx - 4, hy - 8, 4, 0, 7); cx.arc(sx + 1, hy - 10, 4.5, 0, 7); cx.arc(sx + 5, hy - 7, 3.6, 0, 7); cx.fill(); cx.stroke(); cx.fillRect(sx - 5, hy - 7, 10, 4); }
+  if (L.hat === 'bowler'){ cx.beginPath(); cx.ellipse(sx, hy - .5, 9.5, 2.2, 0, 0, 7); cx.fill(); cx.stroke(); cx.beginPath(); cx.arc(sx, hy - 1.5, 5.5, Math.PI, 0); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = L.trim; cx.fillRect(sx - 5.5, hy - 3, 11, 1.8); }
+  if (L.hat === 'pom'){ cx.beginPath(); cx.moveTo(sx - 6.5, hy + 1); cx.quadraticCurveTo(sx, hy - 9, sx + 6.5, hy + 1); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = L.trim; cx.fillRect(sx - 6.5, hy - 1, 13, 2.4); cx.beginPath(); cx.arc(sx, hy - 6, 2.4, 0, 7); cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); }
+  if (L.hat === 'crown'){ cx.fillStyle = '#ffd23f'; cx.beginPath(); cx.moveTo(sx - 6, hy - 1); cx.lineTo(sx - 6, hy - 7); cx.lineTo(sx - 3, hy - 4); cx.lineTo(sx, hy - 9); cx.lineTo(sx + 3, hy - 4); cx.lineTo(sx + 6, hy - 7); cx.lineTo(sx + 6, hy - 1); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#ff48b0'; cx.beginPath(); cx.arc(sx, hy - 3, 1.3, 0, 7); cx.fill(); }
+  if (L.hat === 'bandana'){ cx.beginPath(); cx.moveTo(sx - 6.5, hy + 1); cx.quadraticCurveTo(sx, hy - 9, sx + 6.5, hy + 1); cx.quadraticCurveTo(sx, hy - 2, sx - 6.5, hy + 1); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#fff'; for (const [x, y] of [[-2, -3], [2, -4], [4, -1]]){ cx.beginPath(); cx.arc(sx + x, hy + y, .9, 0, 7); cx.fill(); } }
+}
+function heroThumb(f, map){
+  const D = MAPDEF[map], c = document.createElement('canvas'), w = 120, h = 92; c.width = w * 2; c.height = h * 2;
+  const keep = cx; cx = c.getContext('2d'); cx.scale(2, 2);
+  cx.fillStyle = D.thumb; cx.fillRect(0, 0, w, h); cx.fillStyle = D.floor; cx.fillRect(0, 80, w, h - 80); cx.strokeStyle = D.line; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(0, 80); cx.lineTo(w, 80); cx.stroke();
+  cx.save(); cx.translate(w / 2 + 2, 86); cx.scale(1.3, 1.3);
+  drawTool(map, -2, -18, -1.05, 30, 0, 9); drawHero(f.look, 0); drawStand(map, 0);
+  cx.strokeStyle = f.look.coat; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(-6, -24); cx.lineTo(-2, -20); cx.stroke();
+  cx.restore();
+  cx = keep; return c.toDataURL();
+}
+/* static background decoration per map, drawn once into the cached paper */
+function decorBg(g, map){
+  if (map === 'space'){ for (let i = 0; i < 60; i++){ const x = (i * 97.3) % W, y = (i * 61.7) % FLOOR, r = i % 7 ? .9 : 1.6; g.fillStyle = i % 5 ? 'rgba(31,29,26,.22)' : 'rgba(0,120,191,.35)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+    g.strokeStyle = 'rgba(31,29,26,.12)'; g.lineWidth = 1.4; g.beginPath(); g.arc(W - 46, 70, 26, 0, 7); g.stroke(); g.beginPath(); g.ellipse(W - 46, 70, 40, 9, -.3, 0, 7); g.stroke(); }
+  if (map === 'arcane'){ for (let i = 0; i < 26; i++){ const x = (i * 83.1) % W, y = (i * 47.9) % FLOOR; g.fillStyle = 'rgba(157,78,221,.22)'; g.save(); g.translate(x, y); g.rotate(i); g.fillRect(-2.4, -.5, 4.8, 1); g.fillRect(-.5, -2.4, 1, 4.8); g.restore(); } }
+  if (map === 'dino'){ g.strokeStyle = 'rgba(22,163,103,.18)'; g.lineWidth = 2; for (let i = 0; i < 7; i++){ const x = (i * 71 + 25) % W, y = (i * 89 + 60) % (FLOOR - 40); g.beginPath(); g.moveTo(x, y + 18); g.quadraticCurveTo(x + 4, y, x + 12, y - 6); g.stroke(); for (let j = 0; j < 4; j++){ g.beginPath(); g.moveTo(x + 2 + j * 2.5, y + 12 - j * 4); g.lineTo(x - 5 + j * 2, y + 6 - j * 4); g.moveTo(x + 2 + j * 2.5, y + 12 - j * 4); g.lineTo(x + 9 + j * 2, y + 9 - j * 4); g.stroke(); } } }
+  if (map === 'candy'){ const sc = ['rgba(255,72,176,.3)', 'rgba(94,196,196,.35)', 'rgba(255,210,63,.45)']; for (let i = 0; i < 50; i++){ const x = (i * 59.3) % W, y = (i * 83.7) % FLOOR; g.save(); g.translate(x, y); g.rotate(i * 1.7); g.fillStyle = sc[i % 3]; g.fillRect(-3, -.8, 6, 1.6); g.restore(); } }
+}
 /* Drawing a creature is many paths and strokes; doing that for every fish on every frame is what made phones stutter.
    Each fish keeps its own small bitmap, redrawn about 12 times a second (staggered), and the frame just stamps it. */
 const SPR_STEP = 1 / 12;
@@ -2333,7 +3005,7 @@ function creatureSprite(b, sp, r, t){
   return o;
 }
 function draw(){
-  const t = performance.now() / 1000, ARCW = WORLD === 'arcane';
+  const t = performance.now() / 1000, MAPW = WORLD, ARCW = MAPW === 'arcane', NEWW = MAPW !== 'sea' && !ARCW;
   if (!grainPat){ grainPat = cx.createPattern(TEX.grain, 'repeat'); dotPat = cx.createPattern(TEX.dots, 'repeat'); }
   if (!bgCache || bgCache.width !== cv.width || bgCache.height !== cv.height) buildBg();
   cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'source-over'; cx.drawImage(bgCache, 0, 0);
@@ -2341,7 +3013,7 @@ function draw(){
   if (shake > 0) cx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
   // the sea: three overprinted wave layers; it rises when fish are close
   const danger = S.blocks.some(b => b.r === ROWS - 2), y0 = (ROWS - 1) * CELL, lift = danger ? 6 + 3 * Math.sin(t * 5) : 0;
-  if (ARCW) drawCourt(t, y0, lift); else {
+  if (ARCW) drawCourt(t, y0, lift); else if (NEWW) drawGround(MAPW, t, y0, lift); else {
   cx.globalCompositeOperation = 'source-over';
   cx.fillStyle = 'rgba(94,196,196,.55)'; seaPath(y0 + 4 - lift, 5, .045, 1.6, t); cx.fill();
   cx.fillStyle = 'rgba(0,120,191,.45)'; seaPath(y0 + 16 - lift * .6, 4, .06, -2.1, t); cx.fill();
@@ -2374,11 +3046,12 @@ function draw(){
     if (b.burn){ cx.setLineDash([3, 4]); cx.lineDashOffset = -t * 20; cx.strokeStyle = '#ff6c2f'; cx.lineWidth = 2.5; cx.strokeRect(-r.w / 2 - 3, -r.h / 2 - 3, r.w + 6, r.h + 6); cx.setLineDash([]); }
     cx.restore();
   }
-  cx.strokeStyle = ARCW ? 'rgba(157,78,221,.55)' : 'rgba(0,120,191,.55)'; cx.lineWidth = 1; for (const q of bubbles){ cx.globalAlpha = Math.min(1, q.life); cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 7); cx.stroke(); } cx.globalAlpha = 1;
+  cx.strokeStyle = MAPDEF[MAPW].spark; cx.lineWidth = 1; for (const q of bubbles){ cx.globalAlpha = Math.min(1, q.life); cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 7); cx.stroke(); } cx.globalAlpha = 1;
   // bait: a pink worm on a small hook
   for (const g of S.rings){
     const y = g.y + g.yo + Math.sin(t * 3 + g.c) * 2;
     if (ARCW){ drawCrystal(g.x, y, t, g.c); continue; }
+    if (NEWW){ drawPickup(MAPW, g.x, y, t, g.c); continue; }
     cx.strokeStyle = '#ff48b0'; cx.lineWidth = 5.5; cx.lineCap = 'round'; cx.globalCompositeOperation = 'source-over';
     cx.beginPath(); for (let i = 0; i <= 12; i++){ const f = i / 12, x = g.x - 10 + f * 20, yy = y + Math.sin(f * 7 + t * 5) * 4; i ? cx.lineTo(x, yy) : cx.moveTo(x, yy); } cx.stroke();
     cx.globalCompositeOperation = 'source-over'; hookAt(g.x + 12, y - 2);
@@ -2387,7 +3060,7 @@ function draw(){
   for (const z of bolts){ cx.strokeStyle = `rgba(118,91,167,${Math.min(1, z.life * 4)})`; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(z.x1, z.y1); for (let i = 1; i < 6; i++){ const f = i / 6; cx.lineTo(z.x1 + (z.x2 - z.x1) * f + (Math.random() - .5) * 16, z.y1 + (z.y2 - z.y1) * f + (Math.random() - .5) * 16); } cx.lineTo(z.x2, z.y2); cx.stroke(); }
   // boat with a fisherman who casts the rod
   const atStart = S.phase === 'fire' && S.toFire > 0, lx = atStart ? S.launchX : S.phase === 'fire' && S.nextX !== null ? S.nextX : S.launchX;
-  const by = FLOOR - 2 + (ARCW ? 0 : Math.sin(t * 2.2) * 1.6), tilt = ARCW ? 0 : Math.sin(t * 1.7) * .045;
+  const by = FLOOR - 2 + (MAPW !== 'sea' ? 0 : Math.sin(t * 2.2) * 1.6), tilt = MAPW !== 'sea' ? 0 : Math.sin(t * 1.7) * .045;
   if (S.phase !== 'over'){
     const aimD = S.phase === 'aim' && S.aim ? S.aim : S.phase === 'fire' && S.dir ? S.dir : null;
     let ang = aimD ? Math.atan2(aimD.y, aimD.x) : -Math.PI / 2 + .55 + Math.sin(t * 1.3) * .05;
@@ -2396,11 +3069,11 @@ function draw(){
     const BS = 1.35;
     cx.save(); cx.translate(lx, by); cx.scale(BS, BS); cx.translate(-lx, -by);
     cx.save(); cx.translate(lx, by); cx.rotate(tilt);
-    if (ARCW) drawMage(charNow().look, t); else drawFisher(charNow().look);
+    if (ARCW) drawMage(charNow().look, t); else if (NEWW) drawHero(charNow().look, t); else drawFisher(charNow().look);
     cx.restore();
     // hull in front of the body
     cx.save(); cx.translate(lx, by); cx.rotate(tilt);
-    if (ARCW) drawParapet(); else {
+    if (ARCW) drawParapet(); else if (NEWW) drawStand(MAPW, t); else {
     cx.fillStyle = charNow().look.boat; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6;
     cx.beginPath(); cx.moveTo(-32, -10); cx.lineTo(32, -10); cx.quadraticCurveTo(28, 6, 20, 8); cx.lineTo(-20, 8); cx.quadraticCurveTo(-28, 6, -32, -10); cx.closePath(); cx.fill();
     cx.save(); cx.translate(1, .8); cx.stroke(); cx.restore();
@@ -2411,7 +3084,7 @@ function draw(){
     const hx = lx + 2 + Math.cos(ang) * 8, hyy = by - 19 + Math.sin(ang) * 8, len = 52, tx = hx + Math.cos(ang) * len, ty = hyy + Math.sin(ang) * len;
     cx.strokeStyle = charNow().look.coat; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
     cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
-    if (ARCW) drawStaff(hx, hyy, ang, len, t, ct); else {
+    if (ARCW) drawStaff(hx, hyy, ang, len, t, ct); else if (NEWW) drawTool(MAPW, hx, hyy, ang, len, t, ct); else {
     const bend = ct < .45 ? Math.sin(ct * 14) * 6 : 2;
     cx.strokeStyle = '#6b3d1f'; cx.lineWidth = 2.6; cx.beginPath(); cx.moveTo(hx - Math.cos(ang) * 8, hyy - Math.sin(ang) * 8);
     cx.quadraticCurveTo(hx + Math.cos(ang) * len * .6 - Math.sin(ang) * bend, hyy + Math.sin(ang) * len * .6 + Math.cos(ang) * bend, tx, ty); cx.stroke();
@@ -2421,15 +3094,18 @@ function draw(){
     const tipX = lx + (tx - lx) * BS, tipY = by + (ty - by) * BS;
     if (S.phase === 'aim'){
       if (S.aim) drawSight(aimTrace(S.aim), tipX, tipY, t);
-      else if (!ARCW) { cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.1; const sway = Math.sin(t * 1.6) * 3; cx.beginPath(); cx.moveTo(tipX, tipY); cx.quadraticCurveTo(tipX + sway, tipY + 14, tipX + sway * 1.5, tipY + 28); cx.stroke(); hookAt(tipX + sway * 1.5 + 4, tipY + 30); }
+      else if (MAPW === 'sea') { cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.1; const sway = Math.sin(t * 1.6) * 3; cx.beginPath(); cx.moveTo(tipX, tipY); cx.quadraticCurveTo(tipX + sway, tipY + 14, tipX + sway * 1.5, tipY + 28); cx.stroke(); hookAt(tipX + sway * 1.5 + 4, tipY + 30); }
     }
     const cnt = S.phase === 'fire' ? (S.toFire > 0 ? S.toFire : '') : S.balls;
     if (cnt !== ''){ cx.font = '600 12px "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace'; cx.fillStyle = '#f2f0ea'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('×' + fmtN(cnt), Math.max(40, Math.min(W - 40, lx + 60)), FLOOR + 6); }
   }
+  // motion trails, then the thrown balls themselves
+  if (!SET.calm){ cx.lineCap = 'round'; cx.strokeStyle = MAPDEF[MAPW].spark; cx.lineWidth = R * 1.3; cx.globalAlpha = .28; cx.beginPath(); for (const b of S.flying){ if (b.tired) continue; cx.moveTo(b.x - b.vx * 18, b.y - b.vy * 18); cx.lineTo(b.x, b.y); } cx.stroke(); cx.globalAlpha = 1; }
   // thrown bait: red-and-white bobbers
   for (const b of S.flying){
     cx.globalAlpha = b.tired ? .35 : 1;
     if (ARCW){ drawOrb(b); continue; }
+    if (NEWW){ drawShot(MAPW, b); continue; }
     const top = b.pierce ? '#ffe800' : b.temp ? '#0078bf' : '#ff48b0';
     cx.beginPath(); cx.arc(b.x, b.y, R, 0, 7); cx.fillStyle = '#f2f0ea'; cx.fill();
     cx.beginPath(); cx.arc(b.x, b.y, R, Math.PI, 0); cx.closePath(); cx.fillStyle = top; cx.fill();
@@ -2485,11 +3161,11 @@ function loop(now){
 /* ---------- HUD ---------- */
 let hudKey = '';
 function renderHud(){
-  const best = ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.balls + S.pending, S.lives, best, S.mode, ch.t, WORLD].join('|');
+  const best = S.mode === 'duel' ? S.target : ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.balls + S.pending, S.lives, best, S.mode, ch.t, WORLD].join('|');
   if (k === hudKey) return; hudKey = k;
   $('turnN').textContent = fmtN(S.turn); $('ballN').textContent = fmtN(S.balls + S.pending); renderHearts(); $('bestN').textContent = fmtN(S.recLive ? Math.max(best, S.turn) : best); $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
-  $('modeLbl').textContent = T('l_turn') + '\n' + (S.mode === 'daily' ? T('mode_daily') : T('mode_free'));
-  $('bestLbl').textContent = S.mode === 'daily' ? T('l_today') : T('l_best');
+  $('modeLbl').textContent = T('l_turn') + '\n' + (S.mode === 'daily' ? T('mode_daily') : S.mode === 'duel' ? T('mode_duel') : T('mode_free'));
+  $('bestLbl').textContent = S.mode === 'daily' ? T('l_today') : S.mode === 'duel' ? T('mode_duel') : T('l_best');
 }
 function renderDeck(){
   const d = $('deck'); d.replaceChildren();
@@ -2533,7 +3209,7 @@ addEventListener('resize', fit);
 document.addEventListener('visibilitychange', () => { if (document.hidden && S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); });
 if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 
-if (location.hash === '#debug') window.__sk = { lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, state: () => S, draw, setWorld, lv, speedNow, endVolley, nextTurn, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
+if (location.hash === '#debug') window.__sk = { lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, i18n: () => ({ I18N, ARC, NEUTRAL, SPACE_T, SP_TXT, all:MAPS.flatMap(m => [...MAPDEF[m].list, ...MAPDEF[m].alt, MAPDEF[m].bomb]).map(x => x.n) }), state: () => S, draw, setWorld, parseDuel, duelCode, runKey, lv, speedNow, endVolley, nextTurn, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
 applyLang(); adsInit(); iapInit();
 { const m0 = ls.get('sekme-mode', 'free') === 'daily' ? 'daily' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'daily'); newGame(m0); }
