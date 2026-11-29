@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
   await p.reload(); await p.waitForTimeout(800);
   const R = await p.evaluate(() => {
     const K = window.__sk, out = {};
-    const fresh = (cards, balls) => { K.newGame('free', true); const S = K.state(); S.blocks = []; S.rings = []; S.cards = {}; S.shield = 0; S.balls = balls || 1; S.pending = 0; S.launchX = 210; S.turn = 20; (cards || []).forEach(k => K.take(k)); return S; };
+    const fresh = (cards, balls) => { K.newGame('free', true); const S = K.state(); S.fb.pw = null; S.blocks = []; S.rings = []; S.cards = {}; S.shield = 0; S.balls = balls || 1; S.pending = 0; S.launchX = 210; S.turn = 20; (cards || []).forEach(k => K.take(k)); return S; };
     const blk = (c, r, hp, extra) => Object.assign({ c, r, hp, max:hp, type:'n', burn:0, flash:0, yo:0, dead:false, dir:1, ph:0, v:0 }, extra || {});
     const run = (deg) => { K.shoot(deg); let n = 0, maxFly = 0; while (K.state().phase === 'fire' && n++ < 6000){ K.tick(.02); maxFly = Math.max(maxFly, K.state().flying.length); } return maxFly; };
     const hitsOn = (cards, setup, deg, balls) => { const S = fresh(cards, balls); setup(S); const before = S.blocks.map(x => x.hp); const fly = run(deg); return { S, before, fly }; };

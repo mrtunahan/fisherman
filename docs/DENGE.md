@@ -29,3 +29,21 @@
 ## Simülasyonun yakaladığı hata
 
 İlk çalıştırmada bir atış hiç bitmedi: yorulan bir top bir tamponun üstüne düşünce tampon onu yukarı, yorgunluk kuralı aşağı itiyordu ve top orada sonsuza kadar sekiyordu (oyun donmuş görünürdü). Düzeltildi: yorgun toplar engellerin içinden geçer ve bir atış süre sınırını aşarsa kalan toplar zorla toplanır.
+
+## Yem güçleri ve 5 yeni harita (29 Kasım 2026)
+
+Her kaptanın yemi bir güçle atılır. Güç kaptanın listedeki sırasına bağlıdır (her haritada aynı sıra) ve kaptan seviyesiyle büyür. Atölye'de altınla bir sonraki seviyeye çıkarılabilir (300 → 900 → 2.000 → 4.500 → 9.000 → 16.000 altın). Sadece serbest oyunda geçerlidir; günlük oyun ve düello eşit kalır.
+
+| Sıra | Güç | Sv.1 | Sv.7 | Etki |
+|---|---|---|---|---|
+| 1 | Kritik vuruş | %5 | %17 | Çift hasar |
+| 2 | Delici yem | %4 | %13 | İlk hedefin içinden geçer, arkasındakine de vurur |
+| 3 | Zincir | %8 | %23 | Duvara en yakın yaratığa 3 kat hasar |
+| 4 | Alev | %10 | %28 | Tutuşturur: her tur 1–4 kat yanık |
+| 5 | Patlama | %8 | %23 | Dört komşuya 2–5 kat hasar |
+
+Aynı oyuncuyla (orta profil, kaptan Sv.3) her gücün ortanca turu: güç yok 76, kritik 74, delici 80, zincir 79, alev 81, patlama 81. Hepsi küçük ama hissedilir bir artış veriyor; hiçbiri oyunu kırmıyor.
+
+İlk denemede "delici yem" tüm hedeflerden geçiyordu ve ayrıca bir hata vardı: top içinden geçtiği hedef yakalanınca deliciliği hiç bitmiyordu. Bu tek güç oyunu 69'dan 85. tura çıkarıyordu. Düzeltildi.
+
+Güçlerle birlikte profil sonuçları (8 oyun): yeni oyuncu 54, orta 81, ileri 93 (aralık 84–110). Tavan hâlâ 100 civarında.

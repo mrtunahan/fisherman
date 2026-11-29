@@ -93,8 +93,8 @@ Aynı **Uygulama içeriği** sayfasında ayrıca kontrol et:
 1. Play Console → Hooook → **Büyüme → Play Games Hizmetleri → Kurulum ve yönetim → Yapılandırma** (Grow → Play Games Services → Setup and management → Configuration).
 2. "Oyununuz zaten Google API'lerini kullanıyor mu?" → **Hayır, oyunum Google API'lerini kullanmıyor** → oyun adı `Hooook` → **Oluştur**.
 3. **Kimlik bilgileri → Kimlik bilgisi ekle** → Tür: **Android** → Google Cloud'da "OAuth izin ekranı" kurman istenir (bağlantıya tıkla; uygulama adı Hooook, e-posta adresin, **Harici** → kaydet) → geri dön → **Oluştur**. SHA-1 parmak izini Play Console kendisi doldurur.
-4. **Skor tabloları → Skor tablosu oluştur** — şu 6 tabloyu aç (biçim: Sayısal, sıralama: Yüksek puan daha iyi):
-   `En iyi tur`, `Deniz`, `Akademi`, `Uzay`, `Dino Vadisi`, `Şeker Diyarı`
+4. **Skor tabloları → Skor tablosu oluştur** — şu 11 tabloyu aç (biçim: Sayısal, sıralama: Yüksek puan daha iyi):
+   `En iyi tur`, `Deniz`, `Akademi`, `Uzay`, `Dino Vadisi`, `Şeker Diyarı`, `Gladyatör Arenası`, `Samuray Vadisi`, `Viking Fiyordu`, `Firavun Çölü`, `Ejderha Kalesi`
 5. **Başarımlar → Başarım oluştur** — oyundaki 19 rozetin adlarıyla aç (rehberdeki Rozetler listesi). En az 5 başarım gerekiyor; 19'unu açmanı öneririm.
 6. **Kaynakları al** (Get resources) düğmesi tüm kimlikleri tek bir XML metni olarak verir. **O metni bana gönder.**
 7. **Yayınla** (Review and publish) → Play Games yapılandırmasını yayınla.

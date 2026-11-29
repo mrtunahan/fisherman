@@ -39,16 +39,17 @@ Tarayıcıda denemek için `npm run serve`, sonra `http://localhost:8080`. Adres
 
 ## Testler ne kontrol ediyor
 
-- **bot**: 5 harita × 3 mod oyunu sonuna kadar oynar; çakışma, bozuk sayı, takılma arar
+- **bot**: 10 harita × 3 mod oyunu sonuna kadar oynar; çakışma, bozuk sayı, takılma arar
 - **cards**: 13 güç kartının her biri açıklamasındaki gibi mi
 - **mechanics**: Atölye yükseltmeleri, kaptan ve seviye bonusları, haftalık etkinlik, günlük tahta ve düellonun eşitliği
 - **deep-play**: boss, özel canlılar, engeller, görünümler, akvaryum
 - **features**: alt menü, harita kilitleri, görevler, ödüllü reklam, paylaşım kartı
 - **edge-cases**: düello kodu, 150. tur, haritalar arası kayıt, kalpler
 - **ui-audit**: 6 ekran boyutu × 3 dil × 17 ekran; taşma, kesik yazı, küçük düğme, kontrast
-- **i18n**: her metnin 6 dilde ve 5 haritada karşılığı var mı
+- **i18n**: her metnin 6 dilde ve 10 haritada karşılığı var mı
 - **server**: skor sunucusu
 - **glory**, **maps-duel**: rekor kutlaması, rozetler, harita ekranı, düello
+- **powers**: kaptan yem güçleri (kritik, delici, zincir, alev, patlama), seviyeyle artış, altınla güçlendirme, günlük/düelloda kapalı olması
 
 GitHub'a her gönderimde `.github/workflows/test.yml` bunları çalıştırır. Sonucu repodaki **Actions** sekmesinde görürsün; başarısız olursa ekran görüntüleri "test-ciktilari" olarak indirilebilir.
 

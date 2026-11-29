@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
       if (S.launchX < 0 || S.launchX > 420) issues.push(tag + ' launchX ' + S.launchX);
       const w = +localStorage.getItem('sekme-coins'); if (!Number.isFinite(w) || w < 0) issues.push(tag + ' wallet ' + w);
     };
-    for (const world of ['sea', 'arcane', 'space', 'dino', 'candy']) for (const mode of ['free', 'daily', 'duel']){
+    for (const world of ['sea', 'arcane', 'space', 'dino', 'candy', 'arena', 'samurai', 'viking', 'egypt', 'castle']) for (const mode of ['free', 'daily', 'duel']){
       K.setWorld(world); K.setHp(5, Date.now());
       if (mode === 'duel') K.newGame('duel', true, { seed:12345, target:20 }); else K.newGame(mode, true);
       const tag = world + '/' + mode; let rounds = 0, maxFly = 0, stuck = 0;

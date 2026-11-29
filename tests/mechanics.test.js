@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
   await p.reload(); await p.waitForTimeout(700);
   const r2 = await p.evaluate(() => { const K = window.__sk, A = K.audit(), o = {};
     const dmgOf = () => { const S = K.state(); const B = { c:3, r:3, hp:1e6, max:1e6, type:'n', burn:0, flash:0, yo:0, dead:false, dir:1, ph:0, v:0 }; S.blocks = [B]; let t = 0; for (let i = 0; i < 400; i++){ const before = B.hp; A.hitBlock(B, { n:0, walls:0 }); t += before - B.hp; } return +(t / 400).toFixed(2); };
-    K.newGame('free', true); let S = K.state(); o.free = { balls:S.balls, cards:A.rollCards().length, heartMax:A.heartMax(), dmg:dmgOf(), ev:S.ev };
+    K.newGame('free', true); let S = K.state(); S.fb.pw = null; o.free = { balls:S.balls, cards:A.rollCards().length, heartMax:A.heartMax(), dmg:dmgOf(), ev:S.ev };
     K.newGame('daily', true); S = K.state(); o.daily = { balls:S.balls, cards:A.rollCards().length, dmg:dmgOf(), ev:S.ev, livesCap:S.lives <= 3 };
     K.newGame('duel', true, { seed:5, target:3 }); S = K.state(); o.duel = { balls:S.balls, dmg:dmgOf(), ev:S.ev };
     return o; });
@@ -23,7 +23,7 @@ const { chromium } = require('playwright');
   await p.reload(); await p.waitForTimeout(700);
   const r4 = await p.evaluate(() => { const K = window.__sk, A = K.audit(), o = {};
     const dmgOf = () => { const S = K.state(); const B = { c:3, r:3, hp:1e6, max:1e6, type:'n', burn:0, flash:0, yo:0, dead:false, dir:1, ph:0, v:0 }; S.blocks = [B]; let t = 0; for (let i = 0; i < 2000; i++){ const before = B.hp; A.hitBlock(B, { n:0, walls:0 }); t += before - B.hp; } return +(t / 2000).toFixed(3); };
-    K.newGame('free', true); o.kancaLv3 = { fb:K.state().fb, levelBonus:A.levelBonus('kanca'), dmgPerHit:dmgOf() };
+    K.newGame('free', true); K.state().fb.pw = null; o.kancaLv3 = { fb:K.state().fb, levelBonus:A.levelBonus('kanca'), dmgPerHit:dmgOf() };
     // events applied directly
     const S = K.state(); S.ev = 'swift'; const sw = K.speedNow(); S.ev = ''; o.swiftRatio = +(sw / K.speedNow()).toFixed(2);
     // gold event: income per catch doubles

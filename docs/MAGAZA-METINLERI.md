@@ -19,19 +19,29 @@ Play Console → **Büyüme → Mağaza varlığı → Ana mağaza girişi** →
 
 **Kısa açıklama:**
 ```
-Yemi fırlat, sektir, yakala! 5 dünya, boss'lar ve arkadaşına meydan okuma.
+Yemi fırlat, sektir, yakala! 10 dünya, boss'lar ve arkadaşına meydan okuma.
 ```
 
 **Tam açıklama:**
 ```
 Geri çek, nişan al, bırak! Yemler duvarlardan seker, canlılara çarpar. Her canlının üstündeki sayı kaç vuruşta yakalanacağını gösterir. Canlılar her turda bir sıra yaklaşır; sona ulaşırlarsa bir kalbin gider.
 
-5 DÜNYA
+10 DÜNYA
 • Deniz: kaptanlar, balıklar ve dalgalar
 • Akademi: büyücüler ve karanlık canavarlar
 • Uzay: astronotlar ve sevimli uzaylılar
 • Dino Vadisi: kaşifler ve yaramaz dinolar
 • Şeker Diyarı: şekerciler ve yaramaz tatlılar
+• Gladyatör Arenası: gladyatörler ve arena hayvanları
+• Samuray Vadisi: samuraylar ve tilki ruhları
+• Viking Fiyordu: vikingler ve troller
+• Firavun Çölü: kaşifler ve mumyalar
+• Ejderha Kalesi: şövalyeler ve ejderhalar
+
+YEM GÜÇLERİ
+• Her kaptanın yemi kendine özgü bir güçle atılır: kritik vuruş, delici yem, zincir, alev, patlama
+• Kaptanın seviyesi arttıkça güç büyür; altınla güçlendirebilirsin
+• Görünümler topu, izini ve güç efektlerini kendi rengine boyar
 
 HER OYUN FARKLI
 • Her 25 turda dev bir boss: yen, sandığı kap
@@ -60,19 +70,29 @@ Türkçe, İngilizce, İspanyolca, Portekizce, Almanca ve Arapça. İnternetsiz 
 
 **Short description:**
 ```
-Throw, bounce, catch! 5 worlds, giant bosses and duels with your friends.
+Throw, bounce, catch! 10 worlds, giant bosses and duels with your friends.
 ```
 
 **Full description:**
 ```
 Pull back, aim, release! Your throws bounce off the walls and hit the creatures. The number on each one shows how many hits it takes to catch it. Every round they move one row closer; if they reach the end, you lose a heart.
 
-5 WORLDS
+10 WORLDS
 • Sea: captains, fish and rolling waves
 • Academy: wizards and dark creatures
 • Space: astronauts and cute aliens
 • Dino Valley: explorers and cheeky dinos
 • Candy Land: candy makers and naughty sweets
+• Gladiator Arena: gladiators and arena beasts
+• Samurai Valley: samurai and fox spirits
+• Viking Fjord: vikings and trolls
+• Pharaoh Desert: explorers and mummies
+• Dragon Castle: knights and dragons
+
+BAIT POWERS
+• Every captain throws bait with a power of its own: critical hit, piercing bait, chain, flame, blast
+• Powers grow with the captain's level, and you can power them up with gold
+• Looks paint the ball, its trail and the power effects in their own colour
 
 EVERY RUN IS DIFFERENT
 • A giant boss every 25 rounds: beat it and grab the chest
@@ -101,19 +121,29 @@ English, Turkish, Spanish, Portuguese, German and Arabic. Plays offline.
 
 **Descripción breve:**
 ```
-¡Lanza, rebota y atrapa! 5 mundos, jefes gigantes y duelos con amigos.
+¡Lanza, rebota y atrapa! 10 mundos, jefes gigantes y duelos con amigos.
 ```
 
 **Descripción completa:**
 ```
 ¡Tira hacia atrás, apunta y suelta! Tus lanzamientos rebotan en las paredes y golpean a las criaturas. El número de cada una indica cuántos golpes necesitas para atraparla. Cada ronda se acercan una fila; si llegan al final, pierdes un corazón.
 
-5 MUNDOS
+10 MUNDOS
 • Mar: capitanes, peces y olas
 • Academia: magos y criaturas oscuras
 • Espacio: astronautas y alienígenas simpáticos
 • Valle Dino: exploradores y dinos traviesos
 • País de los Dulces: confiteros y dulces traviesos
+• Arena de Gladiadores: gladiadores y fieras
+• Valle Samurái: samuráis y espíritus zorro
+• Fiordo Vikingo: vikingos y trols
+• Desierto del Faraón: exploradores y momias
+• Castillo del Dragón: caballeros y dragones
+
+PODERES DEL CEBO
+• Cada capitán lanza un cebo con su propio poder: golpe crítico, cebo perforante, cadena, llama, explosión
+• Los poderes crecen con el nivel del capitán y puedes mejorarlos con oro
+• Los aspectos pintan la bola, su estela y los efectos del poder con su propio color
 
 CADA PARTIDA ES DISTINTA
 • Un jefe gigante cada 25 rondas: derrótalo y llévate el cofre
@@ -142,19 +172,29 @@ Español, inglés, turco, portugués, alemán y árabe. Se juega sin conexión.
 
 **Descrição curta:**
 ```
-Lance, quique e capture! 5 mundos, chefes gigantes e duelos com amigos.
+Lance, quique e capture! 10 mundos, chefes gigantes e duelos com amigos.
 ```
 
 **Descrição completa:**
 ```
 Puxe, mire e solte! Seus lançamentos quicam nas paredes e acertam as criaturas. O número em cada uma mostra quantos golpes faltam para capturá-la. A cada rodada elas chegam uma fileira mais perto; se alcançarem o fim, você perde um coração.
 
-5 MUNDOS
+10 MUNDOS
 • Mar: capitães, peixes e ondas
 • Academia: magos e criaturas sombrias
 • Espaço: astronautas e alienígenas fofos
 • Vale Dino: exploradores e dinos travessos
 • Terra dos Doces: confeiteiros e doces travessos
+• Arena dos Gladiadores: gladiadores e feras
+• Vale Samurai: samurais e espíritos raposa
+• Fiorde Viking: vikings e trolls
+• Deserto do Faraó: exploradores e múmias
+• Castelo do Dragão: cavaleiros e dragões
+
+PODERES DA ISCA
+• Cada capitão lança a isca com um poder próprio: golpe crítico, isca perfurante, corrente, chama, explosão
+• Os poderes crescem com o nível do capitão e você pode melhorá-los com ouro
+• Os visuais pintam a bola, o rastro e os efeitos do poder com a própria cor
 
 CADA PARTIDA É DIFERENTE
 • Um chefe gigante a cada 25 rodadas: vença e pegue o baú
@@ -183,19 +223,29 @@ Português, inglês, turco, espanhol, alemão e árabe. Funciona offline.
 
 **Kurzbeschreibung:**
 ```
-Werfen, abprallen, fangen! 5 Welten, Riesenbosse und Duelle mit Freunden.
+Werfen, abprallen, fangen! 10 Welten, Riesenbosse und Duelle mit Freunden.
 ```
 
 **Vollständige Beschreibung:**
 ```
 Zurückziehen, zielen, loslassen! Deine Würfe prallen von den Wänden ab und treffen die Wesen. Die Zahl auf jedem zeigt, wie viele Treffer du zum Fangen brauchst. Jede Runde rücken sie eine Reihe näher; erreichen sie das Ende, verlierst du ein Herz.
 
-5 WELTEN
+10 WELTEN
 • Meer: Kapitäne, Fische und Wellen
 • Akademie: Zauberer und dunkle Wesen
 • Weltall: Astronauten und niedliche Aliens
 • Dino-Tal: Entdecker und freche Dinos
 • Zuckerland: Zuckerbäcker und freche Süßigkeiten
+• Gladiatorenarena: Gladiatoren und Arenatiere
+• Samurai-Tal: Samurai und Fuchsgeister
+• Wikingerfjord: Wikinger und Trolle
+• Pharaonenwüste: Entdecker und Mumien
+• Drachenburg: Ritter und Drachen
+
+KÖDERKRÄFTE
+• Jeder Kapitän wirft seinen Köder mit eigener Kraft: kritischer Treffer, Durchschlag, Kette, Flamme, Explosion
+• Die Kräfte wachsen mit dem Level des Kapitäns, und du kannst sie mit Gold verstärken
+• Aussehen färbt Ball, Spur und Krafteffekte in eigener Farbe
 
 JEDER LAUF IST ANDERS
 • Alle 25 Runden ein Riesenboss: besiege ihn und hol dir die Truhe
@@ -224,19 +274,29 @@ Deutsch, Englisch, Türkisch, Spanisch, Portugiesisch und Arabisch. Offline spie
 
 **الوصف المختصر:**
 ```
-ارمِ وارتدّ واصطد! 5 عوالم وزعماء عمالقة ومبارزات مع أصدقائك.
+ارمِ وارتدّ واصطد! 10 عوالم وزعماء عمالقة ومبارزات مع أصدقائك.
 ```
 
 **الوصف الكامل:**
 ```
 اسحب للخلف، صوّب، ثم أفلت! ترتد رمياتك عن الجدران وتصيب المخلوقات. يبيّن الرقم على كل مخلوق عدد الضربات اللازمة لصيده. في كل جولة تقترب صفًا واحدًا، وإذا وصلت إلى النهاية تخسر قلبًا.
 
-5 عوالم
+10 عوالم
 • البحر: قباطنة وأسماك وأمواج
 • الأكاديمية: سحرة ومخلوقات مظلمة
 • الفضاء: رواد فضاء وكائنات لطيفة
 • وادي الديناصورات: مستكشفون وديناصورات مشاكسة
 • أرض الحلوى: صانعو حلوى وحلويات مشاكسة
+• ساحة المصارعين: مصارعون وحيوانات الساحة
+• وادي الساموراي: ساموراي وأرواح الثعالب
+• مضيق الفايكنغ: فايكنغ وعمالقة الترول
+• صحراء الفرعون: مستكشفون ومومياوات
+• قلعة التنين: فرسان وتنانين
+
+قوى الطُعم
+• كل قبطان يرمي طُعمه بقوة خاصة: ضربة حرجة، طُعم خارق، سلسلة، لهب، انفجار
+• تكبر القوة مع مستوى القبطان ويمكنك تقويتها بالذهب
+• تلوّن المظاهر الكرة وأثرها وتأثيرات القوة بلونها
 
 كل لعبة مختلفة
 • زعيم عملاق كل 25 جولة: اهزمه واحصل على الصندوق
