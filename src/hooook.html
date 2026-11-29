@@ -339,6 +339,25 @@ html{overflow-x:hidden}
 .langs button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
 .toast{position:absolute;left:50%;top:14px;transform:translateX(-50%) rotate(-1.5deg);background:var(--yellow);border:2px solid var(--ink);padding:7px 12px;font:800 .82rem var(--display);text-transform:uppercase;pointer-events:none;white-space:normal;width:max-content;max-width:calc(100% - 28px);text-align:center;transition:opacity .3s;box-shadow:3px 3px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}.card,.ctl{transition:none}}
+.card{grid-template-columns:58px minmax(0,1fr)}.card b{overflow-wrap:anywhere;hyphens:auto}
+/* HUD: two stats (lives, best + goal bar), readable labels, a quieter mode switch, smaller logo */
+.stats .side > .st:first-child{display:none}
+.stats .side{grid-template-columns:auto minmax(5.2rem,auto)}
+.stats .side .st{padding:0 12px}
+.stats .side small{font-size:.7rem;letter-spacing:.06em}
+.stats .side .sub{font-size:.68rem;line-height:.8rem;height:.8rem;font-weight:700;color:var(--ink)}
+.stats .turn small{font-size:.74rem;color:var(--ink)}
+.hearts svg{width:21px;height:21px}
+.gbar{display:block;width:4.4rem;max-width:100%;height:5px;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--sheet);margin-top:-1px}
+.gbar b{display:block;height:100%;width:0;background:var(--pink);transition:width .35s ease}
+.gbar.off{visibility:hidden}
+.seg{border-width:1.5px;border-color:rgba(31,29,26,.55)}
+.seg button{color:var(--ink2);font-weight:600}
+.seg button + button{border-left:1.5px solid rgba(31,29,26,.55)}
+.seg button[aria-pressed="true"]{background:rgba(31,29,26,.08);color:var(--ink);box-shadow:inset 0 -3px 0 var(--pink)}
+.brand{font-size:26px}
+@media (max-width:360px){.brand{font-size:20px}.stats .side .st{padding:0 7px}.hearts svg{width:18px;height:18px}}
+@media (min-width:900px){.stats .side{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <div class="app">
@@ -355,7 +374,7 @@ html{overflow-x:hidden}
     <div class="side">
       <div class="st"><small data-t="l_bait">Yem</small><span class="v" id="ballN">1</span><small class="sub"></small></div>
       <button class="st lives" type="button" id="livesBtn"><small data-t="l_lives">Can</small><span class="v hearts" id="hearts" aria-label="Can"></span><small class="sub htimer" id="heartT" dir="ltr"></small></button>
-      <div class="st" id="bestSt"><small id="bestLbl">En iyi</small><span class="v" id="bestN">0</span><small class="sub" id="bestSub"></small></div>
+      <div class="st" id="bestSt"><small id="bestLbl">En iyi</small><span class="v" id="bestN">0</span><small class="sub" id="bestSub"></small><i class="gbar" id="gBar" aria-hidden="true"><b></b></i></div>
     </div>
   </div>
   <div class="stage" id="stage">
@@ -1197,6 +1216,7 @@ Object.assign(I18N.ar, { gd_note:'دليل اللعبة', g_set_d:'الصوت و
   g_m5:'<b>المجموعة والمستويات:</b> إذا جمعت كل أنواع خريطة تبدأ فيها بكرة إضافية في اللعب الحر. ترتقي الشخصيات كلما اصطادت؛ كل مستوى يمنح +2% ضررًا في اللعب الحر.',
   g_m6:'<b>المظاهر:</b> اشترِ مظاهر الكرة من تبويب المظهر في الورشة. هي للزينة فقط.',
   g_m7:'<b>إعلانات بمكافأة:</b> شاهد إعلانًا في شاشة القلوب لتحصل على قلب (5 يوميًا)، أو مرة واحدة في نهاية اللعبة لتتابع.' });
+Object.assign(I18N.tr, { hud_left:'Rekora {n}' }); Object.assign(I18N.en, { hud_left:'{n} to best' }); Object.assign(I18N.es, { hud_left:'Faltan {n}' }); Object.assign(I18N.pt, { hud_left:'Faltam {n}' }); Object.assign(I18N.de, { hud_left:'Noch {n}' }); Object.assign(I18N.ar, { hud_left:'باقٍ {n}' });
 /* Offers (no ads, starter pack) */
 Object.assign(I18N.tr, { of_h:'Özel teklifler', of_noads:'Reklamları kaldır', of_noads_d:'Her 10 turdaki reklam arası bir daha gelmez. Ödüllü reklamlar isteğe bağlı kalır.', of_start:'Başlangıç paketi', of_start_d:'150 elmas + 5.000 altın + Kristof Kolomb', of_left:'Bitmesine {h} sa {m} dk', of_owned:'Alındı', of_restore:'Satın alımları geri yükle', of_restored:'Satın alımlar geri yüklendi', of_thanks:'Teşekkürler! Paket hesabına eklendi.' });
 Object.assign(I18N.en, { of_h:'Special offers', of_noads:'Remove ads', of_noads_d:'The ad break every 10 rounds never comes back. Rewarded ads stay optional.', of_start:'Starter pack', of_start_d:'150 diamonds + 5,000 gold + Christopher Columbus', of_left:'Ends in {h}h {m}m', of_owned:'Owned', of_restore:'Restore purchases', of_restored:'Purchases restored', of_thanks:'Thank you! The pack has been added.' });
@@ -2102,8 +2122,8 @@ const MILESTONES = [10, 25, 50, 75, 100, 150, 200, 300, 500, 750, 1000, 1500, 20
 function hudChase(best){
   if (S.recLive) return { t:S.mode === 'duel' ? '✓' : T('hud_rec'), hot:true };
   if (rivals.length){ const r = myRank(); if (r === 1) return { t:'#1 ♛', hot:true }; const up = rivals.find(x => x.v >= S.turn); return { t:`#${r} ▲${fmtN(up.v)}` }; }
-  if (best > S.turn) return { t:'' };
-  const m = MILESTONES.find(v => v > S.turn); return { t:m ? T('hud_goal', { n:fmtN(m) }) : '' };
+  if (best > S.turn) return { t:T('hud_left', { n:fmtN(best - S.turn) }), p:S.turn / best };
+  const m = MILESTONES.find(v => v > S.turn), m0 = [...MILESTONES].reverse().find(v => v <= S.turn) || 0; return { t:m ? T('hud_goal', { n:fmtN(m) }) : '', p:m ? (S.turn - m0) / (m - m0) : null };
 }
 function badgeList(){
   const box = document.createElement('div'); box.className = 'badges';
@@ -3856,10 +3876,10 @@ function loop(now){
 /* ---------- HUD ---------- */
 let hudKey = '';
 function renderHud(){
-  const best = S.mode === 'duel' ? S.target : ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.balls + S.pending, S.lives, best, S.mode, ch.t, WORLD].join('|');
+  const best = S.mode === 'duel' ? S.target : ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.balls + S.pending, S.lives, best, S.mode, ch.t, ch.p, WORLD].join('|');
   if (k === hudKey) return; hudKey = k;
-  $('turnN').textContent = fmtN(S.turn); $('ballN').textContent = fmtN(S.balls + S.pending); renderHearts(); $('bestN').textContent = fmtN(S.recLive ? Math.max(best, S.turn) : best); $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
-  $('modeLbl').textContent = T('l_turn') + '\n' + (S.mode === 'daily' ? T('mode_daily') : S.mode === 'duel' ? T('mode_duel') : T('mode_free'));
+  $('turnN').textContent = fmtN(S.turn); $('ballN').textContent = fmtN(S.balls + S.pending); renderHearts(); $('bestN').textContent = fmtN(S.mode === 'duel' ? best : Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
+  $('modeLbl').textContent = T('l_turn') + (S.mode === 'duel' ? '\n' + T('mode_duel') : '');
   $('bestLbl').textContent = S.mode === 'daily' ? T('l_today') : S.mode === 'duel' ? T('mode_duel') : T('l_best');
 }
 function renderDeck(){
