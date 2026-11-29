@@ -7,3 +7,4 @@ android/keystore.properties
 *.keystore
 server/data.json
 server/*.tmp
+tests/out/

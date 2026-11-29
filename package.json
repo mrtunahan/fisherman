@@ -1,9 +1,14 @@
 {
   "name": "hooook",
-  "version": "1.0.0",
+  "version": "1.0.7",
   "private": true,
   "description": "Hooook: oltayla yem fırlatıp balıkları denize kaçmadan yakaladığın bir bulmaca oyunu.",
   "scripts": {
+    "build": "node tools/build.js",
+    "test": "node tests/run-all.js",
+    "test:quick": "node tests/run-all.js cards mechanics i18n server edge",
+    "balance": "node tools/balance.js",
+    "store-images": "node tools/store-images.js",
     "serve": "npx --yes http-server www -p 8080 -c-1",
     "sync": "npx cap sync android",
     "android": "npx cap open android"
@@ -19,6 +24,7 @@
     "@revenuecat/purchases-capacitor": "^11.3.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.0.0"
+    "@capacitor/cli": "^7.0.0",
+    "playwright": "^1.63.0"
   }
 }

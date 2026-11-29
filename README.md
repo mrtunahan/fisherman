@@ -45,3 +45,7 @@ Ardından tarayıcıda `http://localhost:8080` adresini aç. Adresin sonuna `#de
 `capacitor.config.json` içindeki uygulama kimliği **`com.mrtunahan.fisherman`**, uygulama adı **Hooook**.
 
 Uygulama kimliği Play Store'a ilk yüklemeden sonra **asla değiştirilemez**. Farklı bir kimlik istiyorsan ilk yüklemeden önce değiştir. Rehberde nasıl yapılacağı yazıyor.
+
+## Geliştirme
+
+Kaynak `src/hooook.html`, testler `tests/`, araçlar `tools/`. Ayrıntılar: [docs/GELISTIRME.md](docs/GELISTIRME.md). Yayın öncesi kurulum (reklam, satın alma, Firebase, Play Games): [docs/YAYIN-KURULUMU.md](docs/YAYIN-KURULUMU.md).

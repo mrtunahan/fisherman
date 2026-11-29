@@ -9,7 +9,8 @@ VC="${1:?versionCode ver: ./scripts/android-derle.sh 2}"
 VN="${2:-1.$((VC - 1))}"
 if [ ! -f android/keystore.properties ]; then echo "android/keystore.properties yok. docs/ANDROID.md 'Sunucuda derleme' bölümüne bak."; exit 1; fi
 git pull --ff-only
-npm ci
+npm ci --omit=dev
+node tools/build.js
 npx cap sync android
 cd android
 ./gradlew --no-daemon bundleRelease -Pvc="$VC" -Pvn="$VN"

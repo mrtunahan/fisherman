@@ -321,6 +321,9 @@ html{overflow-x:hidden}
   .nb{font-size:.64rem;letter-spacing:0}.wcard b{font-size:1rem}
   header{gap:4px}.brand{font-size:20px}.seg button{padding:6px 6px;font-size:.64rem;letter-spacing:0;min-width:40px}.purse{font-size:.82rem;padding:4px 8px 4px 5px}.purse svg{width:16px;height:16px}
 }
+.nb{position:relative}.nb.dot::after{content:"";position:absolute;top:5px;inset-inline-end:8px;width:10px;height:10px;border-radius:50%;background:var(--pink);border:2px solid var(--ink)}
+.up.offer{background:linear-gradient(90deg,rgba(255,232,0,.25),transparent)}.ctl.restore{justify-content:center;font-size:.74rem;margin:6px 0}
+.note.ver{text-align:center;opacity:.7}
 :root[lang="ar"] *{letter-spacing:0!important}
 :root[dir="rtl"] .turn small{text-align:right}
 :root[dir="rtl"] .deck{-webkit-mask-image:linear-gradient(to left,#000 86%,transparent);mask-image:linear-gradient(to left,#000 86%,transparent)}
@@ -1203,6 +1206,13 @@ Object.assign(I18N.ar, { gd_note:'دليل اللعبة', g_set_d:'الصوت و
   g_m5:'<b>المجموعة والمستويات:</b> إذا جمعت كل أنواع خريطة تبدأ فيها بكرة إضافية في اللعب الحر. ترتقي الشخصيات كلما اصطادت؛ كل مستوى يمنح +2% ضررًا في اللعب الحر.',
   g_m6:'<b>المظاهر:</b> اشترِ مظاهر الكرة من تبويب المظهر في الورشة. هي للزينة فقط.',
   g_m7:'<b>إعلانات بمكافأة:</b> شاهد إعلانًا في شاشة القلوب لتحصل على قلب (5 يوميًا)، أو مرة واحدة في نهاية اللعبة لتتابع.' });
+/* Offers (no ads, starter pack) */
+Object.assign(I18N.tr, { of_h:'Özel teklifler', of_noads:'Reklamları kaldır', of_noads_d:'Her 10 turdaki reklam arası bir daha gelmez. Ödüllü reklamlar isteğe bağlı kalır.', of_start:'Başlangıç paketi', of_start_d:'150 elmas + 5.000 altın + Kristof Kolomb', of_left:'Bitmesine {h} sa {m} dk', of_owned:'Alındı', of_restore:'Satın alımları geri yükle', of_restored:'Satın alımlar geri yüklendi', of_thanks:'Teşekkürler! Paket hesabına eklendi.' });
+Object.assign(I18N.en, { of_h:'Special offers', of_noads:'Remove ads', of_noads_d:'The ad break every 10 rounds never comes back. Rewarded ads stay optional.', of_start:'Starter pack', of_start_d:'150 diamonds + 5,000 gold + Christopher Columbus', of_left:'Ends in {h}h {m}m', of_owned:'Owned', of_restore:'Restore purchases', of_restored:'Purchases restored', of_thanks:'Thank you! The pack has been added.' });
+Object.assign(I18N.es, { of_h:'Ofertas especiales', of_noads:'Quitar anuncios', of_noads_d:'La pausa publicitaria cada 10 rondas no vuelve. Los anuncios con premio siguen siendo opcionales.', of_start:'Pack de inicio', of_start_d:'150 diamantes + 5.000 de oro + Cristóbal Colón', of_left:'Termina en {h} h {m} min', of_owned:'Comprado', of_restore:'Restaurar compras', of_restored:'Compras restauradas', of_thanks:'¡Gracias! El pack se ha añadido.' });
+Object.assign(I18N.pt, { of_h:'Ofertas especiais', of_noads:'Remover anúncios', of_noads_d:'A pausa para anúncio a cada 10 rodadas não volta mais. Os anúncios premiados continuam opcionais.', of_start:'Pacote inicial', of_start_d:'150 diamantes + 5.000 de ouro + Cristóvão Colombo', of_left:'Termina em {h}h {m}min', of_owned:'Comprado', of_restore:'Restaurar compras', of_restored:'Compras restauradas', of_thanks:'Obrigado! O pacote foi adicionado.' });
+Object.assign(I18N.de, { of_h:'Sonderangebote', of_noads:'Werbung entfernen', of_noads_d:'Die Werbepause alle 10 Runden kommt nie wieder. Belohnte Werbung bleibt freiwillig.', of_start:'Startpaket', of_start_d:'150 Diamanten + 5.000 Gold + Christoph Kolumbus', of_left:'Endet in {h} Std {m} Min', of_owned:'Gekauft', of_restore:'Käufe wiederherstellen', of_restored:'Käufe wiederhergestellt', of_thanks:'Danke! Das Paket wurde hinzugefügt.' });
+Object.assign(I18N.ar, { of_h:'عروض خاصة', of_noads:'إزالة الإعلانات', of_noads_d:'لن تعود استراحة الإعلانات كل 10 جولات. تبقى الإعلانات بمكافأة اختيارية.', of_start:'حزمة البداية', of_start_d:'150 ألماسة + 5,000 ذهب + كريستوفر كولومبوس', of_left:'ينتهي خلال {h} س {m} د', of_owned:'تم الشراء', of_restore:'استعادة المشتريات', of_restored:'تمت استعادة المشتريات', of_thanks:'شكرًا! أُضيفت الحزمة.' });
 let MAPTXT_ = null;
 let WORLD = (() => { try{ const v = JSON.parse(localStorage.getItem('sekme-world')); return ['sea', 'arcane', 'space', 'dino', 'candy'].includes(v) ? v : 'sea'; }catch(e){ return 'sea'; } })();
 function mapTxt(k){ if (WORLD === 'sea' || !MAPTXT_) return undefined; const D = MAPTXT_[WORLD]; let v = D ? ((D[LANG] || {})[k] ?? D.tr[k]) : undefined; if (v === undefined && WORLD !== 'arcane') v = (NEUTRAL[LANG] || {})[k] ?? NEUTRAL.tr[k]; return v; }
@@ -1421,7 +1431,7 @@ function nextTurn(first){
   spawnRow(); if (!first) bossTurn();
   S.phase = 'aim'; if (!first) chase(); renderHud();
   const cardDue = !first && (S.turn - 1) % 5 === 0;
-  if (!first && S.turn > 1 && (S.turn - 1) % AD_EVERY === 0) adBreak(() => { if (cardDue) offerCards(); saveRun(); });
+  if (!first && S.turn > 1 && (S.turn - 1) % AD_EVERY === 0 && !noAds()) adBreak(() => { if (cardDue) offerCards(); saveRun(); });
   else if (cardDue) offerCards();
   saveRun();
 }
@@ -1498,6 +1508,8 @@ function walls(ball){
 function stepFire(dt){
   S.volleyT += dt;
   if (S.volleyT > VOLLEY_CAP && !S.capped){ S.capped = true; S.flying.forEach(tire); }
+  // failsafe: no throw may outlive its cap by long; whatever is still flying is called home
+  if (S.volleyT > VOLLEY_CAP + 12){ S.flying.forEach(b => { b.done = true; }); S.toFire = 0; }
   const sdt = dt * timeScale(), sp = speedNow();
   S.fireT -= sdt;
   while (S.toFire > 0 && S.fireT <= 0){ launchBall(); S.fireT += .075 / (1 + .3 * lv('speed')); }
@@ -1506,7 +1518,7 @@ function stepFire(dt){
     for (const ball of S.flying){
       if (ball.done) continue;
       ball.x += ball.vx * step; ball.y += ball.vy * step;
-      walls(ball); if (S.obs && S.obs.length) obsHit(ball);
+      walls(ball); if (!ball.tired && S.obs && S.obs.length) obsHit(ball);   // a tired ball drifts home through everything, like it does through creatures
       for (const b of S.blocks){ if (b.dead) continue; const s2 = sizeOf(b), hx = b.c * CELL + CELL * s2 / 2, hy = b.r * CELL + CELL * s2 / 2, lim = CELL * (s2 + 1) / 2; if (Math.abs(hx - ball.x) < lim && Math.abs(hy - ball.y) < lim) collide(ball, b); }
       for (const g of S.rings){
         if (g.got) continue;
@@ -1574,7 +1586,7 @@ function take(k){
 /* ---------- Game over and sharing ---------- */
 function bestKey(){ const D = MAPDEF[S.world || WORLD]; return S.mode === 'daily' ? 'sekme-daily-' + D.day + S.seed : S.mode === 'duel' ? 'sekme-duel-' + S.seed : 'sekme-best' + D.key; }
 function gameOver(){
-  S.phase = 'over'; saveWallet(); dropRun(S.mode);
+  S.phase = 'over'; saveWallet(); dropRun(S.mode); ls.set('sekme-runs', ls.get('sekme-runs', 0) + 1);
   const prev = ls.get(bestKey(), 0), rec = S.mode !== 'duel' && S.turn > prev; if (rec){ ls.set(bestKey(), S.turn); setTimeout(() => Logo.play(), 400); }
   const order = S.order.filter(k => k !== 'reinforce');
   let streak = ls.get('sekme-streak', { last:0, n:0 });
@@ -1651,6 +1663,15 @@ function openShop(tab){
       });
     } else {
       info.textContent = IAP.ready ? '' : T('g_unavail');
+      const ho = document.createElement('p'); ho.className = 'note'; ho.textContent = T('of_h'); list.appendChild(ho);
+      OFFERS.forEach(o => {
+        const left = starterLeft(); if (o.k === 'start' && !left) return;
+        const owned = o.k === 'noads' && noAds(), prod = IAP.products[o.id], row = document.createElement('div'); row.className = 'up offer';
+        row.innerHTML = `<i class="gemi">${svg(o.k === 'noads' ? 'close' : 'gem')}</i><div><b>${T('of_' + o.k)}</b><span>${T('of_' + o.k + '_d')}${o.k === 'start' ? ' · ' + T('of_left', { h:Math.floor(left / 3.6e6), m:Math.floor(left / 6e4) % 60 }) : ''}</span></div><button class="buy" type="button" ${owned || !prod ? 'disabled' : ''}></button>`;
+        row.querySelector('.buy').textContent = owned ? T('of_owned') : prod ? prod.priceString : T('g_price');
+        row.querySelector('.buy').addEventListener('click', async e => { e.currentTarget.disabled = true; await buyOffer(o); draw(); });
+        list.appendChild(row);
+      });
       const h = document.createElement('p'); h.className = 'note'; h.textContent = T('g_packs'); list.appendChild(h);
       PACKS.forEach(pk => {
         const prod = IAP.products[pk.id], row = document.createElement('div'); row.className = 'up';
@@ -1659,6 +1680,7 @@ function openShop(tab){
         row.querySelector('.buy').addEventListener('click', async e => { e.currentTarget.disabled = true; await buyPack(pk); draw(); });
         list.appendChild(row);
       });
+      if (IAP.ready){ const rb = document.createElement('button'); rb.type = 'button'; rb.className = 'ctl restore'; rb.textContent = T('of_restore'); rb.addEventListener('click', async () => { await restoreBuys(); draw(); }); list.appendChild(rb); }
       const h2 = document.createElement('p'); h2.className = 'note'; h2.textContent = T('g_ex'); list.appendChild(h2);
       EXCHANGE.forEach(x => {
         const row = document.createElement('div'); row.className = 'up';
@@ -1680,9 +1702,15 @@ function openLayer(kind){
   L.hidden = false; L.replaceChildren(); return L;
 }
 function closeShop(){ const L = $('layer'); L.replaceChildren(); if (shopBack && shopBack.length){ shopBack.forEach(n => L.appendChild(n)); } else L.hidden = true; shopBack = null; }
-function renderPurse(){ $('purse').innerHTML = `${svg('coin')}<span>${fmtN(wallet)}</span>`; }
+function renderPurse(){ $('purse').innerHTML = `${svg('coin')}<span>${fmtN(wallet)}</span>`; updateDots(); }
 let bumpT = 0;
-function purseBump(){ const p = $('purse'); p.querySelector('span').textContent = fmtN(wallet); if (!bumpT){ p.classList.add('bump'); bumpT = setTimeout(() => { p.classList.remove('bump'); bumpT = 0; }, 260); } }
+function updateDots(){
+  const runs = ls.get('sekme-runs', 0), seenNav = ls.get('sekme-navseen', []);
+  const next = Object.keys(SHOP).map(k => { const l = ups[k] || 0; return l < SHOP[k].cost.length ? SHOP[k].cost[l] : Infinity; });
+  const want = { mapBtn:runs >= 1 && !seenNav.includes('maps'), lbBtn:runs >= 1 && !seenNav.includes('board'), shopBtn:wallet >= Math.min(...next) };
+  Object.entries(want).forEach(([id, on]) => { const el = $(id); if (el) el.classList.toggle('dot', !!on); });
+}
+function purseBump(){ updateDots(); const p = $('purse'); p.querySelector('span').textContent = fmtN(wallet); if (!bumpT){ p.classList.add('bump'); bumpT = setTimeout(() => { p.classList.remove('bump'); bumpT = 0; }, 260); } }
 
 /* ---------- Hearts ---------- */
 let shownLives = -1;
@@ -1996,7 +2024,7 @@ function openWorlds(){
     return `<button type="button" class="wcard${on ? ' on' : ''}" data-w="${w}" aria-pressed="${on}"><img alt="" src="${charThumb(f)}"><span class="wt"><b>${T(MAPDEF[w].name)}</b><span>${T(MAPDEF[w].desc)}</span><em>${b ? T('wm_best', { n:fmtN(b) }) : T('wm_new')}</em></span><i class="wgo">${on ? T('wm_on') : T('wm_play')}</i></button>`; };
   const E = eventNow();
   sh.innerHTML = `<div class="top"><div><p class="note">${T('wm_note')}</p><h2>${T('wm_h')}</h2></div></div>
-    <div class="evbox"><i>${svg(E.ic)}</i><div><small>${T('ev_h')}</small><b>${T('ev_' + E.id)}</b><span>${T('ev_' + E.id + '_d')} · ${T('ev_left', { n:eventDaysLeft() })}</span></div></div>
+    ${ls.get('sekme-runs', 0) >= 2 ? `<div class="evbox"><i>${svg(E.ic)}</i><div><small>${T('ev_h')}</small><b>${T('ev_' + E.id)}</b><span>${T('ev_' + E.id + '_d')} · ${T('ev_left', { n:eventDaysLeft() })}</span></div></div>` : ''}
     <div class="wlist">${MAPS.map(card).join('')}</div><p class="note">${T('wm_info')}</p>
     <div class="aqrow"><p class="note">${T('aq_btn')}</p><div>${MAPS.map(m => `<button class="ctl" type="button" data-aq="${m}">${T(MAPDEF[m].name)} · ${dexOf(m).filter(sp => seen.has(sp.n)).length}/${dexOf(m).length}${dexDone(m) ? ' ✓' : ''}</button>`).join('')}</div></div>
     <div class="duel"><h3>${svg('blast')}${T('duel_h')}</h3><p>${T('duel_p')}</p><div class="drow"><input id="duelIn" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${T('duel_code')}" aria-label="${T('duel_code')}"><button class="ctl primary" type="button" id="duelGo">${T('duel_go')}</button></div><button class="ctl" type="button" id="duelNew">${T('duel_new')}</button></div>
@@ -2475,7 +2503,7 @@ function openLogin(force){
 
 /* ---------- Local notifications (Android): hearts full, new quests, streak about to break ---------- */
 const Notes = () => isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
-async function askNotes(){ const N = Notes(); if (!N || ls.get('sekme-nasked', false)) return; ls.set('sekme-nasked', true); try{ await N.requestPermissions(); }catch(e){} }
+async function askNotes(){ const N = Notes(); if (ls.get('sekme-runs', 0) < 2) return; if (!N || ls.get('sekme-nasked', false)) return; ls.set('sekme-nasked', true); try{ await N.requestPermissions(); }catch(e){} }
 async function scheduleNotes(){
   const N = Notes(); if (!N) return;
   try{ const p = await N.checkPermissions(); if (p.display !== 'granted') return; await N.cancel({ notifications:[{ id:1 }, { id:2 }, { id:3 }] }); }catch(e){ return; }
@@ -2531,10 +2559,26 @@ function openBoard(){
 const RC_KEY = 'goog_REPLACE_WITH_REVENUECAT_ANDROID_KEY';   // RevenueCat public Android key; see docs/ANDROID.md
 const PACKS = [{ id:'gems_small', gems:100, k:'pk_s' }, { id:'gems_medium', gems:550, k:'pk_m' }, { id:'gems_large', gems:1200, k:'pk_l' }];
 const EXCHANGE = [{ g:20, c:1000 }, { g:100, c:6000 }, { g:250, c:16000 }];
+const OFFERS = [{ id:'no_ads', k:'noads' }, { id:'starter_pack', k:'start', gems:150, gold:5000, char:'kolomb' }];
+const FIRST_SEEN = (() => { let v = ls.get('sekme-first', 0); if (!v){ v = Date.now(); ls.set('sekme-first', v); } return v; })();
+const noAds = () => ls.get('sekme-noads', false);
+const starterLeft = () => ls.get('sekme-starter', false) ? 0 : Math.max(0, FIRST_SEEN + 48 * 3.6e6 - Date.now());
+function grantOffer(o){
+  if (o.k === 'noads'){ ls.set('sekme-noads', true); return; }
+  gems += o.gems; saveGems(); wallet += o.gold; saveWallet(); renderPurse();
+  if (!fishers.own.includes(o.char)) fishers.own.push(o.char); else { gems += 60; saveGems(); } saveFishers(); ls.set('sekme-starter', true);
+}
+async function buyOffer(o){
+  const prod = IAP.products[o.id]; if (!IAP.P || !prod) return false;
+  try{ await IAP.P.purchaseStoreProduct({ product:prod }); grantOffer(o); celebrate(T('of_thanks')); return true; }
+  catch(e){ if (!(e && (e.userCancelled || e.code === '1'))) toast(T('g_fail')); return false; }
+}
+function applyCustomer(ci){ const c = ci && (ci.customerInfo || ci), tx = (c && c.nonSubscriptionTransactions) || []; if (tx.some(t => String(t.productIdentifier || t.productId || '').split(':')[0] === 'no_ads')) ls.set('sekme-noads', true); }
+async function restoreBuys(){ if (!IAP.P) return; try{ applyCustomer(await IAP.P.restorePurchases()); toast(T('of_restored')); }catch(e){ toast(T('g_fail')); } }
 const IAP = { P:null, products:{}, ready:false };
 async function iapInit(){
   const P = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.Purchases; if (!P || RC_KEY.indexOf('REPLACE') >= 0) return; IAP.P = P;
-  try{ await P.configure({ apiKey:RC_KEY }); const r = await P.getProducts({ productIdentifiers:PACKS.map(p => p.id), type:'NON_SUBSCRIPTION' }); (r.products || []).forEach(p => { IAP.products[p.identifier.split(':')[0]] = p; }); IAP.ready = true; }catch(e){}
+  try{ await P.configure({ apiKey:RC_KEY }); const r = await P.getProducts({ productIdentifiers:[...PACKS, ...OFFERS].map(p => p.id), type:'NON_SUBSCRIPTION' }); (r.products || []).forEach(p => { IAP.products[p.identifier.split(':')[0]] = p; }); IAP.ready = true; try{ applyCustomer(await P.getCustomerInfo()); }catch(e){} }catch(e){}
 }
 async function buyPack(pk){
   const prod = IAP.products[pk.id]; if (!IAP.P || !prod) return false;
@@ -2581,7 +2625,7 @@ function openSettings(){
     ${Board.kind === 'api' ? `<p class="note">${T('on_h')}</p><div class="online"><label>${T('on_name')}<input id="onName" maxlength="20" autocomplete="off"></label><button class="ctl" type="button" id="onSave">${T('on_save')}</button><small>${T('on_save_d')}</small><div class="drow"><input id="onCode" autocomplete="off" autocapitalize="characters" placeholder="ABCD2345" aria-label="${T('on_load')}"><button class="ctl" type="button" id="onLoad">${T('on_load')}</button></div></div>` : ''}
     <div class="toggles"></div>
     <div class="acts"><button class="ctl" type="button" id="sGuide">${svg('book')}${T('guide')}</button><button class="ctl" type="button" id="sTut">${T('tut_again')}</button></div>
-    <div class="acts"><button class="ctl primary" type="button" id="sClose">${T('back')}</button></div>`;
+    <div class="acts"><button class="ctl primary" type="button" id="sClose">${T('back')}</button></div><p class="note ver" id="verLine">Hooook</p>`;
   const box = sh.querySelector('.toggles');
   rows.forEach(([k, name, help]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tg'; b.setAttribute('aria-pressed', SET[k] ? 'true' : 'false'); b.innerHTML = `<span>${name}<small>${help}</small></span><i aria-hidden="true"></i>`;
     b.addEventListener('click', () => { SET[k] = !SET[k]; saveSet(); b.setAttribute('aria-pressed', SET[k] ? 'true' : 'false'); if (k === 'snd' || k === 'music') setTimeout(musicSync, 0); if (k === 'snd'){ soundOn = SET.snd; ls.set('sekme-sound', soundOn); } if (k === 'vib') buzz(20); }); box.appendChild(b); });
@@ -2592,6 +2636,7 @@ function openSettings(){
   sh.querySelector('#sGuide').addEventListener('click', () => { closeShop(); openGuide(); });
   sh.querySelector('#sTut').addEventListener('click', () => { tut = 0; ls.set('sekme-tut', 0); closeShop(); newGame('free', true); });
   sh.querySelector('#sClose').addEventListener('click', closeShop);
+  (async () => { const A = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.App; let t = 'Hooook · web'; if (A){ try{ const i = await A.getInfo(); t = `Hooook · v${i.version} (${i.build})`; }catch(e){} } const el = sh.querySelector('#verLine'); if (el) el.textContent = t; })();
   L.appendChild(sh); sh.querySelector('.langs button[aria-pressed="true"]').focus();
 }
 function applyLang(){
@@ -3810,7 +3855,7 @@ function renderHud(){
 function renderDeck(){
   const d = $('deck'); d.replaceChildren();
   const ks = Object.keys(S.cards).filter(k => S.cards[k] > 0);
-  if (S.mode === 'free' && S.ev){ const E = EVENTS.find(e => e.id === S.ev); if (E){ const c = document.createElement('button'); c.type = 'button'; c.className = 'chip evchip'; c.innerHTML = `<i>${svg(E.ic)}</i><span class="nm">${T('ev_' + E.id)}</span>`; c.addEventListener('click', () => toast(`${T('ev_' + E.id)}: ${T('ev_' + E.id + '_d')}`, 2600)); d.appendChild(c); } }
+  if (S.mode === 'free' && S.ev && ls.get('sekme-runs', 0) >= 2){ const E = EVENTS.find(e => e.id === S.ev); if (E){ const c = document.createElement('button'); c.type = 'button'; c.className = 'chip evchip'; c.innerHTML = `<i>${svg(E.ic)}</i><span class="nm">${T('ev_' + E.id)}</span>`; c.addEventListener('click', () => toast(`${T('ev_' + E.id)}: ${T('ev_' + E.id + '_d')}`, 2600)); d.appendChild(c); } }
   if (!ks.length){ const e = document.createElement('span'); e.className = 'empty'; e.textContent = T('deck_empty'); d.appendChild(e); return; }
   ks.forEach(k => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.setAttribute('aria-label', `${CARDS[k].name}: ${CARDS[k].desc(S.cards[k])}`); c.innerHTML = `<i>${svg(k)}</i><span class="nm">${CARDS[k].name}</span>${CARDS[k].max > 1 ? `<b>${S.cards[k]}</b>` : ''}`; c.querySelector('i').style.background = CARDS[k].color; c.addEventListener('click', () => toast(`${CARDS[k].name}${CARDS[k].max > 1 ? ' ' + S.cards[k] : ''}: ${CARDS[k].desc(S.cards[k])}`, 2600)); d.appendChild(c); });
 }
@@ -3865,7 +3910,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && closeTop()
 $('layer').addEventListener('click', e => { if (e.target === $('layer')) closeTop(); });
 { const NAVMAP = { maps:'mapBtn', aqua:'mapBtn', shop:'shopBtn', board:'lbBtn', settings:'setBtn', guide:'setBtn' };
   const mark = () => { const L = $('layer'), cur = L.hidden ? null : L.querySelector(':scope > [data-nav]'), on = cur && NAVMAP[cur.dataset.nav];
-    ['mapBtn', 'shopBtn', 'lbBtn', 'setBtn'].forEach(id => $(id).setAttribute('aria-current', id === on ? 'true' : 'false')); };
+    ['mapBtn', 'shopBtn', 'lbBtn', 'setBtn'].forEach(id => $(id).setAttribute('aria-current', id === on ? 'true' : 'false'));
+    if (cur && (cur.dataset.nav === 'maps' || cur.dataset.nav === 'board')){ const sn = ls.get('sekme-navseen', []); if (!sn.includes(cur.dataset.nav)){ sn.push(cur.dataset.nav); ls.set('sekme-navseen', sn); } } updateDots(); };
   new MutationObserver(mark).observe($('layer'), { childList:true, attributes:true, attributeFilter:['hidden'] }); mark(); }
 { const AppP = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
   if (AppP) AppP.addListener('backButton', () => { if (closeTop()) return; if (S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); AppP.minimizeApp(); }); }
@@ -3873,7 +3919,8 @@ applyLang(); adsInit(); iapInit();
 { const m0 = ls.get('sekme-mode', 'free') === 'daily' ? 'daily' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'daily'); newGame(m0); }
 renderControls(); renderPurse(); fit(); requestAnimationFrame(loop);
 document.documentElement.dataset.world = WORLD;
-setTimeout(() => { if (ls.get('sekme-tut', 0) >= 3 && $('layer').hidden && S && S.phase === 'aim') openLogin(); }, 1800);
+setTimeout(() => { if (ls.get('sekme-tut', 0) >= 3 && ls.get('sekme-runs', 0) >= 1 && $('layer').hidden && S && S.phase === 'aim') openLogin(); }, 1800);
+if (ls.get('sekme-tut', 0) < 3) ls.set('sekme-wseen', true);
 if (!ls.get('sekme-wseen', false) && ls.get('sekme-tut', 0) >= 3){ ls.set('sekme-wseen', true); setTimeout(() => toast(T('w_new'), 3200), 2500); }
 })();
 </script>
