@@ -295,6 +295,32 @@ html{overflow-x:hidden}
 .login > .ctl.primary{justify-content:center;width:100%;background:var(--pink)}
 .rescue{border:2px dashed var(--pink);padding:10px;display:grid;gap:6px}.rescue b{font:900 .95rem var(--display)}.rescue span{font:500 .78rem/1.35 var(--display)}.rescue .acts .ctl svg{width:14px;height:14px}
 .gmore{margin:0;padding-inline-start:1.1em;display:grid;gap:6px;font:500 .86rem/1.45 var(--display)}
+/* UX audit: finger-sized targets, readable text, narrow screens, contrast */
+.seg button{min-height:36px}.purse{min-height:36px}
+.tabs button{min-height:40px}.buy{min-height:40px}.aqrow .ctl{min-height:40px}
+.nb{font-size:.68rem;min-height:52px}.nb[aria-current="true"]{background:var(--yellow)}
+.role{font-size:.7rem!important}.side small{font-size:.66rem}
+:root[lang="ar"] .side small,:root[lang="ar"] .nb,:root[lang="ar"] .turn small,:root[lang="ar"] .role{font-size:.76rem!important}
+.buy.on{color:var(--ink)}
+.sheet h2{font-size:clamp(1.55rem, 8.4vw, 2.3rem);overflow-wrap:anywhere;hyphens:auto}
+.shop .top{flex-wrap:wrap}
+.layer .acts .ctl{flex-wrap:wrap}
+@media (max-width:430px){
+  .shop .tabs:not(.wtabs):has(> button:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shop .tabs:not(.wtabs):has(> button:nth-child(4)) > button:nth-child(n+3){border-top:2px solid var(--ink)}
+  .shop .tabs:not(.wtabs):has(> button:nth-child(4)) > button:nth-child(3){border-inline-start:0}
+  .shop .up.fisher{grid-template-columns:64px minmax(0,1fr)!important}.shop .up.fisher img{width:64px;max-width:64px}
+  .shop .up.fisher .buys{grid-column:1/-1;flex-direction:row;justify-content:flex-end}.shop .up.fisher .buys .buy{max-width:none;flex:0 1 auto}
+}
+.langs button{min-height:40px}
+.over .rows small{font-size:.66rem!important}
+.seg button{min-width:40px}.dex b em,.evbox small,.login .day small,.card b em{font-size:.68rem!important}
+.wcard .wbuy{white-space:normal}.wcard b,.up b,.dex b{overflow-wrap:anywhere}.dex b{white-space:normal;text-overflow:clip}
+@media (max-width:389px){.stats .side small{font-size:.64rem}.stats .turn small{font-size:.64rem}}
+@media (max-width:360px){
+  .nb{font-size:.64rem;letter-spacing:0}.wcard b{font-size:1rem}
+  header{gap:4px}.brand{font-size:20px}.seg button{padding:6px 6px;font-size:.64rem;letter-spacing:0;min-width:40px}.purse{font-size:.82rem;padding:4px 8px 4px 5px}.purse svg{width:16px;height:16px}
+}
 :root[lang="ar"] *{letter-spacing:0!important}
 :root[dir="rtl"] .turn small{text-align:right}
 :root[dir="rtl"] .deck{-webkit-mask-image:linear-gradient(to left,#000 86%,transparent);mask-image:linear-gradient(to left,#000 86%,transparent)}
@@ -340,7 +366,7 @@ html{overflow-x:hidden}
   </div>
   <div class="stage" id="stage">
     <canvas id="cv" dir="ltr" aria-label="Oyun alanı" data-ta="canvas"></canvas>
-    <div class="toast" id="toast" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
     <div class="layer" id="layer" hidden></div>
   </div>
   <div class="bar">
@@ -504,7 +530,7 @@ pt:{
   u_income:'Renda', ud_income:'Cada captura dá {n} de ouro.', u_damage:'Dano', ud_damage:'As iscas causam {n}% mais dano.', ud_damage0:'As iscas causam dano normal.', u_balls:'Isca inicial', ud_balls:'Você começa com {n} iscas.', u_life:'Coração reserva', ud_life:'Você começa cada partida com {n} corações.', u_choice:'Mais opções', ud_choice:'Você vê {n} cartas ao escolher um poder.',
 },
 de:{
-  mode_free:'Frei', mode_daily:'Täglich', aria_mode:'Spielmodus', purse:'Werkstatt', l_bait:'Köder', l_lives:'Leben', l_best:'Bestwert', l_today:'Heute',
+  mode_free:'Frei', mode_daily:'Täglich', aria_mode:'Spielmodus', purse:'Werkstatt', l_bait:'Köder', l_lives:'Leben', l_best:'Rekord', l_today:'Heute',
   canvas:'Spielfeld: auf dem Bildschirm nach unten ziehen und loslassen, um den Köder zu werfen', 
   fast:'Beschleunigen', recall:'Köder einholen', deck_empty:'Alle 5 Runden wählst du eine Kraft', hearts:'{n} Herzen',
   resume:'Weiter, wo du aufgehört hast: Runde {n}', net:'Das Netz hat sie gefangen', escaped:'Sie sind entkommen', last_heart:'Dein letztes Herz ist weg', clean:'Freies Meer! +{n} Gold', new_sp:'Neue Art: {s}', gold_catch:'Goldene(r) {s}! +{n} Gold',
@@ -1318,7 +1344,7 @@ const todayLabel = () => new Date().toLocaleDateString(LOCALE[LANG], { day:'nume
 
 /* ---------- Sound: small synth, started on first touch ---------- */
 const PENTA = [0, 2, 4, 7, 9];
-const SET = Object.assign({ snd:ls.get('sekme-sound', true), vib:true, calm:false, auto:true, music:true }, ls.get('sekme-set', {}));
+const SET = Object.assign({ snd:ls.get('sekme-sound', true), vib:true, calm:!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), auto:true, music:true }, ls.get('sekme-set', {}));
 const saveSet = () => ls.set('sekme-set', SET);
 const buzz = p => { if (SET.vib && navigator.vibrate) try{ navigator.vibrate(p); }catch(e){} };
 let actx = null, soundOn = SET.snd, lastHit = 0;
@@ -3827,6 +3853,22 @@ if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 
 if (location.hash === '#debug') window.__sk = { lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, i18n: () => ({ I18N, ARC, NEUTRAL, SPACE_T, SP_TXT, all:MAPS.flatMap(m => [...MAPDEF[m].list, ...MAPDEF[m].alt, MAPDEF[m].bomb]).map(x => x.n) }), audit: () => ({ aimTrace, rollCards, heartMax, hitBlock, eventNow, upv, levelBonus, dexDone, Qs:() => Qs, qProg,  T, setLang, setWorld, I18N, MAPS, BADGES, CARDS:Object.keys(CARDS), EVENTS, QUESTS, SKINS, SHOP:Object.keys(SHOP), chars:allChars().map(c => c.id) }), quests: () => Qs, aquarium: openAquarium, login: openLogin, xp: () => xpMap, skins: () => skins, spawnBoss, cellFree, rewardAd, isOpen, snapShare, resultCard, openLayer, state: () => S, draw, setWorld, parseDuel, duelCode, runKey, lv, speedNow, endVolley, nextTurn, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
+
+/* ---------- Closing sheets the expected ways: Android back, Esc, a tap outside; the open sheet's button is marked ---------- */
+const CLOSERS = '#shopClose,#lbClose,#wClose,#sClose,#guideClose,#hClose,#lgClose,#aqClose,#snapClose';
+function closeTop(){
+  const L = $('layer'); if (L.hidden) return false;
+  const cur = L.querySelector(':scope > [data-nav]'); if (!cur) return false;
+  const c = cur.querySelector(CLOSERS); if (c){ c.click(); return true; } closeShop(); return true;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && closeTop()) e.preventDefault(); });
+$('layer').addEventListener('click', e => { if (e.target === $('layer')) closeTop(); });
+{ const NAVMAP = { maps:'mapBtn', aqua:'mapBtn', shop:'shopBtn', board:'lbBtn', settings:'setBtn', guide:'setBtn' };
+  const mark = () => { const L = $('layer'), cur = L.hidden ? null : L.querySelector(':scope > [data-nav]'), on = cur && NAVMAP[cur.dataset.nav];
+    ['mapBtn', 'shopBtn', 'lbBtn', 'setBtn'].forEach(id => $(id).setAttribute('aria-current', id === on ? 'true' : 'false')); };
+  new MutationObserver(mark).observe($('layer'), { childList:true, attributes:true, attributeFilter:['hidden'] }); mark(); }
+{ const AppP = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (AppP) AppP.addListener('backButton', () => { if (closeTop()) return; if (S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); AppP.minimizeApp(); }); }
 applyLang(); adsInit(); iapInit();
 { const m0 = ls.get('sekme-mode', 'free') === 'daily' ? 'daily' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'daily'); newGame(m0); }
 renderControls(); renderPurse(); fit(); requestAnimationFrame(loop);
