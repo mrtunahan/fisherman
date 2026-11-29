@@ -1,0 +1,31 @@
+# Denge simülasyonu
+
+`npm run balance` (ya da `node tools/balance.js 8`) üç oyuncu profilinde 8'er serbest oyun oynatır. Bot her atışta 37 açıyı dener ve en aşağıdaki (en tehlikeli) canlıya giden yolu seçer; atışların %15'i rastgele. 3 kalple başlar, güç kartlarında Güç → Bölünme → Rikoşe → … sırasını tercih eder. Etkinlik ve reklamlar kapalıdır.
+
+## Sonuçlar (29 Kasım 2026, sürüm 1.0.7)
+
+| Profil | Ortalama tur | Medyan | En az – en çok | İlk kalp kaybı | Oyun başı altın | Yakalanan | Yenilen boss |
+|---|---|---|---|---|---|---|---|
+| Yeni oyuncu (yükseltme yok, Ali Kaptan) | 43 | 58 | 19 – 61 | 24. tur | 378 | 145 | 0,5 |
+| Orta (yükseltmeler 2. seviye, yedek kalp 1, Kolomb Sv.3) | 64 | 71 | 34 – 95 | 56. tur | 998 | 245 | 1,5 |
+| İleri (tüm yükseltmeler dolu, Kanca Sv.5) | 84 | 84 | 77 – 99 | 79. tur | 1.715 | 334 | 2 |
+
+## Yorum
+
+- **Zorluk eğrisi sağlıklı.** Yükseltmeler ilerlemeyi belirgin artırıyor (43 → 64 → 84), ama 40. turdan sonra hızlanan can artışı en güçlü oyuncuyu bile 80–100 arasında durduruyor. Sıralamada anlamlı bir tavan var; sonsuz oyun yok.
+- **İleri oyuncularda dağılım dar** (77–99): üst seviyede sonucu beceri ve güç kartı seçimi belirliyor.
+- **Ekonomi:**
+  - İlk yükseltme (150–300 altın) ilk oyundan sonra alınabiliyor.
+  - Orta profile gelmek (yaklaşık 5.100 altın) yeni oyuncu için 13 oyun.
+  - Bir kaptan (5.000–22.000) orta oyuncu için 5–22 oyun.
+  - Bütün Atölye (63.500) ileri oyuncu için yaklaşık 40 oyun.
+
+  Günlük görevler, giriş takvimi, rozetler ve boss sandıkları bunu kısaltıyor. Uzun vadeli hedef var ama duvar yok.
+- **Elmasın değeri:** 100 elmas (4,99 $) = 6.000 altın = yaklaşık 6 orta seviye oyun. Başlangıç paketi (1,99 $) bunun yaklaşık 2 katı değer veriyor; ilk satın alma için doğru teşvik.
+- Bot gerçek bir insandan daha isabetli; gerçek oyuncuların ilk kalbi büyük olasılıkla 12–18. turlar arasında gider. Yeni oyuncu için bu, öğrenmeye yetecek kadar uzun.
+
+**Karar:** Zorluk ve fiyatlarda değişiklik gerekmiyor. Gerçek oyuncu verisi (Firebase Analytics) geldikten sonra tekrar bakılmalı: özellikle ilk oyunun kaçıncı turda bittiği ve ilk Atölye alışverişinin kaçıncı oyunda yapıldığı.
+
+## Simülasyonun yakaladığı hata
+
+İlk çalıştırmada bir atış hiç bitmedi: yorulan bir top bir tamponun üstüne düşünce tampon onu yukarı, yorgunluk kuralı aşağı itiyordu ve top orada sonsuza kadar sekiyordu (oyun donmuş görünürdü). Düzeltildi: yorgun toplar engellerin içinden geçer ve bir atış süre sınırını aşarsa kalan toplar zorla toplanır.

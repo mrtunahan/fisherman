@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); const errs = [];
   const p = await b.newPage({ viewport:{ width:390, height:800 }, deviceScaleFactor:2 }); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await p.goto(PAGE + '#debug');
-  await p.evaluate(() => { localStorage.clear(); localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-wseen', 'true'); localStorage.setItem('sekme-lang', '"tr"'); localStorage.setItem('sekme-coins', '20000'); localStorage.setItem('sekme-gems', '100'); localStorage.setItem('sekme-login', JSON.stringify({ last:0, n:2 })); localStorage.setItem('sekme-streak', JSON.stringify({ last:0, n:0 })); });
+  await p.evaluate(() => { localStorage.clear(); localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-wseen', 'true'); localStorage.setItem('sekme-lang', '"tr"'); localStorage.setItem('sekme-coins', '20000'); localStorage.setItem('sekme-gems', '100'); localStorage.setItem('sekme-login', JSON.stringify({ last:0, n:2 })); localStorage.setItem('sekme-runs', '1'); localStorage.setItem('sekme-streak', JSON.stringify({ last:0, n:0 })); });
   await p.reload(); await p.waitForTimeout(2600);
   const out = {};
   out.loginOpen = await p.evaluate(() => !!document.querySelector('.login')); await p.screenshot({ path:'dp_login.png' });
