@@ -66,3 +66,19 @@ Denemeler (6 oyun, aynı bot):
 | **1,035 (seçilen)** | **93 (ortanca 108)** | **156** | **184** | Akıyor, bitiyor |
 
 Oyun başı altın da arttı (yeni oyuncu yaklaşık 2.300, ileri 7.100), çünkü oyunlar daha uzun. Gerçek oyuncu verisi geldikçe Atölye fiyatlarına tekrar bakılmalı.
+
+## Oltalar, yeni yardımcılar, yükseltmeler (30 Kasım 2026)
+
+- **Oltalar:** Kalıcı kalp havuzu artık "olta". Her olta oyuna 3 kalp getiriyor; 3 kalbi biten olta kırılıyor ve sıradakine geçiliyor. 3 oltayla 9 kaçışa dayanılıyor (eskiden 4). Oltalar yine her 10 dakikada bir yenileniyor; günlük oyun ve düello en çok 3 oltayla oynanıyor.
+- **Yardımcılar (10. turdan sonra):** güç halkası (topa uçuş boyunca 2 kat hasar), prizma (topu üçe böler), zıplama yayı (topu dik yukarı atar).
+- **Yükseltmeler:** gelir, hasar ve başlangıç yemi 8 seviyeye çıktı. Yedek olta 3 seviye oldu. Yeni yükseltmeler: başlangıç kalkanı (2), şans (3), kaptan eğitimi (3), yem ustalığı (3).
+
+Simülasyon (6 oyun; ileri profil eski en yüksek seviyelerle):
+
+| Profil | Önce | Oltalarla |
+|---|---|---|
+| Yeni oyuncu | 93 (ortanca 108) | 106 (ortanca 113) |
+| Orta | 156 | 180 |
+| İleri | 184 | 215 |
+
+Oltalar geç oyunda sadece birkaç tur kazandırıyor, çünkü orada zorluk hızla artıyor; asıl farkı yeni oyuncunun erken hatalarını affetmesi yaratıyor. Botun ilk kalp kaybı 76. turda; gerçek oyuncular çok daha erken kaybeder, oltaların yararı onlarda daha büyük olur.

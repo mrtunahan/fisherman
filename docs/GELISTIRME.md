@@ -49,6 +49,7 @@ Tarayıcıda denemek için `npm run serve`, sonra `http://localhost:8080`. Adres
 - **i18n**: her metnin 6 dilde ve 10 haritada karşılığı var mı
 - **server**: skor sunucusu
 - **glory**, **maps-duel**: rekor kutlaması, rozetler, harita ekranı, düello
+- **season**: oltalar (3 × 3 kalp), prizma ve güç halkası, haftanın 3 etkinliği, haftalık ve aylık görevler, başlangıç kalkanı, düello bağlantısı
 - **powers**: kaptan yem güçleri (kritik, delici, zincir, alev, patlama), seviyeyle artış, altınla güçlendirme, günlük/düelloda kapalı olması
 
 GitHub'a her gönderimde `.github/workflows/test.yml` bunları çalıştırır. Sonucu repodaki **Actions** sekmesinde görürsün; başarısız olursa ekran görüntüleri "test-ciktilari" olarak indirilebilir.
@@ -58,3 +59,8 @@ GitHub'a her gönderimde `.github/workflows/test.yml` bunları çalıştırır. 
 1. `src/hooook.html`'de değişikliği yap, `npm run build`, `npm test`.
 2. `package.json` içindeki `version` alanını artır (ör. 1.0.8).
 3. Sunucuda: `./scripts/android-derle.sh <versionCode> <sürüm>` (betik `tools/build.js`'i de çalıştırır).
+
+
+## Web sürümü ve düello bağlantıları
+
+`npm run build` oyunu `www/index.html` yanında `play/index.html` olarak da yazar. GitHub Pages bunu `https://mrtunahan.github.io/fisherman/play/` adresinde yayınlar. Düello bağlantıları `play/?d=KOD` biçimindedir; açan kişiye davet penceresi çıkar ve aynı tahta başlar.

@@ -38,7 +38,7 @@ const { chromium } = require('playwright');
     // double
     { const S = fresh(['double'], 6); K.shoot(90); out.double = S.toFire; while (K.state().phase === 'fire') K.tick(.05); }
     // life
-    { const S = fresh([]); const l0 = S.lives; K.take('life'); out.life = [l0, S.lives]; }
+    { const S = fresh([]); const l0 = S.hearts; K.take('life'); out.life = [l0, S.hearts]; }
     // shield: a creature on the last row, next round: cleared, no heart lost
     { const S = fresh(['shield']); S.blocks.push(blk(3, 7, 50)); const l0 = S.lives; K.nextTurn(); out.shield = { livesBefore:l0, livesAfter:S.lives, shieldLeft:S.shield, cleared:!S.blocks.some(x => x.r >= 8 && x.hp === 50) }; }
     return out;
@@ -55,6 +55,6 @@ const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg); process.exitC
   check(R.reinforce === 7, 'Takviye: +4 top');
   check(R.reinforceBig === 132, 'Takviye geç oyunda: topların onda biri (+12)');
   check(R.double === 12, 'Çift atış: 2 kat');
-  check(R.life[1] === R.life[0] + 1, 'Ekstra can: +1');
+  check(R.life[1] === R.life[0] + 1, 'Ekstra can: oltaya +1 kalp');
   check(R.shield.livesAfter === R.shield.livesBefore && R.shield.shieldLeft === 0 && R.shield.cleared, 'Kalkan: sıra durdu, kalp gitmedi'); console.log('errors', JSON.stringify(errs)); await b.close();
 })();

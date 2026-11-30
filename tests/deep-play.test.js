@@ -21,6 +21,7 @@ const { chromium } = require('playwright');
   await p.evaluate(() => { const S = window.__sk.state(), B = S.blocks.find(x => x.boss); B.hp = 1; S.blocks.filter(x => !x.boss).forEach(x => { x.dead = true; }); S.blocks = S.blocks.filter(x => !x.dead); S.launchX = (B.c + 1) * 60; });
   await p.evaluate(() => { const K = window.__sk; K.shoot(90); let n = 0; while (K.state().phase === 'fire' && n++ < 5000) K.tick(.033); }); await p.waitForTimeout(800);
   out.bossDown = await p.evaluate(b4 => [!window.__sk.state().blocks.some(x => x.boss), +localStorage.getItem('sekme-gems') - b4[0], window.__sk.state().bosses], before);
+  out.bossEv = await p.evaluate(() => [].concat(window.__sk.state().ev).includes('boss'));
   // special creatures, each alone
   out.mods = await p.evaluate(() => { const K = window.__sk, S = K.state(), r = {}; const mk = (c, row, hp, mod) => ({ c, r:row, hp, max:hp, type:'n', burn:0, flash:0, yo:0, dead:false, dir:1, ph:0, v:0, mod, armor:mod === 'armor' });
     const fire = (deg, x) => { S.launchX = x; K.shoot(deg); let n = 0; while (K.state().phase === 'fire' && n++ < 5000) K.tick(.033); };
@@ -50,7 +51,7 @@ const { chromium } = require('playwright');
   // aquarium
   await p.evaluate(() => window.__sk.aquarium('sea')); await p.waitForTimeout(900); await p.screenshot({ path:'dp_aqua.png' });
 const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg); process.exitCode = 1; } else console.log('ok   ' + msg); };
-  check(out.bossDown[0] && out.bossDown[1] === 3 && out.bossDown[2] === 1, 'Boss yenildi, sandık 3 elmas');
+  check(out.bossDown[0] && out.bossDown[1] === 3 * (out.bossEv ? 2 : 1) && out.bossDown[2] === 1, 'Boss yenildi, sandık 3 elmas (Boss Avı haftasında 6)');
   check(out.mods.armor[0] === false && out.mods.armor[1] === 3, 'Zırh ilk vuruşu emer');
   check(out.mods.split === 2, 'Bölünen canlı ikiye ayrılır');
   check(out.mods.slide[1] !== out.mods.slide[0], 'Kayan canlı yana geçer');
