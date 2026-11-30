@@ -69,7 +69,7 @@ Oyun başı altın da arttı (yeni oyuncu yaklaşık 2.300, ileri 7.100), çünk
 
 ## Oltalar, yeni yardımcılar, yükseltmeler (30 Kasım 2026)
 
-- **Oltalar:** Kalıcı kalp havuzu artık "olta". Her olta oyuna 3 kalp getiriyor; 3 kalbi biten olta kırılıyor ve sıradakine geçiliyor. 3 oltayla 9 kaçışa dayanılıyor (eskiden 4). Oltalar yine her 10 dakikada bir yenileniyor; günlük oyun ve düello en çok 3 oltayla oynanıyor.
+- **Kalpler ve oltalar:** Kalıcı havuz yine kalp (her 10 dakikada bir dolar, altınla ya da reklamla alınır). Her kalp oyuna 1 olta getirir, her olta 3 can taşır. 3 can gidince olta kırılır ve 1 kalp harcanır; oltalar bitince oyun biter. 3 kalple 9 kaçışa dayanılıyor (eskiden 4). Günlük oyun ve düello en çok 3 oltayla oynanıyor.
 - **Yardımcılar (10. turdan sonra):** güç halkası (topa uçuş boyunca 2 kat hasar), prizma (topu üçe böler), zıplama yayı (topu dik yukarı atar).
 - **Yükseltmeler:** gelir, hasar ve başlangıç yemi 8 seviyeye çıktı. Yedek olta 3 seviye oldu. Yeni yükseltmeler: başlangıç kalkanı (2), şans (3), kaptan eğitimi (3), yem ustalığı (3).
 
