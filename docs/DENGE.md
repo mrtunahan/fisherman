@@ -47,3 +47,22 @@ Aynı oyuncuyla (orta profil, kaptan Sv.3) her gücün ortanca turu: güç yok 7
 İlk denemede "delici yem" tüm hedeflerden geçiyordu ve ayrıca bir hata vardı: top içinden geçtiği hedef yakalanınca deliciliği hiç bitmiyordu. Bu tek güç oyunu 69'dan 85. tura çıkarıyordu. Düzeltildi.
 
 Güçlerle birlikte profil sonuçları (8 oyun): yeni oyuncu 54, orta 81, ileri 93 (aralık 84–110). Tavan hâlâ 100 civarında.
+
+## Geç oyun: 100. turdaki duvar kaldırıldı (30 Kasım 2026)
+
+Yaratık canı `tur × 1,03^tur` eğrisiyle büyüyor, 40. turdan sonra buna ek olarak `1,045^(tur−40)` çarpanı geliyordu. Toplar ise sadece sayıca (doğrusal) artıyordu. Sonuç: 80–100. tur civarında bir duvar. En iyi oyuncu bile 100'ü zor geçiyordu.
+
+Yeni kural: 40. turdan sonra her vuruşun hasarı `1,035^(tur−40)` ile çarpılıyor (100. turda yaklaşık 8 kat, 150. turda 44 kat). Ek zorluğun büyük kısmı telafi ediliyor. Kalan küçük fark ve erken oyunun doğal eğrisi oyunu yavaş yavaş zorlaştırmaya devam ediyor, yani oyun yine bir yerde bitiyor.
+
+Bütün hasar kaynakları bu çarpanla ölçekleniyor: güç, rikoşe, şimşek ve yem gücü vuruşun hasarından türüyor; patlama kartı çarpanla çarpılıyor; zehir ve patlayan canlılar zaten canın yüzdesiyle vuruyor. "Takviye" kartı artık en az 4 yem, ya da elindeki yemlerin onda biri kadar veriyor; geç oyunda da işe yarıyor.
+
+Denemeler (6 oyun, aynı bot):
+
+| Telafi | Yeni oyuncu | Orta | İleri | Not |
+|---|---|---|---|---|
+| Yok (eski) | 54 | 81 | 93 | 100 civarında duvar |
+| Tam (her şey t² ile) | 300+ | — | — | Oyun hiç bitmiyor |
+| 1,045 | 129 (ortanca 186) | 195 | — | Çok uzun, ekonomi 6 kat şişiyor |
+| **1,035 (seçilen)** | **93 (ortanca 108)** | **156** | **184** | Akıyor, bitiyor |
+
+Oyun başı altın da arttı (yeni oyuncu yaklaşık 2.300, ileri 7.100), çünkü oyunlar daha uzun. Gerçek oyuncu verisi geldikçe Atölye fiyatlarına tekrar bakılmalı.

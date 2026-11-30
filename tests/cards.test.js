@@ -34,6 +34,7 @@ const { chromium } = require('playwright');
     { fresh([]); const s0 = K.speedNow(); fresh(['speed', 'speed']); out.speed = +(K.speedNow() / s0).toFixed(2); }
     // reinforce
     { const S = fresh([], 3); K.take('reinforce'); out.reinforce = S.balls; }
+    { const S = fresh([], 120); K.take('reinforce'); out.reinforceBig = S.balls; }
     // double
     { const S = fresh(['double'], 6); K.shoot(90); out.double = S.toFire; while (K.state().phase === 'fire') K.tick(.05); }
     // life
@@ -52,6 +53,7 @@ const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg); process.exitC
   check(R.magnet0.left === 1 && R.magnet2.left === 0, 'Mıknatıs: bonusu çekti');
   check(R.speed === 1.5, 'Hız: 2. seviye 1,5 kat');
   check(R.reinforce === 7, 'Takviye: +4 top');
+  check(R.reinforceBig === 132, 'Takviye geç oyunda: topların onda biri (+12)');
   check(R.double === 12, 'Çift atış: 2 kat');
   check(R.life[1] === R.life[0] + 1, 'Ekstra can: +1');
   check(R.shield.livesAfter === R.shield.livesBefore && R.shield.shieldLeft === 0 && R.shield.cleared, 'Kalkan: sıra durdu, kalp gitmedi'); console.log('errors', JSON.stringify(errs)); await b.close();

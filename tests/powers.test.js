@@ -31,6 +31,9 @@ const { chromium } = require('playwright');
     // buying a level: costs gold, raises the level
     K.coins(1000); const lv0 = A.charLevel('ali'); o.bought = A.buyPower(A.fisherOf('ali')); o.lv = [lv0, A.charLevel('ali')]; o.left = A.wallet();
     o.skinsFx = A.SKINS.filter(s => s.id !== 'def').every(s => s.fx);
+    // late game: balls grow with the creatures after round 40
+    K.newGame('free', true); S = K.state(); S.fb.pw = null; S.turn = 40; o.late40 = A.lateMul(); S.turn = 100; o.late100 = A.lateMul(); o.eff100 = A.hpFor(100) / o.late100; o.eff40 = A.hpFor(40);
+    const LB = blk(3, 3, 1e12); S.blocks = [LB]; let lt = 0; for (let i = 0; i < 200; i++){ const h = LB.hp; A.hitBlock(LB, { n:0, walls:0 }); lt += h - LB.hp; } o.lateHit = lt / 200;
     return o; });
   const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg + ' ' + JSON.stringify(r)); process.exitCode = 1; } else console.log('ok   ' + msg); };
   check(r.slots === '012340123404', 'Kaptan sırası güç sırasıdır (her haritada)');
@@ -46,4 +49,6 @@ const { chromium } = require('playwright');
   check(r.daily, 'Günlük oyunda yem gücü kapalı');
   check(r.bought && r.lv[1] === r.lv[0] + 1 && r.left === 700, 'Güçlendir: 300 altın, +1 seviye');
   check(r.skinsFx, 'Her görünümün güç rengi var');
+  check(r.late40 === 1 && r.late100 > 5 && Math.abs(r.lateHit / r.late100 - 1) < .05, '40. turdan sonra toplar yaratıklarla güçlenir (100. tur: ' + (r.late100 || 0).toFixed(1) + ' kat)');
+  check(r.eff100 / r.eff40 > 15 && r.eff100 / r.eff40 < 40, '100. turda hissedilen can 40. turun ' + (r.eff100 / r.eff40).toFixed(1) + ' katı (duvar yok, zorluk sürüyor)');
   console.log('errors', JSON.stringify(errs)); await b.close(); })();
