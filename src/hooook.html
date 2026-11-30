@@ -408,6 +408,18 @@ canvas{border:3px solid var(--ink);border-radius:20px;box-shadow:4px 5px 0 var(-
 .sheet h2,.over h2,.shop h2,.sheet .h,.over .h{line-height:1.12!important;padding-bottom:2px}
 #bestSt .gbar{width:3.4rem;margin:0}
 @media (min-width:900px){#bestSt{grid-template-columns:1fr}#bestSt .gbar{width:100%;max-width:6rem}}
+/* the record line and goal bar are gone; turn, hearts and best sit in three equal columns */
+#bestSub,#gBar{display:none!important}
+@media (max-width:899px){
+  .stats{grid-template-columns:1fr auto 1fr;align-items:end}
+  .stats .side{display:contents}
+  .stats .side .st{padding:0}
+  .stats .turn{justify-self:start}
+  .stats .lives{justify-self:center;position:relative;padding-bottom:4px}
+  .stats .lives .htimer{position:absolute;top:100%;left:0;right:0;margin-top:1px}
+  #bestSt .v{line-height:1}
+  #bestSt{justify-self:end;grid-template-columns:auto}
+}
 .stats .lives .v{height:auto}
 .stats .hearts svg{width:23px;height:23px}
 .buy{box-shadow:var(--sh2);font-family:var(--display);font-weight:700}

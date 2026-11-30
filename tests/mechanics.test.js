@@ -36,7 +36,7 @@ const { chromium } = require('playwright');
     return o; });
 const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg); process.exitCode = 1; } else console.log('ok   ' + msg); };
   const near = (a, b, t) => Math.abs(a - b) <= t;
-  check(r2.free.balls === 4 && r2.free.cards === 4 && r2.free.heartMax === 5 && near(r2.free.dmg, 1.4, .06), 'Atölye yükseltmeleri serbest oyunda geçerli');
+  check(r2.free.balls === 4 + (r2.free.ev === 'rich' ? 3 : 0) && r2.free.cards === 4 && r2.free.heartMax === 5 && near(r2.free.dmg, 1.4, .06), 'Atölye yükseltmeleri serbest oyunda geçerli');
   check(r2.daily.balls === 1 && r2.daily.cards === 3 && r2.daily.dmg === 1 && r2.daily.ev === '' && r2.daily.livesCap, 'Günlük tahta eşit başlar');
   check(r2.duel.balls === 1 && r2.duel.dmg === 1 && r2.duel.ev === '', 'Düello eşit başlar');
   check(near(r4.kancaLv3.fb.dmg, .19, .001) && near(r4.kancaLv3.dmgPerHit, 1.19, .03), 'Kaptan bonusu + seviye bonusu');
