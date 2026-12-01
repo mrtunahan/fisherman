@@ -63,7 +63,7 @@ canvas{display:block;touch-action:none;border:2px solid var(--ink);border-radius
 .ctl:disabled{opacity:.3;cursor:default;box-shadow:none}
 .ctl svg{width:15px;height:15px}
 .bar .ctl{width:44px;height:44px;padding:0;justify-content:center;flex:none}.bar .ctl svg{width:19px;height:19px}
-button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(233,231,224,.92);}
 .sheet{width:100%;max-width:370px;display:flex;flex-direction:column;gap:12px;animation:rise .24s cubic-bezier(.2,.8,.3,1.2)}
 @keyframes rise{from{transform:translateY(16px) rotate(-1deg);opacity:0}to{transform:none;opacity:1}}
@@ -222,6 +222,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .nb span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nb:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .side .st.hot .v{color:var(--pink)}.side .st.hot .sub{color:var(--pink);font-weight:800}
+.side .sub.pow{color:var(--pink);font-weight:800}
 .side .sub{overflow:hidden;white-space:nowrap;max-width:100%}
 .wlist{display:grid;gap:12px}
 .wcard{display:grid;grid-template-columns:120px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:start;border:2px solid var(--ink);background:var(--sheet);box-shadow:4px 4px 0 var(--ink);padding:8px;cursor:pointer;color:var(--ink);font:inherit;border-radius:3px}
@@ -408,7 +409,7 @@ canvas{border:3px solid var(--ink);border-radius:20px;box-shadow:4px 5px 0 var(-
 .sheet h2,.over h2,.shop h2,.sheet .h,.over .h{line-height:1.12!important;padding-bottom:2px}
 #bestSt .gbar{width:3.4rem;margin:0}
 @media (min-width:900px){#bestSt{grid-template-columns:1fr}#bestSt .gbar{width:100%;max-width:6rem}}
-.rods{display:flex;justify-content:center;gap:5px;min-height:12px;margin-top:4px}.rods .pip{width:9px;height:9px;border-radius:50%;background:var(--pink);border:1.5px solid var(--ink)}.rods .pip.off{background:transparent;opacity:.45}
+.rods{display:flex;justify-content:center;gap:5px;min-height:12px;margin-top:4px}.rods svg.pip{width:15px;height:15px;overflow:visible}.rods svg.pip path{fill:var(--pink);stroke:var(--ink);stroke-width:2.2}.rods svg.pip.off path{fill:transparent;opacity:.5}
 .hearts svg.rod{width:24px;height:24px}.hearts svg.rod path{fill:none;stroke:var(--ink);stroke-width:2}.hearts svg.rod .line{stroke-width:1;stroke:var(--ink2)}.hearts svg.rod .reel{fill:var(--yellow);stroke:var(--ink);stroke-width:1.6}
 .stats .hearts{gap:3px}
 svg.rod{width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}svg.rod .reel{fill:var(--yellow)}svg.rod .line{stroke-width:1;stroke:var(--ink2)}
@@ -436,6 +437,9 @@ svg.rod.gone{opacity:.28}svg.rod.gone .reel{fill:none}
 @keyframes sptap{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
 @media (prefers-reduced-motion:reduce){#splash .sp-c,#splash .sp-tap{animation:none}}
 .evsheet .evlist{max-height:none}
+:focus{outline:none}
+@media (pointer:coarse){:focus,:focus-visible,button:focus-visible{outline:none!important}}
+canvas,body{-webkit-touch-callout:none}
 /* the record line and goal bar are gone; turn, hearts and best sit in three equal columns */
 #bestSub,#gBar{display:none!important}
 /* choosing a power: a calm full screen with only the cards */
@@ -1615,30 +1619,36 @@ function nextTurn(first){
 const aimDir = (px, py) => { const dx = px - S.launchX, dy = py - (FLOOR - R); if (dy > -14) return null; let a = Math.atan2(-dy, dx); a = Math.max(.12, Math.min(Math.PI - .12, a)); return { x:Math.cos(a), y:-Math.sin(a) }; };
 function shoot(dir){
   qWorld(S.world || WORLD); if (S.mode === 'daily') qProg('daily', 1, true);
-  S.phase = 'fire'; S.dir = dir; S.cast = performance.now() / 1000; S.toFire = S.balls * (lv('double') ? 2 : 1); S.fireT = 0; S.nextX = null; S.volleyT = 0; S.idx = 0; S.hits = 0; S.aim = null; S.vc = 0; S.cleared = false; S.capped = false;
+  S.phase = 'fire'; S.dir = dir; S.cast = performance.now() / 1000; { const want = S.balls * (lv('double') ? 2 : 1); S.toFire = Math.min(want, BALL_CAP); S.bw = want / S.toFire; } S.fireT = 0; S.nextX = null; S.volleyT = 0; S.idx = 0; S.hits = 0; S.aim = null; S.vc = 0; S.cleared = false; S.capped = false;
   $('fastBtn').disabled = false; $('recallBtn').disabled = true; renderControls(); audio();
 }
 function launchBall(){
   const k = [0, 5, 3, 2][lv('pierce')];
   const pw = S.fb.pw, pwP = !!pw && pw.k === 1 && Math.random() < PW[1].p(pw.l) * (1 + upv('pwr'));
-  S.flying.push({ x:S.launchX, y:FLOOR - R - 1, vx:S.dir.x, vy:S.dir.y, walls:0, pierce:(k > 0 && S.idx % k === k - 1) || pwP, pw:pwP, temp:false, split:false, inside:new Set() });
+  S.flying.push({ x:S.launchX, y:FLOOR - R - 1, vx:S.dir.x, vy:S.dir.y, walls:0, pierce:(k > 0 && S.idx % k === k - 1) || pwP, pw:pwP, temp:false, split:false, w:S.bw || 1, inside:new Set() });
   S.idx++; S.toFire--;
 }
 function speedNow(){ return BASE_SPEED * (1 + .25 * lv('speed')) * (evOn('swift') ? 1.3 : 1); }
 let slowT = 0;
-function timeScale(){ const base = S.fast ? 3 : !SET.auto ? 1 : S.volleyT > 12 ? 3 : S.volleyT > 6 ? 2 : 1; return slowT > 0 ? .25 : base; }
+function timeScale(){ const base = S.fast ? 2.5 : !SET.auto ? 1 : S.volleyT > 14 ? 2 : S.volleyT > 8 ? 1.5 : 1; return slowT > 0 ? .25 : base; }
+/* Late runs can bring hundreds of balls; past this many, extra balls are not thrown but make each thrown ball heavier */
+const BALL_CAP = 30, FLY_CAP = 120;
+/* past the cap a catch does not add another ball: every ball of the volley hits harder instead */
+const ballsOut = () => Math.min(S.balls, BALL_CAP), ballPow = () => S.balls / ballsOut();
+const powTxt = () => S.balls > BALL_CAP ? '⚡×' + (Math.round(ballPow() * 10) / 10) : '';
 
 function hitBlock(b, ball){
   if (b.dead) return;
   ball.n = (ball.n || 0) + 1; if (ball.n >= TIRED_AT + 6 * lv('ricochet')) tire(ball);
   S.hits++; sHit(S.hits);
   if (b.armor){ b.armor = false; b.flash = 1; b.hit = 1; blip(1250, .05, 'square', .05, .5); return; }
-  const raw = (1 + lv('power') + (lv('ricochet') ? Math.min(ball.walls, 4 * lv('ricochet')) : 0)) * (1 + upv('damage') + (S.fb.dmg || 0)) * lateMul() * (ball.amp || 1), dmg = Math.floor(raw) + (Math.random() < raw % 1 ? 1 : 0);
+  const raw = (1 + lv('power') + (lv('ricochet') ? Math.min(ball.walls, 4 * lv('ricochet')) : 0)) * (1 + upv('damage') + (S.fb.dmg || 0)) * lateMul() * (ball.amp || 1) * (ball.w || 1), dmg = Math.floor(raw) + (Math.random() < raw % 1 ? 1 : 0);
   // poison: a creature that was hit takes the card's damage at the end of every round (it does not stack per hit)
   if (lv('fire')) b.burn = Math.max(b.burn || 0, lv('fire'));
-  if (lv('split') && !ball.temp && !ball.split && S.flying.length < 400){
+  if (lv('split') && !ball.temp && !ball.split && S.flying.length >= FLY_CAP){ ball.split = true; ball.w = (ball.w || 1) * (1 + lv('split')); }
+  else if (lv('split') && !ball.temp && !ball.split){
     ball.split = true;
-    for (let i = 0; i < lv('split'); i++){ const a = (i % 2 ? -1 : 1) * (.32 + .18 * Math.floor(i / 2)), c = Math.cos(a), s = Math.sin(a); S.flying.push({ x:ball.x, y:ball.y, vx:ball.vx * c - ball.vy * s, vy:ball.vx * s + ball.vy * c, walls:ball.walls, pierce:false, temp:true, split:true, inside:new Set() }); }
+    for (let i = 0; i < lv('split'); i++){ const a = (i % 2 ? -1 : 1) * (.32 + .18 * Math.floor(i / 2)), c = Math.cos(a), s = Math.sin(a); S.flying.push({ x:ball.x, y:ball.y, vx:ball.vx * c - ball.vy * s, vy:ball.vx * s + ball.vy * c, walls:ball.walls, pierce:false, temp:true, split:true, w:ball.w, inside:new Set() }); }
   }
   const pw = S.fb.pw, pwOn = pw && pw.k !== 1 && Math.random() < PW[pw.k].p(pw.l) * (1 + upv('pwr'));
   damage(b, pwOn && pw.k === 0 ? dmg * 2 : dmg);
@@ -1900,7 +1910,7 @@ let shownLives = -1;
 const HEARTS_PER_ROD = 3;
 const rodSVG = cls => `<svg class="rod ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true"><path class="pole" d="M4 21L19 3"/><path class="line" d="M19 3c1.5 4 1.5 9 0 13"/><circle class="reel" cx="7.5" cy="17" r="2.6"/><path class="hk" d="M19 16v2.2a1.6 1.6 0 1 1-3.2 0"/></svg>`;
 let shownRods = '';
-function renderRods(){ const el = $('rods'); if (!el) return; const n = Math.max(0, S.hearts || 0), top = Math.max(HEARTS_PER_ROD, n), k = n + '|' + top; if (k === shownRods) return; shownRods = k; el.innerHTML = Array.from({ length:top }, (_, i) => `<i class="pip${i < n ? '' : ' off'}"></i>`).join(''); }
+function renderRods(){ const el = $('rods'); if (!el) return; const n = Math.max(0, S.hearts || 0), top = Math.max(HEARTS_PER_ROD, n), k = n + '|' + top; if (k === shownRods) return; shownRods = k; el.innerHTML = Array.from({ length:top }, (_, i) => heartSVG(i < n ? 'pip' : 'pip off')).join(''); }
 function rodBreak(){ S.broken_r = (S.broken_r || 0) + 1; heartBreak(); }
 const heartSVG = cls => `<svg class="${cls || ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${'M12 20.5s-8-4.8-8-10.8A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.7c0 6-8 10.8-8 10.8z'}"/></svg>`;
 function openHearts(){
@@ -2815,7 +2825,7 @@ function obsHit(ball, sim){
       if (dot < 0){ ball.vx -= 2 * dot * nx; ball.vy -= 2 * dot * ny; hit = true; if (!sim){ o.flash = 1; blip(300, .06, 'square', .04); } } const push = (lim - m) / Math.SQRT2 + .01; ball.x += nx * push; ball.y += ny * push; }
     else if (o.kind === 'amp'){ if (sim || ball.amp || ball.tired) continue; if (Math.hypot(dx, dy) < 13){ ball.amp = 2; o.flash = 1; qProg('helper', 1); blip(990, .08, 'triangle', .05, 1.5); } }
     else if (o.kind === 'prism'){ if (sim || ball.prz || ball.tired) continue; if (Math.hypot(dx, dy) < 13){ ball.prz = true; o.flash = 1; qProg('helper', 1); blip(1320, .07, 'sine', .05, .8);
-        if (S.flying.length < 400) for (const a of [-.42, .42]){ const c = Math.cos(a), sn = Math.sin(a); S.flying.push({ x:ball.x, y:ball.y, vx:ball.vx * c - ball.vy * sn, vy:ball.vx * sn + ball.vy * c, walls:ball.walls, pierce:false, temp:true, split:true, prz:true, amp:ball.amp, inside:new Set() }); } } }
+        if (S.flying.length >= FLY_CAP) ball.w = (ball.w || 1) * 3; else for (const a of [-.42, .42]){ const c = Math.cos(a), sn = Math.sin(a); S.flying.push({ x:ball.x, y:ball.y, vx:ball.vx * c - ball.vy * sn, vy:ball.vx * sn + ball.vy * c, walls:ball.walls, pierce:false, temp:true, split:true, prz:true, amp:ball.amp, w:ball.w, inside:new Set() }); } } }
     else if (o.kind === 'spring'){ const d = Math.hypot(dx, dy); if (ball.sp === o.id){ if (d > 20) ball.sp = null; continue; }
       if (d < 13){ if (!sim) qProg('helper', 1); ball.sp = o.id; const sx = (ball.vx >= 0 ? 1 : -1) * .12; ball.vx = sx; ball.vy = -Math.sqrt(1 - sx * sx); hit = true; if (!sim){ o.flash = 1; blip(440, .1, 'square', .04, 2.2); } } }
     else if (o.kind === 'portal'){ const d = Math.hypot(dx, dy);
@@ -4559,13 +4569,13 @@ function draw(){
       if (S.aim) drawSight(aimTrace(S.aim), tipX, tipY, t);
       else if (MAPW === 'sea') { cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.1; const sway = Math.sin(t * 1.6) * 3; cx.beginPath(); cx.moveTo(tipX, tipY); cx.quadraticCurveTo(tipX + sway, tipY + 14, tipX + sway * 1.5, tipY + 28); cx.stroke(); hookAt(tipX + sway * 1.5 + 4, tipY + 30); }
     }
-    const cnt = S.phase === 'fire' ? (S.toFire > 0 ? S.toFire : '') : S.balls;
-    if (cnt !== ''){ cx.font = '600 12px "Fredoka", "IBM Plex Sans Arabic", sans-serif'; cx.fillStyle = '#f2f0ea'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('×' + fmtN(cnt), Math.max(40, Math.min(W - 40, lx + 60)), FLOOR + 6); }
+    const cnt = S.phase === 'fire' ? (S.toFire > 0 ? S.toFire : '') : ballsOut();
+    if (cnt !== ''){ cx.font = '600 12px "Fredoka", "IBM Plex Sans Arabic", sans-serif'; cx.fillStyle = '#f2f0ea'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('×' + fmtN(cnt) + (powTxt() ? ' ' + powTxt() : ''), Math.max(40, Math.min(W - 40, lx + 60)), FLOOR + 6); }
   }
   // motion trails, then the thrown balls themselves
   if (!SET.calm){ cx.lineCap = 'round'; { const tr = skinNow().trail; cx.strokeStyle = tr === 'rainbow' ? `hsl(${(t * 240) % 360},90%,60%)` : tr || MAPDEF[MAPW].spark; } cx.lineWidth = R * 1.3; cx.globalAlpha = .28; cx.beginPath(); for (const b of S.flying){ if (b.tired) continue; cx.moveTo(b.x - b.vx * 18, b.y - b.vy * 18); cx.lineTo(b.x, b.y); } cx.stroke(); cx.globalAlpha = 1; }
   // thrown bait: red-and-white bobbers
-  if (!LITE){ cx.fillStyle = 'rgba(255,232,0,.3)'; cx.beginPath(); let any = false; for (const b of S.flying) if ((b.pierce || b.amp) && !b.tired){ cx.moveTo(b.x + R + 5, b.y); cx.arc(b.x, b.y, R + 5, 0, 7); any = true; } if (any) cx.fill(); }
+  if (!LITE){ cx.fillStyle = 'rgba(255,232,0,.3)'; cx.beginPath(); let any = false; for (const b of S.flying) if ((b.pierce || b.amp || b.w >= 1.5) && !b.tired){ cx.moveTo(b.x + R + 5, b.y); cx.arc(b.x, b.y, R + 5, 0, 7); any = true; } if (any) cx.fill(); }
   for (const b of S.flying){
     cx.globalAlpha = b.tired ? .35 : 1;
     { const SK = skinNow(); if (SK.id !== 'def'){ drawSkinBall(b, SK, t); continue; } }
@@ -4634,7 +4644,7 @@ let hudKey = '';
 function renderHud(){
   const best = S.mode === 'duel' ? S.target : ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.balls + S.pending, S.lives, S.hearts, best, S.mode, ch.t, ch.p, WORLD].join('|');
   if (k === hudKey) return; hudKey = k;
-  $('turnN').textContent = fmtN(S.turn); $('ballN').textContent = fmtN(S.balls + S.pending); renderHearts(); $('bestN').textContent = fmtN(S.mode === 'duel' ? best : Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
+  $('turnN').textContent = fmtN(S.turn); { const n = S.balls + S.pending; $('ballN').textContent = fmtN(Math.min(n, BALL_CAP)); const sb = $('ballN').nextElementSibling; sb.textContent = n > BALL_CAP ? '⚡×' + Math.round(n / BALL_CAP * 10) / 10 : ''; sb.classList.toggle('pow', n > BALL_CAP); } renderHearts(); $('bestN').textContent = fmtN(S.mode === 'duel' ? best : Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
   $('modeLbl').textContent = T('l_turn') + (S.mode === 'duel' ? '\n' + T('mode_duel') : '');
   $('bestLbl').textContent = S.mode === 'daily' ? T('l_today') : S.mode === 'duel' ? T('mode_duel') : T('l_best');
 }
