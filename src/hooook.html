@@ -442,6 +442,13 @@ svg.rod.gone{opacity:.28}svg.rod.gone .reel{fill:none}
 canvas,body{-webkit-touch-callout:none}
 /* the record line and goal bar are gone; turn, hearts and best sit in three equal columns */
 #bestSub,#gBar{display:none!important}
+/* top row: round on the left, the map's name in the middle, rods on the right; no best score, no rod label */
+#bestSt{display:none!important}
+.stats .lives > small[data-t="l_lives"]{display:none}
+.stats .lives{align-items:flex-end}
+.mapnm{font:700 1.02rem/1.15 var(--display);color:var(--ink);text-align:center;letter-spacing:.01em;padding:4px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--sheet);box-shadow:2px 3px 0 var(--ink);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:360px){.mapnm{font-size:.86rem;padding:3px 9px}}
+@media (min-width:900px){.stats .mapnm{grid-column:1 / -1;grid-row:1;justify-self:start;margin-bottom:6px}.stats .turn,.stats .side{grid-row:2}.stats .side{display:flex;justify-content:flex-end}.stats .lives{align-items:center}}
 /* choosing a power: a calm full screen with only the cards */
 .layer.pick{position:fixed;inset:0;z-index:80;background:var(--paper);align-items:safe center;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
 .layer.pick .sheet{margin-block:auto}
@@ -450,7 +457,8 @@ canvas,body{-webkit-touch-callout:none}
   .stats .side{display:contents}
   .stats .side .st{padding:0}
   .stats .turn{justify-self:start}
-  .stats .lives{justify-self:center;position:relative;padding-bottom:4px}
+  .stats .lives{justify-self:end;position:relative;padding-bottom:4px}
+  .stats .mapnm{justify-self:center;align-self:center}
   .stats .lives .htimer{position:static;height:auto;font-size:.62rem;line-height:1.1}
   .stats .lives .htimer:empty{display:none}
   #bestSt .v{line-height:1}
@@ -480,6 +488,7 @@ canvas,body{-webkit-touch-callout:none}
   </header>
   <div class="stats">
     <div class="turn"><span id="turnN">1</span><small id="modeLbl">Serbest oyun</small></div>
+    <div class="mapnm" id="mapNm" aria-live="polite"></div>
     <div class="side">
       <div class="st"><small data-t="l_bait">Yem</small><span class="v" id="ballN">1</span><small class="sub"></small></div>
       <button class="st lives" type="button" id="livesBtn"><small data-t="l_lives">Can</small><span class="v hearts" id="hearts" aria-label="Can"></span><span class="rods" id="rods" aria-hidden="true"></span><small class="sub htimer" id="heartT" dir="ltr"></small></button>
@@ -4748,9 +4757,9 @@ function loop(now){
 /* ---------- HUD ---------- */
 let hudKey = '';
 function renderHud(){
-  const best = S.mode === 'duel' ? S.target : ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.balls + S.pending, S.lives, S.hearts, best, S.mode, ch.t, ch.p, WORLD].join('|');
+  const best = S.mode === 'duel' ? S.target : ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.balls + S.pending, S.lives, S.hearts, best, S.mode, ch.t, ch.p, WORLD, T(MAPDEF[WORLD].name)].join('|');
   if (k === hudKey) return; hudKey = k;
-  $('turnN').textContent = fmtN(S.turn); { const n = S.balls + S.pending; $('ballN').textContent = fmtN(Math.min(n, BALL_CAP)); const sb = $('ballN').nextElementSibling; sb.textContent = n > BALL_CAP ? '⚡×' + Math.round(n / BALL_CAP * 10) / 10 : ''; sb.classList.toggle('pow', n > BALL_CAP); } renderHearts(); $('bestN').textContent = fmtN(S.mode === 'duel' ? best : Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
+  $('mapNm').textContent = T(MAPDEF[WORLD].name); $('turnN').textContent = fmtN(S.turn); { const n = S.balls + S.pending; $('ballN').textContent = fmtN(Math.min(n, BALL_CAP)); const sb = $('ballN').nextElementSibling; sb.textContent = n > BALL_CAP ? '⚡×' + Math.round(n / BALL_CAP * 10) / 10 : ''; sb.classList.toggle('pow', n > BALL_CAP); } renderHearts(); $('bestN').textContent = fmtN(S.mode === 'duel' ? best : Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
   $('modeLbl').textContent = T('l_turn') + (S.mode === 'duel' ? '\n' + T('mode_duel') : '');
   $('bestLbl').textContent = S.mode === 'daily' ? T('l_today') : S.mode === 'duel' ? T('mode_duel') : T('l_best');
 }
