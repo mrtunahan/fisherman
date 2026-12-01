@@ -3848,7 +3848,7 @@ function drawStaff(hx, hy, ang, len, t, ct){
   const ca = Math.cos(ang), sa = Math.sin(ang), x0 = hx - ca * 14, y0 = hy - sa * 14, tx = hx + ca * len, ty = hy + sa * len;
   cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 4.2; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(tx - ca * 4, ty - sa * 4); cx.stroke();
   cx.strokeStyle = '#7a4a26'; cx.lineWidth = 2.4; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(tx - ca * 4, ty - sa * 4); cx.stroke();
-  const boost = ct < .45 ? 1 - ct / .45 : 0, gr = 3.6 + Math.sin(t * 5) * .5 + boost * 2;
+  const boost = ct >= 0 && ct < .45 ? 1 - ct / .45 : 0, gr = 3.6 + Math.sin(t * 5) * .5 + boost * 2;
   cx.fillStyle = `rgba(157,78,221,${.25 + boost * .35})`; cx.beginPath(); cx.arc(tx, ty, gr * 2.4, 0, 7); cx.fill();
   cx.fillStyle = '#c9a6ff'; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.3; cx.beginPath(); cx.moveTo(tx, ty - gr); cx.lineTo(tx + gr * .8, ty); cx.lineTo(tx, ty + gr); cx.lineTo(tx - gr * .8, ty); cx.closePath(); cx.fill(); cx.stroke();
   cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(tx - gr * .2, ty - gr * .35, .9, 0, 7); cx.fill();
@@ -4389,7 +4389,7 @@ function drawStand(map, t){
 function drawTool(map, hx, hy, ang, len, t, ct){
   const ca = Math.cos(ang), sa = Math.sin(ang), x0 = hx - ca * 12, y0 = hy - sa * 12, tx = hx + ca * len, ty = hy + sa * len;
   const rod = (w, col) => { cx.strokeStyle = '#1f1d1a'; cx.lineWidth = w + 1.8; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(tx - ca * 4, ty - sa * 4); cx.stroke(); cx.strokeStyle = col; cx.lineWidth = w; cx.stroke(); };
-  const boost = ct < .45 ? 1 - ct / .45 : 0;
+  const boost = ct >= 0 && ct < .45 ? 1 - ct / .45 : 0;
   if (EPIC[map]){ EPIC[map].tool(rod, tx, ty, ca, sa, boost); return; }
   if (map === 'space'){ rod(2.6, '#b8c4cf'); cx.fillStyle = `rgba(94,196,196,${.25 + boost * .4})`; cx.beginPath(); cx.arc(tx, ty, 7 + boost * 4, 0, 7); cx.fill(); cx.fillStyle = '#5ec4c4'; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.3; cx.beginPath(); cx.arc(tx, ty, 3.6, 0, 7); cx.fill(); cx.stroke(); }
   else if (map === 'dino'){ rod(2.6, '#7a4a26'); const px = -sa, py = ca; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 3.6; cx.beginPath(); cx.moveTo(tx - ca * 4, ty - sa * 4); cx.lineTo(tx + px * 6 + ca * 3, ty + py * 6 + sa * 3); cx.moveTo(tx - ca * 4, ty - sa * 4); cx.lineTo(tx - px * 6 + ca * 3, ty - py * 6 + sa * 3); cx.stroke(); cx.strokeStyle = '#7a4a26'; cx.lineWidth = 2; cx.stroke();
@@ -4537,7 +4537,7 @@ function draw(){
   if (S.phase !== 'over'){
     const aimD = S.phase === 'aim' && S.aim ? S.aim : S.phase === 'fire' && S.dir ? S.dir : null;
     let ang = aimD ? Math.atan2(aimD.y, aimD.x) : -Math.PI / 2 + .55 + Math.sin(t * 1.3) * .05;
-    const ct = S.cast ? t - S.cast : 9;
+    const ct = S.cast && t >= S.cast ? t - S.cast : 9;
     if (ct < .45 && aimD){ const back = -Math.PI / 2 + (aimD.x > 0 ? -.9 : .9), k = ct < .18 ? ct / .18 : 1 - (ct - .18) / .27, e = k * k * (3 - 2 * k); ang = ang + (back - ang) * e; }
     const BS = 1.35;
     cx.save(); cx.translate(lx, by); cx.scale(BS, BS); cx.translate(-lx, -by);
