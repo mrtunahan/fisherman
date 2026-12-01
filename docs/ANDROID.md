@@ -178,8 +178,8 @@ Console → **Uygulama oluştur**: ad "Hooook", varsayılan dil Türkçe, tür *
 | Alan | Dosya / öneri |
 |---|---|
 | Uygulama simgesi 512×512 | `store/icon-512.png` |
-| Öne çıkan görsel 1024×500 | `store/feature-graphic.png` |
-| Telefon ekran görüntüleri (en az 2) | `store/screenshot-1.png` … `screenshot-4.png` |
+| Öne çıkan görsel 1024×500 | `store/<dil>/feature-graphic.png` |
+| Telefon ekran görüntüleri (en az 2) | `store/<dil>/screenshot-1.png` … `screenshot-6.png` |
 | Kısa açıklama (80 karakter) | Oltanı at, yemi sektir, balıkları denize kaçmadan yakala! |
 | Uzun açıklama | README'deki "Oyunun içeriği" bölümünden derlenebilir |
 | Kategori | Oyun → Bulmaca (ya da Gündelik) |

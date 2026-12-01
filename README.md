@@ -2,7 +2,7 @@
 
 Oltayla yem fırlatıp sektirdiğin, balıkları ve deniz canlılarını denize kaçmadan yakaladığın bir bulmaca oyunu. Risograf baskı görünümünde, 6 dilde.
 
-![Oyun](store/screenshot-1.png)
+![Oyun](store/tr/screenshot-1.png)
 
 ## Oyunun içeriği
 

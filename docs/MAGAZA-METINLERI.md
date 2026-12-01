@@ -1,318 +1,362 @@
-# Google Play mağaza metinleri (6 dil)
+# Play Store mağaza girişi (arama için düzenlenmiş)
 
-Play Console → **Büyüme → Mağaza varlığı → Ana mağaza girişi** → **Çeviri ekle / Dilleri yönet**. Her dil için aşağıdaki metinleri yapıştır. Görseller `store/<dil>/` klasöründe: `feature-graphic.png` (öne çıkan grafik) ve `screenshot-1..4.png` (telefon ekran görüntüleri). Uygulama simgesi her dilde aynı: `store/icon-512.png`.
+Bu metinler Play Console → **Kullanıcı sayısını artırın → Mağaza varlığı → Ana mağaza girişi** sayfasına yapıştırılır. Diğer diller aynı sayfadaki **Çeviriler** bölümünden eklenir. Görseller `store/<dil>/` klasöründe.
 
-| Play dili | Klasör |
+## Neden bu isim ve metinler?
+
+- **Oyun adı (en çok 30 karakter):** Google Play aramasında en ağır basan alan ad. "Hooook" kimse tarafından aranmayan özgün bir kelime; yanına türün arama kelimesini ekledik ("Top Sektirme Oyunu", "Bounce Ball Puzzle"). Telefondaki uygulama adı "Hooook" olarak kalır; bu yalnızca mağazadaki başlık.
+- **Kısa açıklama (en çok 80 karakter):** İkinci en önemli alan. Ana kelimeler: top, sektir, yakala, bulmaca, internetsiz.
+- **Tam açıklama:** Kelimeler doğal cümlelerin içinde ve birkaç kez geçiyor (top oyunu, tuğla kırma, nişan alma, bulmaca, zeka oyunu, internetsiz). Aynı kelimeyi art arda sıralamak (doldurma) Google kurallarına aykırı ve sıralamayı düşürür; bu yüzden yapılmadı.
+- **Kurallara uyum:** "En iyi", "1 numara", "ücretsiz", fiyat ya da indirim gibi ifadeler ve başka oyunların adları **kullanılmadı**; Google bunları başlıkta ve görsellerde yasaklıyor.
+
+## Türkçe için arama kelimeleri
+
+| Kelime | Nerede geçiyor |
 |---|---|
-| Türkçe – tr-TR | `store/tr` |
-| English (United States) – en-US | `store/en` |
-| Español (España) – es-ES ve Español (Latinoamérica) – es-419 | `store/es` |
-| Português (Brasil) – pt-BR | `store/pt` |
-| Deutsch – de-DE | `store/de` |
-| العربية – ar | `store/ar` |
+| top sektirme / top oyunu | Başlık, kısa ve tam açıklama |
+| bulmaca, zeka oyunu | Kısa ve tam açıklama |
+| internetsiz oyun | Kısa ve tam açıklama |
+| tuğla kırma, nişan alma | Tam açıklamanın sonu |
+| balık / yaratık yakalama | Tam açıklama |
+
+Etiketler (**Mağaza ayarları → Etiketler**) zaten uygun: Arcade, Bulmaca, Fiziğe dayalı, Gündelik, Tuğla kırma.
+
+## Görseller
+
+Her dil için `store/<dil>/` klasöründe:
+
+| Dosya | Ölçü | Play Console alanı |
+|---|---|---|
+| `screenshot-1.png` … `screenshot-6.png` | 1080 × 1920 | Telefon ekran görüntüleri (sırayla yükle) |
+| `feature-graphic.png` | 1024 × 500 | Öne çıkan grafik |
+| `store/icon-512.png` | 512 × 512 | Uygulama simgesi (değişmedi) |
+
+Ekran görüntüsü başlıkları: 1) Nişan al, sektir, hepsini yakala · 2) Her 25 turda dev bir boss · 3) 10 dünya, 220 sevimli yaratık · 4) Kaptanını seç, yem gücünü büyüt · 5) Her hafta yeni etkinlik ve görev · 6) Arkadaşına bağlantıyla meydan oku.
+
+İlk iki ekran görüntüsü en önemlisi: arama sonuçlarında çoğu zaman sadece onlar görünür. Bu yüzden ilk ikisi oyunun kendisini (nişan alma ve boss) gösteriyor.
+
+Görselleri yeniden üretmek için: `npm run store-images` (ya da tek dil için `node tools/store-images.js tr`).
 
 ---
 
-## tr-TR
+## Türkçe (tr-TR)
 
-**Uygulama adı:** Hooook
-
-**Kısa açıklama:**
+**Oyun adı** (26/30):
 ```
-Yemi fırlat, sektir, yakala! 10 dünya, boss'lar ve arkadaşına meydan okuma.
+Hooook: Top Sektirme Oyunu
 ```
 
-**Tam açıklama:**
-```
-Geri çek, nişan al, bırak! Yemler duvarlardan seker, canlılara çarpar. Her canlının üstündeki sayı kaç vuruşta yakalanacağını gösterir. Canlılar her turda bir sıra yaklaşır; sona ulaşırlarsa bir kalbin gider.
+Diğer isim seçenekleri: `Hooook: Top Fırlat & Yakala` · `Hooook: Bulmaca Top Oyunu`
 
-10 DÜNYA
-• Deniz: kaptanlar, balıklar ve dalgalar
+**Kısa açıklama** (77/80):
+```
+Topu fırlat, duvardan sektir, 220 yaratığı yakala! İnternetsiz bulmaca oyunu.
+```
+
+**Tam açıklama** (2078/4000):
+```
+Nişan al, topu fırlat, duvarlardan sektir ve yaratıkları yakala! Hooook, tek parmakla oynanan, öğrenmesi kolay ama bırakması zor bir top sektirme ve bulmaca oyunu.
+
+Her yaratığın üstündeki sayı, kaç vuruşta yakalanacağını gösterir. Yaratıklar her turda bir sıra yaklaşır. Doğru açıyı bul, toplarını sektir, zincirleme vuruşlarla tahtayı temizle. Her tur bir zeka oyunu, her atış yeni bir strateji.
+
+🌍 10 FARKLI DÜNYA
+• Deniz: balıklar, ahtapotlar ve balon balıkları
 • Akademi: büyücüler ve karanlık canavarlar
-• Uzay: astronotlar ve sevimli uzaylılar
-• Dino Vadisi: kaşifler ve yaramaz dinolar
+• Uzay: astronotlar, uzaylılar ve gezegenler
+• Dino Vadisi: kaşifler ve sevimli dinozorlar
 • Şeker Diyarı: şekerciler ve yaramaz tatlılar
-• Gladyatör Arenası: gladyatörler ve arena hayvanları
-• Samuray Vadisi: samuraylar ve tilki ruhları
-• Viking Fiyordu: vikingler ve troller
-• Firavun Çölü: kaşifler ve mumyalar
-• Ejderha Kalesi: şövalyeler ve ejderhalar
+• Gladyatör Arenası: aslanlar, boğalar ve filler
+• Samuray Vadisi: tilki ruhları, oniler ve ejderler
+• Viking Fiyordu: troller, deniz yılanı ve buz ejderi
+• Firavun Çölü: mumyalar, kobralar ve sfenks
+• Ejderha Kalesi: goblinler, zırhlar ve ejderhalar
 
-YEM GÜÇLERİ
-• Her kaptanın yemi kendine özgü bir güçle atılır: kritik vuruş, delici yem, zincir, alev, patlama
-• Kaptanın seviyesi arttıkça güç büyür; altınla güçlendirebilirsin
-• Görünümler topu, izini ve güç efektlerini kendi rengine boyar
+🎣 50 KAPTAN VE YEM GÜÇLERİ
+Her dünyada 5 kaptan seni bekliyor. Her kaptanın yemi kendine özgü bir güçle atılır: kritik vuruş, delici yem, zincir, alev ve patlama. Kaptanın seviyesi arttıkça gücü de büyür.
 
-HER OYUN FARKLI
-• Her 25 turda dev bir boss: yen, sandığı kap
-• Zırhlı, bölünen, kayan ve iyileştiren özel canlılar
-• Tamponlar, sekme taşları ve ışınlanma kapıları
+🎯 HER OYUN FARKLI
+• Her 25 turda dev bir boss: yen, hazine sandığını kap
+• Zırhlı, bölünen, kayan ve iyileştiren özel yaratıklar
+• Tamponlar, sekme taşları, ışınlanma kapıları, güç halkası, prizma ve zıplama yayı
 • 13 güç kartı: zehir, şimşek, bölünme, rikoşe ve fazlası
+• Oltaların ve kalplerin: her olta 3 can taşır, hepsi kırılınca oyun biter
 
-ARKADAŞINA MEYDAN OKU
-• Oyun sonunda bir kod al, arkadaşın aynı tahtada seni geçmeye çalışsın
-• Sonucunu havalı bir resim kartı olarak paylaş
+🏆 REKABET VE ÖDÜLLER
+• Arkadaşına bağlantıyla meydan oku: aynı tahtada kim daha ileri gidecek?
+• Herkesin aynı tahtada yarıştığı günlük oyun
+• Her hafta 3 yeni etkinlik ve etkinlik görevleri
+• Günlük, haftalık ve aylık görevler
+• Rozetler, giriş takvimi, akvaryum koleksiyonu ve top görünümleri
 
-HER GÜN BİR SEBEP
-• Günlük görevler ve 7 günlük giriş ödülü
-• Haftalık etkinlik: altın, hız, bolluk ya da bonus haftası
-• Günlük tahta: herkes aynı dizilişle oynar, serini koru
-• 19 rozet, karakter seviyeleri, koleksiyon akvaryumu ve top görünümleri
+✨ NEDEN HOOOOK?
+• Tek parmakla oynanır, kısa molalar için ideal
+• İnternet olmadan da oynayabilirsin
+• Rahatlatıcı müzik ve sevimli el çizimi tarz
+• Türkçe dahil 6 dil
+• Her yaşa uygun, şiddet içermez
 
-Türkçe, İngilizce, İspanyolca, Portekizce, Almanca ve Arapça. İnternetsiz oynanabilir.
+Top oyunları, tuğla kırma, nişan alma ve bulmaca oyunlarını seviyorsan Hooook tam sana göre. Oltanı at, sektir, hepsini yakala!
 ```
 
 ---
 
-## en-US
+## English (en-US)
 
-**App name:** Hooook
-
-**Short description:**
+**Oyun adı** (26/30):
 ```
-Throw, bounce, catch! 10 worlds, giant bosses and duels with your friends.
+Hooook: Bounce Ball Puzzle
 ```
 
-**Full description:**
+Diğer isim seçenekleri: `Hooook: Ball Bounce & Catch` · `Hooook: Aim & Bounce Balls`
+
+**Kısa açıklama** (78/80):
 ```
-Pull back, aim, release! Your throws bounce off the walls and hit the creatures. The number on each one shows how many hits it takes to catch it. Every round they move one row closer; if they reach the end, you lose a heart.
+Aim, bounce and catch 220 cute creatures! A relaxing offline ball puzzle game.
+```
 
-10 WORLDS
-• Sea: captains, fish and rolling waves
-• Academy: wizards and dark creatures
-• Space: astronauts and cute aliens
-• Dino Valley: explorers and cheeky dinos
-• Candy Land: candy makers and naughty sweets
-• Gladiator Arena: gladiators and arena beasts
-• Samurai Valley: samurai and fox spirits
-• Viking Fjord: vikings and trolls
-• Pharaoh Desert: explorers and mummies
-• Dragon Castle: knights and dragons
+**Tam açıklama** (2033/4000):
+```
+Aim, throw, bounce off the walls and catch them all! Hooook is a one-finger ball bounce puzzle game that is easy to learn and hard to put down.
 
-BAIT POWERS
-• Every captain throws bait with a power of its own: critical hit, piercing bait, chain, flame, blast
-• Powers grow with the captain's level, and you can power them up with gold
-• Looks paint the ball, its trail and the power effects in their own colour
+The number on each creature shows how many hits it takes to catch it. Every round the creatures move one row closer. Find the perfect angle, bounce your balls and clear the board with chain combos. Every round is a little brain teaser, every shot a new strategy.
 
-EVERY RUN IS DIFFERENT
-• A giant boss every 25 rounds: beat it and grab the chest
+🌍 10 WORLDS
+• Sea: fish, octopuses and pufferfish
+• Academy: wizards and shadowy monsters
+• Space: astronauts, aliens and planets
+• Dino Valley: explorers and cute dinosaurs
+• Candy Land: candy makers and cheeky sweets
+• Gladiator Arena: lions, bulls and elephants
+• Samurai Valley: fox spirits, oni and dragons
+• Viking Fjord: trolls, a sea serpent and an ice dragon
+• Pharaoh Desert: mummies, cobras and a sphinx
+• Dragon Castle: goblins, haunted armour and dragons
+
+🎣 50 CAPTAINS AND BAIT POWERS
+Five captains wait in every world. Each captain throws bait with a power of its own: critical hit, piercing bait, chain, flame and blast. Powers grow as your captain levels up.
+
+🎯 EVERY RUN IS DIFFERENT
+• A giant boss every 25 rounds: beat it and grab the treasure chest
 • Armoured, splitting, sliding and healing creatures
-• Bumpers, bounce stones and portals
+• Bumpers, bounce stones, portals, power rings, prisms and springs
 • 13 power cards: poison, lightning, split, ricochet and more
+• Rods and hearts: each rod carries 3 lives, the run ends when all rods break
 
-CHALLENGE YOUR FRIENDS
-• Get a code at the end of a run; your friend plays the same board and tries to beat you
-• Share your result as a cool picture card
+🏆 COMPETE AND COLLECT
+• Challenge a friend with a link: who gets further on the same board?
+• A daily board where everyone plays the same puzzle
+• 3 new events every week with event goals
+• Daily, weekly and monthly quests
+• Badges, a login calendar, an aquarium collection and ball skins
 
-A REASON TO COME BACK
-• Daily quests and a 7-day login reward
-• Weekly events: gold, speed, plenty or bonus week
-• Daily board: everyone plays the same layout; keep your streak
-• 19 badges, character levels, a collection aquarium and ball skins
+✨ WHY HOOOOK?
+• One-finger controls, perfect for short breaks
+• Play offline, no internet needed
+• Relaxing music and a cute hand-drawn style
+• 6 languages
+• Family friendly, no violence
 
-English, Turkish, Spanish, Portuguese, German and Arabic. Plays offline.
+If you enjoy ball games, brick breakers, aiming games and puzzles, Hooook is for you. Cast, bounce, catch them all!
 ```
 
 ---
 
-## es-ES / es-419
+## Español (es-ES)
 
-**Nombre de la app:** Hooook
-
-**Descripción breve:**
+**Oyun adı** (28/30):
 ```
-¡Lanza, rebota y atrapa! 10 mundos, jefes gigantes y duelos con amigos.
+Hooook: Juego de Bola Rebote
 ```
 
-**Descripción completa:**
+Diğer isim seçenekleri: `Hooook: Lanza y Rebota`
+
+**Kısa açıklama** (78/80):
 ```
-¡Tira hacia atrás, apunta y suelta! Tus lanzamientos rebotan en las paredes y golpean a las criaturas. El número de cada una indica cuántos golpes necesitas para atraparla. Cada ronda se acercan una fila; si llegan al final, pierdes un corazón.
+¡Apunta, rebota y atrapa 220 criaturas! Puzle de bolas relajante sin internet.
+```
 
-10 MUNDOS
-• Mar: capitanes, peces y olas
-• Academia: magos y criaturas oscuras
-• Espacio: astronautas y alienígenas simpáticos
-• Valle Dino: exploradores y dinos traviesos
-• País de los Dulces: confiteros y dulces traviesos
-• Arena de Gladiadores: gladiadores y fieras
-• Valle Samurái: samuráis y espíritus zorro
-• Fiordo Vikingo: vikingos y trols
-• Desierto del Faraón: exploradores y momias
-• Castillo del Dragón: caballeros y dragones
+**Tam açıklama** (1594/4000):
+```
+¡Apunta, lanza, rebota en las paredes y atrápalos a todos! Hooook es un juego de puzle de rebote de bolas que se juega con un dedo: fácil de aprender y difícil de dejar.
 
-PODERES DEL CEBO
-• Cada capitán lanza un cebo con su propio poder: golpe crítico, cebo perforante, cadena, llama, explosión
-• Los poderes crecen con el nivel del capitán y puedes mejorarlos con oro
-• Los aspectos pintan la bola, su estela y los efectos del poder con su propio color
+El número de cada criatura indica cuántos golpes necesitas para atraparla. En cada ronda las criaturas bajan una fila. Busca el ángulo perfecto, haz rebotar tus bolas y limpia el tablero con combos en cadena.
 
-CADA PARTIDA ES DISTINTA
-• Un jefe gigante cada 25 rondas: derrótalo y llévate el cofre
-• Criaturas acorazadas, que se dividen, que se deslizan y que curan
-• Parachoques, piedras de rebote y portales
+🌍 10 MUNDOS
+Mar, Academia, Espacio, Valle Dino, País de los Dulces, Arena de Gladiadores, Valle Samurái, Fiordo Vikingo, Desierto del Faraón y Castillo del Dragón, cada uno con sus criaturas, capitanes y música.
+
+🎣 50 CAPITANES Y PODERES DEL CEBO
+Cada capitán lanza el cebo con su propio poder: golpe crítico, cebo perforante, cadena, llama y explosión. Los poderes crecen con el nivel del capitán.
+
+🎯 CADA PARTIDA ES DISTINTA
+• Un jefe gigante cada 25 rondas con cofre de tesoro
+• Criaturas acorazadas, que se dividen, se deslizan o curan
+• Parachoques, piedras, portales, anillos de poder, prismas y muelles
 • 13 cartas de poder: veneno, rayo, división, rebote y más
+• Cañas y corazones: cada caña tiene 3 vidas
 
-DESAFÍA A TUS AMIGOS
-• Al terminar recibes un código: tu amigo juega el mismo tablero e intenta superarte
-• Comparte tu resultado como una tarjeta con imagen
+🏆 COMPITE Y COLECCIONA
+• Reta a un amigo con un enlace en el mismo tablero
+• Tablero diario igual para todos
+• 3 eventos nuevos cada semana
+• Misiones diarias, semanales y mensuales
+• Insignias, calendario de recompensas, acuario y aspectos de bola
 
-UN MOTIVO PARA VOLVER
-• Misiones diarias y premio de 7 días
-• Eventos semanales: semana de oro, de velocidad, de abundancia o de bonus
-• Tablero diario: todos juegan la misma disposición; mantén tu racha
-• 19 insignias, niveles de personaje, un acuario de colección y aspectos de bola
+✨ POR QUÉ HOOOOK
+• Se juega con un dedo, ideal para pausas cortas
+• Juega sin internet
+• Música relajante y estilo dibujado a mano
+• Apto para toda la familia
 
-Español, inglés, turco, portugués, alemán y árabe. Se juega sin conexión.
+Si te gustan los juegos de bolas, rompe ladrillos, puntería y puzles, Hooook es para ti.
 ```
 
 ---
 
-## pt-BR
+## Português (pt-BR)
 
-**Nome do app:** Hooook
-
-**Descrição curta:**
+**Oyun adı** (29/30):
 ```
-Lance, quique e capture! 10 mundos, chefes gigantes e duelos com amigos.
+Hooook: Jogo de Bola Quicando
 ```
 
-**Descrição completa:**
+Diğer isim seçenekleri: `Hooook: Mire e Quique`
+
+**Kısa açıklama** (79/80):
 ```
-Puxe, mire e solte! Seus lançamentos quicam nas paredes e acertam as criaturas. O número em cada uma mostra quantos golpes faltam para capturá-la. A cada rodada elas chegam uma fileira mais perto; se alcançarem o fim, você perde um coração.
+Mire, quique e pegue 220 criaturas! Quebra-cabeça de bolas relaxante e offline.
+```
 
-10 MUNDOS
-• Mar: capitães, peixes e ondas
-• Academia: magos e criaturas sombrias
-• Espaço: astronautas e alienígenas fofos
-• Vale Dino: exploradores e dinos travessos
-• Terra dos Doces: confeiteiros e doces travessos
-• Arena dos Gladiadores: gladiadores e feras
-• Vale Samurai: samurais e espíritos raposa
-• Fiorde Viking: vikings e trolls
-• Deserto do Faraó: exploradores e múmias
-• Castelo do Dragão: cavaleiros e dragões
+**Tam açıklama** (1554/4000):
+```
+Mire, lance, quique nas paredes e pegue todos! Hooook é um jogo de quebra-cabeça com bolas que quicam, jogado com um dedo: fácil de aprender e difícil de largar.
 
-PODERES DA ISCA
-• Cada capitão lança a isca com um poder próprio: golpe crítico, isca perfurante, corrente, chama, explosão
-• Os poderes crescem com o nível do capitão e você pode melhorá-los com ouro
-• Os visuais pintam a bola, o rastro e os efeitos do poder com a própria cor
+O número em cada criatura mostra quantos golpes são precisos para pegá-la. A cada rodada as criaturas descem uma fileira. Encontre o ângulo perfeito, faça as bolas quicarem e limpe o tabuleiro com combos em cadeia.
 
-CADA PARTIDA É DIFERENTE
-• Um chefe gigante a cada 25 rodadas: vença e pegue o baú
-• Criaturas blindadas, que se dividem, que deslizam e que curam
-• Para-choques, pedras de quique e portais
+🌍 10 MUNDOS
+Mar, Academia, Espaço, Vale Dino, Terra dos Doces, Arena dos Gladiadores, Vale Samurai, Fiorde Viking, Deserto do Faraó e Castelo do Dragão, cada um com suas criaturas, capitães e música.
+
+🎣 50 CAPITÃES E PODERES DA ISCA
+Cada capitão lança a isca com um poder próprio: golpe crítico, isca perfurante, corrente, chama e explosão. Os poderes crescem com o nível do capitão.
+
+🎯 CADA PARTIDA É DIFERENTE
+• Um chefe gigante a cada 25 rodadas com baú de tesouro
+• Criaturas blindadas, que se dividem, deslizam ou curam
+• Para-choques, pedras, portais, anéis de poder, prismas e molas
 • 13 cartas de poder: veneno, raio, divisão, ricochete e mais
+• Varas e corações: cada vara tem 3 vidas
 
-DESAFIE SEUS AMIGOS
-• No fim da partida você ganha um código: seu amigo joga o mesmo tabuleiro e tenta te superar
-• Compartilhe seu resultado como um cartão com imagem
+🏆 COMPITA E COLECIONE
+• Desafie um amigo com um link no mesmo tabuleiro
+• Tabuleiro diário igual para todos
+• 3 eventos novos toda semana
+• Missões diárias, semanais e mensais
+• Emblemas, calendário de prêmios, aquário e visuais de bola
 
-UM MOTIVO PARA VOLTAR
-• Missões diárias e prêmio de 7 dias
-• Eventos semanais: semana do ouro, da velocidade, da fartura ou dos bônus
-• Tabuleiro diário: todos jogam o mesmo layout; mantenha sua sequência
-• 19 medalhas, níveis de personagem, um aquário de coleção e visuais de bola
+✨ POR QUE HOOOOK
+• Jogado com um dedo, ótimo para pausas curtas
+• Jogue sem internet
+• Música relaxante e estilo desenhado à mão
+• Para toda a família
 
-Português, inglês, turco, espanhol, alemão e árabe. Funciona offline.
+Se você gosta de jogos de bola, quebra-tijolos, mira e quebra-cabeças, Hooook é para você.
 ```
 
 ---
 
-## de-DE
+## Deutsch (de-DE)
 
-**App-Name:** Hooook
-
-**Kurzbeschreibung:**
+**Oyun adı** (27/30):
 ```
-Werfen, abprallen, fangen! 10 Welten, Riesenbosse und Duelle mit Freunden.
+Hooook: Ball Abprall Puzzle
 ```
 
-**Vollständige Beschreibung:**
+Diğer isim seçenekleri: `Hooook: Zielen & Fangen`
+
+**Kısa açıklama** (80/80):
 ```
-Zurückziehen, zielen, loslassen! Deine Würfe prallen von den Wänden ab und treffen die Wesen. Die Zahl auf jedem zeigt, wie viele Treffer du zum Fangen brauchst. Jede Runde rücken sie eine Reihe näher; erreichen sie das Ende, verlierst du ein Herz.
+Zielen, abprallen, 220 süße Wesen fangen! Entspanntes Ball-Puzzle ohne Internet.
+```
 
-10 WELTEN
-• Meer: Kapitäne, Fische und Wellen
-• Akademie: Zauberer und dunkle Wesen
-• Weltall: Astronauten und niedliche Aliens
-• Dino-Tal: Entdecker und freche Dinos
-• Zuckerland: Zuckerbäcker und freche Süßigkeiten
-• Gladiatorenarena: Gladiatoren und Arenatiere
-• Samurai-Tal: Samurai und Fuchsgeister
-• Wikingerfjord: Wikinger und Trolle
-• Pharaonenwüste: Entdecker und Mumien
-• Drachenburg: Ritter und Drachen
+**Tam açıklama** (1569/4000):
+```
+Zielen, werfen, von den Wänden abprallen lassen und alle fangen! Hooook ist ein Ball-Puzzle, das man mit einem Finger spielt: leicht zu lernen und schwer aus der Hand zu legen.
 
-KÖDERKRÄFTE
-• Jeder Kapitän wirft seinen Köder mit eigener Kraft: kritischer Treffer, Durchschlag, Kette, Flamme, Explosion
-• Die Kräfte wachsen mit dem Level des Kapitäns, und du kannst sie mit Gold verstärken
-• Aussehen färbt Ball, Spur und Krafteffekte in eigener Farbe
+Die Zahl auf jedem Wesen zeigt, wie viele Treffer es braucht. Jede Runde rücken die Wesen eine Reihe näher. Finde den perfekten Winkel, lass deine Bälle abprallen und räume das Brett mit Kettenkombos ab.
 
-JEDER LAUF IST ANDERS
-• Alle 25 Runden ein Riesenboss: besiege ihn und hol dir die Truhe
-• Gepanzerte, teilende, gleitende und heilende Wesen
-• Puffer, Prallsteine und Portale
+🌍 10 WELTEN
+Meer, Akademie, Weltall, Dino-Tal, Zuckerland, Gladiatorenarena, Samurai-Tal, Wikingerfjord, Pharaonenwüste und Drachenburg, jede mit eigenen Wesen, Kapitänen und Musik.
+
+🎣 50 KAPITÄNE UND KÖDERKRÄFTE
+Jeder Kapitän wirft seinen Köder mit eigener Kraft: kritischer Treffer, Durchschlag, Kette, Flamme und Explosion. Die Kräfte wachsen mit dem Level des Kapitäns.
+
+🎯 JEDER LAUF IST ANDERS
+• Alle 25 Runden ein Riesenboss mit Schatztruhe
+• Gepanzerte, sich teilende, gleitende und heilende Wesen
+• Puffer, Abprallsteine, Portale, Kraftringe, Prismen und Federn
 • 13 Kraftkarten: Gift, Blitz, Teilung, Abpraller und mehr
+• Angeln und Herzen: jede Angel trägt 3 Leben
 
-FORDERE DEINE FREUNDE HERAUS
-• Am Ende bekommst du einen Code: Dein Freund spielt dasselbe Brett und versucht, dich zu schlagen
-• Teile dein Ergebnis als coole Bildkarte
+🏆 WETTKAMPF UND SAMMELN
+• Fordere Freunde per Link auf demselben Brett heraus
+• Tägliches Brett, für alle gleich
+• Jede Woche 3 neue Events
+• Tägliche, wöchentliche und monatliche Aufgaben
+• Abzeichen, Login-Kalender, Aquarium und Ball-Skins
 
-EIN GRUND ZURÜCKZUKOMMEN
-• Tagesaufgaben und ein 7-Tage-Anmeldebonus
-• Wochenevents: Gold-, Tempo-, Fülle- oder Bonuswoche
-• Tagesbrett: Alle spielen dieselbe Aufstellung; halte deine Serie
-• 19 Abzeichen, Charakterstufen, ein Sammel-Aquarium und Ball-Skins
+✨ WARUM HOOOOK
+• Mit einem Finger spielbar, ideal für kurze Pausen
+• Ohne Internet spielbar
+• Entspannende Musik und handgezeichneter Stil
+• Für die ganze Familie
 
-Deutsch, Englisch, Türkisch, Spanisch, Portugiesisch und Arabisch. Offline spielbar.
+Wenn du Ballspiele, Steine-Zerbrecher, Zielspiele und Puzzles magst, ist Hooook genau richtig für dich.
 ```
 
 ---
 
-## ar
+## العربية (ar)
 
-**اسم التطبيق:** Hooook
-
-**الوصف المختصر:**
+**Oyun adı** (26/30):
 ```
-ارمِ وارتدّ واصطد! 10 عوالم وزعماء عمالقة ومبارزات مع أصدقائك.
+Hooook: لعبة الكرة المرتدة
 ```
 
-**الوصف الكامل:**
+Diğer isim seçenekleri: `Hooook: صوّب واصطد`
+
+**Kısa açıklama** (76/80):
 ```
-اسحب للخلف، صوّب، ثم أفلت! ترتد رمياتك عن الجدران وتصيب المخلوقات. يبيّن الرقم على كل مخلوق عدد الضربات اللازمة لصيده. في كل جولة تقترب صفًا واحدًا، وإذا وصلت إلى النهاية تخسر قلبًا.
+صوّب وارتدّ واصطد 220 مخلوقًا لطيفًا! لعبة ألغاز كرات مريحة تعمل بلا إنترنت.
+```
 
-10 عوالم
-• البحر: قباطنة وأسماك وأمواج
-• الأكاديمية: سحرة ومخلوقات مظلمة
-• الفضاء: رواد فضاء وكائنات لطيفة
-• وادي الديناصورات: مستكشفون وديناصورات مشاكسة
-• أرض الحلوى: صانعو حلوى وحلويات مشاكسة
-• ساحة المصارعين: مصارعون وحيوانات الساحة
-• وادي الساموراي: ساموراي وأرواح الثعالب
-• مضيق الفايكنغ: فايكنغ وعمالقة الترول
-• صحراء الفرعون: مستكشفون ومومياوات
-• قلعة التنين: فرسان وتنانين
+**Tam açıklama** (1156/4000):
+```
+صوّب، ارمِ، اجعل الكرة ترتد عن الجدران واصطدها كلها! Hooook لعبة ألغاز بالكرات المرتدة تُلعب بإصبع واحد: سهلة التعلم وصعبة الترك.
 
-قوى الطُعم
-• كل قبطان يرمي طُعمه بقوة خاصة: ضربة حرجة، طُعم خارق، سلسلة، لهب، انفجار
-• تكبر القوة مع مستوى القبطان ويمكنك تقويتها بالذهب
-• تلوّن المظاهر الكرة وأثرها وتأثيرات القوة بلونها
+الرقم على كل مخلوق يبيّن عدد الضربات اللازمة لاصطياده. في كل جولة تقترب المخلوقات صفًا. ابحث عن الزاوية المثالية وارتدّ بكراتك ونظّف اللوحة بسلاسل من الضربات.
 
-كل لعبة مختلفة
-• زعيم عملاق كل 25 جولة: اهزمه واحصل على الصندوق
-• مخلوقات مدرّعة ومنقسمة ومنزلقة وشافية
-• مصدّات وحجارة ارتداد وبوابات
-• 13 بطاقة قوة: سم وبرق وانقسام وارتداد والمزيد
+🌍 10 عوالم
+البحر والأكاديمية والفضاء ووادي الديناصورات وأرض الحلوى وساحة المصارعين ووادي الساموراي ومضيق الفايكنغ وصحراء الفرعون وقلعة التنين، ولكل عالم مخلوقاته وقباطنته وموسيقاه.
 
-تحدَّ أصدقاءك
-• في نهاية اللعبة تحصل على رمز يلعب به صديقك اللوحة نفسها ويحاول التغلب عليك
-• شارك نتيجتك كبطاقة صورة رائعة
+🎣 50 قبطانًا وقوى الطُعم
+كل قبطان يرمي طُعمه بقوة خاصة: ضربة حرجة، طُعم خارق، سلسلة، لهب وانفجار. وتكبر القوة مع مستوى القبطان.
 
-سبب للعودة كل يوم
-• مهام يومية ومكافأة دخول لمدة 7 أيام
-• أحداث أسبوعية: أسبوع الذهب أو السرعة أو الوفرة أو المكافآت
-• اللوحة اليومية: الجميع يلعب الترتيب نفسه، حافظ على سلسلتك
-• 19 وسامًا ومستويات للشخصيات وحوض مجموعات ومظاهر للكرات
+🎯 كل جولة مختلفة
+• زعيم عملاق كل 25 جولة مع صندوق كنز
+• مخلوقات مدرعة ومنقسمة ومنزلقة وشافية
+• مصدّات وحجارة ارتداد وبوابات وحلقات قوة ومناشير ونوابض
+• 13 بطاقة قوة: سُم وبرق وانقسام وارتداد والمزيد
+• الصنارات والقلوب: كل صنارة تحمل 3 أرواح
 
-العربية والإنجليزية والتركية والإسبانية والبرتغالية والألمانية. تعمل دون اتصال بالإنترنت.
+🏆 نافِس واجمع
+• تحدَّ صديقك برابط على اللوحة نفسها
+• لوحة يومية واحدة للجميع
+• 3 فعاليات جديدة كل أسبوع
+• مهام يومية وأسبوعية وشهرية
+• شارات وتقويم دخول وحوض أسماك ومظاهر للكرة
+
+✨ لماذا Hooook؟
+• تُلعب بإصبع واحد، مثالية للاستراحات القصيرة
+• العب بلا إنترنت
+• موسيقى هادئة وأسلوب مرسوم باليد
+• مناسبة لكل العائلة
 ```
