@@ -430,6 +430,20 @@ svg.rod.gone{opacity:.28}svg.rod.gone .reel{fill:none}
 .evcard b{display:block;font:700 1rem var(--display)}.evcard span{display:block;font:500 .84rem/1.3 var(--display);color:var(--ink2)}.evcard small{display:block;margin-top:6px;font:700 .76rem var(--display)}
 .evcard .bar2{display:block;margin:6px 0 4px;height:9px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}.evcard .bar2 i{display:block;height:100%;background:#00a95c}.evcard em{font:700 .76rem var(--display);font-style:normal;display:flex;align-items:center;gap:3px}.evcard em svg{width:13px;height:13px}.evcard.got{background:#e3f4e8}
 .dinv{margin:0;font:600 1rem/1.4 var(--display)}
+#splash{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:var(--sp-bg);overflow:hidden;cursor:pointer;transition:opacity .3s;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+#splash.out{opacity:0}
+#splash .sp-sea{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(var(--sp-line),var(--sp-sea));border-top:5px solid var(--ink)}
+#splash .sp-c{position:absolute;width:clamp(70px,22vw,130px);height:auto;animation:spfloat 2.6s ease-in-out infinite alternate}
+#splash .sp-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--sheet);border:4px solid var(--ink);border-radius:30px;box-shadow:8px 10px 0 var(--ink);padding:24px 28px 20px;max-width:92vw}
+#splash .sp-logo .brand{font-size:clamp(40px,13vw,86px);cursor:default}
+#splash .sp-tag{margin:0;font:700 clamp(.95rem,4.2vw,1.25rem) var(--display);text-align:center}
+#splash .sp-world{margin:0;font:600 .8rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+#splash .sp-cap{position:absolute;z-index:1;bottom:calc(22% - 30px);left:50%;transform:translateX(-50%);width:clamp(140px,40vw,220px);border:4px solid var(--ink);border-radius:22px;box-shadow:6px 7px 0 var(--ink)}
+#splash .sp-tap{position:absolute;z-index:2;bottom:max(26px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:3px solid var(--ink);background:var(--yellow);color:var(--ink);font:700 1.05rem var(--display);padding:12px 26px;border-radius:999px;box-shadow:4px 5px 0 var(--ink);animation:sptap 1.1s ease-in-out infinite;white-space:nowrap}
+@keyframes spfloat{from{transform:translateY(-6px) rotate(-6deg)}to{transform:translateY(8px) rotate(6deg)}}
+@keyframes sptap{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#splash .sp-c,#splash .sp-tap{animation:none}}
+.evsheet .evlist{max-height:none}
 /* the record line and goal bar are gone; turn, hearts and best sit in three equal columns */
 #bestSub,#gBar{display:none!important}
 /* choosing a power: a calm full screen with only the cards */
@@ -2943,6 +2957,12 @@ Object.assign(I18N.es, {"u_shield": "Escudo inicial", "ud_shield": "Empiezas cad
 Object.assign(I18N.pt, {"u_shield": "Escudo inicial", "ud_shield": "Você começa cada partida com {n} escudos.", "ud_shield0": "Você começa sem escudo.", "u_luck": "Sorte", "ud_luck": "Criaturas douradas aparecem {n}% mais.", "ud_luck0": "Criaturas douradas aparecem como sempre.", "u_xp": "Treinamento", "ud_xp": "Os capitães sobem de nível {n}% mais rápido.", "ud_xp0": "Os capitães sobem de nível no ritmo normal.", "u_pwr": "Maestria da isca", "ud_pwr": "Os poderes da isca ativam {n}% mais.", "ud_pwr0": "Os poderes da isca ativam como sempre."});
 Object.assign(I18N.de, {"u_shield": "Startschild", "ud_shield": "Du startest jeden Lauf mit {n} Schilden.", "ud_shield0": "Du startest ohne Schild.", "u_luck": "Glück", "ud_luck": "Goldene Wesen erscheinen {n} % öfter.", "ud_luck0": "Goldene Wesen erscheinen wie gewohnt.", "u_xp": "Kapitänstraining", "ud_xp": "Kapitäne steigen {n} % schneller auf.", "ud_xp0": "Kapitäne steigen normal schnell auf.", "u_pwr": "Ködermeister", "ud_pwr": "Köderkräfte lösen {n} % öfter aus.", "ud_pwr0": "Köderkräfte lösen wie gewohnt aus."});
 Object.assign(I18N.ar, {"u_shield": "درع البداية", "ud_shield": "تبدأ كل لعبة بـ {n} دروع.", "ud_shield0": "تبدأ بلا درع.", "u_luck": "الحظ", "ud_luck": "تظهر المخلوقات الذهبية أكثر بنسبة {n}%.", "ud_luck0": "تظهر المخلوقات الذهبية كالمعتاد.", "u_xp": "تدريب القباطنة", "ud_xp": "يرتفع مستوى القباطنة أسرع بنسبة {n}%.", "ud_xp0": "يرتفع مستوى القباطنة بالسرعة المعتادة.", "u_pwr": "إتقان الطُعم", "ud_pwr": "تعمل قوى الطُعم أكثر بنسبة {n}%.", "ud_pwr0": "تعمل قوى الطُعم كالمعتاد."});
+Object.assign(I18N.tr, {"sp_tap": "Başlamak için dokun", "sp_tag": "Topu fırlat · sektir · yakala", "ev_go": "Devam"});
+Object.assign(I18N.en, {"sp_tap": "Tap to start", "sp_tag": "Throw · bounce · catch", "ev_go": "Continue"});
+Object.assign(I18N.es, {"sp_tap": "Toca para empezar", "sp_tag": "Lanza · rebota · atrapa", "ev_go": "Continuar"});
+Object.assign(I18N.pt, {"sp_tap": "Toque para começar", "sp_tag": "Lance · quique · pegue", "ev_go": "Continuar"});
+Object.assign(I18N.de, {"sp_tap": "Tippen zum Starten", "sp_tag": "Werfen · abprallen · fangen", "ev_go": "Weiter"});
+Object.assign(I18N.ar, {"sp_tap": "المس للبدء", "sp_tag": "ارمِ · ارتدّ · اصطد", "ev_go": "متابعة"});
 /* ---------- Bait powers: each captain's bait has a power; the further down the list, the stronger the power,
    and it grows with the captain's level. Free play only (daily and duels stay fair). ---------- */
 const PW = [
@@ -4694,11 +4714,46 @@ $('layer').addEventListener('click', e => { if (e.target === $('layer')) closeTo
 { const AppP = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
   if (AppP) AppP.addListener('backButton', () => { if (closeTop()) return; if (S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); AppP.minimizeApp(); }); }
 applyLang(); adsInit(); iapInit();
-setTimeout(duelInvite, 500);
 { const m0 = ls.get('sekme-mode', 'free') === 'daily' ? 'daily' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'daily'); newGame(m0); }
 renderControls(); renderPurse(); fit(); requestAnimationFrame(loop);
 document.documentElement.dataset.world = WORLD;
-setTimeout(() => { if (ls.get('sekme-tut', 0) >= 3 && ls.get('sekme-runs', 0) >= 1 && $('layer').hidden && S && S.phase === 'aim') openLogin(); }, 1800);
+/* ---------- Launch: a splash in the colours of the current world, then this week's events (first launch of the day)
+   and the daily reward when it is due. Brand-new players go straight to the tutorial after the splash. ---------- */
+function showSplash(done){
+  const D = MAPDEF[WORLD], el = document.createElement('div'); el.id = 'splash'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Hooook');
+  el.style.setProperty('--sp-bg', D.thumb); el.style.setProperty('--sp-sea', D.floor); el.style.setProperty('--sp-line', D.line);
+  const pics = [0, 3, 6, 9, 12].map(i => D.list[i]).concat(D.bomb).map((sp, k) => { const c = document.createElement('canvas'); c.width = c.height = 200; const keep = cx; cx = c.getContext('2d'); cx.translate(100, 100); cx.scale(2.6, 2.6);
+    try{ drawSpecies(sp, 54, .3 + k, { ph:k, dir:k % 2 ? 1 : -1, hit:0, max:sp.from || 1, type:sp === D.bomb ? 'bomb' : 'n', v:0, c:0, r:0 }); }catch(e){} finally { cx = keep; } return c.toDataURL(); });
+  const spots = [[5, 7], [70, 5], [38, 1], [2, 66], [76, 64], [66, 24]];
+  const br = $('brand').cloneNode(true); br.removeAttribute('id'); br.classList.add('live');
+  el.innerHTML = `<div class="sp-sea"></div>${pics.map((src, k) => `<img class="sp-c" alt="" src="${src}" style="left:${spots[k][0]}%;top:${spots[k][1]}%;animation-delay:${k * -.37}s">`).join('')}
+    <div class="sp-card"><div class="sp-logo"></div><p class="sp-tag">${T('sp_tag')}</p><p class="sp-world">${T(D.name)}</p></div>
+    <img class="sp-cap" alt="" src="${charThumb(fisherOf(selId()))}"><button class="sp-tap" type="button">${T('sp_tap')}</button>`;
+  el.querySelector('.sp-logo').appendChild(br);
+  document.body.appendChild(el);
+  let gone = false; const go = () => { if (gone) return; gone = true; el.classList.add('out'); audio(); setTimeout(() => { el.remove(); done(); }, 320); };
+  el.addEventListener('click', go); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') go(); });
+  el.querySelector('.sp-tap').focus(); setTimeout(go, 6000);
+}
+function openEvents(done){
+  const L = openLayer('events'); if (!L){ done(); return; }
+  const sh = document.createElement('div'); sh.dataset.nav = 'events'; sh.className = 'sheet shop evsheet'; const BL = eventList();
+  sh.innerHTML = `<div class="top"><div><p class="note">${T('ev_note', { n:eventDaysLeft() })}</p><h2>${T('ev_h2')}</h2></div></div><div id="evBox"></div><div class="acts"><button class="ctl primary" type="button" id="evGo">${T('ev_go')}</button></div>`;
+  sh.querySelector('#evBox').replaceWith(BL.box);
+  sh.querySelector('#evGo').addEventListener('click', () => { closeShop(); done(); });
+  L.classList.add('pick'); L.scrollTop = 0; L.appendChild(sh); sh.querySelector('#evGo').focus({ preventScroll:true });
+}
+function launchFlow(){
+  const fresh = ls.get('sekme-runs', 0) < 1 || ls.get('sekme-tut', 0) < 3, duel = /[?&#]d=/.test(location.search + location.hash);
+  showSplash(() => {
+    if (duel){ duelInvite(); return; }
+    if (fresh || !S || S.phase !== 'aim') return;
+    const reward = () => { if (loginState().due || streakAtRisk()) openLogin(); };
+    if (ls.get('sekme-evday', 0) !== today()){ ls.set('sekme-evday', today()); openEvents(reward); } else reward();
+  });
+}
+// tests run in #debug without the splash unless they ask for it
+if (location.hash !== '#debug' || ls.get('sekme-splashtest', false)) launchFlow(); else setTimeout(duelInvite, 500);
 if (ls.get('sekme-tut', 0) < 3) ls.set('sekme-wseen', true);
 if (!ls.get('sekme-wseen', false) && ls.get('sekme-tut', 0) >= 3){ ls.set('sekme-wseen', true); setTimeout(() => toast(T('w_new'), 3200), 2500); }
 })();
