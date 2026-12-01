@@ -1,0 +1,49 @@
+// Rods and hearts, time attack, the map road with its bosses, map difficulty, the profile and the warrior wording.
+const path = require('path'), fsx = require('fs'); const PAGE = 'file://' + path.resolve(__dirname, '../www/index.html'); fsx.mkdirSync(path.join(__dirname, 'out'), { recursive:true }); process.chdir(path.join(__dirname, 'out'));
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const errs = []; const p = await b.newPage({ viewport:{ width:390, height:844 } }); p.on('pageerror', e => errs.push(e.message));
+  await p.goto(PAGE + '#debug');
+  await p.evaluate(() => { localStorage.clear(); ['sekme-tut:3', 'sekme-wseen:true', 'sekme-runs:3', 'sekme-lang:"tr"', 'sekme-paytest:1'].forEach(x => { const i = x.indexOf(':'); localStorage.setItem(x.slice(0, i), x.slice(i + 1)); }); const d = new Date(); localStorage.setItem('sekme-login', JSON.stringify({ last:Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), n:0 })); });
+  await p.reload(); await p.waitForTimeout(800);
+  const r = await p.evaluate(async () => { const K = window.__sk, A = K.audit(), o = {};
+    const run = () => { const S = K.state(); let n = 0; while (S.phase === 'fire' && n++ < 4000) K.tick(.033); return n; };
+    // rods: browsing is free, the first throw of a run takes one rod, a run has 3 hearts
+    K.setHp(3, Date.now()); K.newGame('free', true); let S = K.state(); document.getElementById('layer').hidden = true;
+    o.rods0 = K.hp().n; o.hearts = S.hearts; K.shoot(80); o.rods1 = K.hp().n; run(); S.phase = 'aim'; K.shoot(80); o.rods2 = K.hp().n; run();
+    K.setHp(0, Date.now()); K.newGame('free', true); S = K.state(); document.getElementById('layer').hidden = true; K.shoot(80); o.noRod = [S.phase, document.querySelector('#layer [data-nav]')?.dataset.nav];
+    // time attack
+    K.setHp(3, Date.now()); document.getElementById('layer').hidden = true; document.getElementById('mDaily').click(); S = K.state(); document.getElementById('layer').hidden = true;
+    o.ta0 = [S.mode, S.timeLeft]; K.shoot(80); run(); o.taRod = K.hp().n;
+    const t1 = S.timeLeft;
+    S.blocks = []; S.obs = [{ c:3, r:5, kind:'clock', id:77, yo:0 }]; S.phase = 'aim'; S.balls = 1; S.launchX = 210; K.shoot(90 - .001); const ran = run(); o.clock = Math.round((S.timeLeft - t1 + ran * .033) * 10) / 10; o.clockGone = !S.obs.some(x => x.kind === 'clock');
+    S.broken = 17; S.phase = 'aim'; for (let i = 0; i < 400 && S.phase !== 'over'; i++) K.tick(.5); o.taOver = [S.phase, document.querySelector('#layer .big')?.textContent];
+    // map road: a boss every 10 rounds on the sea, the third opens nothing (arcane is open anyway); arcane's three open space
+    document.getElementById('mFree').click(); K.setWorld('arcane'); K.newGame('free', true); S = K.state(); document.getElementById('layer').hidden = true;
+    o.spaceBefore = A.isOpen('space'); o.mapK = [A.mapK()];
+    for (const t of [9, 19, 29]){ S.turn = t; S.blocks = []; S.paid = true; A.nextTurn(); document.getElementById('layer').hidden = true; S.phase = 'aim'; const B = S.blocks.find(x => x.boss); o['boss' + (t + 1)] = B ? B.k : 0; if (B){ B.hp = 1; A.hitBlock(B, { n:0, walls:0 }); } }
+    o.spaceAfter = A.isOpen('space'); o.arcaneDown = A.bossesDown('arcane');
+    S.turn = 14; S.blocks = []; A.nextTurn(); document.getElementById('layer').hidden = true; o.noBoss15 = !S.blocks.some(x => x.boss);
+    K.setWorld('castle'); K.newGame('free', true); o.mapK.push(A.mapK());
+    // reinforce past the cap speaks of power; human maps speak of warriors
+    K.setWorld('samurai'); o.words = [A.T('r_species'), A.T('aq_h')]; K.setWorld('sea'); o.wordsSea = A.T('r_species');
+    return o; });
+  await p.waitForTimeout(3500);
+  // roadmap and profile
+  await p.evaluate(() => { document.getElementById('layer').hidden = true; window.__sk.state().phase = 'aim'; }); await p.click('#mapBtn'); await p.waitForTimeout(1600);
+  const road = await p.evaluate(() => ({ nodes:document.querySelectorAll('.road .rn').length, locked:document.querySelectorAll('.road .rn.lock').length, path:!!document.querySelector('.rp1').getAttribute('d'), events:!!document.querySelector('.road-sheet .evbox'), dex:!!document.querySelector('.road-sheet .aqrow') }));
+  await p.screenshot({ path:'pr_road.png' }); await p.click('#wClose'); await p.click('#profBtn'); await p.waitForTimeout(600);
+  const prof = await p.evaluate(() => ({ tabs:[...document.querySelectorAll('.pftabs button')].map(b => b.dataset.tab).join(), rods:document.querySelectorAll('.pfrods svg.rod').length, dex:document.querySelectorAll('.pfgrid .pfc').length }));
+  await p.screenshot({ path:'pr_profile.png' });
+  const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg + ' ' + JSON.stringify({ r, road, prof })); process.exitCode = 1; } else console.log('ok   ' + msg); };
+  check(r.rods0 === 3 && r.rods1 === 2 && r.rods2 === 2 && r.hearts === 3, 'İlk atış 1 olta harcar, aynı oyunda tekrar harcamaz; oyunda 3 kalp');
+  check(r.noRod[1] === 'hearts', 'Olta yoksa atış olta ekranını açar');
+  check(r.ta0[0] === 'time' && r.ta0[1] === 180 && r.taRod === 2, 'Zamana karşı 180 sn ile başlar ve 1 olta harcar');
+  check(r.clock === 5 && r.clockGone, 'Tahtadaki saat +5 sn verir ve kaybolur');
+  check(r.taOver[0] === 'over' && r.taOver[1] === '17', 'Süre bitince oyun biter, skor yakalanan sayısıdır');
+  check(r.boss10 === 1 && r.boss20 === 2 && r.boss30 === 3 && r.noBoss15, 'Arcane: 10, 20, 30. turlarda 1., 2., 3. boss; arada boss yok');
+  check(!r.spaceBefore && r.spaceAfter && r.arcaneDown === 3, 'Arcane’in 3 bossu yenilince Uzay açılır');
+  check(r.mapK[0] === 1 && r.mapK[1] === 2, 'Harita zorluğu: Arcane ×1, Kale ×2');
+  check(r.words[0] === 'Savaşçı' && r.words[1] === 'Savaşçı Defteri' && r.wordsSea === 'Tür', 'Samuray Vadisi savaşçı diliyle konuşur');
+  check(road.nodes === 10 && road.locked >= 7 && road.path && !road.events && !road.dex, 'Harita sekmesi yalnızca 10 duraklı yol');
+  check(prof.tabs === 'dex,caps,skins,badges,quests,events' && prof.rods === 3 && prof.dex === 10, 'Profil: 6 alt sekme, 3 olta, 10 koleksiyon');
+  console.log('errors', JSON.stringify(errs)); await b.close(); })();

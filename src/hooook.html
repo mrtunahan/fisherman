@@ -216,7 +216,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   .chip .nm{display:inline}
   .bar .ctl{width:auto;align-self:flex-start;padding:0 14px}
 }
-.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .nb{border:2px solid var(--ink);background:var(--sheet);color:var(--ink);border-radius:3px;box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px 5px;min-height:48px;min-width:0;cursor:pointer;font:700 .6rem var(--mono);text-transform:uppercase;letter-spacing:.04em;transition:transform .06s,box-shadow .06s}
 .nb i{display:grid;place-items:center}.nb svg{width:19px;height:19px}
 .nb span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -444,6 +444,97 @@ canvas,body{-webkit-touch-callout:none}
 #bestSub,#gBar{display:none!important}
 /* top row: round on the left, the map's name in the middle, rods on the right; no best score, no rod label */
 #bestSt{display:none!important}
+/* ---------- roadmap ---------- */
+.road-sheet{max-height:100%}
+.road{position:relative;flex:none;margin:4px 0 8px;overflow:visible}
+.rpath{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.rpath path{fill:none;stroke-linecap:round}
+.rpath .rp0{stroke:rgba(31,29,26,.22);stroke-width:9;stroke-dasharray:.1 15}
+.rpath .rp1{stroke:var(--pink);stroke-width:7}
+.rn{position:absolute;width:74px;height:74px;margin-left:-37px;animation:rnin .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 60ms)}
+.rn.rt{text-align:end}
+.rn .rb{position:relative;flex:none;width:74px;height:74px;border-radius:50%;border:3px solid var(--ink);background:var(--mc);box-shadow:3px 4px 0 var(--ink);display:grid;place-items:center;padding:0;cursor:pointer;transition:transform .15s}
+.rn .rb:active{transform:translateY(2px) scale(.96)}
+.rn .rb img{width:62px;height:62px;border-radius:50%;object-fit:cover}
+.rn.lock .rb{filter:grayscale(.85);opacity:.75;cursor:not-allowed}
+.rn .rl{position:absolute;inset:auto auto -4px -4px;font-style:normal;font-size:20px}
+.rn .rk{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:#00a95c;color:#fff;border:2px solid var(--ink);display:grid;place-items:center;font:700 .8rem var(--display);font-style:normal}
+.rn .rnum{position:absolute;bottom:-8px;right:-4px;font:700 .7rem var(--display);font-style:normal;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:0 6px}
+.rn.rt .rt2{left:auto;right:calc(100% + 12px)}
+.rn.on .rb{margin:-6px;width:86px;height:86px;box-shadow:0 0 0 6px rgba(255,72,176,.35),3px 4px 0 var(--ink);animation:rnbob 1.8s ease-in-out infinite}
+.rn.on .rb img{width:72px;height:72px}
+.rn.on .rb::after{content:'';position:absolute;inset:-10px;border-radius:50%;border:3px dashed var(--pink);animation:rnspin 8s linear infinite}
+.rn .rt2{position:absolute;top:50%;left:calc(100% + 12px);transform:translateY(-50%);width:max-content;max-width:var(--lw,120px);display:grid;gap:3px;background:var(--sheet);border:2px solid var(--ink);border-radius:14px;padding:6px 10px;box-shadow:2px 3px 0 var(--ink)}
+.rn .rt2 b{font:700 .9rem/1.1 var(--display)}
+.rn .rt2 span{font:600 .68rem/1.25 var(--display);color:var(--ink2)}
+.rn .rt2 small{font:700 .64rem var(--display);color:#8a3414;letter-spacing:.02em}
+.rn .rt2 .wbuy{justify-self:start;padding:4px 10px;font-size:.72rem;min-height:0}
+.rn.rt .rt2 .wbuy{justify-self:end}
+.rpips{display:flex;flex-wrap:wrap;gap:3px}.rn.rt .rpips{justify-content:flex-end}
+.rpips u{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);background:#fff}.rpips u.on{background:#e8423f}
+.rn.nope{animation:rnno .4s}
+@keyframes rnin{from{opacity:0;transform:translateY(24px) scale(.7)}}
+@keyframes rnbob{50%{transform:translateY(-5px)}}
+@keyframes rnspin{to{transform:rotate(360deg)}}
+@keyframes rnno{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.rn,.rn.on .rb,.rn.on .rb::after{animation:none}}
+/* ---------- profile ---------- */
+.pfhead{display:flex;gap:12px;align-items:center}
+.pfav{flex:none;width:72px;height:72px;border-radius:50%;border:3px solid var(--ink);background:var(--yellow);box-shadow:3px 4px 0 var(--ink);display:grid;place-items:center;overflow:hidden}
+.pfav img{width:66px;height:66px}
+.pfwho{min-width:0;flex:1}.pfwho h2{margin:2px 0 6px;font-size:1.35rem;line-height:1.15;overflow-wrap:anywhere}
+.pfstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pfstats span{display:grid;justify-items:center;overflow-wrap:anywhere;hyphens:auto;min-width:0;background:var(--sheet);border:2px solid var(--ink);border-radius:12px;padding:4px 2px;font:600 .64rem/1.1 var(--display);color:var(--ink2);text-transform:uppercase;letter-spacing:0;text-align:center}
+.pfstats b{font:700 .98rem var(--display);color:var(--ink);letter-spacing:0}
+.pfrods{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;padding:10px 14px;border:3px solid var(--ink);border-radius:18px;background:var(--yellow);box-shadow:3px 4px 0 var(--ink);cursor:pointer;text-align:start;color:var(--ink)}
+.pfrods .prw{display:flex;gap:4px}.pfrods svg.rod{width:30px;height:30px}.pfrods svg.rod.off{opacity:.3}
+.pfrods .prt{display:grid}.pfrods b{font:700 .95rem var(--display)}.pfrods small{font:600 .7rem var(--display)}
+.pftabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pftabs button{display:flex;align-items:center;justify-content:center;gap:5px}
+.pftabs button svg{width:15px;height:15px;flex:none}
+.pfbody{min-height:120px}
+.pfgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.pfc{display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 4px 7px;background:var(--sheet);border:2.5px solid var(--ink);border-radius:16px;box-shadow:2px 3px 0 var(--ink);text-align:center;color:var(--ink);font:inherit;animation:pfin .4s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i) * 35ms)}
+button.pfc{cursor:pointer}button.pfc:active{transform:translateY(2px)}
+.pfc img{width:54px;height:54px;object-fit:contain;border-radius:12px;background:var(--mc, #fff)}
+.pfc b{font:700 .74rem/1.1 var(--display);overflow-wrap:anywhere;hyphens:auto}
+.pfc span{font:600 .6rem/1.2 var(--display);color:var(--ink2)}
+.pfc em{font:700 .66rem var(--display);font-style:normal;background:var(--yellow);border:1.5px solid var(--ink);border-radius:999px;padding:0 7px}
+.pfc .bar2{width:86%;height:6px}
+.pfc.on{background:#fff6c2;box-shadow:0 0 0 3px var(--pink),2px 3px 0 var(--ink)}
+.pfc.full em{background:#7bc950}
+.pfc.lock{opacity:.5;filter:grayscale(.8)}
+.pfin{margin-top:6px}
+@keyframes pfin{from{opacity:0;transform:translateY(10px) scale(.92)}}
+@media (prefers-reduced-motion:reduce){.pfc{animation:none}}
+.nav .nb span{font-size:.66rem;letter-spacing:0;text-transform:none}
+@media (max-width:360px){.nav{gap:4px}.nav .nb{padding-inline:0}.nav .nb span{font-size:.64rem;letter-spacing:-.01em;text-transform:none}.pfstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:340px){.brand{font-size:18px}#mFree,#mDaily{padding-inline:6px;font-size:.64rem}}
+.stats .lives{min-height:40px;min-width:44px;justify-content:center}
+#mFree,#mDaily{font-size:.72rem;line-height:1.05;white-space:normal}@media (max-width:360px){#mFree,#mDaily{font-size:.66rem;padding-inline:8px}}
+
+.bossline{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:30;display:grid;justify-items:center;gap:8px;padding:12px 16px 10px;background:var(--sheet);border:3px solid var(--ink);border-radius:22px;box-shadow:4px 5px 0 var(--ink);max-width:calc(100% - 24px);animation:blin .35s cubic-bezier(.3,1.5,.5,1)}
+.bossline.out{animation:blout .4s ease-in forwards}
+.bossline > b{font:700 .95rem var(--display);text-align:center}
+.bossline small{font:700 .72rem var(--display);color:var(--ink2);text-align:center}
+.bossline .bl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.bossline .bl i{position:relative;width:34px;height:34px;border:2px solid var(--ink);border-radius:10px;background:#fff;display:grid;place-items:center;animation:blbob 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.bossline .bl i img{width:30px;height:30px}
+.bossline .bl i u{position:absolute;right:-5px;bottom:-6px;font:700 .6rem var(--display);text-decoration:none;background:var(--yellow);border:1.5px solid var(--ink);border-radius:999px;padding:0 4px}
+.bossline .bl i.gone{animation:none;filter:grayscale(1);opacity:.45}
+.bossline .bl i.gone::after,.bossline .bl i.now::after{content:'';position:absolute;inset:4px;background:linear-gradient(45deg,transparent 44%,#e8423f 44%,#e8423f 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,#e8423f 44%,#e8423f 56%,transparent 56%)}
+.bossline .bl i.now{animation:bldie 1.3s ease-in .3s forwards;background:var(--pink)}
+.bossline .bl i.now::after{transform:scale(0);animation:blx .35s cubic-bezier(.3,1.8,.5,1) 1.1s forwards}
+@keyframes blin{from{transform:translate(-50%,-14px) scale(.85);opacity:0}}
+@keyframes blout{to{transform:translate(-50%,-10px) scale(.92);opacity:0}}
+@keyframes blbob{50%{transform:translateY(-3px)}}
+@keyframes bldie{0%{transform:none}15%{transform:translateX(-3px) rotate(-8deg)}30%{transform:translateX(3px) rotate(8deg)}45%{transform:translateX(-2px) rotate(-5deg)}60%{transform:scale(1.15)}100%{transform:scale(.92);filter:grayscale(1);opacity:.55;background:#fff}}
+@keyframes blx{to{transform:scale(1)}}
+.mapnm.two{display:grid;justify-items:center;line-height:1.05;padding:3px 14px}.mapnm.two b{font:700 1.05rem var(--display)}.mapnm.two small{font:700 .62rem var(--display);color:var(--ink2);letter-spacing:.04em}
+.mapnm.low{background:var(--pink);animation:beat .9s ease-in-out infinite}.mapnm.low small{color:var(--ink)}
+.stats .rods,.stats .lives .htimer{display:none!important}
+.hbig.rodsbig svg.rod{width:44px;height:44px}.hbig.rodsbig svg.rod.off{opacity:.3}
+.hsheet .hi svg.rod{width:22px;height:22px}
 .stats .lives > small[data-t="l_lives"]{display:none}
 .stats .lives{align-items:flex-end}
 .mapnm{font:700 1.02rem/1.15 var(--display);color:var(--ink);text-align:center;letter-spacing:.01em;padding:4px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--sheet);box-shadow:2px 3px 0 var(--ink);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -482,7 +573,7 @@ canvas,body{-webkit-touch-callout:none}
     <div class="brand" id="brand" dir="ltr" role="img" aria-label="Hooook"></div>
     <div class="seg" role="group" aria-label="Oyun modu" data-ta="aria_mode">
       <button type="button" id="mFree" aria-pressed="true" data-t="mode_free">Serbest</button>
-      <button type="button" id="mDaily" aria-pressed="false" data-t="mode_daily">Günlük</button>
+      <button type="button" id="mDaily" aria-pressed="false" data-t="mode_time">Zamana Karşı</button>
     </div>
     <button class="purse" type="button" id="purse" aria-label="Atölye" data-ta="purse"></button>
   </header>
@@ -509,6 +600,7 @@ canvas,body{-webkit-touch-callout:none}
     <button class="nb" type="button" id="mapBtn"><i></i><span data-t="nav_map">Harita</span></button>
     <button class="nb" type="button" id="shopBtn"><i></i><span data-t="nav_shop">Atölye</span></button>
     <button class="nb" type="button" id="lbBtn"><i></i><span data-t="nav_lb">Sıralama</span></button>
+    <button class="nb" type="button" id="profBtn"><i></i><span data-t="nav_prof">Profil</span></button>
     <button class="nb" type="button" id="setBtn"><i></i><span data-t="nav_set">Ayarlar</span></button>
   </nav>
 </div>
@@ -1405,6 +1497,8 @@ function fmtN(n){
 
 /* ---------- Icons (24 grid, stroked) ---------- */
 const IC = {
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-6.5 8-6.5s8 2.1 8 6.5"/>',
+  time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',
   fire:'<path d="M12 3c.6 3.6 5 5.2 5 10a5 5 0 0 1-10 0c0-2.6 1.6-3.9 2.2-5.8 1.6 1 2.8 2.4 2.8 4.3"/>',
   split:'<path d="M12 21v-7M12 14 6 5M12 14l6-9"/><circle cx="6" cy="4" r="1.6"/><circle cx="18" cy="4" r="1.6"/>',
   pierce:'<path d="M9 5v14M3 12h17M16 8l4 4-4 4"/>',
@@ -1442,13 +1536,13 @@ const CARD_DEF = {
   fire:{ max:3, color:'#ff6c2f', p:l => ({ n:3 * l, m:l }) }, split:{ max:3, color:'#5ec4c4', p:l => ({ n:l }) }, pierce:{ max:3, color:'#ffe800', p:l => ({ n:[5, 3, 2][l - 1] }) },
   blast:{ max:3, color:'#ff48b0', p:l => ({ n:2 * l }) }, bolt:{ max:3, color:'#9d7fd1', p:l => ({ n:8 * l }) }, ricochet:{ max:3, color:'#00a95c', p:l => ({ n:4 * l }) },
   power:{ max:5, color:'#f2f0ea', p:l => ({ n:1 + l }) }, magnet:{ max:2, color:'#7fb6e6', key:l => l === 1 ? 'cd_magnet1' : 'cd_magnet2' }, speed:{ max:2, color:'#ffb511' },
-  reinforce:{ max:99, color:'#ffd23f', p:() => ({ n:reinforceN() }) }, double:{ max:1, color:'#ff48b0' }, life:{ max:2, color:'#ff8fc8' }, shield:{ max:2, color:'#8fd19e' },
+  reinforce:{ max:99, color:'#ffd23f', key:() => S && S.balls >= BALL_CAP ? 'cd_reinforce_p' : 'cd_reinforce', p:() => ({ n:reinforceN(), p:S ? Math.round(reinforceN() / Math.max(S.balls, 1) * 100) : 10 }) }, double:{ max:1, color:'#ff48b0' }, life:{ max:2, color:'#ff8fc8' }, shield:{ max:2, color:'#8fd19e' }, time:{ max:99, color:'#7fb6e6', p:() => ({ n:TA_CARD }) },
 };
 const CARDS = {};
 Object.keys(CARD_DEF).forEach(k => { const D = CARD_DEF[k]; CARDS[k] = { max:D.max, color:D.color, get name(){ return T('c_' + k); }, desc:l => T(D.key ? D.key(l) : 'cd_' + k, D.p ? D.p(l || 1) : null) }; });
 // reinforcements keep up with a big late-game volley: at least 4, or a tenth of the balls you have
 const reinforceN = () => Math.max(4, Math.round(((S && S.balls) || 0) * .1));
-const WEIGHT = { fire:3, split:3, pierce:3, blast:3, bolt:3, ricochet:3, power:3, magnet:2, speed:2, reinforce:2, shield:1, double:1, life:1 };
+const WEIGHT = { time:4, fire:3, split:3, pierce:3, blast:3, bolt:3, ricochet:3, power:3, magnet:2, speed:2, reinforce:2, shield:1, double:1, life:1 };
 
 /* ---------- Workshop: permanent upgrades bought with coins (free play only) ---------- */
 const SHOP_DEF = {
@@ -1553,30 +1647,33 @@ const sBoom = () => blip(90, .35, 'sawtooth', .09, .3);
 const sCard = () => [0, 4, 7, 12].forEach((s, i) => setTimeout(() => blip(523 * Math.pow(2, s / 12), .18, 'triangle', .07), i * 70));
 
 /* ---------- State ---------- */
+const TA_START = 180, TA_CARD = 20, TA_CLOCK = 5;
+const scoreOf = () => S.mode === 'time' ? S.broken : S.turn;
+const mmssT = v => { v = Math.max(0, Math.ceil(v)); return Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0'); };
 let S = null, mode = 'free';
 const lv = k => S.cards[k] || 0;
 function newGame(m, fresh, opt){
+  if (m === 'daily') m = 'time';
   mode = m;
   if (!fresh){
     const o = ls.get(runKey(m), null);
-    if (o && o.turn > 1 && (m !== 'daily' || o.seed === today())){
-      S = attachRng(o); S.world = WORLD; S.lives = heartsNow(); if (!(S.hearts > 0)) S.hearts = HEARTS_PER_ROD; S.fb = S.fb || {}; S.fisher = fisherOf(S.fisher).id; S.blocks.forEach(b => { b.yo = 0; b.xo = 0; }); S.rings.forEach(g => { g.yo = 0; }); S.obs = S.obs || [];
+    if (o && o.turn > 1){
+      S = attachRng(o); S.world = WORLD; S.lives = 1; if (!(S.hearts > 0)) S.hearts = HEARTS_PER_ROD; if (S.paid === undefined) S.paid = true; S.fb = S.fb || {}; S.fisher = fisherOf(S.fisher).id; S.blocks.forEach(b => { b.yo = 0; b.xo = 0; }); S.rings.forEach(g => { g.yo = 0; }); S.obs = S.obs || [];
       parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1; hudKey = '';
       renderHud(); renderDeck(); renderControls(); toast(T('resume', { n:fmtN(S.turn) }), 2000);
       refreshRivals(); if (S.offer) showOffer(S.offer); return;
     }
   }
   dropRun(m);
-  const seed = m === 'daily' ? today() : m === 'duel' && opt ? opt.seed : (Math.random() * 2 ** 31) | 0, fair = m !== 'free';
+  const seed = m === 'duel' && opt ? opt.seed : (Math.random() * 2 ** 31) | 0, fair = m !== 'free';
   const up = fair ? {} : Object.assign({}, ups), fsh = fisherOf(selId()), fb = fair ? {} : Object.assign({}, fsh.fb, { dmg:(fsh.fb.dmg || 0) + levelBonus(fsh.id), pw:pwOf(fsh.id) });
   S = { mode:m, world:WORLD, seed, rs:seed, target:opt && opt.target || 0, ev:m === 'free' ? eventsNow().map(e => e.id) : [], up, fisher:fsh.id, fb, lives:0, coins:0, turn:0, balls:1 + SHOP.balls.val[up.balls || 0] + (m === 'free' && eventsNow().some(e => e.id === 'rich') ? 3 : 0) + (m === 'free' && dexDone(WORLD) ? 1 : 0), launchX:W / 2, blocks:[], rings:[], obs:[], cards:{}, order:[], shield:0,
-    phase:'aim', flying:[], toFire:0, fireT:0, nextX:null, volleyT:0, fast:false, idx:0, hits:0, broken:0, collected:0, pending:0, aim:null };
+    phase:'aim', timeLeft:m === 'time' ? TA_START : 0, flying:[], toFire:0, fireT:0, nextX:null, volleyT:0, fast:false, idx:0, hits:0, broken:0, collected:0, pending:0, aim:null };
   attachRng(S); parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1;
-  const pool = heartsNow(); S.lives = fair ? Math.min(pool, 3) : pool; S.hearts = HEARTS_PER_ROD;
+  S.lives = 1; S.hearts = HEARTS_PER_ROD; S.paid = false;
   { const sh = upv('shield'); if (sh){ S.shield = sh; S.cards.shield = sh; } }
-  $('mFree').setAttribute('aria-pressed', m === 'free'); $('mDaily').setAttribute('aria-pressed', m === 'daily');
+  $('mFree').setAttribute('aria-pressed', m === 'free'); $('mDaily').setAttribute('aria-pressed', m === 'time');
   nextTurn(true); refreshRivals(); renderHud(); renderDeck(); renderControls();
-  if (S.lives < 1){ S.phase = 'nohearts'; setTimeout(openHearts, 60); }
 }
 function hpFor(t){ return Math.round(t * Math.pow(1.03, t) * (t > 40 ? Math.pow(1.045, t - 40) : 1)); }
 /* After round 40 creature health gets an extra growth on top of the early curve, and that used to be a wall.
@@ -1590,7 +1687,7 @@ function spawnRow(){
   { const keep = cols.filter(c => !rsv.includes(c) && cellFree(c, 0)); cols.length = 0; cols.push(...keep); }
   const n = Math.max(0, Math.min(cols.length - 1, 6, 2 + Math.floor(rnd() * (t < 4 ? 2 : 4)) + (t > 20 ? 1 : 0)));
   for (let i = 0; i < n; i++){
-    const bomb = t > 4 && rnd() < .08, dbl = t > 3 && rnd() < .25, hp = Math.max(1, Math.round(hpFor(t) * (bomb ? .6 : dbl ? 2 : 1)));
+    const bomb = t > 4 && rnd() < .08, dbl = t > 3 && rnd() < .25, hp = Math.max(1, Math.round(hpFor(t) * mapK() * (bomb ? .6 : dbl ? 2 : 1)));
     const fb = { c:cols[i], r:0, hp, max:hp, type:bomb ? 'bomb' : 'n', burn:0, flash:0, yo:-CELL, dead:false, dir:rnd() < .5 ? 1 : -1, ph:rnd() * 6, v:rnd() < .45 ? 1 : 0, gold:!bomb && t > 5 && rnd() < .05 * (S.fb.gold || 1) * (evOn('lucky') ? 2 : 1) * (1 + upv('luck')) }; { const md = !bomb && !fb.gold ? rollMod(rnd, t) : null; if (md){ fb.mod = md; if (md === 'armor') fb.armor = true; } } S.blocks.push(fb); meet(speciesOf(fb));
   }
   if (cols[n] != null) S.rings.push({ c:cols[n], r:0, x:0, y:0, yo:-CELL, pulled:false });
@@ -1612,7 +1709,7 @@ function nextTurn(first){
       if (S.shield > 0){ S.shield--; S.cards.shield = S.shield; clear(T('net')); }
       else { (S.losses = S.losses || []).push(S.turn);
         if (S.hearts > 1){ S.hearts--; clear(T('escaped')); heartBreak(); buzz([60, 40, 90]); }
-        else { S.lives--; setHearts(hp.n - 1); if (S.lives < 1){ S.hearts = 0; gameOver(); return; } S.hearts = HEARTS_PER_ROD; clear(T('rod_broke', { n:S.lives })); rodBreak(); buzz([90, 50, 140]); } }
+        else { S.hearts = 0; heartBreak(); gameOver(); return; } }
     }
   }
   if (!first) slideAll();
@@ -1627,7 +1724,8 @@ function nextTurn(first){
 /* ---------- Shooting ---------- */
 const aimDir = (px, py) => { const dx = px - S.launchX, dy = py - (FLOOR - R); if (dy > -14) return null; let a = Math.atan2(-dy, dx); a = Math.max(.12, Math.min(Math.PI - .12, a)); return { x:Math.cos(a), y:-Math.sin(a) }; };
 function shoot(dir){
-  qWorld(S.world || WORLD); if (S.mode === 'daily') qProg('daily', 1, true);
+  if (!S.paid){ if (heartsNow() < 1){ openHearts(); return; } setHearts(hp.n - 1); S.paid = true; hudKey = ''; renderHud(); }
+  qWorld(S.world || WORLD); if (S.mode === 'time') qProg('daily', 1, true);
   S.phase = 'fire'; S.dir = dir; S.cast = performance.now() / 1000; { const want = S.balls * (lv('double') ? 2 : 1); S.toFire = Math.min(want, BALL_CAP); S.bw = want / S.toFire; } S.fireT = 0; S.nextX = null; S.volleyT = 0; S.idx = 0; S.hits = 0; S.aim = null; S.vc = 0; S.cleared = false; S.capped = false;
   $('fastBtn').disabled = false; $('recallBtn').disabled = true; renderControls(); audio();
 }
@@ -1673,7 +1771,7 @@ function damage(b, d){
   if (b.hp <= 0) destroy(b);
 }
 function destroy(b){
-  b.dead = true; gainXp(b.boss ? 50 : 1); if (b.boss) bossDown(b); if (b.mod === 'split' && !b.boss) splitKids(b); S.broken++; S.vc = (S.vc || 0) + 1; stats.catch++; if (b.gold) stats.goldc++; if (S.vc > stats.combo) stats.combo = S.vc; if (S.vc >= 3) S.combo = { n:S.vc, life:1.4 }; if (b.max >= 11 || b.type === 'bomb') floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + CELL / 2, t:spName(speciesOf(b)), life:.9, c:'#1f1d1a' }); S.cf = (S.cf || 0) + ((upv('income') + (S.fb.income || 0)) / 10 + (b.gold ? 15 : 0)) * (evOn('gold') ? 2 : 1); qProg('catch', 1); if (b.gold) qProg('gold', 1); if (b.type === 'bomb') qProg('bomb', 1); qProg('combo', S.vc, true); const gain = Math.floor(S.cf); S.cf -= gain; S.coins += gain; wallet += gain; if (gain){ coinFly(b); qProg('coins', gain); } if (b.gold){ toast(T('gold_catch', { s:spName(speciesOf(b)), n:evOn('gold') ? 30 : 15 }), 1800); sCard(); } purseBump(); burst(b, b.type === 'bomb' ? 26 : 12); sBreak();
+  b.dead = true; gainXp(b.boss ? 50 : 1); if (b.boss) bossDown(b); if (b.mod === 'split' && !b.boss) splitKids(b); S.broken++; S.vc = (S.vc || 0) + 1; stats.catch++; if (b.gold) stats.goldc++; if (S.vc > stats.combo) stats.combo = S.vc; if (S.vc >= 3) S.combo = { n:S.vc, life:1.4 }; if (b.max >= 11 || b.type === 'bomb') floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + CELL / 2, t:spName(speciesOf(b)), life:.9, c:'#1f1d1a' }); S.cf = (S.cf || 0) + ((upv('income') + (S.fb.income || 0)) / 10 + (b.gold ? 15 : 0)) * (evOn('gold') ? 2 : 1) * mapK(); qProg('catch', 1); if (b.gold) qProg('gold', 1); if (b.type === 'bomb') qProg('bomb', 1); qProg('combo', S.vc, true); const gain = Math.floor(S.cf); S.cf -= gain; S.coins += gain; wallet += gain; if (gain){ coinFly(b); qProg('coins', gain); } if (b.gold){ toast(T('gold_catch', { s:spName(speciesOf(b)), n:evOn('gold') ? 30 : 15 }), 1800); sCard(); } purseBump(); burst(b, b.type === 'bomb' ? 26 : 12); sBreak();
   const near = (dc, dr) => S.blocks.find(o => o !== b && covers(o, b.c + dc, b.r + dr));
   if (b.type === 'bomb'){ shake = 9; sBoom(); for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++){ const o = near(dc, dr); if (o) damage(o, Math.ceil(b.max * .5)); } }
   if (lv('blast')) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dc, dr]) => { const o = near(dc, dr); if (o) damage(o, Math.ceil(2 * lv('blast') * lateMul())); });
@@ -1751,7 +1849,7 @@ function endVolley(){
 /* ---------- Cards ---------- */
 const SYN = { split:['ricochet', 'bolt', 'pierce'], ricochet:['split', 'power'], bolt:['split', 'double'], blast:['fire', 'bolt'], fire:['split', 'double'], pierce:['power', 'split'], power:['pierce', 'ricochet'], double:['bolt', 'fire', 'split'], magnet:['reinforce', 'speed'], speed:['magnet'] };
 function rollCards(){
-  const pool = Object.keys(CARDS).filter(k => lv(k) < CARDS[k].max && (k !== 'double' || S.turn >= 15)), pick = [];
+  const pool = Object.keys(CARDS).filter(k => lv(k) < CARDS[k].max && (k !== 'double' || S.turn >= 15) && (k !== 'time' || S.mode === 'time')), pick = [];
   while (pick.length < 3 + upv('choice') && pool.length){ const tot = pool.reduce((a, k) => a + WEIGHT[k], 0); let x = S.rng() * tot, i = 0; while ((x -= WEIGHT[pool[i]]) > 0) i++; pick.push(pool.splice(i, 1)[0]); }
   return pick;
 }
@@ -1777,21 +1875,22 @@ function showOffer(pick){
 function take(k){
   S.cards[k] = lv(k) + 1; S.order.push(k); if (k !== 'reinforce') qProg('card', lv(k), true);
   if (k === 'reinforce'){ S.balls += reinforceN(); S.cards[k] = 0; }
+  if (k === 'time'){ S.timeLeft += TA_CARD; S.cards[k] = 0; toast('⏱ +' + TA_CARD + ' ' + T('ta_s')); }
   if (k === 'shield') S.shield = S.cards.shield;
   if (k === 'life'){ S.hearts = Math.min(S.hearts + 1, HEARTS_PER_ROD + 2); }
   S.offer = null; $('layer').hidden = true; S.phase = 'aim'; renderDeck(); renderHud(); blip(660, .12, 'triangle', .08); saveRun();
 }
 
 /* ---------- Game over and sharing ---------- */
-function bestKey(){ const D = MAPDEF[S.world || WORLD]; return S.mode === 'daily' ? 'sekme-daily-' + D.day + S.seed : S.mode === 'duel' ? 'sekme-duel-' + S.seed : 'sekme-best' + D.key; }
+function bestKey(){ const D = MAPDEF[S.world || WORLD]; return S.mode === 'time' ? 'sekme-ta' + D.key : S.mode === 'duel' ? 'sekme-duel-' + S.seed : 'sekme-best' + D.key; }
 function gameOver(){
   S.phase = 'over'; saveWallet(); dropRun(S.mode); ls.set('sekme-runs', ls.get('sekme-runs', 0) + 1);
-  const prev = ls.get(bestKey(), 0), rec = S.mode !== 'duel' && S.turn > prev; if (rec){ ls.set(bestKey(), S.turn); setTimeout(() => Logo.play(), 400); }
+  const prev = ls.get(bestKey(), 0), rec = S.mode !== 'duel' && scoreOf() > prev; if (rec){ ls.set(bestKey(), scoreOf()); setTimeout(() => Logo.play(), 400); }
   const order = S.order.filter(k => k !== 'reinforce');
   let streak = ls.get('sekme-streak', { last:0, n:0 });
-  if (S.mode === 'daily' && streak.last !== S.seed){ const y = new Date(); y.setDate(y.getDate() - 1); const yk = y.getFullYear() * 10000 + (y.getMonth() + 1) * 100 + y.getDate(); streak = { last:S.seed, n:streak.last === yk ? streak.n + 1 : 1 }; ls.set('sekme-streak', streak); }
+  if (false){ const y = new Date(); y.setDate(y.getDate() - 1); const yk = y.getFullYear() * 10000 + (y.getMonth() + 1) * 100 + y.getDate(); streak = { last:S.seed, n:streak.last === yk ? streak.n + 1 : 1 }; ls.set('sekme-streak', streak); }
   const grid = Array.from({ length:Math.min(40, Math.ceil(S.turn / 5)) }, (_, i) => (S.losses || []).some(x => x > i * 5 && x <= i * 5 + 5) ? '🟥' : '🟦').join('');
-  const share = `Hooook · ${S.mode === 'daily' ? T('sh_daily', { d:todayLabel() }) : S.mode === 'duel' ? T('mode_duel') : T('sh_free')}\n${T('sh_line', { t:fmtN(S.turn), c:fmtN(S.broken), b:fmtN(S.balls) })}\n${grid}\n${S.mode === 'daily' ? T('sh_streak', { n:streak.n }) : T('sh_powers', { p:order.length ? order.map(k => CARDS[k].name).join(', ') : T('none') })}\n${T('sh_brag', { t:fmtN(S.turn) })}` + (isApp() ? '\n' + STORE_URL : '');
+  const share = `Hooook · ${S.mode === 'time' ? T('mode_time') + ' · ' + T('ta_score', { n:fmtN(S.broken) }) : S.mode === 'duel' ? T('mode_duel') : T('sh_free')}\n${T('sh_line', { t:fmtN(S.turn), c:fmtN(S.broken), b:fmtN(S.balls) })}\n${grid}\n${S.mode === 'time' ? T('ta_sh', { n:fmtN(S.broken) }) : T('sh_powers', { p:order.length ? order.map(k => CARDS[k].name).join(', ') : T('none') })}\n${T('sh_brag', { t:fmtN(S.turn) })}` + (isApp() ? '\n' + STORE_URL : '');
   const nextUp = Object.keys(SHOP).map(k => ({ k, l:ups[k] || 0 })).filter(o => o.l < SHOP[o.k].cost.length).map(o => Object.assign(o, { cost:SHOP[o.k].cost[o.l] })).sort((a, b) => a.cost - b.cost)[0];
   const left = new Date(); left.setHours(24, 0, 0, 0); const ms = left - new Date(), hh = Math.floor(ms / 3.6e6), mm = Math.floor(ms / 6e4) % 60;
   const L = $('layer'); L.hidden = false; L.replaceChildren(); L.classList.remove('pick');
@@ -1799,10 +1898,10 @@ function gameOver(){
   const duelRes = S.mode === 'duel' && S.target ? (S.turn > S.target ? 'duel_win' : S.turn === S.target ? 'duel_tie' : 'duel_lose') : '';
   if (duelRes) noteDuel(duelRes);
   if (duelRes === 'duel_win') setTimeout(() => celebrate(T('duel_won')), 300);
-  sh.innerHTML = `<p class="sub">${S.mode === 'daily' ? T('over_daily', { d:todayLabel() }) : S.mode === 'duel' ? T('mode_duel') : T('over_free')}</p><div class="big">${fmtN(S.turn)}</div><h2>${rec ? T('record') : T('round_end')}</h2>
+  sh.innerHTML = `<p class="sub">${S.mode === 'time' ? T('mode_time') + ' · ' + T('ta_score_l') : S.mode === 'duel' ? T('mode_duel') : T('over_free')}</p><div class="big">${fmtN(scoreOf())}</div><h2>${rec ? T('record') : T('round_end')}</h2>
     <div class="rows"><div><small>${T('r_fish')}</small>${fmtN(S.broken)}</div><div><small>${T('r_bait')}</small>${fmtN(S.balls)}</div><div><small>${T('r_species')}</small>${seenCount()}</div></div>
-    ${S.mode === 'daily' ? `<p class="daily">${T('streak_line', { n:streak.n, h:hh, m:mm })}</p>` : ''}${duelRes ? `<p class="daily duelres">${T(duelRes, { a:fmtN(S.target), b:fmtN(S.turn) })}</p><p class="daily">${T('duel_rec', duelRec())}</p>` : ''}<p class="daily" id="rankLine" hidden></p><p class="daily">${T('q_sum', { a:questsToday().q.filter(q => q.done).length, b:3 })}</p>${S.beat ? `<p class="daily">${T('passed_n', { n:fmtN(S.beat) })}</p>` : ''}<pre id="shareTxt"></pre><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
-    ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}${S.mode === 'free' && !S.continued ? `<button class="ctl contb" type="button" id="contBtn">▶ ${T('rw_cont')}<small>${T('rw_cont_d')}</small></button>` : ''}${S.mode !== 'daily' ? `<button class="ctl duelb" type="button" id="duelBtn">${svg('blast')}${T('duel_btn')} · ${duelCode(S.seed, S.turn, S.world)}</button>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
+    ${S.mode === 'time' ? `<p class="daily">${T('ta_over', { t:fmtN(S.turn) })}</p>` : ''}${duelRes ? `<p class="daily duelres">${T(duelRes, { a:fmtN(S.target), b:fmtN(S.turn) })}</p><p class="daily">${T('duel_rec', duelRec())}</p>` : ''}<p class="daily" id="rankLine" hidden></p><p class="daily">${T('q_sum', { a:questsToday().q.filter(q => q.done).length, b:3 })}</p>${S.beat ? `<p class="daily">${T('passed_n', { n:fmtN(S.beat) })}</p>` : ''}<pre id="shareTxt"></pre><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
+    ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}${S.mode === 'free' && !S.continued ? `<button class="ctl contb" type="button" id="contBtn">▶ ${T('rw_cont')}<small>${T('rw_cont_d')}</small></button>` : ''}${S.mode !== 'time' ? `<button class="ctl duelb" type="button" id="duelBtn">${svg('blast')}${T('duel_btn')} · ${duelCode(S.seed, S.turn, S.world)}</button>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
   L.appendChild(sh); sh.querySelector('#shareTxt').textContent = share;
   if (nextUp){ const f = sh.querySelector('#progFill'); f.style.width = Math.min(100, wallet / nextUp.cost * 100) + '%'; if (wallet >= nextUp.cost) sh.querySelector('#shopGo').classList.add('primary'); }
   sh.querySelector('#againBtn').addEventListener('click', () => { if (heartsNow() < 1) openHearts(); else newGame(mode, true, S.mode === 'duel' ? { seed:S.seed, target:S.target } : null); });
@@ -1811,7 +1910,7 @@ function gameOver(){
   sh.querySelector('#shopGo').addEventListener('click', openShop);
   sh.querySelector('#copyBtn').addEventListener('click', () => snapShare(share));
   saveStats(); saveQuests(); saveXp(); checkBadges(); submitScore(); setTimeout(askNotes, 1500);
-  if (Board.kind !== 'local' && S.mode === 'free' || Board.kind !== 'local' && S.mode === 'daily') loadBoard(S.mode === 'daily' ? 'today' : 'all', S.world).then(rows => { const me = rows.find(r => r.me); const el = sh.querySelector('#rankLine'); if (me && el){ el.textContent = T('rank', { n:me.rank }); el.hidden = false; } }).catch(() => {});
+  if (Board.kind !== 'local' && S.mode === 'free' || Board.kind !== 'local' && S.mode === 'time') loadBoard(S.mode === 'time' ? 'time' : 'all', S.world).then(rows => { const me = rows.find(r => r.me); const el = sh.querySelector('#rankLine'); if (me && el){ el.textContent = T('rank', { n:me.rank }); el.hidden = false; } }).catch(() => {});
   sh.querySelector('#againBtn').focus();
   renderHud(); sBoom();
 }
@@ -1930,32 +2029,31 @@ function openHearts(){
   const draw = () => {
     const n = heartsNow(), max = heartMax(), miss = Math.max(0, max - n), fill = Math.min(REFILL_COST, miss * HEART_COST);
     sh.innerHTML = `<div class="top"><div><p class="note">${T('h_note')}</p><h2>${n ? T('h_h') : T('h_none')}</h2></div><div class="wallet"><span class="wv">${svg('coin')}<span>${fmtN(wallet)}</span></span></div></div>
-      <div class="hbig">${Array.from({ length:max }, (_, i) => heartSVG(i < n ? '' : 'off')).join('')}</div>
+      <div class="hbig rodsbig">${Array.from({ length:max }, (_, i) => rodSVG(i < n ? '' : 'off')).join('')}</div>
       <p class="htime" id="hTime">${n >= max ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) })}</p>
       <div class="ups">
-        <div class="up"><i class="hi">${heartSVG('')}</i><div><b>${T('h_buy1')}</b></div><button class="buy" type="button" id="hOne" ${miss < 1 || wallet < HEART_COST ? 'disabled' : ''}>${svg('coin')}${HEART_COST}</button></div>
-        <div class="up"><i class="hi">${heartSVG('')}</i><div><b>${T('rw_heart')}</b><span>${T('rw_left', { n:rwLeft() })}</span></div><button class="buy" type="button" id="hAd" ${miss < 1 || rwLeft() < 1 ? 'disabled' : ''}>▶</button></div>
-        <div class="up"><i class="hi">${heartSVG('')}</i><div><b>${T('h_fill')}</b><span>+${miss}</span></div><button class="buy" type="button" id="hAll" ${miss < 2 || wallet < fill ? 'disabled' : ''}>${svg('coin')}${fill}</button></div>
+        <div class="up"><i class="hi">${rodSVG('')}</i><div><b>${T('h_buy1')}</b></div><button class="buy" type="button" id="hOne" ${miss < 1 || wallet < HEART_COST ? 'disabled' : ''}>${svg('coin')}${HEART_COST}</button></div>
+        <div class="up"><i class="hi">${rodSVG('')}</i><div><b>${T('rw_heart')}</b><span>${T('rw_left', { n:rwLeft() })}</span></div><button class="buy" type="button" id="hAd" ${miss < 1 || rwLeft() < 1 ? 'disabled' : ''}>▶</button></div>
+        <div class="up"><i class="hi">${rodSVG('')}</i><div><b>${T('h_fill')}</b><span>+${miss}</span></div><button class="buy" type="button" id="hAll" ${miss < 2 || wallet < fill ? 'disabled' : ''}>${svg('coin')}${fill}</button></div>
       </div>
-      <div class="acts"><button class="ctl" type="button" id="hClose">${svg('close')}${T('close')}</button>${S.phase === 'nohearts' || S.phase === 'over' ? `<button class="ctl primary" type="button" id="hPlay" ${n < 1 ? 'disabled' : ''}>${T('h_play')}</button>` : ''}</div>`;
-    const buy = (k, cost) => { wallet -= cost; saveWallet(); renderPurse(); setHearts(Math.min(heartMax(), hp.n + k)); if (S.phase !== 'nohearts' && S.phase !== 'over') S.lives += k; hudKey = ''; renderHud(); toast(T('h_bought', { n:k })); sCard(); draw(); };
+      <div class="acts"><button class="ctl" type="button" id="hClose">${svg('close')}${T('close')}</button>${S.phase === 'nohearts' || S.phase === 'over' || (S.phase === 'aim' && !S.paid) ? `<button class="ctl primary" type="button" id="hPlay" ${n < 1 ? 'disabled' : ''}>${T('h_play')}</button>` : ''}</div>`;
+    const buy = (k, cost) => { wallet -= cost; saveWallet(); renderPurse(); setHearts(Math.min(heartMax(), hp.n + k)); hudKey = ''; renderHud(); toast(T('h_bought', { n:k })); sCard(); draw(); };
     sh.querySelector('#hOne').addEventListener('click', () => buy(1, HEART_COST));
     sh.querySelector('#hAll').addEventListener('click', () => buy(miss, fill));
     sh.querySelector('#hAd').addEventListener('click', async e => { e.currentTarget.disabled = true; const ok = await rewardAd(); if (ok){ rwUse(); buy(1, 0); } else { toast(T('rw_fail')); draw(); } });
     sh.querySelector('#hClose').addEventListener('click', () => { clearInterval(iv); closeShop(); });
-    sh.querySelector('#hPlay')?.addEventListener('click', () => { clearInterval(iv); if (S.phase === 'nohearts'){ const pool = heartsNow(); S.lives = S.mode !== 'free' ? Math.min(pool, 3) : pool; S.hearts = HEARTS_PER_ROD; S.phase = 'aim'; $('layer').hidden = true; hudKey = ''; renderHud(); } else newGame(mode, true); });
+    sh.querySelector('#hPlay')?.addEventListener('click', () => { clearInterval(iv); if (S.phase === 'nohearts' || (S.phase === 'aim' && !S.paid)){ S.phase = 'aim'; closeShop(); $('layer').hidden = true; hudKey = ''; renderHud(); } else newGame(mode, true); });
   };
   draw(); L.appendChild(sh); sh.querySelector('#hClose').focus();
   let last = heartsNow();
   iv = setInterval(() => { if (!sh.isConnected){ clearInterval(iv); return; } const n = heartsNow(); if (n !== last){ last = n; draw(); return; } const el = sh.querySelector('#hTime'); if (el) el.textContent = n >= heartMax() ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) }); }, 1000);
 }
 function renderHearts(){
-  renderRods();
-  const h = $('hearts'), n = Math.max(0, S.lives || 0);
-  if (shownLives < 0 || S.turn <= 1 && n !== shownLives && shownLives >= 0 && n > shownLives + 1){ h.innerHTML = Array.from({ length:n }, () => rodSVG()).join(''); }
+  const h = $('hearts'), n = Math.max(0, S.hearts || 0);
+  if (shownLives < 0 || (S.turn <= 1 && n > shownLives + 1)){ h.innerHTML = Array.from({ length:n }, () => heartSVG()).join(''); }
   else if (n < shownLives){ const all = [...h.querySelectorAll('svg:not(.lost)')]; all.slice(n).forEach(el => { el.classList.add('lost'); setTimeout(() => el.remove(), 820); }); }
-  else if (n > shownLives){ for (let i = shownLives; i < n; i++) h.insertAdjacentHTML('beforeend', rodSVG('gain')); }
-  shownLives = n; h.classList.toggle('last', n === 1 && (S.hearts || 0) <= 1); h.setAttribute('aria-label', T('rods', { n }) + ' · ' + T('lives_left', { n:S.hearts || 0 }));
+  else if (n > shownLives){ for (let i = shownLives; i < n; i++) h.insertAdjacentHTML('beforeend', heartSVG('gain')); }
+  shownLives = n; h.classList.toggle('last', n === 1); h.setAttribute('aria-label', T('lives_left', { n }));
 }
 function heartBreak(){
   const st = $('stage'), d = document.createElement('div'); d.className = 'bigheart';
@@ -2353,6 +2451,25 @@ const MAPDEF = {
   egypt:{ key:'-egypt', day:'egypt-', fld:'Egypt', name:'w_egypt', desc:'w_egypt_d', list:EGYPT, alt:EGYPT_ALT, bomb:EGYPT_BOMB, chars:EGYPT_C, paper:'#f8f0dc', thumb:'#f6e8c6', floor:'#d9b56a', line:'#4f7cff', spark:'rgba(255,181,17,.55)', bump:'#4f7cff', stone:'#e0c890' },
   castle:{ key:'-castle', day:'castle-', fld:'Castle', name:'w_castle', desc:'w_castle_d', list:CASTLE, alt:CASTLE_ALT, bomb:CASTLE_BOMB, chars:CASTLE_C, paper:'#eeedf2', thumb:'#e6e6ee', floor:'#6f7380', line:'#ffd23f', spark:'rgba(255,108,47,.55)', bump:'#ff6c2f', stone:'#b8c4cf' },
 };
+/* the human maps speak of warriors you defeat */
+Object.assign(SAMURAI_T.tr, {"r_fish": "Yenilen", "r_species": "Savaşçı", "new_sp": "Yeni savaşçı: {s}", "unknown": "Bilinmeyen savaşçı", "aq_h": "Savaşçı Defteri", "aq_note": "Savaşçı Defteri {a}/{b}", "aq_empty": "Henüz kimse yok; yendikçe dolacak.", "g_sea_h": "Savaşçılar", "g_li4": "Yerdeki bonuslar bir sonraki atış için +1 top verir. Parıldayan <b>altın savaşçılar</b> fazladan 15 altın verir.", "g_li5": "Her turdan sonra savaşçılar bir sıra yaklaşır. <b>bambu çite</b> ulaşırlarsa köye girerler ve bir kalbin gider. Kalplerin bitince oyun biter.", "tut3a": "SAVAŞÇILAR SINIRA ULAŞIRSA", "escaped": "Savaşçılar sınırı aştı", "net": "Kalkan savaşçıları durdurdu", "over_free": "Savaşçılar sınırı geçti", "sh_line": "🌸 {t}. tur · {c} savaşçı yendim · {b} top", "combo": "{n} SAVAŞÇI!"});
+Object.assign(SAMURAI_T.en, {"r_fish": "Defeated", "r_species": "Warriors", "new_sp": "New warrior: {s}", "unknown": "Unknown warrior", "aq_h": "Warrior Book", "aq_note": "Warrior Book {a}/{b}", "aq_empty": "Nobody here yet; it fills up as you win.", "g_sea_h": "Warriors", "g_li4": "Bonuses on the ground give +1 ball for the next throw. Shining <b>golden warriors</b> give 15 extra gold.", "g_li5": "After every round the warriors come one row closer. If they reach the <b>bamboo fence</b> they slip into the village and you lose a heart. When your hearts run out, the run ends.", "tut3a": "IF WARRIORS REACH THE LINE", "escaped": "The warriors broke through", "net": "The shield held the warriors", "over_free": "The warriors broke through", "sh_line": "🌸 Round {t} · {c} warriors defeated · {b} balls", "combo": "{n} WARRIORS!"});
+Object.assign(SAMURAI_T.es, {"r_fish": "Vencidos", "r_species": "Guerreros", "new_sp": "Nuevo guerrero: {s}", "unknown": "Guerrero desconocido", "aq_h": "Libro de guerreros", "aq_note": "Libro de guerreros {a}/{b}", "aq_empty": "Aún no hay nadie; se llena al vencer.", "g_sea_h": "Guerreros", "g_li4": "Los bonus del suelo dan +1 bola para el siguiente tiro. Los <b>guerreros dorados</b> dan 15 de oro extra.", "g_li5": "Tras cada ronda los guerreros avanzan una fila. Si llegan a la <b>valla de bambú</b> entran en la aldea y pierdes un corazón. Sin corazones, la partida termina.", "tut3a": "SI LOS GUERREROS LLEGAN AL LÍMITE", "escaped": "Los guerreros pasaron", "net": "El escudo frenó a los guerreros", "over_free": "Los guerreros pasaron", "sh_line": "🌸 Ronda {t} · {c} guerreros vencidos · {b} bolas", "combo": "¡{n} GUERREROS!"});
+Object.assign(SAMURAI_T.pt, {"r_fish": "Vencidos", "r_species": "Guerreiros", "new_sp": "Novo guerreiro: {s}", "unknown": "Guerreiro desconhecido", "aq_h": "Livro de guerreiros", "aq_note": "Livro de guerreiros {a}/{b}", "aq_empty": "Ninguém ainda; enche conforme você vence.", "g_sea_h": "Guerreiros", "g_li4": "Os bônus no chão dão +1 bola no próximo lançamento. Os <b>guerreiros dourados</b> dão 15 de ouro extra.", "g_li5": "Depois de cada rodada os guerreiros avançam uma fileira. Se chegarem à <b>cerca de bambu</b> entram na aldeia e você perde um coração. Sem corações, a partida acaba.", "tut3a": "SE OS GUERREIROS CHEGAREM AO LIMITE", "escaped": "Os guerreiros passaram", "net": "O escudo segurou os guerreiros", "over_free": "Os guerreiros passaram", "sh_line": "🌸 Rodada {t} · {c} guerreiros vencidos · {b} bolas", "combo": "{n} GUERREIROS!"});
+Object.assign(SAMURAI_T.de, {"r_fish": "Besiegt", "r_species": "Krieger", "new_sp": "Neuer Krieger: {s}", "unknown": "Unbekannter Krieger", "aq_h": "Kriegerbuch", "aq_note": "Kriegerbuch {a}/{b}", "aq_empty": "Noch niemand hier; es füllt sich mit jedem Sieg.", "g_sea_h": "Krieger", "g_li4": "Boni am Boden geben +1 Ball für den nächsten Wurf. Leuchtende <b>goldene Krieger</b> geben 15 Gold extra.", "g_li5": "Nach jeder Runde rücken die Krieger eine Reihe vor. Erreichen sie den <b>Bambuszaun</b>, dringen ins Dorf sie und du verlierst ein Herz. Ohne Herzen endet der Lauf.", "tut3a": "WENN KRIEGER DIE LINIE ERREICHEN", "escaped": "Die Krieger sind durchgebrochen", "net": "Der Schild hielt die Krieger auf", "over_free": "Die Krieger sind durchgebrochen", "sh_line": "🌸 Runde {t} · {c} Krieger besiegt · {b} Bälle", "combo": "{n} KRIEGER!"});
+Object.assign(SAMURAI_T.ar, {"r_fish": "المهزومون", "r_species": "المحاربون", "new_sp": "محارب جديد: {s}", "unknown": "محارب مجهول", "aq_h": "دفتر المحاربين", "aq_note": "دفتر المحاربين {a}/{b}", "aq_empty": "لا أحد بعد؛ يمتلئ كلما انتصرت.", "g_sea_h": "المحاربون", "g_li4": "المكافآت على الأرض تمنح +1 كرة للرمية التالية. <b>المحاربون الذهبيون</b> يمنحون 15 ذهبًا إضافيًا.", "g_li5": "بعد كل جولة يتقدم المحاربون صفًا. إذا وصلوا إلى <b>سياج الخيزران</b> يدخلون القرية وتخسر قلبًا. عندما تنفد القلوب تنتهي اللعبة.", "tut3a": "إذا وصل المحاربون إلى الحد", "escaped": "اخترق المحاربون الحد", "net": "أوقف الدرع المحاربين", "over_free": "اخترق المحاربون الحد", "sh_line": "🌸 الجولة {t} · {c} محاربين مهزومين · {b} كرات", "combo": "{n} محاربين!"});
+Object.assign(ARENA_T.tr, {"r_fish": "Yenilen", "r_species": "Savaşçı", "new_sp": "Yeni savaşçı: {s}", "unknown": "Bilinmeyen savaşçı", "aq_h": "Savaşçı Defteri", "aq_note": "Savaşçı Defteri {a}/{b}", "aq_empty": "Henüz kimse yok; yendikçe dolacak.", "g_sea_h": "Savaşçılar", "g_li4": "Yerdeki bonuslar bir sonraki atış için +1 top verir. Parıldayan <b>altın savaşçılar</b> fazladan 15 altın verir.", "g_li5": "Her turdan sonra savaşçılar bir sıra yaklaşır. <b>taş kapıya</b> ulaşırlarsa arenadan kaçarlar ve bir kalbin gider. Kalplerin bitince oyun biter.", "tut3a": "SAVAŞÇILAR SINIRA ULAŞIRSA", "escaped": "Savaşçılar sınırı aştı", "net": "Kalkan savaşçıları durdurdu", "over_free": "Savaşçılar sınırı geçti", "sh_line": "🏛️ {t}. tur · {c} savaşçı yendim · {b} top", "combo": "{n} SAVAŞÇI!"});
+Object.assign(ARENA_T.en, {"r_fish": "Defeated", "r_species": "Warriors", "new_sp": "New warrior: {s}", "unknown": "Unknown warrior", "aq_h": "Warrior Book", "aq_note": "Warrior Book {a}/{b}", "aq_empty": "Nobody here yet; it fills up as you win.", "g_sea_h": "Warriors", "g_li4": "Bonuses on the ground give +1 ball for the next throw. Shining <b>golden warriors</b> give 15 extra gold.", "g_li5": "After every round the warriors come one row closer. If they reach the <b>stone gate</b> they escape the arena and you lose a heart. When your hearts run out, the run ends.", "tut3a": "IF WARRIORS REACH THE LINE", "escaped": "The warriors broke through", "net": "The shield held the warriors", "over_free": "The warriors broke through", "sh_line": "🏛️ Round {t} · {c} warriors defeated · {b} balls", "combo": "{n} WARRIORS!"});
+Object.assign(ARENA_T.es, {"r_fish": "Vencidos", "r_species": "Guerreros", "new_sp": "Nuevo guerrero: {s}", "unknown": "Guerrero desconocido", "aq_h": "Libro de guerreros", "aq_note": "Libro de guerreros {a}/{b}", "aq_empty": "Aún no hay nadie; se llena al vencer.", "g_sea_h": "Guerreros", "g_li4": "Los bonus del suelo dan +1 bola para el siguiente tiro. Los <b>guerreros dorados</b> dan 15 de oro extra.", "g_li5": "Tras cada ronda los guerreros avanzan una fila. Si llegan a la <b>puerta de piedra</b> escapan de la arena y pierdes un corazón. Sin corazones, la partida termina.", "tut3a": "SI LOS GUERREROS LLEGAN AL LÍMITE", "escaped": "Los guerreros pasaron", "net": "El escudo frenó a los guerreros", "over_free": "Los guerreros pasaron", "sh_line": "🏛️ Ronda {t} · {c} guerreros vencidos · {b} bolas", "combo": "¡{n} GUERREROS!"});
+Object.assign(ARENA_T.pt, {"r_fish": "Vencidos", "r_species": "Guerreiros", "new_sp": "Novo guerreiro: {s}", "unknown": "Guerreiro desconhecido", "aq_h": "Livro de guerreiros", "aq_note": "Livro de guerreiros {a}/{b}", "aq_empty": "Ninguém ainda; enche conforme você vence.", "g_sea_h": "Guerreiros", "g_li4": "Os bônus no chão dão +1 bola no próximo lançamento. Os <b>guerreiros dourados</b> dão 15 de ouro extra.", "g_li5": "Depois de cada rodada os guerreiros avançam uma fileira. Se chegarem à <b>portão de pedra</b> fogem da arena e você perde um coração. Sem corações, a partida acaba.", "tut3a": "SE OS GUERREIROS CHEGAREM AO LIMITE", "escaped": "Os guerreiros passaram", "net": "O escudo segurou os guerreiros", "over_free": "Os guerreiros passaram", "sh_line": "🏛️ Rodada {t} · {c} guerreiros vencidos · {b} bolas", "combo": "{n} GUERREIROS!"});
+Object.assign(ARENA_T.de, {"r_fish": "Besiegt", "r_species": "Krieger", "new_sp": "Neuer Krieger: {s}", "unknown": "Unbekannter Krieger", "aq_h": "Kriegerbuch", "aq_note": "Kriegerbuch {a}/{b}", "aq_empty": "Noch niemand hier; es füllt sich mit jedem Sieg.", "g_sea_h": "Krieger", "g_li4": "Boni am Boden geben +1 Ball für den nächsten Wurf. Leuchtende <b>goldene Krieger</b> geben 15 Gold extra.", "g_li5": "Nach jeder Runde rücken die Krieger eine Reihe vor. Erreichen sie den <b>Steintor</b>, entkommen der Arena sie und du verlierst ein Herz. Ohne Herzen endet der Lauf.", "tut3a": "WENN KRIEGER DIE LINIE ERREICHEN", "escaped": "Die Krieger sind durchgebrochen", "net": "Der Schild hielt die Krieger auf", "over_free": "Die Krieger sind durchgebrochen", "sh_line": "🏛️ Runde {t} · {c} Krieger besiegt · {b} Bälle", "combo": "{n} KRIEGER!"});
+Object.assign(ARENA_T.ar, {"r_fish": "المهزومون", "r_species": "المحاربون", "new_sp": "محارب جديد: {s}", "unknown": "محارب مجهول", "aq_h": "دفتر المحاربين", "aq_note": "دفتر المحاربين {a}/{b}", "aq_empty": "لا أحد بعد؛ يمتلئ كلما انتصرت.", "g_sea_h": "المحاربون", "g_li4": "المكافآت على الأرض تمنح +1 كرة للرمية التالية. <b>المحاربون الذهبيون</b> يمنحون 15 ذهبًا إضافيًا.", "g_li5": "بعد كل جولة يتقدم المحاربون صفًا. إذا وصلوا إلى <b>البوابة الحجرية</b> يهربون من الساحة وتخسر قلبًا. عندما تنفد القلوب تنتهي اللعبة.", "tut3a": "إذا وصل المحاربون إلى الحد", "escaped": "اخترق المحاربون الحد", "net": "أوقف الدرع المحاربين", "over_free": "اخترق المحاربون الحد", "sh_line": "🏛️ الجولة {t} · {c} محاربين مهزومين · {b} كرات", "combo": "{n} محاربين!"});
+Object.assign(VIKING_T.tr, {"r_fish": "Yenilen", "r_species": "Savaşçı", "new_sp": "Yeni savaşçı: {s}", "unknown": "Bilinmeyen savaşçı", "aq_h": "Savaşçı Defteri", "aq_note": "Savaşçı Defteri {a}/{b}", "aq_empty": "Henüz kimse yok; yendikçe dolacak.", "g_sea_h": "Savaşçılar", "g_li4": "Yerdeki bonuslar bir sonraki atış için +1 top verir. Parıldayan <b>altın savaşçılar</b> fazladan 15 altın verir.", "g_li5": "Her turdan sonra savaşçılar bir sıra yaklaşır. <b>kalkan duvarına</b> ulaşırlarsa köye dalarlar ve bir kalbin gider. Kalplerin bitince oyun biter.", "tut3a": "SAVAŞÇILAR SINIRA ULAŞIRSA", "escaped": "Savaşçılar sınırı aştı", "net": "Kalkan savaşçıları durdurdu", "over_free": "Savaşçılar sınırı geçti", "sh_line": "⚔️ {t}. tur · {c} savaşçı yendim · {b} top", "combo": "{n} SAVAŞÇI!"});
+Object.assign(VIKING_T.en, {"r_fish": "Defeated", "r_species": "Warriors", "new_sp": "New warrior: {s}", "unknown": "Unknown warrior", "aq_h": "Warrior Book", "aq_note": "Warrior Book {a}/{b}", "aq_empty": "Nobody here yet; it fills up as you win.", "g_sea_h": "Warriors", "g_li4": "Bonuses on the ground give +1 ball for the next throw. Shining <b>golden warriors</b> give 15 extra gold.", "g_li5": "After every round the warriors come one row closer. If they reach the <b>shield wall</b> they storm the village and you lose a heart. When your hearts run out, the run ends.", "tut3a": "IF WARRIORS REACH THE LINE", "escaped": "The warriors broke through", "net": "The shield held the warriors", "over_free": "The warriors broke through", "sh_line": "⚔️ Round {t} · {c} warriors defeated · {b} balls", "combo": "{n} WARRIORS!"});
+Object.assign(VIKING_T.es, {"r_fish": "Vencidos", "r_species": "Guerreros", "new_sp": "Nuevo guerrero: {s}", "unknown": "Guerrero desconocido", "aq_h": "Libro de guerreros", "aq_note": "Libro de guerreros {a}/{b}", "aq_empty": "Aún no hay nadie; se llena al vencer.", "g_sea_h": "Guerreros", "g_li4": "Los bonus del suelo dan +1 bola para el siguiente tiro. Los <b>guerreros dorados</b> dan 15 de oro extra.", "g_li5": "Tras cada ronda los guerreros avanzan una fila. Si llegan a la <b>muro de escudos</b> asaltan la aldea y pierdes un corazón. Sin corazones, la partida termina.", "tut3a": "SI LOS GUERREROS LLEGAN AL LÍMITE", "escaped": "Los guerreros pasaron", "net": "El escudo frenó a los guerreros", "over_free": "Los guerreros pasaron", "sh_line": "⚔️ Ronda {t} · {c} guerreros vencidos · {b} bolas", "combo": "¡{n} GUERREROS!"});
+Object.assign(VIKING_T.pt, {"r_fish": "Vencidos", "r_species": "Guerreiros", "new_sp": "Novo guerreiro: {s}", "unknown": "Guerreiro desconhecido", "aq_h": "Livro de guerreiros", "aq_note": "Livro de guerreiros {a}/{b}", "aq_empty": "Ninguém ainda; enche conforme você vence.", "g_sea_h": "Guerreiros", "g_li4": "Os bônus no chão dão +1 bola no próximo lançamento. Os <b>guerreiros dourados</b> dão 15 de ouro extra.", "g_li5": "Depois de cada rodada os guerreiros avançam uma fileira. Se chegarem à <b>parede de escudos</b> invadem a aldeia e você perde um coração. Sem corações, a partida acaba.", "tut3a": "SE OS GUERREIROS CHEGAREM AO LIMITE", "escaped": "Os guerreiros passaram", "net": "O escudo segurou os guerreiros", "over_free": "Os guerreiros passaram", "sh_line": "⚔️ Rodada {t} · {c} guerreiros vencidos · {b} bolas", "combo": "{n} GUERREIROS!"});
+Object.assign(VIKING_T.de, {"r_fish": "Besiegt", "r_species": "Krieger", "new_sp": "Neuer Krieger: {s}", "unknown": "Unbekannter Krieger", "aq_h": "Kriegerbuch", "aq_note": "Kriegerbuch {a}/{b}", "aq_empty": "Noch niemand hier; es füllt sich mit jedem Sieg.", "g_sea_h": "Krieger", "g_li4": "Boni am Boden geben +1 Ball für den nächsten Wurf. Leuchtende <b>goldene Krieger</b> geben 15 Gold extra.", "g_li5": "Nach jeder Runde rücken die Krieger eine Reihe vor. Erreichen sie den <b>Schildwall</b>, stürmen das Dorf sie und du verlierst ein Herz. Ohne Herzen endet der Lauf.", "tut3a": "WENN KRIEGER DIE LINIE ERREICHEN", "escaped": "Die Krieger sind durchgebrochen", "net": "Der Schild hielt die Krieger auf", "over_free": "Die Krieger sind durchgebrochen", "sh_line": "⚔️ Runde {t} · {c} Krieger besiegt · {b} Bälle", "combo": "{n} KRIEGER!"});
+Object.assign(VIKING_T.ar, {"r_fish": "المهزومون", "r_species": "المحاربون", "new_sp": "محارب جديد: {s}", "unknown": "محارب مجهول", "aq_h": "دفتر المحاربين", "aq_note": "دفتر المحاربين {a}/{b}", "aq_empty": "لا أحد بعد؛ يمتلئ كلما انتصرت.", "g_sea_h": "المحاربون", "g_li4": "المكافآت على الأرض تمنح +1 كرة للرمية التالية. <b>المحاربون الذهبيون</b> يمنحون 15 ذهبًا إضافيًا.", "g_li5": "بعد كل جولة يتقدم المحاربون صفًا. إذا وصلوا إلى <b>جدار الدروع</b> يقتحمون القرية وتخسر قلبًا. عندما تنفد القلوب تنتهي اللعبة.", "tut3a": "إذا وصل المحاربون إلى الحد", "escaped": "اخترق المحاربون الحد", "net": "أوقف الدرع المحاربين", "over_free": "اخترق المحاربون الحد", "sh_line": "⚔️ الجولة {t} · {c} محاربين مهزومين · {b} كرات", "combo": "{n} محاربين!"});
 const MAPTXT = { arcane:ARC, space:SPACE_T, dino:DINO_T, candy:CANDY_T, arena:ARENA_T, samurai:SAMURAI_T, viking:VIKING_T, egypt:EGYPT_T, castle:CASTLE_T };
 const mapOf = sp => sp.set || (sp.arc ? 'arcane' : 'sea');
 MAPTXT_ = MAPTXT;
@@ -2471,18 +2588,18 @@ const myBest = () => bestOf('all'), myDaily = () => dailyOf('all');
 let lastSubmit = '';
 function submitScore(){
   if (Board.kind === 'local') return;
-  const row = { best:bestOf('all'), day:today(), dayTurn:dailyOf('all'), species:seen.size, at:Date.now() }; MAPS.forEach(m => { row['best' + MAPDEF[m].fld] = bestOf(m); row['day' + MAPDEF[m].fld] = dailyOf(m); }); const key = JSON.stringify(Object.assign({}, row, { at:0 }));
-  if (key === lastSubmit || (!row.best && !row.dayTurn)) return; lastSubmit = key;
+  const row = { best:bestOf('all'), ta:taOf('all'), day:today(), dayTurn:dailyOf('all'), species:seen.size, at:Date.now() }; MAPS.forEach(m => { row['best' + MAPDEF[m].fld] = bestOf(m); row['day' + MAPDEF[m].fld] = dailyOf(m); }); const key = JSON.stringify(Object.assign({}, row, { at:0 }));
+  if (key === lastSubmit || (!row.best && !row.ta)) return; lastSubmit = key;
   if (Board.kind === 'api'){ api('/api/score', { id:pid, name:pname(), row }).catch(() => { lastSubmit = ''; }); return; }
   Board.db.doc('scores/' + Board.me).set(row).catch(() => { lastSubmit = ''; });
 }
 async function loadBoard(tab, w){
   w = w || 'all';
-  let rows; if (Board.kind === 'api') rows = await api('/api/scores?order=' + (tab === 'today' ? 'dayTurn' : 'best'));
-  else { const snap = await Board.db.collection('scores').orderBy(tab === 'today' ? 'dayTurn' : 'best', 'desc').limit(200).get(); rows = snap.docs.map(d => ({ id:d.id, ...(d.data() || {}) })); }
+  const ord = tab === 'time' ? 'ta' : 'best'; let rows; if (Board.kind === 'api') rows = await api('/api/scores?order=' + ord);
+  else { const snap = await Board.db.collection('scores').orderBy(ord, 'desc').limit(200).get(); rows = snap.docs.map(d => ({ id:d.id, ...(d.data() || {}) })); }
   const apiNames = {}; if (Board.kind === 'api') rows.forEach(r => { apiNames[r.id] = { name:r.name }; });
   // older rows only had one record, which was always the sea
-  const val = r => { if (tab === 'today' && r.day !== today()) return 0; const p = tab === 'today' ? 'day' : 'best', all = tab === 'today' ? r.dayTurn : r.best; if (w === 'all') return all; const v = r[p + MAPDEF[w].fld]; if (v != null) return v; return w === 'sea' && r[p + 'Arc'] == null ? all : 0; };
+  const val = r => { if (tab === 'time') return r.ta || 0; const p = tab === 'today' ? 'day' : 'best', all = tab === 'today' ? r.dayTurn : r.best; if (w === 'all') return all; const v = r[p + MAPDEF[w].fld]; if (v != null) return v; return w === 'sea' && r[p + 'Arc'] == null ? all : 0; };
   rows = rows.map(r => ({ id:r.id, v:+val(r) || 0 })).filter(r => r.v > 0);
   rows.sort((a, b) => b.v - a.v); rows = rows.slice(0, 50);
   let names = apiNames; if (Board.kind !== 'api') try{ names = await Board.user.profiles(rows.map(r => r.id)); }catch(e){}
@@ -2492,27 +2609,33 @@ async function loadBoard(tab, w){
 const runKey = (m, w) => 'sekme-run-' + m + MAPDEF[w || WORLD].key;
 const bestOf = w => w === 'all' ? Math.max(...MAPS.map(bestOf)) : ls.get('sekme-best' + MAPDEF[w].key, 0);
 const dailyOf = w => w === 'all' ? Math.max(...MAPS.map(dailyOf)) : ls.get('sekme-daily-' + MAPDEF[w].day + today(), 0);
+const taOf = w => w === 'all' ? Math.max(...MAPS.map(taOf)) : ls.get('sekme-ta' + MAPDEF[w].key, 0);
 function openWorlds(){
   if (S.phase === 'fire' || S.phase === 'settle') return;
   const L = openLayer('maps'); if (!L) return;
-  const sh = document.createElement('div'); sh.dataset.nav = 'maps'; sh.className = 'sheet shop maps';
-  const card = w => { const on = w === WORLD, f = fisherOf(selFor(w)), b = bestOf(w), U = UNLOCK[w];
-    if (!isOpen(w)) return `<div class="wcard lock" data-w="${w}"><img alt="" src="${charThumb(f)}"><span class="wt"><b>🔒 ${T(MAPDEF[w].name)}</b><span>${T(MAPDEF[w].desc)}</span><em>${T('lock_need', { n:U.turn, b:fmtN(topTurn()) })}</em><span class="bar2"><i style="width:${Math.min(100, topTurn() / U.turn * 100)}%"></i></span></span><button class="ctl wbuy" type="button" data-buy="${w}" ${gems < U.gems ? 'disabled' : ''}>${svg('gem')}${U.gems} · ${T('lock_gems')}</button></div>`;
-    return `<button type="button" class="wcard${on ? ' on' : ''}" data-w="${w}" aria-pressed="${on}"><img alt="" src="${charThumb(f)}"><span class="wt"><b>${T(MAPDEF[w].name)}</b><span>${T(MAPDEF[w].desc)}</span><em>${b ? T('wm_best', { n:fmtN(b) }) : T('wm_new')}</em></span><i class="wgo">${on ? T('wm_on') : T('wm_play')}</i></button>`; };
-  sh.innerHTML = `<div class="top"><div><p class="note">${T('wm_note')}</p><h2>${T('wm_h')}</h2></div></div>
-    ${ls.get('sekme-runs', 0) >= 2 ? `<div class="evbox"><i>${svg(eventsNow()[0].ic)}</i><div><small>${T('ev_h')} · ${T('ev_left', { n:eventDaysLeft() })}</small><b>${eventsNow().map(E => T('ev_' + E.id)).join(' · ')}</b><span>${T('ev_see')}</span></div></div>` : ''}
-    <div class="wlist">${MAPS.map(card).join('')}</div><p class="note">${T('wm_info')}</p>
-    <div class="aqrow"><p class="note">${T('aq_btn')}</p><div>${MAPS.map(m => `<button class="ctl" type="button" data-aq="${m}">${T(MAPDEF[m].name)} · ${dexOf(m).filter(sp => seen.has(sp.n)).length}/${dexOf(m).length}${dexDone(m) ? ' ✓' : ''}</button>`).join('')}</div></div>
-    <div class="duel"><h3>${svg('blast')}${T('duel_h')}</h3><p>${T('duel_p')} ${T('duel_link')}</p><p class="note">${T('duel_rec', duelRec())}</p><div class="drow"><input id="duelIn" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${T('duel_code')}" aria-label="${T('duel_code')}"><button class="ctl primary" type="button" id="duelGo">${T('duel_go')}</button></div><button class="ctl" type="button" id="duelNew">${T('duel_new')}</button></div>
+  const sh = document.createElement('div'); sh.dataset.nav = 'maps'; sh.className = 'sheet shop maps road-sheet';
+  const N = MAPS.length, GAP = 124, H = N * GAP + 70, xs = i => (i % 2 ? 71 : 29) + Math.sin(i * 2.1) * 4, ys = i => H - 110 - i * GAP;
+  const node = (w, i) => { const D = MAPDEF[w], on = w === WORLD, open = isOpen(w), done = bossesDone(w), k = bossesDown(w), n = bossN(w), f = fisherOf(selFor(w)), x = xs(i), y = ys(i), pw = prevMap(w);
+    const pips = `<span class="rpips">${Array.from({ length:n }, (_, j) => `<u class="${j < k ? 'on' : ''}"></u>`).join('')}</span>`;
+    const status = !open ? T('lock_boss', { s:T(MAPDEF[pw].name), n:bossN(pw), k:bossesDown(pw) }) : on ? T('wm_on') : done ? T('rm_done') : bestOf(w) ? T('wm_best', { n:fmtN(bestOf(w)) }) : T('wm_new');
+    return `<div class="rn${on ? ' on' : ''}${open ? '' : ' lock'}${done ? ' done' : ''}${x > 50 ? ' rt' : ''}" style="left:${x}%;top:${y}px;--i:${N - i}" data-i="${i}">
+      <button type="button" class="rb" data-w="${w}" ${open ? '' : 'aria-disabled="true"'} style="--mc:${D.thumb}" aria-label="${T(D.name)}"><img alt="" src="${charThumb(f)}">${done ? '<i class="rk">✓</i>' : ''}${open ? '' : '<i class="rl">🔒</i>'}<em class="rnum">${i + 1}</em></button>
+      <div class="rt2"><b>${T(D.name)}</b>${open ? pips : ''}<span>${status}</span>${!open && UNLOCK[w] ? `<button class="ctl wbuy" type="button" data-buy="${w}" ${gems < UNLOCK[w].gems ? 'disabled' : ''}>${svg('gem')}${UNLOCK[w].gems}</button>` : ''}${open && MAP_K[w] > 1 ? `<small>${T('rm_hard', { n:Math.round((MAP_K[w] - 1) * 100) })}</small>` : ''}</div></div>`; };
+  sh.innerHTML = `<div class="top"><div><p class="note">${T('rm_note')}</p><h2>${T('wm_h')}</h2></div></div>
+    <div class="road" style="height:${H}px"><svg class="rpath" aria-hidden="true"><path class="rp0"/><path class="rp1"/></svg>${MAPS.map(node).join('')}</div>
     <div class="acts"><button class="ctl" type="button" id="wClose">${svg('close')}${T('close')}</button></div>`;
   sh.querySelectorAll('.wbuy').forEach(b => b.addEventListener('click', () => { if (buyMap(b.dataset.buy)){ closeShop(); openWorlds(); } }));
-  sh.querySelectorAll('button.wcard').forEach(b => b.addEventListener('click', () => { const w = b.dataset.w; closeShop(); shopBack = null; $('layer').hidden = true; if (w !== WORLD) switchWorld(w); }));
+  sh.querySelectorAll('.rb').forEach(b => b.addEventListener('click', () => { const w = b.dataset.w; if (!isOpen(w)){ const n = b.closest('.rn'); n.classList.remove('nope'); void n.offsetWidth; n.classList.add('nope'); blip(220, .08, 'square', .04); return; } closeShop(); shopBack = null; $('layer').hidden = true; if (w !== WORLD) switchWorld(w); }));
   sh.querySelector('#wClose').addEventListener('click', closeShop);
-  sh.querySelectorAll('[data-aq]').forEach(b => b.addEventListener('click', () => openAquarium(b.dataset.aq)));
-  sh.querySelector('#duelGo').addEventListener('click', () => { const d = parseDuel(sh.querySelector('#duelIn').value); if (!d){ toast(T('duel_bad')); return; } startDuel(d); });
-  sh.querySelector('#duelIn').addEventListener('keydown', e => { if (e.key === 'Enter') sh.querySelector('#duelGo').click(); });
-  sh.querySelector('#duelNew').addEventListener('click', () => startDuel({ w:WORLD, seed:(Math.random() * 2 ** 31) | 0, target:0 }));
-  L.appendChild(sh); sh.querySelector('.wcard.on')?.focus();
+  L.appendChild(sh);
+  // draw the winding road through the stops, then roll it out and scroll to the current map
+  const road = sh.querySelector('.road'), drawPath = () => { const W = road.clientWidth; if (!W) return; road.style.setProperty('--lw', Math.max(80, Math.round(W * .71 - 58)) + 'px'); const pts = MAPS.map((_, i) => [xs(i) / 100 * W, ys(i) + 37]);
+    let d = `M${pts[0][0]} ${pts[0][1] + 60}L${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length; i++){ const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], my = (y0 + y1) / 2; d += `C${x0} ${my} ${x1} ${my} ${x1} ${y1}`; }
+    const svgEl = road.querySelector('svg'); svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`); svgEl.setAttribute('width', W); svgEl.setAttribute('height', H);
+    const p0 = road.querySelector('.rp0'), p1 = road.querySelector('.rp1'); p0.setAttribute('d', d);
+    const upto = Math.max(0, MAPS.findIndex(w => !isOpen(w)) - 1), part = upto < 0 || MAPS.every(isOpen) ? pts.length - 1 : upto; let d1 = `M${pts[0][0]} ${pts[0][1] + 60}L${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i <= part; i++){ const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], my = (y0 + y1) / 2; d1 += `C${x0} ${my} ${x1} ${my} ${x1} ${y1}`; }
+    p1.setAttribute('d', d1); const len = p1.getTotalLength ? p1.getTotalLength() : 1000; p1.style.strokeDasharray = len; p1.style.strokeDashoffset = SET.calm ? 0 : len; requestAnimationFrame(() => { p1.style.transition = SET.calm ? 'none' : 'stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)'; p1.style.strokeDashoffset = 0; }); };
+  requestAnimationFrame(() => { drawPath(); const cur = sh.querySelector('.rn.on') || sh.querySelector('.rn'); cur?.scrollIntoView({ block:'center', behavior:SET.calm ? 'auto' : 'smooth' }); setTimeout(() => sh.querySelector('.rn.on .rb')?.focus({ preventScroll:true }), 400); });
 }
 function switchWorld(w){
   if (S && S.phase !== 'over' && S.phase !== 'nohearts' && S.phase !== 'fire' && S.phase !== 'settle') saveRun();
@@ -2560,7 +2683,7 @@ let rivals = [], rivalsFor = '';
 function refreshRivals(){
   const key = S.mode + '|' + S.world + '|' + S.seed; rivalsFor = key; rivals = []; hudKey = '';
   if (Board.kind === 'local' || S.mode === 'duel') return;
-  loadBoard(S.mode === 'daily' ? 'today' : 'all', S.world).then(rows => {
+  loadBoard(S.mode === 'time' ? 'time' : 'all', S.world).then(rows => {
     if (rivalsFor !== key) return;
     rivals = rows.filter(r => !r.me).map(r => ({ name:r.name, v:r.v })).sort((a, b) => a.v - b.v);
     if (rows[0] && rows[0].me){ Board.wasTop = true; checkBadges(); }
@@ -2630,10 +2753,23 @@ function duelInvite(){
 function wipe(){ const st = $('stage'), el = document.createElement('div'); el.className = 'wipe'; el.style.setProperty('--wc', MAPDEF[WORLD].floor); st.appendChild(el); setTimeout(() => el.remove(), 700); }
 /* ---------- Map unlocks: new maps open as you go further (or with diamonds) ---------- */
 const UNLOCK = { space:{ turn:15, gems:30 }, dino:{ turn:25, gems:50 }, candy:{ turn:35, gems:70 }, arena:{ turn:40, gems:80 }, samurai:{ turn:50, gems:90 }, viking:{ turn:60, gems:100 }, egypt:{ turn:70, gems:110 }, castle:{ turn:80, gems:120 } };
+const MAP_K = { sea:1, arcane:1, space:1.1, dino:1.2, candy:1.3, arena:1.4, samurai:1.5, viking:1.6, egypt:1.8, castle:2 };
+const MAP_BOSSES = { sea:3, arcane:3, space:4, dino:5, candy:6, arena:7, samurai:8, viking:9, egypt:10, castle:10 };
+const mapK = () => MAP_K[(S && S.world) || WORLD] || 1;
+const bossN = w => MAP_BOSSES[w] || 3;
+const mbGet = () => ls.get('sekme-mb', {});
+const bossesDown = w => (mbGet()[w] || []).length;
+const bossesDone = w => bossesDown(w) >= bossN(w);
+const prevMap = w => MAPS[MAPS.indexOf(w) - 1];
+const nextMap = w => MAPS[MAPS.indexOf(w) + 1];
+// a boss every 10 rounds until the map's boss count, then every 25
+const bossIdx = t => t > 0 && t % 10 === 0 && t / 10 <= bossN(S.world || WORLD) ? t / 10 : 0;
+const isBossTurn = t => t > 1 && (bossIdx(t) > 0 || (t > bossN(S.world || WORLD) * 10 && t % BOSS_EVERY === 0));
 let mapsOwned = new Set(ls.get('sekme-maps', []));
-const isOpen = w => !UNLOCK[w] || mapsOwned.has(w) || topTurn() >= UNLOCK[w].turn;
+const isOpen = w => !UNLOCK[w] || mapsOwned.has(w) || (prevMap(w) && bossesDone(prevMap(w)));
 if (!isOpen(WORLD)){ mapsOwned.add(WORLD); ls.set('sekme-maps', [...mapsOwned]); }
 let mapsSeen = new Set(ls.get('sekme-mapseen', MAPS.filter(isOpen)));
+if (!ls.get('sekme-mig-maps', false)){ ls.set('sekme-mig-maps', true); MAPS.forEach(w => { if (UNLOCK[w] && topTurn() >= UNLOCK[w].turn) mapsOwned.add(w); }); ls.set('sekme-maps', [...mapsOwned]); }
 function checkUnlocks(){
   MAPS.forEach(w => { if (UNLOCK[w] && isOpen(w) && !mapsSeen.has(w)){ mapsSeen.add(w); ls.set('sekme-mapseen', [...mapsSeen]); bq.push('🗺️ ' + T('map_open', { s:T(MAPDEF[w].name) })); setTimeout(pumpBadges, 600); } });
 }
@@ -2750,7 +2886,7 @@ function rewardAd(){
   });
 }
 function continueRun(){
-  S.phase = 'aim'; S.continued = true; S.lives = 1; S.hearts = HEARTS_PER_ROD; setHearts(hp.n + 1);
+  S.phase = 'aim'; S.continued = true; S.lives = 1; S.hearts = HEARTS_PER_ROD;
   S.blocks.forEach(b => { if (b.r >= ROWS - 4){ burst(b, 10); b.dead = true; } }); S.blocks = S.blocks.filter(b => !b.dead);
   $('layer').hidden = true; $('layer').replaceChildren(); shownLives = -1; hudKey = ''; renderHud(); renderDeck(); renderControls(); saveRun(); toast(T('rw_go')); sCard();
 }
@@ -2815,7 +2951,7 @@ function resultCard(){
   // logo, round, stats
   g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   g.font = `900 104px ${disp}`; g.fillStyle = '#ff48b0'; g.fillText('Hooook', 66, 178); g.fillStyle = '#0078bf'; g.fillText('Hooook', 58, 170);
-  g.font = `600 30px ${mono}`; g.fillStyle = ink; g.fillText(S.mode === 'daily' ? T('mode_daily').toUpperCase() + ' · ' + todayLabel() : S.mode === 'duel' ? T('mode_duel').toUpperCase() : T('mode_free').toUpperCase(), 60, 240);
+  g.font = `600 30px ${mono}`; g.fillStyle = ink; g.fillText(S.mode === 'time' ? T('mode_time').toUpperCase() : S.mode === 'duel' ? T('mode_duel').toUpperCase() : T('mode_free').toUpperCase(), 60, 240);
   g.font = `900 300px ${disp}`; const big = fmtN(S.turn); g.fillStyle = '#ff48b0'; g.fillText(big, 70, 560); g.fillStyle = ink; g.fillText(big, 58, 548);
   g.font = `800 52px ${disp}`; g.fillStyle = ink; g.fillText(T('snap_turn'), 64, 620);
   const rows = [[T('r_fish'), fmtN(S.broken)], [T('r_bait'), fmtN(S.balls)], [T('r_species'), String(seenCount())]];
@@ -2866,14 +3002,14 @@ const cellFree = (c, r) => c >= 0 && c < COLS && !S.blocks.some(o => covers(o, c
 const bottomOf = b => b.r + sizeOf(b) - 1;
 const centerOf = b => { const s = sizeOf(b); return [b.c * CELL + CELL * s / 2, b.r * CELL + CELL * s / 2]; };
 // a boss needs two empty columns in the row before it arrives, so the row above it is kept clear one turn early
-const bossNext = t => t > 1 && (t + 1) % BOSS_EVERY === 0;
-const bossNow = t => t > 1 && t % BOSS_EVERY === 0;
+const bossNext = t => isBossTurn(t + 1);
+const bossNow = t => isBossTurn(t);
 function bossCols(rnd){ if (bossNext(S.turn)) S.bossCol = Math.floor(rnd() * (COLS - 1)); return bossNext(S.turn) || bossNow(S.turn) ? [S.bossCol, S.bossCol + 1] : []; }
 function spawnBoss(){
-  const c = S.bossCol ?? 2, t = S.turn, hp = Math.round(hpFor(t) * 8);
+  const c = S.bossCol ?? 2, t = S.turn, hp = Math.round(hpFor(t) * 8 * mapK());
   S.blocks.forEach(o => { if (covers(o, c, 0) || covers(o, c + 1, 0) || covers(o, c, 1) || covers(o, c + 1, 1)) o.dead = true; }); S.blocks = S.blocks.filter(o => !o.dead);
   S.obs = (S.obs || []).filter(o => !(o.r <= 1 && (o.c === c || o.c === c + 1)));
-  const b = { c, r:0, sz:2, boss:true, hp, max:hp, type:'n', burn:0, flash:0, yo:-CELL, dead:false, dir:-1, ph:1, v:0 };
+  const b = { c, r:0, sz:2, boss:true, k:bossIdx(t), hp, max:hp, type:'n', burn:0, flash:0, yo:-CELL, dead:false, dir:-1, ph:1, v:0 };
   S.blocks.push(b); meet(speciesOf(b));
   setTimeout(() => { celebrate(T('boss_in', { s:spName(speciesOf(b)) })); sBoom(); shake = 12; }, 250);
 }
@@ -2881,14 +3017,34 @@ function bossTurn(){
   const b = S.blocks.find(o => o.boss && !o.dead); if (!b) return;
   const spots = []; for (let r = Math.max(0, b.r - 1); r <= b.r + 2; r++) for (let c = b.c - 1; c <= b.c + 2; c++) if (r >= 0 && r < ROWS - 2 && cellFree(c, r)) spots.push([c, r]);
   for (let i = 0; i < 2 && spots.length; i++){
-    const [c, r] = spots.splice(Math.floor(S.rng() * spots.length), 1)[0], hp = Math.max(1, Math.round(hpFor(S.turn) * .4));
+    const [c, r] = spots.splice(Math.floor(S.rng() * spots.length), 1)[0], hp = Math.max(1, Math.round(hpFor(S.turn) * .4 * mapK()));
     const m = { c, r, hp, max:hp, type:'n', burn:0, flash:1, yo:0, dead:false, dir:S.rng() < .5 ? 1 : -1, ph:S.rng() * 6, v:0 };
     S.blocks.push(m); const [x1, y1] = centerOf(b); bolts.push({ x1, y1, x2:c * CELL + CELL / 2, y2:r * CELL + CELL / 2, life:.35 });
   }
 }
+/* the boss line-up of a map: the one just beaten falls, the others still stand */
+const spPicC = {};
+function spPic(sp){
+  if (sp.svg) return svgImg(sp).src;
+  if (spPicC[sp.n]) return spPicC[sp.n];
+  const c = document.createElement('canvas'); c.width = c.height = 160; const keep = cx; cx = c.getContext('2d'); cx.translate(80, 80); cx.scale(2.2, 2.2);
+  try { drawSpecies(sp, 54, .4, { ph:0, dir:-1, hit:0, max:sp.from || 1, type:'n', v:0, c:0, r:0 }); } catch (e) {} finally { cx = keep; }
+  return (spPicC[sp.n] = c.toDataURL());
+}
+function bossScene(w, k, opened){
+  const D = MAPDEF[w], n = bossN(w), dead = mbGet()[w] || [], pic = spPic(D.list[D.list.length - 1]), st = $('stage');
+  st.querySelector('.bossline')?.remove();
+  const el = document.createElement('div'); el.className = 'bossline'; el.setAttribute('role', 'status');
+  el.innerHTML = `<b>${T('bs_h', { s:T(D.name) })}</b><div class="bl">${Array.from({ length:n }, (_, i) => { const id = i + 1, was = dead.includes(id) && id !== k; return `<i class="${id === k ? 'now' : was ? 'gone' : 'live'}" style="--d:${i * 70}ms"><img alt="" src="${pic}"><u>${id}</u></i>`; }).join('')}</div><small>${opened && nextMap(w) ? T('bs_open', { s:T(MAPDEF[nextMap(w)].name) }) : T('bs_left', { n:Math.max(0, n - dead.length) })}</small>`;
+  st.appendChild(el); sCard();
+  setTimeout(() => el.classList.add('out'), opened ? 3600 : 2800); setTimeout(() => el.remove(), opened ? 4000 : 3200);
+  if (opened && nextMap(w)) setTimeout(() => { celebrate(T('map_open', { s:T(MAPDEF[nextMap(w)].name) })); checkUnlocks(); }, 1500);
+}
 function bossDown(b){
-  const bx = evOn('boss') ? 2 : 1, g = (150 + 10 * S.turn) * bx, gm = 3 * bx; qProg('boss', 1); qProg('coins', g); wallet += g; S.coins += g; gems += gm; saveGems(); saveWallet(); S.bosses = (S.bosses || 0) + 1;
+  const bx = evOn('boss') ? 2 : 1, g = Math.round((150 + 10 * S.turn) * bx * mapK()), gm = 3 * bx; qProg('boss', 1); qProg('coins', g); wallet += g; S.coins += g; gems += gm; saveGems(); saveWallet(); S.bosses = (S.bosses || 0) + 1;
   ls.set('sekme-bosses', ls.get('sekme-bosses', 0) + 1);
+  if (b.k && S.mode === 'free'){ const w = S.world || WORLD, mb = mbGet(), had = mb[w] || [], wasDone = bossesDone(w); if (!had.includes(b.k)){ mb[w] = [...had, b.k].sort((x, y) => x - y); ls.set('sekme-mb', mb); }
+    setTimeout(() => bossScene(w, b.k, !wasDone && bossesDone(w)), 900); }
   setTimeout(() => { celebrate(T('boss_down')); toast(T('boss_chest', { g:fmtN(g), d:gm }), 3000); purseBump(); }, 200);
 }
 // special creatures
@@ -2910,6 +3066,7 @@ function healAll(){
 // obstacles: a springy bumper, a diamond stone and a pair of portals
 let obsId = 1;
 function spawnObstacles(rnd, free){
+  if (S.mode === 'time' && S.turn > 1 && free.length && rnd() < .4){ S.obs.push({ c:free.pop(), r:0, kind:'clock', id:Date.now() % 1e6 + (obsId++) * 7, yo:-CELL }); }
   if (S.turn < 6 || !free.length || rnd() > .3) return;
   const k = rnd(), id = Date.now() % 1e6 + (obsId++) * 7;
   if (k < .22 && free.length >= 2){ S.obs.push({ c:free[0], r:0, kind:'portal', id, pair:id + 1, yo:-CELL }, { c:free[1], r:0, kind:'portal', id:id + 1, pair:id, yo:-CELL }); return; }
@@ -2924,6 +3081,7 @@ function obsHit(ball, sim){
       if (dot < 0){ ball.vx -= 2 * dot * nx; ball.vy -= 2 * dot * ny; hit = true; if (!sim){ o.flash = 1; blip(520, .08, 'sine', .06, 1.6); } } ball.x = ox + nx * (rr + .01); ball.y = oy + ny * (rr + .01); }
     else if (o.kind === 'stone'){ const m = Math.abs(dx) + Math.abs(dy), lim = 13 + R * 1.3; if (m >= lim) continue; const nx = (Math.sign(dx) || 1) / Math.SQRT2, ny = (Math.sign(dy) || 1) / Math.SQRT2, dot = ball.vx * nx + ball.vy * ny;
       if (dot < 0){ ball.vx -= 2 * dot * nx; ball.vy -= 2 * dot * ny; hit = true; if (!sim){ o.flash = 1; blip(300, .06, 'square', .04); } } const push = (lim - m) / Math.SQRT2 + .01; ball.x += nx * push; ball.y += ny * push; }
+    else if (o.kind === 'clock'){ if (sim || o.used || ball.tired) continue; if (Math.hypot(dx, dy) < 14){ o.used = true; S.timeLeft += TA_CLOCK; floats.push({ x:ox, y:oy - 8, t:'+' + TA_CLOCK + ' ' + T('ta_s'), life:1, c:'#00a95c' }); blip(1180, .09, 'triangle', .06, 1.4); S.obs = S.obs.filter(q => q !== o); } }
     else if (o.kind === 'amp'){ if (sim || ball.amp || ball.tired) continue; if (Math.hypot(dx, dy) < 13){ ball.amp = 2; o.flash = 1; qProg('helper', 1); blip(990, .08, 'triangle', .05, 1.5); } }
     else if (o.kind === 'prism'){ if (sim || ball.prz || ball.tired) continue; if (Math.hypot(dx, dy) < 13){ ball.prz = true; o.flash = 1; qProg('helper', 1); blip(1320, .07, 'sine', .05, .8);
         if (S.flying.length >= FLY_CAP) ball.w = (ball.w || 1) * 3; else for (const a of [-.42, .42]){ const c = Math.cos(a), sn = Math.sin(a); S.flying.push({ x:ball.x, y:ball.y, vx:ball.vx * c - ball.vy * sn, vy:ball.vx * sn + ball.vy * c, walls:ball.walls, pierce:false, temp:true, split:true, prz:true, amp:ball.amp, w:ball.w, inside:new Set() }); } } }
@@ -2953,6 +3111,10 @@ function drawObstacles(t, map){
       const g = cx.createLinearGradient(-12, -10, 12, 10); g.addColorStop(0, '#ff8fc8'); g.addColorStop(.5, '#c9f0ff'); g.addColorStop(1, '#ffe800');
       cx.fillStyle = g; cx.beginPath(); cx.moveTo(0, -13); cx.lineTo(12, 9); cx.lineTo(-12, 9); cx.closePath(); cx.fill(); cx.stroke();
       cx.strokeStyle = 'rgba(255,255,255,.8)'; cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(0, -13); cx.lineTo(0, 9); cx.stroke(); }
+    else if (o.kind === 'clock'){ const s = 1 + Math.sin(t * 5 + o.id) * .06; cx.scale(s, s); cx.fillStyle = 'rgba(94,196,196,.3)'; cx.beginPath(); cx.arc(0, 0, 15, 0, 7); cx.fill();
+      cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(0, 1, 11, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#ff48b0'; cx.fillRect(-3, -14, 6, 4); cx.strokeRect(-3, -14, 6, 4);
+      cx.lineWidth = 1.8; cx.beginPath(); cx.moveTo(0, 1); cx.lineTo(0, -5); cx.moveTo(0, 1); cx.lineTo(Math.cos(t * 3) * 6, 1 + Math.sin(t * 3) * 6); cx.stroke();
+      cx.fillStyle = ink; cx.font = '700 8px "Fredoka", "IBM Plex Sans Arabic", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('+' + TA_CLOCK, 0, 19); }
     else if (o.kind === 'spring'){ const sq = 1 - f * .35; cx.fillStyle = '#5ec4c4'; cx.fillRect(-11, 7, 22, 4); cx.strokeRect(-11, 7, 22, 4);
       cx.strokeStyle = ink; cx.lineWidth = 2.2; cx.beginPath(); for (let i = 0; i <= 6; i++){ const y = 7 - i * 2.4 * sq, x = i % 2 ? 6 : -6; i ? cx.lineTo(x, y) : cx.moveTo(0, 7); } cx.stroke();
       const top = 7 - 6 * 2.4 * sq - 2; cx.fillStyle = '#ff48b0'; cx.lineWidth = 1.6; cx.beginPath(); cx.rect(-10, top - 3, 20, 4); cx.fill(); cx.stroke();
@@ -3029,6 +3191,48 @@ Object.assign(I18N.es, { g_li8:"<b>Después de la ronda 40</b> las criaturas se 
 Object.assign(I18N.pt, { g_li8:"<b>Depois da rodada 40</b> as criaturas ficam fortes depressa, mas suas iscas crescem junto: a partida continua fluindo e só fica mais difícil aos poucos." });
 Object.assign(I18N.de, { g_li8:"<b>Ab Runde 40</b> werden die Wesen schnell stärker, aber deine Köder wachsen mit: der Lauf bleibt im Fluss und wird nur nach und nach schwerer." });
 Object.assign(I18N.ar, { g_li8:"<b>بعد الجولة 40</b> تقوى المخلوقات بسرعة، لكن طُعمك يقوى معها: تستمر اللعبة بالتدفق وتصعب شيئًا فشيئًا فقط." });
+/* guide: rods, time attack, map road, profile */
+Object.assign(I18N.tr, {"g_li7": "<b>Oltalar</b> senin kalıcı hakkındır: en fazla 3 olta birikir ve <b>her 10 dakikada bir</b> dolar. Bir haritada ya da zamana karşı modda oynamaya başlayınca (ilk atışta) <b>1 olta</b> harcanır. Oyunun içinde yalnızca <b>3 kalbin</b> vardır: sınıra ulaşan her sıra bir kalp götürür, kalpler bitince oyun biter. Oltalarını Profil ekranında görür, beklemek istemezsen altınla ya da reklamla doldurursun.", "g_m1": "<b>Harita yolu:</b> Haritalar bir yol üzerinde sırayla açılır. Her haritada, bir sonraki haritanın açılacağı tura kadar <b>her 10 turda bir boss</b> gelir (Deniz ve Akademi 3, Uzay 4 … Mısır ve Kale 10 boss). Bir haritanın bütün bosslarını yenince yolun devamı açılır; istersen elmasla da açabilirsin. Her yeni harita biraz daha zordur (Kale’de +%100) ama altın ödülü de aynı oranda artar.", "g_m2": "<b>Düello:</b> Oyun sonunda bir meydan okuma kodu alırsın. Arkadaşın kodu <b>Sıralama › Düello</b> sekmesine yazar ve aynı tahtada, yükseltmeler kapalıyken oynar.", "g_m5": "<b>Koleksiyon ve seviyeler:</b> Koleksiyonlarını Profil ekranında görürsün. Bir haritanın bütün türlerini toplarsan serbest oyunda orada +1 topla başlarsın. Kaptanlar yakaladıkça seviye atlar; her seviye serbest oyunda +%2 hasar verir.", "g_m7": "<b>Ödüllü reklam:</b> Olta ekranında reklam izleyerek olta alabilir (günde 5 kez), oyun sonunda bir kez reklamla kalplerini geri alıp devam edebilirsin.", "g_m8": "<b>Profil:</b> Alttaki Profil düğmesinde oltaların, rekorların, koleksiyonların, kaptanların, görünümlerin, rozetlerin, görevlerin ve etkinliklerin ayrı sekmelerde durur.", "g_spec_p": "Bosslar 2×2 büyüklüğündedir; her tur yanına yardımcı çağırır, yenince sandık verir. Bir haritanın bossları için tahtanın üstünde kısa bir sahne çıkar: yendiğin boss düşer, kalanlar ayakta görünür. <b>Zırhlı</b> canlıların ilk vuruşu zırhı kırar. <b>Bölünen</b> canlılar yakalanınca ikiye ayrılır. <b>Kayan</b> canlılar her tur yana geçer. <b>İyileştiren</b> canlılar komşularının canını doldurur. Tahtadaki <b>tamponlar</b> ve <b>sekme taşları</b> topları yansıtır, <b>kapılar</b> topu eşine ışınlar.", "g_daily_h": "Zamana karşı", "g_daily_p": "<b>180 saniyen</b> var; skorun bu sürede yakaladığın canlı sayısıdır. Süreyi <b>Ek süre</b> jokeriyle (+20 sn) ve tahtaya düşen <b>saatlerle</b> (+5 sn) uzatırsın. Yükseltmeler ve kaptan güçleri burada geçmez, herkes eşit başlar; skorun dünya sıralamasına yazılır.", "g_rank_p": "Sıralama ekranında serbest oyunda ulaştığın en yüksek tur ve <b>zamana karşı</b> skorun dünyadaki oyuncularla yarışır. Etkinlikler ve düello da bu ekrandadır."});
+Object.assign(I18N.en, {"g_li7": "<b>Rods</b> are your lasting tries: up to 3 rods stack and one refills <b>every 10 minutes</b>. Starting a map or a time attack game (at your first throw) uses <b>1 rod</b>. Inside a game you only have <b>3 hearts</b>: every row that reaches the line takes a heart, and the game ends when they run out. See your rods on the Profile screen; refill them with gold or an ad if you do not want to wait.", "g_m1": "<b>Map road:</b> Maps open one after another along a road. On each map a <b>boss comes every 10 rounds</b> up to the round the next map needs (Sea and Academy 3, Space 4 … Egypt and Castle 10 bosses). Beat all bosses of a map to open the road ahead, or open it with diamonds. Each new map is a bit harder (Castle +100%) and pays that much more gold.", "g_m2": "<b>Duel:</b> At the end of a run you get a challenge code. Your friend types it in <b>Ranks › Duel</b> and plays the same board with upgrades off.", "g_m5": "<b>Collection and levels:</b> Your collections are on the Profile screen. Collect every species of a map to start there with +1 ball in free play. Captains level up as they catch; every level gives +2% damage in free play.", "g_m7": "<b>Rewarded ads:</b> On the rods screen you can watch an ad for a rod (5 times a day), and once per run you can watch one to get your hearts back and continue.", "g_m8": "<b>Profile:</b> The Profile button at the bottom holds your rods, records, collections, captains, skins, badges, quests and events, each in its own tab.", "g_spec_p": "Bosses are 2×2; they call helpers each round and drop a chest when beaten. Beating one of a map’s bosses plays a short scene: the one you beat falls, the rest still stand. The first hit on an <b>armoured</b> creature breaks its armour. <b>Splitting</b> creatures break in two when caught. <b>Sliding</b> creatures move sideways each round. <b>Healing</b> creatures refill their neighbours. <b>Bumpers</b> and <b>bounce stones</b> deflect balls, and <b>portals</b> send a ball to their twin.", "g_daily_h": "Time attack", "g_daily_p": "You have <b>180 seconds</b>; your score is how many creatures you catch. Add time with the <b>Extra time</b> joker (+20 s) and the <b>clocks</b> that fall on the board (+5 s). Upgrades and captain powers are off so everyone starts equal, and your score goes to the world ranking.", "g_rank_p": "On the Ranks screen your best free-play round and your <b>time attack</b> score race players around the world. Events and duels are there too."});
+Object.assign(I18N.es, {"g_li7": "Las <b>cañas</b> son tus intentos: se acumulan hasta 3 y se recarga una <b>cada 10 minutos</b>. Empezar un mapa o una contrarreloj (en el primer tiro) gasta <b>1 caña</b>. Dentro de la partida solo tienes <b>3 corazones</b>: cada fila que llega al límite quita uno y sin corazones la partida termina. Ves tus cañas en el Perfil; puedes recargarlas con oro o un anuncio.", "g_m1": "<b>Camino de mapas:</b> Los mapas se abren en orden por un camino. En cada mapa llega <b>un jefe cada 10 rondas</b> hasta la ronda que pide el siguiente (Mar y Academia 3, Espacio 4 … Egipto y Castillo 10). Vence a todos los jefes para abrir el camino, o ábrelo con diamantes. Cada mapa nuevo es algo más difícil (Castillo +100 %) y paga lo mismo de más.", "g_m2": "<b>Duelo:</b> Al final recibes un código. Tu amigo lo escribe en <b>Ranking › Duelo</b> y juega el mismo tablero sin mejoras.", "g_m5": "<b>Colección y niveles:</b> Tus colecciones están en el Perfil. Completa un mapa y empezarás allí con +1 bola en juego libre. Los capitanes suben de nivel al atrapar; cada nivel da +2 % de daño en juego libre.", "g_m7": "<b>Anuncios con premio:</b> En la pantalla de cañas puedes ver un anuncio por una caña (5 al día) y, una vez por partida, recuperar tus corazones y seguir.", "g_m8": "<b>Perfil:</b> El botón Perfil guarda tus cañas, récords, colecciones, capitanes, aspectos, insignias, misiones y eventos, cada uno en su pestaña.", "g_spec_p": "Los jefes son de 2×2; llaman ayudantes cada ronda y sueltan un cofre al caer. Al vencer a un jefe de un mapa aparece una escena: cae el vencido y los demás siguen en pie. El primer golpe a una criatura <b>blindada</b> rompe su armadura. Las que se <b>dividen</b> se parten en dos. Las que se <b>deslizan</b> se mueven de lado cada ronda. Las que <b>curan</b> rellenan a sus vecinas. Los <b>rebotadores</b> y <b>piedras</b> desvían las bolas y los <b>portales</b> las envían a su pareja.", "g_daily_h": "Contrarreloj", "g_daily_p": "Tienes <b>180 segundos</b>; tu puntuación es cuántas criaturas atrapas. Suma tiempo con el comodín <b>Tiempo extra</b> (+20 s) y los <b>relojes</b> del tablero (+5 s). Sin mejoras ni poderes: todos empiezan igual y tu puntuación va al ranking mundial.", "g_rank_p": "En el Ranking tu mejor ronda en juego libre y tu puntuación de <b>contrarreloj</b> compiten con jugadores de todo el mundo. Los eventos y duelos también están aquí."});
+Object.assign(I18N.pt, {"g_li7": "As <b>varas</b> são suas tentativas: acumulam até 3 e uma recarrega <b>a cada 10 minutos</b>. Começar um mapa ou uma partida contra o tempo (no primeiro lançamento) gasta <b>1 vara</b>. Dentro da partida você só tem <b>3 corações</b>: cada fileira que chega ao limite tira um e, sem corações, acaba. Veja suas varas no Perfil; recarregue com ouro ou um anúncio.", "g_m1": "<b>Caminho de mapas:</b> Os mapas abrem em ordem num caminho. Em cada mapa vem <b>um chefe a cada 10 rodadas</b> até a rodada que o próximo pede (Mar e Academia 3, Espaço 4 … Egito e Castelo 10). Vença todos os chefes para abrir o caminho, ou abra com diamantes. Cada mapa novo é um pouco mais difícil (Castelo +100%) e paga isso a mais.", "g_m2": "<b>Duelo:</b> No fim você recebe um código. Seu amigo digita em <b>Ranking › Duelo</b> e joga o mesmo tabuleiro sem melhorias.", "g_m5": "<b>Coleção e níveis:</b> Suas coleções ficam no Perfil. Complete um mapa e comece lá com +1 bola no jogo livre. Capitães sobem de nível ao capturar; cada nível dá +2% de dano no jogo livre.", "g_m7": "<b>Anúncios premiados:</b> Na tela de varas você pode ver um anúncio por uma vara (5 por dia) e, uma vez por partida, recuperar seus corações e continuar.", "g_m8": "<b>Perfil:</b> O botão Perfil guarda suas varas, recordes, coleções, capitães, visuais, medalhas, missões e eventos, cada um na sua aba.", "g_spec_p": "Chefes são 2×2; chamam ajudantes a cada rodada e soltam um baú ao cair. Ao vencer um chefe de um mapa aparece uma cena: o vencido cai, os outros continuam de pé. O primeiro golpe numa criatura <b>blindada</b> quebra a armadura. As que se <b>dividem</b> partem-se em duas. As que <b>deslizam</b> andam de lado a cada rodada. As que <b>curam</b> recuperam as vizinhas. <b>Para-choques</b> e <b>pedras</b> desviam as bolas e <b>portais</b> as mandam ao par.", "g_daily_h": "Contra o tempo", "g_daily_p": "Você tem <b>180 segundos</b>; sua pontuação é quantas criaturas captura. Ganhe tempo com o coringa <b>Tempo extra</b> (+20 s) e os <b>relógios</b> do tabuleiro (+5 s). Sem melhorias nem poderes: todos começam iguais e a pontuação vai ao ranking mundial.", "g_rank_p": "No Ranking sua melhor rodada no jogo livre e sua pontuação <b>contra o tempo</b> competem com jogadores do mundo todo. Eventos e duelos também ficam aqui."});
+Object.assign(I18N.de, {"g_li7": "<b>Angeln</b> sind deine Versuche: bis zu 3 sammeln sich, alle <b>10 Minuten</b> füllt sich eine. Eine Karte oder ein Zeitrennen zu starten (beim ersten Wurf) kostet <b>1 Angel</b>. Im Spiel hast du nur <b>3 Herzen</b>: jede Reihe, die die Linie erreicht, kostet eins; ohne Herzen endet das Spiel. Deine Angeln siehst du im Profil; mit Gold oder Werbung füllst du sie auf.", "g_m1": "<b>Kartenweg:</b> Karten öffnen sich der Reihe nach auf einem Weg. Auf jeder Karte kommt <b>alle 10 Runden ein Boss</b>, bis zur Runde, die die nächste Karte braucht (Meer und Akademie 3, Weltraum 4 … Ägypten und Burg 10). Besiege alle Bosse, dann geht der Weg weiter, oder öffne ihn mit Diamanten. Jede neue Karte ist etwas schwerer (Burg +100 %) und zahlt entsprechend mehr Gold.", "g_m2": "<b>Duell:</b> Am Ende bekommst du einen Code. Dein Freund gibt ihn unter <b>Rangliste › Duell</b> ein und spielt dasselbe Brett ohne Upgrades.", "g_m5": "<b>Sammlung und Stufen:</b> Deine Sammlungen sind im Profil. Hast du alle Arten einer Karte, startest du dort im freien Spiel mit +1 Ball. Kapitäne steigen beim Fangen auf; jede Stufe gibt +2 % Schaden im freien Spiel.", "g_m7": "<b>Werbung mit Belohnung:</b> Im Angel-Bildschirm gibt es für Werbung eine Angel (5-mal am Tag), und einmal pro Spiel bekommst du deine Herzen zurück und spielst weiter.", "g_m8": "<b>Profil:</b> Der Profil-Knopf zeigt Angeln, Rekorde, Sammlungen, Kapitäne, Skins, Abzeichen, Aufgaben und Events, jeweils in eigenen Tabs.", "g_spec_p": "Bosse sind 2×2; sie rufen jede Runde Helfer und lassen beim Sieg eine Truhe fallen. Besiegst du einen Boss einer Karte, zeigt eine kurze Szene: der Besiegte fällt, die anderen stehen noch. Der erste Treffer auf ein <b>gepanzertes</b> Wesen bricht den Panzer. <b>Teilende</b> Wesen zerfallen in zwei. <b>Gleitende</b> Wesen rücken jede Runde zur Seite. <b>Heilende</b> Wesen füllen ihre Nachbarn auf. <b>Prallkissen</b> und <b>Steine</b> lenken Bälle ab, <b>Portale</b> schicken sie zum Zwilling.", "g_daily_h": "Zeitrennen", "g_daily_p": "Du hast <b>180 Sekunden</b>; deine Punkte sind die gefangenen Wesen. Zeit gibt es mit dem Joker <b>Extrazeit</b> (+20 s) und den <b>Uhren</b> auf dem Brett (+5 s). Ohne Upgrades und Kapitänskräfte starten alle gleich, und dein Ergebnis kommt in die Weltrangliste.", "g_rank_p": "In der Rangliste treten deine beste Runde im freien Spiel und deine <b>Zeitrennen</b>-Punkte gegen Spieler aus aller Welt an. Events und Duelle findest du dort auch."});
+Object.assign(I18N.ar, {"g_li7": "<b>الصنارات</b> هي محاولاتك: تتجمع حتى 3 وتمتلئ واحدة <b>كل 10 دقائق</b>. بدء خريطة أو لعبة ضد الوقت (عند أول رمية) يستهلك <b>صنارة واحدة</b>. داخل اللعبة لديك <b>3 قلوب</b> فقط: كل صف يصل إلى الحد يأخذ قلبًا، وتنتهي اللعبة عندما تنفد. ترى صناراتك في الملف، ويمكنك ملؤها بالذهب أو بإعلان.", "g_m1": "<b>طريق الخرائط:</b> تُفتح الخرائط بالترتيب على طريق. في كل خريطة يأتي <b>زعيم كل 10 جولات</b> حتى الجولة التي تحتاجها الخريطة التالية (البحر والأكاديمية 3، الفضاء 4 … مصر والقلعة 10). اهزم كل الزعماء ليُفتح الطريق، أو افتحه بالماس. كل خريطة جديدة أصعب قليلًا (القلعة +100%) وتعطي ذهبًا أكثر بالقدر نفسه.", "g_m2": "<b>المبارزة:</b> في النهاية تحصل على رمز تحدٍّ. يكتبه صديقك في <b>الترتيب › مبارزة</b> ويلعب اللوحة نفسها دون ترقيات.", "g_m5": "<b>المجموعة والمستويات:</b> مجموعاتك في الملف. اجمع كل أنواع خريطة لتبدأ فيها بكرة إضافية في اللعب الحر. يرتفع مستوى القباطنة بالصيد؛ كل مستوى يعطي +2% ضررًا في اللعب الحر.", "g_m7": "<b>إعلانات بمكافأة:</b> في شاشة الصنارات يمكنك مشاهدة إعلان مقابل صنارة (5 مرات يوميًا)، ومرة في كل لعبة لاستعادة قلوبك والمتابعة.", "g_m8": "<b>الملف:</b> زر الملف في الأسفل يضم صناراتك وأرقامك القياسية ومجموعاتك وقباطنتك ومظاهرك وشاراتك ومهامك وأحداثك، كلٌّ في تبويب.", "g_spec_p": "الزعماء بحجم 2×2؛ يستدعون مساعدين كل جولة ويُسقطون صندوقًا عند هزيمتهم. عند هزيمة زعيم من زعماء خريطة يظهر مشهد قصير: يسقط المهزوم ويبقى الآخرون واقفين. أول ضربة على مخلوق <b>مدرّع</b> تكسر درعه. المخلوقات <b>المنقسمة</b> تنقسم اثنين. <b>المنزلقة</b> تتحرك جانبًا كل جولة. <b>المعالِجة</b> تملأ جيرانها. <b>المصدّات</b> و<b>الأحجار</b> تحرف الكرات و<b>البوابات</b> ترسلها إلى توأمها.", "g_daily_h": "ضد الوقت", "g_daily_p": "لديك <b>180 ثانية</b>؛ نتيجتك هي عدد ما تصطاده. أضف وقتًا بورقة <b>وقت إضافي</b> (+20 ث) و<b>الساعات</b> التي تسقط على اللوحة (+5 ث). لا ترقيات ولا قوى قباطنة، فالجميع متساوون، وتُسجّل نتيجتك في الترتيب العالمي.", "g_rank_p": "في شاشة الترتيب تتنافس أفضل جولة لك في اللعب الحر ونتيجتك <b>ضد الوقت</b> مع لاعبين من كل العالم. الأحداث والمبارزات هناك أيضًا."});
+/* reinforce past the cap */
+Object.assign(I18N.tr, {"cd_reinforce_p": "Toplarının gücü %{p} artar (top sınırı dolu)."});
+Object.assign(I18N.en, {"cd_reinforce_p": "Your balls hit {p}% harder (the ball limit is full)."});
+Object.assign(I18N.es, {"cd_reinforce_p": "Tus bolas golpean un {p}% más fuerte (límite de bolas lleno)."});
+Object.assign(I18N.pt, {"cd_reinforce_p": "Suas bolas batem {p}% mais forte (limite de bolas cheio)."});
+Object.assign(I18N.de, {"cd_reinforce_p": "Deine Bälle treffen {p} % stärker (Ballgrenze erreicht)."});
+Object.assign(I18N.ar, {"cd_reinforce_p": "تضرب كراتك أقوى بنسبة {p}% (حد الكرات ممتلئ)."});
+/* roadmap, profile */
+Object.assign(I18N.tr, {"nav_prof": "Profil", "pf_note": "Oyuncu profili", "pf_dex": "Koleksiyon", "pf_caps": "Kaptanlar", "pf_skins": "Görünümler", "pf_best": "En iyi tur", "pf_ta": "Zaman skoru", "pf_catch": "Av", "pf_boss": "Boss", "pf_rods": "{n}/{m} olta", "pf_use": "Kullan", "pf_caps_n": "{a}/{b} kaptana sahipsin. Yenileri Atölye’de.", "pf_skins_n": "{a}/{b} görünüme sahipsin. Yenileri Atölye’de.", "rm_note": "Haritalar sırayla açılır: her haritanın bosslarını yen, yolun devamı açılsın.", "rm_done": "Tüm bosslar yenildi", "rm_hard": "Zorluk +%{n} · ödül +%{n}", "duel_tab": "Düello"});
+Object.assign(I18N.en, {"nav_prof": "Profile", "pf_note": "Player profile", "pf_dex": "Collection", "pf_caps": "Captains", "pf_skins": "Skins", "pf_best": "Best round", "pf_ta": "Time score", "pf_catch": "Catches", "pf_boss": "Bosses", "pf_rods": "{n}/{m} rods", "pf_use": "Use", "pf_caps_n": "You own {a}/{b} captains. Find more in the Workshop.", "pf_skins_n": "You own {a}/{b} skins. Find more in the Workshop.", "rm_note": "Maps open in order: beat a map’s bosses to open the road ahead.", "rm_done": "All bosses beaten", "rm_hard": "Difficulty +{n}% · rewards +{n}%", "duel_tab": "Duel"});
+Object.assign(I18N.es, {"nav_prof": "Perfil", "pf_note": "Perfil del jugador", "pf_dex": "Colección", "pf_caps": "Capitanes", "pf_skins": "Aspectos", "pf_best": "Mejor ronda", "pf_ta": "Contrarreloj", "pf_catch": "Capturas", "pf_boss": "Jefes", "pf_rods": "{n}/{m} cañas", "pf_use": "Usar", "pf_caps_n": "Tienes {a}/{b} capitanes. Más en el Taller.", "pf_skins_n": "Tienes {a}/{b} aspectos. Más en el Taller.", "rm_note": "Los mapas se abren en orden: vence a los jefes de un mapa para abrir el camino.", "rm_done": "Todos los jefes vencidos", "rm_hard": "Dificultad +{n}% · premios +{n}%", "duel_tab": "Duelo"});
+Object.assign(I18N.pt, {"nav_prof": "Perfil", "pf_note": "Perfil do jogador", "pf_dex": "Coleção", "pf_caps": "Capitães", "pf_skins": "Visuais", "pf_best": "Melhor rodada", "pf_ta": "Contra o tempo", "pf_catch": "Capturas", "pf_boss": "Chefes", "pf_rods": "{n}/{m} varas", "pf_use": "Usar", "pf_caps_n": "Você tem {a}/{b} capitães. Mais na Oficina.", "pf_skins_n": "Você tem {a}/{b} visuais. Mais na Oficina.", "rm_note": "Os mapas abrem em ordem: vença os chefes de um mapa para abrir o caminho.", "rm_done": "Todos os chefes vencidos", "rm_hard": "Dificuldade +{n}% · prêmios +{n}%", "duel_tab": "Duelo"});
+Object.assign(I18N.de, {"nav_prof": "Profil", "pf_note": "Spielerprofil", "pf_dex": "Sammlung", "pf_caps": "Kapitäne", "pf_skins": "Skins", "pf_best": "Beste Runde", "pf_ta": "Zeitrennen", "pf_catch": "Fänge", "pf_boss": "Bosse", "pf_rods": "{n}/{m} Angeln", "pf_use": "Nutzen", "pf_caps_n": "Du hast {a}/{b} Kapitäne. Mehr in der Werkstatt.", "pf_skins_n": "Du hast {a}/{b} Skins. Mehr in der Werkstatt.", "rm_note": "Karten öffnen sich der Reihe nach: Besiege die Bosse einer Karte, dann geht der Weg weiter.", "rm_done": "Alle Bosse besiegt", "rm_hard": "Schwierigkeit +{n} % · Belohnung +{n} %", "duel_tab": "Duell"});
+Object.assign(I18N.ar, {"nav_prof": "الملف", "pf_note": "ملف اللاعب", "pf_dex": "المجموعة", "pf_caps": "القباطنة", "pf_skins": "المظاهر", "pf_best": "أفضل جولة", "pf_ta": "ضد الوقت", "pf_catch": "الصيد", "pf_boss": "الزعماء", "pf_rods": "{n}/{m} صنارات", "pf_use": "استخدم", "pf_caps_n": "لديك {a}/{b} من القباطنة. المزيد في الورشة.", "pf_skins_n": "لديك {a}/{b} من المظاهر. المزيد في الورشة.", "rm_note": "تُفتح الخرائط بالترتيب: اهزم زعماء الخريطة ليُفتح الطريق.", "rm_done": "هُزم كل الزعماء", "rm_hard": "الصعوبة +{n}% · المكافأة +{n}%", "duel_tab": "مبارزة"});
+/* map progression */
+Object.assign(I18N.tr, {"bs_h": "{s} bossları", "bs_left": "Sonraki haritaya {n} boss kaldı", "bs_open": "{s} açıldı!", "lock_boss": "{s} haritasındaki {n} bossu yen ({k}/{n})"});
+Object.assign(I18N.en, {"bs_h": "{s} bosses", "bs_left": "{n} bosses left to the next map", "bs_open": "{s} is open!", "lock_boss": "Beat the {n} bosses of {s} ({k}/{n})"});
+Object.assign(I18N.es, {"bs_h": "Jefes de {s}", "bs_left": "Quedan {n} jefes para el siguiente mapa", "bs_open": "¡{s} está abierto!", "lock_boss": "Vence a los {n} jefes de {s} ({k}/{n})"});
+Object.assign(I18N.pt, {"bs_h": "Chefes de {s}", "bs_left": "Faltam {n} chefes para o próximo mapa", "bs_open": "{s} está aberto!", "lock_boss": "Vença os {n} chefes de {s} ({k}/{n})"});
+Object.assign(I18N.de, {"bs_h": "Bosse: {s}", "bs_left": "Noch {n} Bosse bis zur nächsten Karte", "bs_open": "{s} ist offen!", "lock_boss": "Besiege die {n} Bosse von {s} ({k}/{n})"});
+Object.assign(I18N.ar, {"bs_h": "زعماء {s}", "bs_left": "بقي {n} زعماء للخريطة التالية", "bs_open": "فُتحت {s}!", "lock_boss": "اهزم زعماء {s} الـ{n} ({k}/{n})"});
+/* time attack */
+Object.assign(I18N.tr, {"mode_time": "Zamana Karşı", "ta_up": "Süre doldu!", "ta_s": "sn", "ta_score": "{n} av", "ta_score_l": "Skor", "ta_sh": "{n} av yakaladım. Geçebilir misin?", "ta_over": "{t}. tura ulaştın", "ta_best": "En iyi skorun: {n}", "duel_tgt": "Hedef: {n}", "c_time": "Ek süre", "cd_time": "Süreye {n} sn ekle.", "q_daily": "Zamana karşı bir oyun oyna"});
+Object.assign(I18N.en, {"mode_time": "Time Attack", "ta_up": "Time is up!", "ta_s": "s", "ta_score": "{n} catches", "ta_score_l": "Score", "ta_sh": "I caught {n}. Can you beat it?", "ta_over": "You reached round {t}", "ta_best": "Your best score: {n}", "duel_tgt": "Target: {n}", "c_time": "Extra time", "cd_time": "Add {n} s to the clock.", "q_daily": "Play a time attack game"});
+Object.assign(I18N.es, {"mode_time": "Contrarreloj", "ta_up": "¡Se acabó el tiempo!", "ta_s": "s", "ta_score": "{n} capturas", "ta_score_l": "Puntos", "ta_sh": "Atrapé {n}. ¿Puedes superarlo?", "ta_over": "Llegaste a la ronda {t}", "ta_best": "Tu mejor puntuación: {n}", "duel_tgt": "Objetivo: {n}", "c_time": "Tiempo extra", "cd_time": "Suma {n} s al reloj.", "q_daily": "Juega una contrarreloj"});
+Object.assign(I18N.pt, {"mode_time": "Contra o Tempo", "ta_up": "O tempo acabou!", "ta_s": "s", "ta_score": "{n} capturas", "ta_score_l": "Pontos", "ta_sh": "Peguei {n}. Consegue superar?", "ta_over": "Você chegou à rodada {t}", "ta_best": "Sua melhor pontuação: {n}", "duel_tgt": "Meta: {n}", "c_time": "Tempo extra", "cd_time": "Some {n} s ao relógio.", "q_daily": "Jogue uma partida contra o tempo"});
+Object.assign(I18N.de, {"mode_time": "Zeitrennen", "ta_up": "Die Zeit ist um!", "ta_s": "s", "ta_score": "{n} Fänge", "ta_score_l": "Punkte", "ta_sh": "Ich habe {n} gefangen. Schaffst du mehr?", "ta_over": "Du hast Runde {t} erreicht", "ta_best": "Deine Bestleistung: {n}", "duel_tgt": "Ziel: {n}", "c_time": "Extrazeit", "cd_time": "+{n} s auf die Uhr.", "q_daily": "Spiele ein Zeitrennen"});
+Object.assign(I18N.ar, {"mode_time": "ضد الوقت", "ta_up": "انتهى الوقت!", "ta_s": "ث", "ta_score": "{n} صيد", "ta_score_l": "النقاط", "ta_sh": "اصطدت {n}. هل تتفوق علي؟", "ta_over": "وصلت إلى الجولة {t}", "ta_best": "أفضل نتيجة لك: {n}", "duel_tgt": "الهدف: {n}", "c_time": "وقت إضافي", "cd_time": "أضف {n} ث إلى الساعة.", "q_daily": "العب مباراة ضد الوقت"});
+/* rods are the pool, hearts are the lives of one run */
+Object.assign(I18N.tr, {"h_note": "Her 10 dakikada bir olta dolar", "h_h": "Oltalar", "h_none": "Oltan kalmadı", "h_buy1": "1 olta", "rw_heart": "Reklam izle: +1 olta", "h_full": "Oltaların dolu", "h_next": "Sonraki olta {t} sonra", "h_bought": "+{n} olta", "h_plus": "+1 olta doldu", "nt_hearts": "Oltaların doldu, ava çıkma zamanı!", "ud_life": "En fazla {n} olta"});
+Object.assign(I18N.en, {"h_note": "A rod refills every 10 minutes", "h_h": "Rods", "h_none": "You are out of rods", "h_buy1": "1 rod", "rw_heart": "Watch an ad: +1 rod", "h_full": "Your rods are full", "h_next": "Next rod in {t}", "h_bought": "+{n} rods", "h_plus": "+1 rod refilled", "nt_hearts": "Your rods are ready. Time to play!", "ud_life": "Up to {n} rods"});
+Object.assign(I18N.es, {"h_note": "Cada 10 minutos se recarga una caña", "h_h": "Cañas", "h_none": "No te quedan cañas", "h_buy1": "1 caña", "rw_heart": "Ver anuncio: +1 caña", "h_full": "Tus cañas están llenas", "h_next": "Próxima caña en {t}", "h_bought": "+{n} cañas", "h_plus": "+1 caña recargada", "nt_hearts": "¡Tus cañas están listas, a pescar!", "ud_life": "Hasta {n} cañas"});
+Object.assign(I18N.pt, {"h_note": "Uma vara recarrega a cada 10 minutos", "h_h": "Varas", "h_none": "Você está sem varas", "h_buy1": "1 vara", "rw_heart": "Ver anúncio: +1 vara", "h_full": "Suas varas estão cheias", "h_next": "Próxima vara em {t}", "h_bought": "+{n} varas", "h_plus": "+1 vara recarregada", "nt_hearts": "Suas varas estão prontas. Hora de jogar!", "ud_life": "Até {n} varas"});
+Object.assign(I18N.de, {"h_note": "Alle 10 Minuten füllt sich eine Angel", "h_h": "Angeln", "h_none": "Du hast keine Angeln mehr", "h_buy1": "1 Angel", "rw_heart": "Werbung ansehen: +1 Angel", "h_full": "Deine Angeln sind voll", "h_next": "Nächste Angel in {t}", "h_bought": "+{n} Angeln", "h_plus": "+1 Angel aufgefüllt", "nt_hearts": "Deine Angeln sind bereit. Los geht’s!", "ud_life": "Bis zu {n} Angeln"});
+Object.assign(I18N.ar, {"h_note": "تمتلئ صنارة كل 10 دقائق", "h_h": "الصنارات", "h_none": "نفدت صناراتك", "h_buy1": "صنارة واحدة", "rw_heart": "شاهد إعلانًا: +1 صنارة", "h_full": "صناراتك ممتلئة", "h_next": "الصنارة التالية بعد {t}", "h_bought": "+{n} صنارات", "h_plus": "امتلأت صنارة", "nt_hearts": "صناراتك جاهزة. حان وقت اللعب!", "ud_life": "حتى {n} صنارات"});
 Object.assign(I18N.tr, {"l_lives": "Olta", "rod_broke": "Olta kırıldı! {n} olta kaldı", "rods": "{n} olta", "lives_left": "{n} can", "g_li7": "Her oyuna <b>kalplerin kadar oltayla</b> çıkarsın: her kalp 1 olta getirir, her olta <b>3 can</b> taşır. 3 can gidince olta kırılır ve 1 kalp harcanır; oltaların hepsi kırılınca oyun biter. Kalpler <b>her 10 dakikada bir</b> dolar; beklemek istemezsen oltalara dokunup altınla kalp alabilirsin.", "ud_life": "En çok {n} kalp birikir: oyuna {n} oltayla çıkarsın.", "cd_life": "Bir can daha: elindeki olta bir kaçışa daha dayanır.", "h_note": "Her 10 dakikada bir kalp dolar · her kalp oyuna 1 olta getirir"});
 Object.assign(I18N.en, {"l_lives": "Rods", "rod_broke": "Your rod broke! {n} rods left", "rods": "{n} rods", "lives_left": "{n} lives", "g_li7": "You start every run with <b>as many rods as you have hearts</b>: each heart brings 1 rod, each rod carries <b>3 lives</b>. When 3 lives are gone the rod breaks and 1 heart is spent; when all rods are broken the run ends. Hearts refill <b>every 10 minutes</b>; if you do not want to wait, tap the rods to buy hearts with gold.", "ud_life": "Up to {n} hearts: you start with {n} rods.", "cd_life": "One more life: your current rod survives one more escape.", "h_note": "A heart refills every 10 minutes · each heart brings 1 rod"});
 Object.assign(I18N.es, {"l_lives": "Cañas", "rod_broke": "¡Se rompió la caña! Quedan {n}", "rods": "{n} cañas", "lives_left": "{n} vidas", "g_li7": "Empiezas cada partida con <b>tantas cañas como corazones</b>: cada corazón trae 1 caña y cada caña lleva <b>3 vidas</b>. Al perder 3 vidas la caña se rompe y se gasta 1 corazón; cuando se rompen todas, termina la partida. Los corazones se recuperan <b>cada 10 minutos</b>; si no quieres esperar, toca las cañas y compra corazones con oro.", "ud_life": "Hasta {n} corazones: empiezas con {n} cañas.", "cd_life": "Una vida más: tu caña aguanta otra escapada.", "h_note": "Un corazón cada 10 minutos · cada corazón trae 1 caña"});
@@ -3170,18 +3374,68 @@ async function shareText(text, btn){
   try{ await navigator.clipboard.writeText(text); toast(T('copied')); if (btn) btn.lastChild.textContent = T('copied'); }catch(e){ toast(T('copy_sel')); }
 }
 let lbTab = 'all', lbWorld = null;
+function duelBox(){
+  const box = document.createElement('div'); box.className = 'duel';
+  box.innerHTML = `<p>${T('duel_link')}</p><p class="note">${T('duel_rec', duelRec())}</p><div class="drow"><input id="duelIn" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${T('duel_code')}" aria-label="${T('duel_code')}"><button class="ctl primary" type="button" id="duelGo">${T('duel_go')}</button></div><button class="ctl" type="button" id="duelNew">${T('duel_new')}</button>`;
+  box.querySelector('#duelGo').addEventListener('click', () => { const d = parseDuel(box.querySelector('#duelIn').value); if (!d){ toast(T('duel_bad')); return; } startDuel(d); });
+  box.querySelector('#duelIn').addEventListener('keydown', e => { if (e.key === 'Enter') box.querySelector('#duelGo').click(); });
+  box.querySelector('#duelNew').addEventListener('click', () => startDuel({ w:WORLD, seed:(Math.random() * 2 ** 31) | 0, target:0 }));
+  return { box, n:0, of:0 };
+}
+let pfTab = 'dex';
+function openProfile(tab){
+  if (S.phase === 'fire' || S.phase === 'settle') return;
+  if (typeof tab === 'string') pfTab = tab;
+  const L = openLayer('profile'); if (!L) return;
+  const sh = document.createElement('div'); sh.dataset.nav = 'profile'; sh.className = 'sheet shop profile';
+  const draw = () => {
+    const rods = heartsNow(), rmax = heartMax(), owned = allChars().filter(f => !f.cost || fishers.own.includes(f.id)), sk = SKINS.filter(k => skins.own.includes(k.id) || k.id === 'def');
+    const TABS = [['dex', 'pf_dex', 'book'], ['caps', 'pf_caps', 'crown'], ['skins', 'pf_skins', 'power'], ['badges', 'lb_badges', 'trophy'], ['quests', 'lb_quests', 'income'], ['events', 'lb_events', 'speed']];
+    sh.innerHTML = `<div class="pfhead"><div class="pfav"><img alt="" src="${charThumb(fisherOf(selId()))}"></div><div class="pfwho"><p class="note">${T('pf_note')}</p><h2></h2>
+        <div class="pfstats"><span><b>${fmtN(bestOf('all'))}</b>${T('pf_best')}</span><span><b>${fmtN(taOf('all'))}</b>${T('pf_ta')}</span><span><b>${fmtN(stats.catch)}</b>${T('pf_catch')}</span><span><b>${fmtN(ls.get('sekme-bosses', 0))}</b>${T('pf_boss')}</span></div></div></div>
+      <button type="button" class="pfrods" id="pfRods"><span class="prw">${Array.from({ length:rmax }, (_, i) => rodSVG(i < rods ? '' : 'off')).join('')}</span><span class="prt"><b>${T('pf_rods', { n:rods, m:rmax })}</b><small id="pfRodT">${rods >= rmax ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) })}</small></span></button>
+      <div class="tabs pftabs" role="group">${TABS.map(([k, t, ic]) => `<button type="button" data-tab="${k}" aria-pressed="${pfTab === k}">${svg(ic)}<span>${T(t)}</span></button>`).join('')}</div>
+      <div class="pfbody"></div>
+      <div class="acts"><button class="ctl" type="button" id="pfClose">${svg('close')}${T('close')}</button></div>`;
+    sh.querySelector('.pfwho h2').textContent = pname();
+    const body = sh.querySelector('.pfbody');
+    if (pfTab === 'dex'){ const g = document.createElement('div'); g.className = 'pfgrid';
+      MAPS.forEach((m, i) => { const all = dexOf(m), got = all.filter(sp => seen.has(sp.n)).length, open = isOpen(m), c = document.createElement('button'); c.type = 'button'; c.className = 'pfc' + (got === all.length ? ' full' : '') + (open ? '' : ' lock'); c.style.setProperty('--i', i); c.style.setProperty('--mc', MAPDEF[m].thumb);
+        c.innerHTML = `<img alt="" src="${spPic(MAPDEF[m].list[Math.min(MAPDEF[m].list.length - 1, Math.max(0, got - 1))])}"><b>${T(MAPDEF[m].name)}</b><span class="bar2"><i style="width:${got / all.length * 100}%"></i></span><em>${got}/${all.length}${got === all.length ? ' ✓' : ''}</em>`;
+        if (open) c.addEventListener('click', () => openAquarium(m)); else c.disabled = true; g.appendChild(c); });
+      body.appendChild(g); }
+    else if (pfTab === 'caps'){ const g = document.createElement('div'); g.className = 'pfgrid';
+      owned.forEach((f, i) => { const on = selId() === f.id, c = document.createElement('div'); c.className = 'pfc' + (on ? ' on' : ''); c.style.setProperty('--i', i);
+        c.innerHTML = `<img alt="" src="${charThumb(f)}"><b>${T('fn_' + f.id)}</b><span>${T('fr_' + f.id)}</span><em>${T('lv', { n:charLevel(f.id) })}</em>`; g.appendChild(c); });
+      body.appendChild(g); body.insertAdjacentHTML('beforeend', `<p class="note">${T('pf_caps_n', { a:owned.length, b:allChars().length })}</p>`); }
+    else if (pfTab === 'skins'){ const g = document.createElement('div'); g.className = 'pfgrid';
+      sk.forEach((k, i) => { const on = skins.sel === k.id, c = document.createElement('button'); c.type = 'button'; c.className = 'pfc' + (on ? ' on' : ''); c.style.setProperty('--i', i);
+        c.innerHTML = `<img alt="" src="${skinThumb(k)}"><b>${T('sk_' + k.id)}</b><em>${on ? T('wm_on') : T('pf_use')}</em>`;
+        c.addEventListener('click', () => { skins.sel = k.id; saveSkins(); sCard(); draw(); }); g.appendChild(c); });
+      body.appendChild(g); body.insertAdjacentHTML('beforeend', `<p class="note">${T('pf_skins_n', { a:sk.length, b:SKINS.length })}</p>`); }
+    else { const BL = pfTab === 'badges' ? badgeList() : pfTab === 'quests' ? questList() : eventList(); BL.box.classList.add('pfin'); body.appendChild(BL.box);
+      if (pfTab === 'badges') body.insertAdjacentHTML('afterbegin', `<p class="note">${T('b_note', { a:BL.n, b:BL.of })}</p>`);
+      if (pfTab === 'events') body.insertAdjacentHTML('afterbegin', `<p class="note">${T('ev_note', { n:eventDaysLeft() })}</p>`); }
+    sh.querySelectorAll('.pftabs button').forEach(b => b.addEventListener('click', () => { pfTab = b.dataset.tab; draw(); sh.querySelector(`.pftabs button[data-tab="${pfTab}"]`).focus(); }));
+    sh.querySelector('#pfRods').addEventListener('click', openHearts);
+    sh.querySelector('#pfClose').addEventListener('click', closeShop);
+  };
+  draw(); L.appendChild(sh);
+  const iv = setInterval(() => { if (!sh.isConnected){ clearInterval(iv); return; } const el = sh.querySelector('#pfRodT'); if (el) el.textContent = heartsNow() >= heartMax() ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) }); }, 1000);
+}
 function openBoard(){
   if (S.phase === 'fire' || S.phase === 'settle') return;
   const L = openLayer('board'); if (!L) return;
   const sh = document.createElement('div'); sh.dataset.nav = 'board'; sh.className = 'sheet shop';
-  const w = lbWorld || WORLD, evTab = lbTab === 'events', questTab = lbTab === 'quests', badgeTab = lbTab === 'badges' || questTab || evTab, mine = lbTab === 'today' ? dailyOf(w) : bestOf(w);
-  const tabs = [['all', T('lb_all')], ['today', T('lb_today')], ['badges', T('lb_badges')], ['quests', T('lb_quests')], ['events', T('lb_events')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${lbTab === k}">${n}</button>`).join('');
-  const wtabs = badgeTab ? '' : `<div class="tabs wtabs" role="group">${[['all', 'lb_w_all'], ...MAPS.map(m => [m, MAPDEF[m].name])].map(([k, n]) => `<button type="button" data-w="${k}" aria-pressed="${w === k}">${T(n)}</button>`).join('')}</div>`;
-  const BL = evTab ? eventList() : questTab ? questList() : badgeTab ? badgeList() : null;
-  sh.innerHTML = `<div class="top"><div><p class="note">${evTab ? T('ev_note', { n:eventDaysLeft() }) : questTab ? T('q_note') : badgeTab ? T('b_note', { a:BL.n, b:BL.of }) : T('lb_note')}</p><h2>${evTab ? T('ev_h2') : questTab ? T('q_h') : badgeTab ? T('lb_badges') : T('lb_h')}</h2></div></div>
+  if (['badges', 'quests', 'today'].includes(lbTab)) lbTab = 'all';
+  const w = lbWorld || WORLD, duelTab = lbTab === 'duel', evTab = lbTab === 'events' || duelTab, questTab = lbTab === 'quests', badgeTab = lbTab === 'badges' || questTab || evTab, mine = lbTab === 'time' ? taOf('all') : bestOf(w);
+  const tabs = [['all', T('lb_all')], ['time', T('mode_time')], ['events', T('lb_events')], ['duel', T('duel_tab')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${lbTab === k}">${n}</button>`).join('');
+  const wtabs = badgeTab || lbTab === 'time' ? '' : `<div class="tabs wtabs" role="group">${[['all', 'lb_w_all'], ...MAPS.map(m => [m, MAPDEF[m].name])].map(([k, n]) => `<button type="button" data-w="${k}" aria-pressed="${w === k}">${T(n)}</button>`).join('')}</div>`;
+  const BL = duelTab ? duelBox() : evTab ? eventList() : questTab ? questList() : badgeTab ? badgeList() : null;
+  sh.innerHTML = `<div class="top"><div><p class="note">${duelTab ? T('duel_p') : evTab ? T('ev_note', { n:eventDaysLeft() }) : questTab ? T('q_note') : badgeTab ? T('b_note', { a:BL.n, b:BL.of }) : T('lb_note')}</p><h2>${duelTab ? T('duel_h') : evTab ? T('ev_h2') : questTab ? T('q_h') : badgeTab ? T('lb_badges') : T('lb_h')}</h2></div></div>
     <div class="tabs" role="group">${tabs}</div>${wtabs}
     ${badgeTab ? '<div id="bdBox"></div>' : `<div class="lb" id="lbList"><p class="lbmsg">${Board.kind !== 'local' ? T('lb_loading') : T('lb_local')}</p></div>
-    <p class="note">${lbTab === 'today' ? T('lb_dbest', { n:fmtN(mine) }) : T('lb_best', { n:fmtN(mine) })}</p><p class="note">${MAPS.map(m => `${T(MAPDEF[m].name)}: ${fmtN(lbTab === 'today' ? dailyOf(m) : bestOf(m))}`).join(' · ')}</p>`}
+    <p class="note">${lbTab === 'time' ? T('ta_best', { n:fmtN(mine) }) : T('lb_best', { n:fmtN(mine) })}</p>${lbTab === 'time' ? '' : `<p class="note">${MAPS.map(m => `${T(MAPDEF[m].name)}: ${fmtN(bestOf(m))}`).join(' · ')}</p>`}`}
     <div class="acts"><button class="ctl" type="button" id="lbClose">${svg('close')}${T('close')}</button>${badgeTab ? '' : `<button class="ctl primary" type="button" id="lbShare" ${mine ? '' : 'disabled'}>${svg('share')}<span>${T('share')}</span></button>`}</div>`;
   const again = () => { const back = shopBack; closeShop(); shopBack = back; openBoard(); };
   sh.querySelectorAll('.tabs button[data-tab]').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.tab; again(); }));
@@ -3197,7 +3451,7 @@ function openBoard(){
     clearTimeout(timer); box.replaceChildren();
     if (!rows.length){ box.innerHTML = `<p class="lbmsg">${T('lb_empty')}</p>`; return; }
     if (rows[0].me){ Board.wasTop = true; checkBadges(); }
-    rows.forEach(r => { const d = document.createElement('div'); d.className = 'rw' + (r.me ? ' me' : '') + (r.rank <= 3 ? ' top' + r.rank : ''); d.innerHTML = '<b></b><span></span><em></em>'; d.children[0].textContent = r.rank; d.children[1].textContent = r.me ? `${r.name} (${T('lb_you')})` : r.name; d.children[2].textContent = T('lb_turn', { n:fmtN(r.v) }); box.appendChild(d); });
+    rows.forEach(r => { const d = document.createElement('div'); d.className = 'rw' + (r.me ? ' me' : '') + (r.rank <= 3 ? ' top' + r.rank : ''); d.innerHTML = '<b></b><span></span><em></em>'; d.children[0].textContent = r.rank; d.children[1].textContent = r.me ? `${r.name} (${T('lb_you')})` : r.name; d.children[2].textContent = lbTab === 'time' ? T('ta_score', { n:fmtN(r.v) }) : T('lb_turn', { n:fmtN(r.v) }); box.appendChild(d); });
   }).catch(() => { clearTimeout(timer); box.innerHTML = `<p class="lbmsg">${T('lb_fail')}</p>`; });
 }
 
@@ -3316,7 +3570,7 @@ function openGuide(){
   sh.innerHTML = `<div class="top"><div><p class="note">${T('gd_note')}</p><h2>${T('g_h')}</h2></div></div>
     <ol>${[1, 2, 3, 4, 5, 8, 7, 6].map(i => `<li>${T('g_li' + i)}</li>`).join('')}</ol>
     <h3>${T('g_sea_h')}</h3><p>${T('g_sea_p')}</p><div class="dex"></div>
-    <h3>${T('g_more_h')}</h3><ul class="gmore">${[1, 2, 3, 4, 5, 6, 7].map(i => `<li>${T('g_m' + i)}</li>`).join('')}</ul>
+    <h3>${T('g_more_h')}</h3><ul class="gmore">${[1, 8, 2, 3, 4, 5, 6, 7].map(i => `<li>${T('g_m' + i)}</li>`).join('')}</ul>
     <h3>${T('g_spec_h')}</h3><p>${T('g_spec_p')}</p><p>${T('g_help_p')}</p>
     <h3>${T('g_cards_h')}</h3><p>${T('g_cards_p')}</p><div class="glist" id="gCards"></div>
     <h3>${T('g_gold_h')}</h3><p>${T('g_gold_p')}</p>
@@ -4724,11 +4978,12 @@ let hTick = 0;
 function heartClock(dt){
   hTick += dt; if (hTick < 1) return; hTick = 0;
   const before = hp.n, n = heartsNow();
-  if (n > before && S.phase !== 'over' && S.phase !== 'nohearts'){ S.lives += n - before; toast(T('h_plus')); }
+  if (n > before) toast(T('h_plus'));
   const el = $('heartT'); if (el){ const txt = n >= heartMax() ? '' : '+1 ' + mmss(nextHeartIn()); if (el.textContent !== txt) el.textContent = txt; }
 }
 function tick(dt){
   heartClock(dt);
+  if (S.mode === 'time' && S.paid && $('layer').hidden && (S.phase === 'aim' || S.phase === 'fire' || S.phase === 'settle')){ S.timeLeft -= dt; if (S.timeLeft <= 0){ S.timeLeft = 0; S.flying = []; toast(T('ta_up')); gameOver(); return; } if (Math.ceil(S.timeLeft) !== S.shownT){ S.shownT = Math.ceil(S.timeLeft); renderHud(); } }
   if (S.phase === 'fire') stepFire(dt);
   for (const b of S.blocks){ b.flash = Math.max(0, b.flash - dt * 5); b.hit = Math.max(0, (b.hit || 0) - dt * 2.5); if (!SET.calm && !LITE && Math.random() < dt * .35) bubbles.push({ x:b.c * CELL + CELL / 2 + b.dir * 18, y:b.r * CELL + CELL / 2 - 4, r:1.5 + Math.random() * 2, life:1.4 }); b.yo *= Math.pow(.0005, dt); if (Math.abs(b.yo) < .3) b.yo = 0; }
   for (const g of S.rings){ g.yo *= Math.pow(.0005, dt); if (Math.abs(g.yo) < .3) g.yo = 0; }
@@ -4757,11 +5012,11 @@ function loop(now){
 /* ---------- HUD ---------- */
 let hudKey = '';
 function renderHud(){
-  const best = S.mode === 'duel' ? S.target : ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.balls + S.pending, S.lives, S.hearts, best, S.mode, ch.t, ch.p, WORLD, T(MAPDEF[WORLD].name)].join('|');
+  const best = S.mode === 'duel' ? S.target : ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.broken, Math.ceil(S.timeLeft || 0), LANG, S.balls + S.pending, S.paid, S.hearts, best, S.mode, ch.t, ch.p, WORLD, T(MAPDEF[WORLD].name)].join('|');
   if (k === hudKey) return; hudKey = k;
-  $('mapNm').textContent = T(MAPDEF[WORLD].name); $('turnN').textContent = fmtN(S.turn); { const n = S.balls + S.pending; $('ballN').textContent = fmtN(Math.min(n, BALL_CAP)); const sb = $('ballN').nextElementSibling; sb.textContent = n > BALL_CAP ? '⚡×' + Math.round(n / BALL_CAP * 10) / 10 : ''; sb.classList.toggle('pow', n > BALL_CAP); } renderHearts(); $('bestN').textContent = fmtN(S.mode === 'duel' ? best : Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
-  $('modeLbl').textContent = T('l_turn') + (S.mode === 'duel' ? '\n' + T('mode_duel') : '');
-  $('bestLbl').textContent = S.mode === 'daily' ? T('l_today') : S.mode === 'duel' ? T('mode_duel') : T('l_best');
+  { const mn = $('mapNm'), nm = T(MAPDEF[WORLD].name); mn.classList.toggle('two', S.mode !== 'free'); if (S.mode === 'time') mn.innerHTML = `<b dir="ltr">⏱ ${mmssT(S.timeLeft)}</b><small></small>`; else if (S.mode === 'duel') mn.innerHTML = `<b></b><small></small>`; else mn.textContent = nm; if (S.mode !== 'free'){ mn.querySelector('small').textContent = S.mode === 'duel' ? T('duel_tgt', { n:fmtN(S.target || 0) }) : nm; if (S.mode === 'duel') mn.querySelector('b').textContent = nm; } mn.classList.toggle('low', S.mode === 'time' && S.timeLeft <= 15); } $('turnN').textContent = fmtN(scoreOf()); { const n = S.balls + S.pending; $('ballN').textContent = fmtN(Math.min(n, BALL_CAP)); const sb = $('ballN').nextElementSibling; sb.textContent = n > BALL_CAP ? '⚡×' + Math.round(n / BALL_CAP * 10) / 10 : ''; sb.classList.toggle('pow', n > BALL_CAP); } renderHearts(); $('bestN').textContent = fmtN(S.mode === 'duel' ? best : Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
+  $('modeLbl').textContent = S.mode === 'time' ? T('ta_score_l') : T('l_turn') + (S.mode === 'duel' ? '\n' + T('mode_duel') : '');
+  $('bestLbl').textContent = S.mode === 'time' ? T('l_today') : S.mode === 'duel' ? T('mode_duel') : T('l_best');
 }
 function renderDeck(){
   const d = $('deck'); d.replaceChildren();
@@ -4773,7 +5028,7 @@ function renderDeck(){
 function renderControls(){
   $('fastBtn').innerHTML = svg('fast'); $('fastBtn').setAttribute('aria-label', T('fast')); $('fastBtn').title = T('fast'); $('fastBtn').setAttribute('aria-pressed', S && S.fast ? 'true' : 'false');
   $('recallBtn').innerHTML = svg('recall'); $('recallBtn').setAttribute('aria-label', T('recall')); $('recallBtn').title = T('recall');
-  [['mapBtn', 'map'], ['shopBtn', 'hammer'], ['lbBtn', 'trophy'], ['setBtn', 'gear']].forEach(([id, ic]) => { $(id).querySelector('i').innerHTML = svg(ic); });
+  [['mapBtn', 'map'], ['shopBtn', 'hammer'], ['lbBtn', 'trophy'], ['profBtn', 'user'], ['setBtn', 'gear']].forEach(([id, ic]) => { $(id).querySelector('i').innerHTML = svg(ic); });
   const firing = !!S && S.phase === 'fire'; $('fastBtn').hidden = !firing; $('recallBtn').hidden = !firing;
 }
 
@@ -4787,7 +5042,7 @@ function pullDir(){
   let a = Math.atan2(-dy, dx); a = Math.max(MIN_ANG, Math.min(Math.PI - MIN_ANG, a)); p.ok = true; p.pow = Math.min(1, d / 140);
   return { x:Math.cos(a), y:-Math.sin(a) };
 }
-cv.addEventListener('pointerdown', e => { if (S.phase === 'nohearts'){ openHearts(); return; } if (S.phase !== 'aim' || !$('layer').hidden) return; aiming = true; cv.setPointerCapture(e.pointerId); const [x, y] = toWorld(e); S.pull = { sx:x, sy:y, cx:x, cy:y, ok:false }; S.aim = null; audio(); });
+cv.addEventListener('pointerdown', e => { if (S.phase === 'nohearts' || (!S.paid && heartsNow() < 1 && S.phase === 'aim' && $('layer').hidden)){ openHearts(); return; } if (S.phase !== 'aim' || !$('layer').hidden) return; aiming = true; cv.setPointerCapture(e.pointerId); const [x, y] = toWorld(e); S.pull = { sx:x, sy:y, cx:x, cy:y, ok:false }; S.aim = null; audio(); });
 cv.addEventListener('pointermove', e => { if (!aiming || S.phase !== 'aim') return; const [x, y] = toWorld(e); S.pull.cx = x; S.pull.cy = y; S.aim = pullDir(); });
 cv.addEventListener('pointerup', () => { if (!aiming) return; aiming = false; if (S.phase === 'aim'){ const d = S.aim; S.pull = null; S.aim = null; if (d){ shoot(d); tutStep('shot'); } } });
 cv.addEventListener('pointercancel', () => { aiming = false; if (S){ S.aim = null; S.pull = null; } });
@@ -4799,9 +5054,10 @@ $('mapBtn').addEventListener('click', openWorlds);
 $('shopBtn').addEventListener('click', () => openShop('up'));
 $('livesBtn').addEventListener('click', openHearts);
 $('setBtn').addEventListener('click', openSettings);
-const setMode = m => { if (S && S.phase !== 'fire' && S.phase !== 'settle') saveRun(); ls.set('sekme-mode', m); $('mFree').setAttribute('aria-pressed', m === 'free'); $('mDaily').setAttribute('aria-pressed', m === 'daily'); hudKey = ''; newGame(m); };
+$('profBtn').addEventListener('click', () => openProfile());
+const setMode = m => { if (S && S.phase !== 'fire' && S.phase !== 'settle') saveRun(); ls.set('sekme-mode', m); $('mFree').setAttribute('aria-pressed', m === 'free'); $('mDaily').setAttribute('aria-pressed', m === 'time'); hudKey = ''; newGame(m); };
 $('mFree').addEventListener('click', () => setMode('free'));
-$('mDaily').addEventListener('click', () => setMode('daily'));
+$('mDaily').addEventListener('click', () => setMode('time'));
 addEventListener('resize', fit);
 document.addEventListener('pointerdown', () => musicSync(), { passive:true });
 document.addEventListener('visibilitychange', () => { musicSync(); if (document.hidden){ saveXp(); scheduleNotes(); } if (document.hidden && S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); });
@@ -4810,11 +5066,11 @@ if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 if (location.hash === '#debug') window.__sk = { art: () => MAPS.map(m => { const D = MAPDEF[m], list = [...D.list.map(x => [x, 'list']), ...D.alt.map(x => [x, 'alt']), [D.bomb, 'bomb']];
     return { m, name:T(D.name), sp:list.map(([x, kind]) => { const c = document.createElement('canvas'); c.width = c.height = 240; const keep = cx; cx = c.getContext('2d'); cx.translate(120, 120); cx.scale(3.2, 3.2);
       try{ drawSpecies(x, 54, .35, { ph:0, dir:1, hit:0, max:x.from || 1, type:kind === 'bomb' ? 'bomb' : 'n', v:kind === 'alt' ? 1 : 0, c:0, r:0 }); } finally { cx = keep; } return { n:x.n, kind, from:x.from || 0, img:c.toDataURL('image/png') }; }),
-      caps:D.chars.map(f => ({ id:f.id, name:T('fn_' + f.id), role:T('fr_' + f.id), img:charThumb(f) })) }; }), lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, i18n: () => ({ I18N, ARC, NEUTRAL, SPACE_T, SP_TXT, all:MAPS.flatMap(m => [...MAPDEF[m].list, ...MAPDEF[m].alt, MAPDEF[m].bomb]).map(x => x.n) }), audit: () => ({ aimTrace, rollCards, heartMax, hitBlock, eventNow, upv, levelBonus, dexDone, Qs:() => Qs, qProg,  T, setLang, setWorld, I18N, MAPS, BADGES, CARDS:Object.keys(CARDS), EVENTS, QUESTS, SKINS, SHOP:Object.keys(SHOP), chars:allChars().map(c => c.id), PW, pwOf, buyPower, charLevel, fisherOf, selId, wallet:() => wallet, lateMul, hpFor, eventsNow }), quests: () => Qs, aquarium: openAquarium, login: openLogin, xp: () => xpMap, skins: () => skins, spawnBoss, cellFree, rewardAd, isOpen, snapShare, resultCard, openLayer, state: () => S, draw, setWorld, parseDuel, duelCode, runKey, lv, speedNow, endVolley, nextTurn, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
+      caps:D.chars.map(f => ({ id:f.id, name:T('fn_' + f.id), role:T('fr_' + f.id), img:charThumb(f) })) }; }), lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, i18n: () => ({ I18N, ARC, NEUTRAL, SPACE_T, SP_TXT, all:MAPS.flatMap(m => [...MAPDEF[m].list, ...MAPDEF[m].alt, MAPDEF[m].bomb]).map(x => x.n) }), audit: () => ({ isOpen, bossScene, bossesDone, bossesDown, nextTurn, mapK, scoreOf, aimTrace, rollCards, heartMax, hitBlock, eventNow, upv, levelBonus, dexDone, Qs:() => Qs, qProg,  T, setLang, setWorld, I18N, MAPS, BADGES, CARDS:Object.keys(CARDS), EVENTS, QUESTS, SKINS, SHOP:Object.keys(SHOP), chars:allChars().map(c => c.id), PW, pwOf, buyPower, charLevel, fisherOf, selId, wallet:() => wallet, lateMul, hpFor, eventsNow }), quests: () => Qs, aquarium: openAquarium, login: openLogin, xp: () => xpMap, skins: () => skins, spawnBoss, cellFree, rewardAd, isOpen, snapShare, resultCard, openLayer, state: () => S, draw, setWorld, parseDuel, duelCode, runKey, lv, speedNow, endVolley, nextTurn, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; if (!localStorage.getItem('sekme-paytest')) S.paid = true; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
 
 /* ---------- Closing sheets the expected ways: Android back, Esc, a tap outside; the open sheet's button is marked ---------- */
-const CLOSERS = '#shopClose,#lbClose,#wClose,#sClose,#guideClose,#hClose,#lgClose,#aqClose,#snapClose';
+const CLOSERS = '#pfClose,#shopClose,#lbClose,#wClose,#sClose,#guideClose,#hClose,#lgClose,#aqClose,#snapClose';
 function closeTop(){
   const L = $('layer'); if (L.hidden) return false;
   const cur = L.querySelector(':scope > [data-nav]'); if (!cur) return false;
@@ -4822,15 +5078,15 @@ function closeTop(){
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && closeTop()) e.preventDefault(); });
 $('layer').addEventListener('click', e => { if (e.target === $('layer')) closeTop(); });
-{ const NAVMAP = { maps:'mapBtn', aqua:'mapBtn', shop:'shopBtn', board:'lbBtn', settings:'setBtn', guide:'setBtn' };
+{ const NAVMAP = { maps:'mapBtn', aqua:'profBtn', shop:'shopBtn', board:'lbBtn', profile:'profBtn', settings:'setBtn', guide:'setBtn' };
   const mark = () => { const L = $('layer'), cur = L.hidden ? null : L.querySelector(':scope > [data-nav]'), on = cur && NAVMAP[cur.dataset.nav];
-    ['mapBtn', 'shopBtn', 'lbBtn', 'setBtn'].forEach(id => $(id).setAttribute('aria-current', id === on ? 'true' : 'false'));
+    ['mapBtn', 'shopBtn', 'lbBtn', 'profBtn', 'setBtn'].forEach(id => $(id).setAttribute('aria-current', id === on ? 'true' : 'false'));
     if (cur && (cur.dataset.nav === 'maps' || cur.dataset.nav === 'board')){ const sn = ls.get('sekme-navseen', []); if (!sn.includes(cur.dataset.nav)){ sn.push(cur.dataset.nav); ls.set('sekme-navseen', sn); } } updateDots(); };
   new MutationObserver(mark).observe($('layer'), { childList:true, attributes:true, attributeFilter:['hidden'] }); mark(); }
 { const AppP = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
   if (AppP) AppP.addListener('backButton', () => { if (closeTop()) return; if (S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); AppP.minimizeApp(); }); }
 applyLang(); adsInit(); iapInit();
-{ const m0 = ls.get('sekme-mode', 'free') === 'daily' ? 'daily' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'daily'); newGame(m0); }
+{ const m0 = ls.get('sekme-mode', 'free') === 'time' ? 'time' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'time'); newGame(m0); }
 renderControls(); renderPurse(); fit(); requestAnimationFrame(loop);
 document.documentElement.dataset.world = WORLD;
 /* ---------- Launch: a splash in the colours of the current world, then this week's events (first launch of the day)

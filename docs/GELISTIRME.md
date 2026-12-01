@@ -10,6 +10,8 @@ Oyunun tamamı tek bir dosyada: **`src/hooook.html`**. Değişiklikleri burada y
 | `www/` | Android uygulamasının gösterdiği sayfa. `www/index.html` kaynaktan üretilir; elle düzenleme |
 | `tools/build.js` | `src/hooook.html` → `www/index.html` |
 | `tests/` | Otomatik testler (Playwright) |
+
+Yeni sistemlerin testi `tests/progress.test.js`: olta harcama, zamana karşı (süre, saat, skor), 10 turda bir boss, harita sırası, harita zorluğu, savaşçı metinleri, harita yolu ve profil ekranı. Debug modunda `__sk.shoot` oltayı kendisi öder; olta harcamayı denemek için `localStorage['sekme-paytest']` ayarla.
 | `tools/balance.js` | Denge simülasyonu: bir bot yüzlerce tur oynar, ortalama turu ve altını ölçer |
 | `tools/store-images.js` | 6 dilde Play Store ekran görüntüleri ve öne çıkan grafik (`store/<dil>/`) |
 | `server/` | İsteğe bağlı skor ve yedek sunucusu (`docs/SKOR-SUNUCUSU.md`) |

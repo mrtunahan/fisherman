@@ -18,16 +18,16 @@ const { chromium } = require('playwright');
   await p.click('#shopBtn'); await p.click('#lbBtn'); await p.waitForTimeout(100); await p.click('#lbClose'); await p.waitForTimeout(100); out.swap = await p.evaluate(() => document.getElementById('layer').hidden);
   // 2. maps: locks, buying with diamonds, weekly event
   await p.click('#mapBtn'); await p.waitForTimeout(300);
-  out.locked = await p.evaluate(() => [...document.querySelectorAll('.wcard.lock')].map(x => x.dataset.w));
+  out.locked = await p.evaluate(() => [...document.querySelectorAll('.rn.lock .rb')].map(x => x.dataset.w));
   await p.screenshot({ path:'gr_maps.png' });
   await p.click('.wbuy[data-buy="space"]'); await p.waitForTimeout(500);
-  out.afterBuy = await p.evaluate(() => [[...document.querySelectorAll('.wcard.lock')].map(x => x.dataset.w), localStorage.getItem('sekme-gems')]);
+  out.afterBuy = await p.evaluate(() => [[...document.querySelectorAll('.rn.lock .rb')].map(x => x.dataset.w), localStorage.getItem('sekme-gems')]);
   await p.click('#wClose');
   // 3. quests progress
   await p.evaluate(() => { const K = window.__sk; for (let i = 0; i < 4; i++){ K.state().blocks.forEach(x => { x.hp = 1; }); K.shoot(70 + i * 10); let n = 0; while (K.state().phase === 'fire' && n++ < 5000) K.tick(.033); } });
   await p.waitForTimeout(1200);
   out.quests = await p.evaluate(() => window.__sk.quests().q.map(q => q.id + ':' + q.p + '/' + q.n + (q.done ? '✓' : '')));
-  await p.evaluate(() => { document.getElementById('layer').hidden = true; }); await p.click('#lbBtn'); await p.click('button[data-tab="quests"]'); await p.waitForTimeout(300); await p.screenshot({ path:'gr_quests.png' }); await p.click('#lbClose');
+  await p.evaluate(() => { document.getElementById('layer').hidden = true; }); await p.click('#profBtn'); await p.click('.pftabs button[data-tab="quests"]'); await p.waitForTimeout(300); await p.screenshot({ path:'gr_quests.png' }); await p.click('#pfClose');
   // 4. hearts sheet rewarded ad (web placeholder: 5 s)
   await p.evaluate(() => window.__sk.setHp(1, Date.now())); await p.evaluate(() => window.__sk.hearts()); await p.waitForTimeout(300); await p.screenshot({ path:'gr_hearts.png' });
   await p.click('#hAd'); await p.waitForTimeout(5600); out.heartAfterAd = await p.evaluate(() => window.__sk.hp().n);

@@ -5,7 +5,7 @@ const SIZES = [[320, 568], [360, 740], [390, 844], [412, 915], [768, 1024], [136
 const LANGS = ['tr', 'de', 'ar'];
 const SCREENS = [
   ['main', null], ['maps', 'window.__sk.worlds()'], ['shop_up', "window.__sk.shopTab('up')"], ['shop_fish', "window.__sk.shopTab('fish')"], ['shop_skin', "window.__sk.shopTab('skin')"], ['shop_gems', "window.__sk.shopTab('gems')"],
-  ['board', 'window.__sk.board()'], ['badges', "window.__sk.board(); document.querySelector('[data-tab=badges]').click()"], ['quests', "window.__sk.board(); document.querySelector('[data-tab=quests]').click()"],
+  ['board', 'window.__sk.board()'], ['time', "window.__sk.board(); document.querySelector('[data-tab=time]').click()"], ['duel', "window.__sk.board(); document.querySelector('[data-tab=duel]').click()"], ['profile', "document.getElementById('profBtn').click()"], ['pf_badges', "document.getElementById('profBtn').click(); document.querySelector('.pftabs [data-tab=badges]').click()"], ['pf_quests', "document.getElementById('profBtn').click(); document.querySelector('.pftabs [data-tab=quests]').click()"],
   ['settings', 'window.__sk.settings()'], ['guide', 'window.__sk.guide()'], ['hearts', 'window.__sk.hearts()'], ['login', 'window.__sk.login(true)'], ['aqua', "window.__sk.aquarium('sea')"],
   ['cards', 'window.__sk.offer()'], ['ad', 'window.__sk.ad()'], ['over', 'window.__sk.over()'],
 ];

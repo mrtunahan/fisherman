@@ -36,7 +36,7 @@ const body = req => new Promise((ok, bad) => {
 const ID = /^[0-9a-f]{16,40}$/;
 const int = v => (Number.isInteger(v) && v >= 0 && v < 1e7) ? v : 0;
 const clean = s => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 20);
-const FIELDS = ['best', 'dayTurn', 'day', 'species', 'bestSea', 'bestArc', 'bestSpace', 'bestDino', 'bestCandy', 'daySea', 'dayArc', 'daySpace', 'dayDino', 'dayCandy'];
+const FIELDS = ['best', 'ta', 'dayTurn', 'day', 'species', 'bestSea', 'bestArc', 'bestSpace', 'bestDino', 'bestCandy', 'daySea', 'dayArc', 'daySpace', 'dayDino', 'dayCandy'];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode = () => { let c; do { c = Array.from(crypto.randomBytes(8), b => CODE_CHARS[b % CODE_CHARS.length]).join(''); } while (db.saves[c]); return c; };
 
@@ -53,11 +53,11 @@ http.createServer(async (req, res) => {
       FIELDS.forEach(k => { row[k] = int(b.row && b.row[k]); });
       // a record never goes down
       const old = db.scores[b.id] || {};
-      FIELDS.filter(k => k.startsWith('best')).forEach(k => { row[k] = Math.max(row[k], int(old[k])); });
+      FIELDS.filter(k => k.startsWith('best') || k === 'ta').forEach(k => { row[k] = Math.max(row[k], int(old[k])); });
       db.scores[b.id] = row; dirty = true; return send(res, 200, { ok:true });
     }
     if (req.method === 'GET' && url.pathname === '/api/scores'){
-      const order = url.searchParams.get('order') === 'dayTurn' ? 'dayTurn' : 'best';
+      const order = ['dayTurn', 'ta'].includes(url.searchParams.get('order')) ? url.searchParams.get('order') : 'best';
       const rows = Object.entries(db.scores).map(([id, r]) => Object.assign({ id }, r)).filter(r => r[order] > 0).sort((a, b) => b[order] - a[order]).slice(0, 200);
       return send(res, 200, rows);
     }

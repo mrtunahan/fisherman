@@ -9,8 +9,8 @@ const { chromium } = require('playwright');
   const out = {};
   out.loginOpen = await p.evaluate(() => !!document.querySelector('.login')); await p.screenshot({ path:'dp_login.png' });
   await p.click('#lgClaim'); await p.waitForTimeout(400); out.loginAfter = await p.evaluate(() => JSON.parse(localStorage.getItem('sekme-login'))); await p.click('#lgClose');
-  // boss: jump to round 23 and play two rounds
-  await p.evaluate(() => { const K = window.__sk, S = K.state(); S.blocks = []; S.turn = 23; S.balls = 1; S.phase = 'aim'; });
+  // boss: jump to round 28 and play two rounds (the sea's third boss comes at 30)
+  await p.evaluate(() => { const K = window.__sk, S = K.state(); S.blocks = []; S.turn = 28; S.balls = 1; S.phase = 'aim'; });
   for (let i = 0; i < 2; i++) await p.evaluate(() => { const K = window.__sk; K.shoot(10); let n = 0; while (K.state().phase === 'fire' && n++ < 5000) K.tick(.033); });
   await p.waitForTimeout(600); for (let i = 0; i < 20; i++) await p.evaluate(() => window.__sk.tick(.05));
   out.boss = await p.evaluate(() => { const S = window.__sk.state(), B = S.blocks.find(x => x.boss); return B && { turn:S.turn, c:B.c, r:B.r, sz:B.sz, hp:B.hp, overlap:S.blocks.filter(x => x !== B && x.c >= B.c && x.c <= B.c + 1 && x.r <= 1).length }; });
