@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
   await p.goto(PAGE + '#debug');
   await p.evaluate(() => { localStorage.clear(); localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-wseen', 'true'); localStorage.setItem('sekme-lang', '"tr"'); localStorage.setItem('sekme-coins', '20000'); localStorage.setItem('sekme-gems', '100'); localStorage.setItem('sekme-login', JSON.stringify({ last:0, n:2 })); localStorage.setItem('sekme-runs', '1'); localStorage.setItem('sekme-streak', JSON.stringify({ last:0, n:0 })); });
   await p.evaluate(() => { localStorage.setItem('sekme-splashtest', 'true'); const d = new Date(); localStorage.setItem('sekme-evday', JSON.stringify(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate())); });
-  await p.reload(); await p.waitForTimeout(900); await p.click('#splash'); await p.waitForTimeout(900);
+  await p.reload(); await p.waitForTimeout(900); await p.click('#splash .sp-tap', { force:true }); await p.waitForTimeout(900);
   const out = {};
   out.loginOpen = await p.evaluate(() => !!document.querySelector('.login')); await p.screenshot({ path:'dp_login.png' });
   await p.click('#lgClaim'); await p.waitForTimeout(400); out.loginAfter = await p.evaluate(() => JSON.parse(localStorage.getItem('sekme-login'))); await p.click('#lgClose');

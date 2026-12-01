@@ -425,6 +425,10 @@ svg.rod.gone{opacity:.28}svg.rod.gone .reel{fill:none}
 .dinv{margin:0;font:600 1rem/1.4 var(--display)}
 #splash{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:var(--sp-bg);overflow:hidden;cursor:pointer;transition:opacity .3s;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
 #splash.out{opacity:0}
+#splash .sp-sea i{position:absolute;left:-10%;right:-10%;height:14px;border-radius:50%;border-top:3px solid rgba(255,255,255,.55);animation:spwave 3.2s ease-in-out infinite alternate}
+#splash .sp-sea i:first-child{top:18%}#splash .sp-sea i:last-child{top:46%;animation-delay:-1.6s;opacity:.6}
+@keyframes spwave{to{transform:translateX(6%)}}
+#splash .sp-tap{cursor:pointer}#splash{cursor:default}
 #splash .sp-sea{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(var(--sp-line),var(--sp-sea));border-top:5px solid var(--ink)}
 #splash .sp-c{position:absolute;width:clamp(70px,22vw,130px);height:auto;animation:spfloat 2.6s ease-in-out infinite alternate}
 #splash .sp-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--sheet);border:4px solid var(--ink);border-radius:30px;box-shadow:8px 10px 0 var(--ink);padding:24px 28px 20px;max-width:92vw}
@@ -435,7 +439,7 @@ svg.rod.gone{opacity:.28}svg.rod.gone .reel{fill:none}
 #splash .sp-tap{position:absolute;z-index:2;bottom:max(26px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:3px solid var(--ink);background:var(--yellow);color:var(--ink);font:700 1.05rem var(--display);padding:12px 26px;border-radius:999px;box-shadow:4px 5px 0 var(--ink);animation:sptap 1.1s ease-in-out infinite;white-space:nowrap}
 @keyframes spfloat{from{transform:translateY(-6px) rotate(-6deg)}to{transform:translateY(8px) rotate(6deg)}}
 @keyframes sptap{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
-@media (prefers-reduced-motion:reduce){#splash .sp-c,#splash .sp-tap{animation:none}}
+@media (prefers-reduced-motion:reduce){#splash .sp-c,#splash .sp-tap,#splash .sp-sea i{animation:none}}
 .evsheet .evlist{max-height:none}
 :focus{outline:none}
 @media (pointer:coarse){:focus,:focus-visible,button:focus-visible{outline:none!important}}
@@ -3205,6 +3209,19 @@ Object.assign(I18N.es, {"cd_reinforce_p": "Tus bolas golpean un {p}% más fuerte
 Object.assign(I18N.pt, {"cd_reinforce_p": "Suas bolas batem {p}% mais forte (limite de bolas cheio)."});
 Object.assign(I18N.de, {"cd_reinforce_p": "Deine Bälle treffen {p} % stärker (Ballgrenze erreicht)."});
 Object.assign(I18N.ar, {"cd_reinforce_p": "تضرب كراتك أقوى بنسبة {p}% (حد الكرات ممتلئ)."});
+/* launch screen */
+Object.assign(I18N.tr, {"sp_tap": "Başla"});
+Object.assign(I18N.en, {"sp_tap": "Start"});
+Object.assign(I18N.es, {"sp_tap": "Empezar"});
+Object.assign(I18N.pt, {"sp_tap": "Começar"});
+Object.assign(I18N.de, {"sp_tap": "Los geht’s"});
+Object.assign(I18N.ar, {"sp_tap": "ابدأ"});
+Object.assign(I18N.tr, {"sp_maps": "{n} harita · 1 olta · sonsuz macera"});
+Object.assign(I18N.en, {"sp_maps": "{n} maps · 1 rod · endless adventure"});
+Object.assign(I18N.es, {"sp_maps": "{n} mapas · 1 caña · aventura sin fin"});
+Object.assign(I18N.pt, {"sp_maps": "{n} mapas · 1 vara · aventura sem fim"});
+Object.assign(I18N.de, {"sp_maps": "{n} Karten · 1 Angel · endloses Abenteuer"});
+Object.assign(I18N.ar, {"sp_maps": "{n} خرائط · صنارة واحدة · مغامرة بلا نهاية"});
 /* roadmap, profile */
 Object.assign(I18N.tr, {"nav_prof": "Profil", "pf_note": "Oyuncu profili", "pf_dex": "Koleksiyon", "pf_caps": "Kaptanlar", "pf_skins": "Görünümler", "pf_best": "En iyi tur", "pf_ta": "Zaman skoru", "pf_catch": "Av", "pf_boss": "Boss", "pf_rods": "{n}/{m} olta", "pf_use": "Kullan", "pf_caps_n": "{a}/{b} kaptana sahipsin. Yenileri Atölye’de.", "pf_skins_n": "{a}/{b} görünüme sahipsin. Yenileri Atölye’de.", "rm_note": "Haritalar sırayla açılır: her haritanın bosslarını yen, yolun devamı açılsın.", "rm_done": "Tüm bosslar yenildi", "rm_hard": "Zorluk +%{n} · ödül +%{n}", "duel_tab": "Düello"});
 Object.assign(I18N.en, {"nav_prof": "Profile", "pf_note": "Player profile", "pf_dex": "Collection", "pf_caps": "Captains", "pf_skins": "Skins", "pf_best": "Best round", "pf_ta": "Time score", "pf_catch": "Catches", "pf_boss": "Bosses", "pf_rods": "{n}/{m} rods", "pf_use": "Use", "pf_caps_n": "You own {a}/{b} captains. Find more in the Workshop.", "pf_skins_n": "You own {a}/{b} skins. Find more in the Workshop.", "rm_note": "Maps open in order: beat a map’s bosses to open the road ahead.", "rm_done": "All bosses beaten", "rm_hard": "Difficulty +{n}% · rewards +{n}%", "duel_tab": "Duel"});
@@ -5092,20 +5109,22 @@ document.documentElement.dataset.world = WORLD;
 /* ---------- Launch: a splash in the colours of the current world, then this week's events (first launch of the day)
    and the daily reward when it is due. Brand-new players go straight to the tutorial after the splash. ---------- */
 function showSplash(done){
-  const D = MAPDEF[WORLD], el = document.createElement('div'); el.id = 'splash'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Hooook');
-  el.style.setProperty('--sp-bg', D.thumb); el.style.setProperty('--sp-sea', D.floor); el.style.setProperty('--sp-line', D.line);
-  const pics = [0, 3, 6, 9, 12].map(i => D.list[i]).concat(D.bomb).map((sp, k) => { const c = document.createElement('canvas'); c.width = c.height = 200; const keep = cx; cx = c.getContext('2d'); cx.translate(100, 100); cx.scale(2.6, 2.6);
-    try{ drawSpecies(sp, 54, .3 + k, { ph:k, dir:k % 2 ? 1 : -1, hit:0, max:sp.from || 1, type:sp === D.bomb ? 'bomb' : 'n', v:0, c:0, r:0 }); }catch(e){} finally { cx = keep; } return c.toDataURL(); });
+  // the launch screen always wears the game's own look (paper, sea, a crew from across the maps), never the last map's
+  const el = document.createElement('div'); el.id = 'splash'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Hooook');
+  el.style.setProperty('--sp-bg', '#f6efdc'); el.style.setProperty('--sp-sea', '#0078bf'); el.style.setProperty('--sp-line', '#5ec4c4');
+  const crew = [['sea', 3], ['arcane', 2], ['space', 4], ['dino', 3], ['candy', 2], ['samurai', 1]].map(([m, i]) => MAPDEF[m].list[i]);
+  const pics = crew.map(sp => spPic(sp));
   const spots = [[5, 7], [70, 5], [38, 1], [2, 66], [76, 64], [66, 24]];
   const br = $('brand').cloneNode(true); br.removeAttribute('id'); br.classList.add('live');
-  el.innerHTML = `<div class="sp-sea"></div>${pics.map((src, k) => `<img class="sp-c" alt="" src="${src}" style="left:${spots[k][0]}%;top:${spots[k][1]}%;animation-delay:${k * -.37}s">`).join('')}
-    <div class="sp-card"><div class="sp-logo"></div><p class="sp-tag">${T('sp_tag')}</p><p class="sp-world">${T(D.name)}</p></div>
-    <img class="sp-cap" alt="" src="${charThumb(fisherOf(selId()))}"><button class="sp-tap" type="button">${T('sp_tap')}</button>`;
+  el.innerHTML = `<div class="sp-sea"><i></i><i></i></div>${pics.map((src, k) => `<img class="sp-c" alt="" src="${src}" style="left:${spots[k][0]}%;top:${spots[k][1]}%;animation-delay:${k * -.37}s">`).join('')}
+    <div class="sp-card"><div class="sp-logo"></div><p class="sp-tag">${T('sp_tag')}</p><p class="sp-world">${T('sp_maps', { n:MAPS.length })}</p></div>
+    <img class="sp-cap" alt="" src="${charThumb(MAPDEF.sea.chars[0])}"><button class="sp-tap" type="button">${T('sp_tap')}</button>`;
   el.querySelector('.sp-logo').appendChild(br);
   document.body.appendChild(el);
   let gone = false; const go = () => { if (gone) return; gone = true; el.classList.add('out'); audio(); setTimeout(() => { el.remove(); done(); }, 320); };
-  el.addEventListener('click', go); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') go(); });
-  el.querySelector('.sp-tap').focus(); setTimeout(go, 6000);
+  // only the start button starts the game
+  el.querySelector('.sp-tap').addEventListener('click', go);
+  el.querySelector('.sp-tap').focus({ preventScroll:true });
 }
 function openEvents(done){
   const L = openLayer('events'); if (!L){ done(); return; }

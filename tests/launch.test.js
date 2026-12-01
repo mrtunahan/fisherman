@@ -8,16 +8,19 @@ const { chromium } = require('playwright');
   await p.reload(); await p.waitForTimeout(900);
   const r = {};
   r.splash = await p.evaluate(() => !!document.getElementById('splash'));
-  await p.click('#splash'); await p.waitForTimeout(600); r.events = await nav();
+  await p.mouse.click(20, 300); await p.waitForTimeout(7000); r.stays = await p.evaluate(() => !!document.getElementById('splash'));
+  await p.screenshot({ path:'launch_splash.png' });
+  await p.click('#splash .sp-tap', { force:true }); await p.waitForTimeout(600); r.events = await nav();
   r.evCards = await p.evaluate(() => document.querySelectorAll('#layer .evcard').length);
   await p.click('#evGo'); await p.waitForTimeout(500); r.reward = await nav();
   await p.click('#lgClaim'); await p.waitForTimeout(400); await p.click('#lgClose'); await p.waitForTimeout(300);
   // same day again: splash only
-  await p.reload(); await p.waitForTimeout(900); await p.click('#splash'); await p.waitForTimeout(700); r.second = await nav();
+  await p.reload(); await p.waitForTimeout(900); await p.click('#splash .sp-tap', { force:true }); await p.waitForTimeout(700); r.second = await nav();
   // a brand-new player goes straight to the game
-  await p.evaluate(() => { localStorage.setItem('sekme-runs', '0'); localStorage.removeItem('sekme-evday'); }); await p.reload(); await p.waitForTimeout(900); await p.click('#splash'); await p.waitForTimeout(700); r.fresh = await nav();
+  await p.evaluate(() => { localStorage.setItem('sekme-runs', '0'); localStorage.removeItem('sekme-evday'); }); await p.reload(); await p.waitForTimeout(900); await p.click('#splash .sp-tap', { force:true }); await p.waitForTimeout(700); r.fresh = await nav();
   const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg + ' ' + JSON.stringify(r)); process.exitCode = 1; } else console.log('ok   ' + msg); };
   check(r.splash, 'Açılış ekranı görünür');
+  check(r.stays, 'Açılış ekranı yalnızca Başla düğmesiyle kapanır (boş yere dokunmak ve 7 sn beklemek açmaz)');
   check(r.events === 'events' && r.evCards === 3, 'Dokununca haftanın 3 etkinliği açılır');
   check(r.reward === 'login', 'Devam deyince günlük ödül açılır');
   check(r.second === null, 'Aynı gün ikinci açılışta sadece açılış ekranı');
