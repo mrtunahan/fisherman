@@ -1,26 +1,75 @@
 # Hooook
 
-Oltayla yem fırlatıp sektirdiğin, balıkları ve deniz canlılarını denize kaçmadan yakaladığın bir bulmaca oyunu. Risograf baskı görünümünde, 6 dilde.
+![Hooook](assets/brand/hooook-logo.webp)
+
+Yemi fırlatıp sektirdiğin, yaratıkları sınıra ulaşmadan yakaladığın bir bulmaca oyunu. 10 harita, 2 oyun modu, 6 dil. Android'de Google Play'de, tarayıcıda [mrtunahan.github.io/fisherman/play](https://mrtunahan.github.io/fisherman/play/) adresinde oynanır.
 
 ![Oyun](store/tr/screenshot-1.png)
 
-## Oyunun içeriği
+## Nasıl oynanır
 
-- **Geri çekerek nişan:** Ekrana dokunup aşağı çekersin, yem ters yöne gider. Nişangah ilk 3 sekmeyi ve ilk vurulacak canlıyı gösterir.
-- **22 tür:** 15 balık ve dev canlı (Hamsi'den Kraken'e), 6 deniz canlısı ve patlayan Balon balığı. Ara sıra beş kat altın veren **altın canlılar** çıkar. Görülen türler rehberdeki katalogda açılır.
-- **Kalpler:** Kalpler oyundan oyuna taşınır. Canlılar denize ulaşınca bir kalp gider. Her 10 dakikada bir kalp dolar (en çok 3, Yedek kalp yükseltmesiyle 5). 1 kalp 120, hepsini doldurmak en çok 300 altın. Kalp yoksa yeni oyun başlamaz.
-- **Güç kartları:** Her 5 turda 13 karttan biri seçilir. Kartlar seviye atlar, birlikte iyi giden kartlar işaretlenir, kartlar altınla yenilenebilir.
-- **Altın ve Atölye:** Her 10 avda 2 altın kazanılır (Gelir yükseltmesiyle 12'ye kadar). Altınla kalıcı yükseltmeler alınır.
-- **Kaptanlar:** 5 kaptan, her birinin bonusu var: Ali Kaptan (ücretsiz), Kristof Kolomb (5 sekmelik nişangah, 5k), Kaptan Martı (+2 altın/10 av, 9k), Kara Sakal (3 kat altın canlı, 15k), Kaptan Kanca (%15 hasar, 22k). Kaptanlar elmasla da alınır (60, 100, 160, 240 elmas). Alınan kaptanlar kalıcıdır, istenen seçilir. Bonuslar günlük tahtada geçmez.
-- **Elmas:** Google Play üzerinden gerçek parayla alınır: 100 elmas 4,99 $, 550 elmas 11,99 $, 1.200 elmas 19,99 $. Atölye'de altına çevrilir (20 → 1k, 100 → 6k, 250 → 16k). Kurulumu [docs/ANDROID.md](docs/ANDROID.md) içinde.
-- **Günlük tahta:** Herkes aynı gün aynı dizilişle oynar. Seri sayacı ve paylaşılabilir sonuç metni vardır.
-- **Sıralama ve paylaşım:** En çok ilerlenen tur, tüm zamanlar ve günlük olarak sıralanır. Sonuç tek dokunuşla paylaşılır. Sıralamanın uygulamada nasıl çevrimiçi olacağı için [docs/SUNUCU.md](docs/SUNUCU.md) dosyasına bak.
-- **Reklam arası:** Her 10 turda bir reklam gösterilir, altınla geçilebilir. Uygulamada Google AdMob kullanılır, tarayıcıda yerine bir yer tutucu çıkar.
-- **6 dil:** Türkçe, English, Español, Português, Deutsch, العربية. Arapçada ekran sağdan sola döner. Dil telefonun dilinden seçilir, ayarlardan değiştirilebilir.
-- **Büyük sayılar** 1k, 1.5k, 2M biçiminde gösterilir.
-- **Ayrıca:** kaldığın yerden devam, ilk oyun eğitimi, ayarlar (ses, titreşim, otomatik hızlanma, hareketi azalt), geniş ekran düzeni.
+- **Geri çekerek nişan:** Ekrana dokunup parmağını aşağı çekersin, yem ters yöne gider. Nişangah ilk sekmeleri ve ilk vurulacak yaratığı gösterir.
+- **Turlar:** Her atıştan sonra yaratıklar bir sıra yaklaşır. Sınıra ulaşan her sıra bir kalp götürür.
+- **Top sınırı:** Bir atışta en fazla 30 top fırlar. Fazla toplar sayıyı değil gücü artırır (örneğin `⚡×2.8`), böylece geç oyun hızlı ama karmaşık olmaz.
+- **Geç oyun:** 40. turdan sonra yaratıklar hızla güçlenir, toplar da onlarla birlikte güçlenir: oyun hep akar, yavaş yavaş zorlaşır.
 
-Bütün oyun tek bir dosyada: [`www/index.html`](www/index.html). Yazı tipleri (Archivo, IBM Plex Mono, IBM Plex Sans Arabic; SIL OFL) `www/fonts` içinde gömülü, oyun internetsiz çalışır. Kayıtlar cihazda tutulur (`localStorage`).
+## Oyun modları
+
+- **Serbest:** Atölye yükseltmeleri, kaptan güçleri ve haftalık etkinlikler geçerlidir. Haritalar burada ilerler.
+- **Zamana Karşı:** 180 saniyen var; skorun bu sürede yakaladığın yaratık sayısıdır. Süreyi **Ek süre** jokeriyle (+20 sn) ve tahtaya düşen **saatlerle** (+5 sn) uzatırsın. Yükseltmeler kapalıdır, herkes eşit başlar; skor dünya sıralamasına yazılır.
+- **Düello:** Oyun sonunda bir meydan okuma kodu ya da bağlantısı alırsın. Arkadaşın aynı tahtayı, yükseltmeler kapalıyken oynar. Kod **Sıralama › Düello** sekmesine yazılır.
+
+## Oltalar ve kalpler
+
+- **Oltalar** kalıcı hakkındır: en fazla 3 olta birikir, her 10 dakikada bir dolar. Can yükseltmesi en fazla 3 olta daha ekler. Bir haritada ya da zamana karşı modda ilk atışta **1 olta** harcanır. Menülerde gezinmek ve kayıtlı oyuna dönmek olta harcamaz.
+- **Kalpler** yalnızca oyunun içindedir: her oyunda **3 kalp** vardır, kalpler bitince oyun biter.
+- Olta beklemek istemezsen altınla (1 olta 120, hepsi en çok 300 altın) ya da ödüllü reklamla (günde 5 kez) doldurursun.
+
+## Haritalar ve bosslar
+
+Haritalar bir **yol haritası** üzerinde sırayla açılır. Her haritada, bir sonraki haritanın eşiğine kadar **her 10 turda bir boss** gelir; bir haritanın bütün bosslarını yenince yolun devamı açılır. Yenilen bosslar oyunlar arasında birikir; istersen sonraki haritayı elmasla da açabilirsin. Her boss yenilince haritanın bütün bosslarının sıralandığı kısa bir sahne çıkar.
+
+| # | Harita | Boss | Zorluk ve ödül |
+|---|---|---|---|
+| 1 | Deniz | 3 | ×1 |
+| 2 | Akademi | 3 | ×1 |
+| 3 | Uzay | 4 | ×1.1 |
+| 4 | Dino Vadisi | 5 | ×1.2 |
+| 5 | Şeker Diyarı | 6 | ×1.3 |
+| 6 | Gladyatör Arenası | 7 | ×1.4 |
+| 7 | Samuray Vadisi | 8 | ×1.5 |
+| 8 | Viking Fiyordu | 9 | ×1.6 |
+| 9 | Firavun Çölü | 10 | ×1.8 |
+| 10 | Ejderha Kalesi | 10 | ×2 |
+
+Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 patlayan bomba. Gladyatör Arenası, Samuray Vadisi ve Viking Fiyordu'nda yaratıkların yerini kart tarzı insan savaşçılar alır; bu haritalarda metinler de "savaşçı" ve "yendin" diliyle yazılır. Tahtada ayrıca altın yaratıklar, zırhlı, bölünen, kayan ve iyileştiren yaratıklar, tamponlar, sekme taşları, kapılar ve yardımcılar (güç halkası, prizma, zıplama yayı) çıkar.
+
+## İlerleme
+
+- **Jokerler:** Her 5 turda 14 jokerden biri seçilir (zehir, bölünme, delici, patlama, şimşek, sekme, güç, mıknatıs, hız, takviye, çift atış, ekstra kalp, kalkan; zamana karşı modda ek süre). Jokerler seviye atlar. Top sınırı dolduysa Takviye jokeri top yerine güç verir.
+- **Atölye:** Altınla 9 kalıcı yükseltme alınır: gelir, hasar, başlangıç topu, olta, kalkan, şans, XP, güç ve joker seçeneği.
+- **Kaptanlar:** 10 haritada toplam 50 kaptan vardır. Her kaptanın yemine özel bir gücü vardır (kritik vuruş, delme, zincir, alev, patlama). Bu güç kaptan seviye atladıkça büyür, ayrıca altınla da yükseltilebilir.
+- **Görünümler:** 12 görünüm topun rengini, izini ve güç efektlerinin rengini değiştirir.
+- **Görevler ve etkinlikler:** Günlük, haftalık ve aylık görevler vardır. Her hafta 3 küresel etkinlik açılır ve her birinin haftalık hedefi elmas verir. 7 günlük giriş ödülü de vardır.
+- **Rozetler:** 19 rozet; her biri altın verir.
+
+## Ekranlar
+
+- **Açılış:** Hooook logosu, canlı bir deniz sahnesinde. Oyun yalnızca "Başlamak için dokun" düğmesiyle açılır. Ardından günde bir kez haftanın etkinlikleri, sonra günlük ödül gelir.
+- **Harita:** Hareketli yol haritası. Bulunduğun harita, yenilen bosslar, kilitli haritaların koşulu ve elmasla açma burada görünür.
+- **Atölye:** Yükseltmeler, kaptanlar, görünümler ve elmas.
+- **Sıralama:** Serbest oyunun en iyi turu ve zamana karşı skoru dünya genelinde. Etkinlikler ve Düello da bu ekrandadır.
+- **Profil:** Oltaların ve rekorların. Alt sekmelerde koleksiyon (harita başına tür defteri), kaptanlar, görünümler, rozetler, görevler ve etkinlikler yer alır.
+- **Rehber:** Bütün kurallar ve kartlar oyunun içinde, Ayarlar › Rehber'de anlatılır.
+
+## Satın alma ve reklam
+
+- **Elmas:** Google Play üzerinden alınır: 100 elmas 4,99 $, 550 elmas 11,99 $, 1.200 elmas 19,99 $. Atölye'de altına çevrilir (20 → 1k, 100 → 6k, 250 → 16k). Reklamları kaldırma ve başlangıç paketi de satılır. Kurulumu [docs/ANDROID.md](docs/ANDROID.md) içinde.
+- **Reklam:** Her 10 turda bir reklam arası vardır. Ödüllü reklamla olta alınır ya da oyun sonunda bir kez devam edilir. Uygulamada Google AdMob kullanılır, tarayıcıda bir yer tutucu çıkar.
+
+## Diller ve erişilebilirlik
+
+Türkçe, English, Español, Português, Deutsch, العربية. Arapçada ekran sağdan sola döner. Dil telefonun dilinden seçilir, Ayarlar'dan değiştirilebilir. Ayarlar'da ses, titreşim, otomatik hızlanma ve "hareketi azalt" seçenekleri vardır. Büyük sayılar 1k, 1.5k, 2M biçiminde gösterilir. Telefon, tablet ve geniş ekran düzenleri vardır.
 
 ## Bilgisayarda denemek
 
@@ -28,24 +77,35 @@ Bütün oyun tek bir dosyada: [`www/index.html`](www/index.html). Yazı tipleri 
 npm run serve
 ```
 
-Ardından tarayıcıda `http://localhost:8080` adresini aç. Adresin sonuna `#debug` eklersen geliştirici yardımcıları açılır (`window.__sk`).
+Ardından tarayıcıda `http://localhost:8080` adresini aç. Adresin sonuna `#debug` eklersen testlerin kullandığı geliştirici yardımcıları açılır (`window.__sk`).
 
 ## Klasörler
 
 | Yol | İçerik |
 |---|---|
-| `www/` | Oyunun kendisi (HTML, yazı tipleri) |
+| `src/hooook.html` | Oyunun kaynağı (tek dosya) |
+| `www/` | Uygulamaya giren derlenmiş oyun ve gömülü yazı tipleri |
+| `play/` | Tarayıcı sürümü (GitHub Pages) |
 | `android/` | Capacitor'ın ürettiği Android Studio projesi |
-| `assets/` | Simge ve açılış ekranı kaynakları (`npx @capacitor/assets generate --android` bunlardan üretir) |
-| `store/` | Play Store görselleri: 512 simge, 1024×500 tanıtım görseli, 4 ekran görüntüsü (1080×1920) |
-| `docs/` | [Android'e yükleme rehberi](docs/ANDROID.md) ve [sunucu/veritabanı rehberi](docs/SUNUCU.md) |
+| `assets/` | Simge, açılış ekranı ve logo kaynakları |
+| `server/` | İsteğe bağlı sıralama ve kayıt sunucusu |
+| `store/` | Play Store görselleri ve 6 dilde metinler |
+| `tests/` | Otomatik testler (Playwright) |
+| `tools/` | Derleme, denge simülasyonu ve mağaza görseli araçları |
+| `docs/` | Rehberler: Android, sunucu, geliştirme, denge, yayın |
+
+Oyun internetsiz çalışır. Yazı tipleri (Fredoka, Archivo, IBM Plex Mono, IBM Plex Sans Arabic; SIL OFL) gömülüdür, kayıtlar cihazda tutulur (`localStorage`).
 
 ## Uygulama kimliği
 
-`capacitor.config.json` içindeki uygulama kimliği **`com.mrtunahan.fisherman`**, uygulama adı **Hooook**.
-
-Uygulama kimliği Play Store'a ilk yüklemeden sonra **asla değiştirilemez**. Farklı bir kimlik istiyorsan ilk yüklemeden önce değiştir. Rehberde nasıl yapılacağı yazıyor.
+`capacitor.config.json` içindeki uygulama kimliği **`com.mrtunahan.fisherman`**, uygulama adı **Hooook**. Uygulama kimliği Play Store'a ilk yüklemeden sonra değiştirilemez.
 
 ## Geliştirme
 
-Kaynak `src/hooook.html`, testler `tests/`, araçlar `tools/`. Ayrıntılar: [docs/GELISTIRME.md](docs/GELISTIRME.md). Yayın öncesi kurulum (reklam, satın alma, Firebase, Play Games): [docs/YAYIN-KURULUMU.md](docs/YAYIN-KURULUMU.md).
+Değişiklikler `src/hooook.html`'de yapılır, `npm run build` ile `www/` ve `play/` üretilir, `npm test` bütün testleri çalıştırır. Sunucuda imzalı Android paketi için:
+
+```bash
+./scripts/android-derle.sh <versionCode> <versionName>
+```
+
+Ayrıntılar: [docs/GELISTIRME.md](docs/GELISTIRME.md), [docs/DENGE.md](docs/DENGE.md). Yayın öncesi kurulum (reklam, satın alma, Firebase, Play Games): [docs/YAYIN-KURULUMU.md](docs/YAYIN-KURULUMU.md). Sunucu: [docs/SUNUCU.md](docs/SUNUCU.md).
