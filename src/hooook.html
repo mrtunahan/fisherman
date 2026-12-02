@@ -493,6 +493,11 @@ canvas,body{-webkit-touch-callout:none}
 #bestSub,#gBar{display:none!important}
 /* top row: round on the left, the map's name in the middle, rods on the right; no best score, no rod label */
 #bestSt{display:none!important}
+/* a scrolling sheet never squeezes its parts: lists keep their height, notes sit under them and the buttons stay at the end */
+.sheet > *{flex-shrink:0}
+.sheet .ups + .note,.pfbody > .note{margin-top:14px;padding:9px 12px;border:2px dashed rgba(31,29,26,.35);border-radius:14px;background:rgba(255,255,255,.45);line-height:1.45}
+.sheet .ups + .note:empty{display:none}
+.pfgrid{margin-bottom:4px}
 /* header: logo picture on the left, modes in the middle, purse on the right; the map name sits on the same axis as the modes */
 header{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
 header > .brand{justify-self:start}header > .seg{justify-self:center}header > .purse{justify-self:end}
@@ -3485,7 +3490,7 @@ function openProfile(tab){
       body.appendChild(g); body.insertAdjacentHTML('beforeend', `<p class="note">${T('pf_caps_n', { a:owned.length, b:allChars().length })}</p>`); }
     else if (pfTab === 'skins'){ const g = document.createElement('div'); g.className = 'pfgrid';
       sk.forEach((k, i) => { const on = skins.sel === k.id, c = document.createElement('button'); c.type = 'button'; c.className = 'pfc' + (on ? ' on' : ''); c.style.setProperty('--i', i);
-        c.innerHTML = `<img alt="" src="${skinThumb(k)}"><b>${T('sk_' + k.id)}</b><em>${on ? T('wm_on') : T('pf_use')}</em>`;
+        c.innerHTML = `<img alt="" src="${skinThumb(k)}"><b>${T('sk_' + k.id)}</b><em>${on ? T('f_on') : T('pf_use')}</em>`;
         c.addEventListener('click', () => { skins.sel = k.id; saveSkins(); sCard(); draw(); }); g.appendChild(c); });
       body.appendChild(g); body.insertAdjacentHTML('beforeend', `<p class="note">${T('pf_skins_n', { a:sk.length, b:SKINS.length })}</p>`); }
     else { const BL = pfTab === 'badges' ? badgeList() : pfTab === 'quests' ? questList() : eventList(); BL.box.classList.add('pfin'); body.appendChild(BL.box);
