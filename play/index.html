@@ -2225,6 +2225,10 @@ const SPACE_ALT = sp3('space', [
   ['Keşif gemisi', 'ufo', 81, 160, '#9d7fd1', 'Her gezegenin fotoğrafını çeker.'],
 ]);
 const NOVA = { set:'space', kind:'nova', n:'Süpernova', note:'Vurulunca patlar, etrafındaki sekiz yaratığa hasar verir.' };
+/* the ring planet's creatures, from the designer's stamp cards (assets/maps/sp-space-*.webp) */
+{ const F = ["mini", "goktasi", "daire", "denizanasi", "robot", "kuyruklu", "morgezegen", "kiziluzayli", "anagemi", "devrobot", "halkali", "balina", "buzgezegen", "devgoktasi", "karadelik", "pembe", "buzkuyruklu", "minirobot", "mavigezegen", "turuncu", "kesif"];
+  [...SPACE, ...SPACE_ALT].forEach((sp, i) => { sp.img = 'maps/sp-space-' + F[i] + '.webp'; new Image().src = sp.img; });
+  NOVA.img = 'maps/sp-space-supernova.webp'; new Image().src = NOVA.img; }
 const DINO = sp3('dino', [
   ['Yavru dino', 'baby', 1, 2, '#7bc950', 'Yumurtasından yeni çıktı, her şeye şaşırır.', { c2:'#16a367' }],
   ['Kertenkele', 'lizard', 3, 5, '#16a367', 'Dilini çıkarıp kuyruğunu sallar.', { c2:'#ffd23f' }],
@@ -2516,6 +2520,7 @@ const RANGERS = [
   hero('lal', 15000, 160, { coat:'#e0a060', trim:'#6b4a2f', hat:'bone', hc:'#e8423f', hair:'#e8423f', skin:'#e8b48a' }, { gold:3 }),
   hero('efe', 22000, 240, { coat:'#16a367', trim:'#ffd23f', hat:'dinohood', hc:'#16a367', skin:'#f2c79c' }, { dmg:.15 }),
 ];
+ASTROS.forEach(f => { f.pic = 'cap-' + f.id; });
 RANGERS.forEach(f => { f.pic = 'cap-' + f.id; });
 const CHEFS = [
   hero('pelin', 0, 0, { coat:'#ffffff', trim:'#ff48b0', hat:'chef', hc:'#fff', skin:'#e8b48a', hair:'#6b3d1f' }, {}),
@@ -4274,7 +4279,7 @@ function spImg(sp){ let im = SP_IMG[sp.img]; if (!im){ im = SP_IMG[sp.img] = new
 // a picture creature breathes and bobs a little; false while the picture is still loading
 function drawImgSp(sp, w, t, b){
   const im = spImg(sp); if (!im) return false;
-  const ph = b.ph || 0, puff = sp === PUFFER || sp === SHROOM || sp.kind === 'coco' || sp.kind === 'popcorn' || sp.kind === 'pot', br = 1 + Math.sin(t * (puff ? 4 : 2.4) + ph) * (puff ? .06 : .03), k = w * 1.02 * (sp.big ? 1.08 : 1) * br / Math.max(im.naturalWidth, im.naturalHeight);
+  const ph = b.ph || 0, puff = sp === PUFFER || sp === SHROOM || sp.kind === 'coco' || sp.kind === 'popcorn' || sp.kind === 'pot' || sp.kind === 'nova', br = 1 + Math.sin(t * (puff ? 4 : 2.4) + ph) * (puff ? .06 : .03), k = w * 1.02 * (sp.big ? 1.08 : 1) * br / Math.max(im.naturalWidth, im.naturalHeight);
   const iw = im.naturalWidth * k, ih = im.naturalHeight * k, bob = Math.sin(t * 2.2 + ph) * w * .025, tilt = Math.sin(t * 1.8 + ph) * .04;
   cx.save(); cx.translate(0, bob); cx.rotate(tilt); cx.drawImage(im, -iw / 2, -ih / 2, iw, ih); cx.restore(); return true;
 }
