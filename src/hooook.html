@@ -2270,6 +2270,8 @@ const CANDY_ALT = sp3('candy', [
   ['Nane lolipop', 'lolly', 81, 160, '#7bc950', 'Yeşil çizgileri döner durur.', { c2:'#fff' }],
 ]);
 const POP = { set:'candy', kind:'popcorn', n:'Patlamış mısır', note:'Vurulunca patlar, etrafındaki sekiz tatlıya hasar verir.' };
+/* Candy Land's sweets are the designer's pictures too (assets/maps/sp-candy-*.webp) */
+[...CANDY, ...CANDY_ALT, POP].forEach((sp, i) => { sp.img = 'maps/sp-candy-' + ['damla', 'ayi', 'mallow', 'kurabiye', 'donut', 'kapkek', 'lolipop', 'dondurma', 'jole', 'pasta', 'cikolata', 'devdonut', 'katpasta', 'kule', 'kral', 'nane', 'mavijeli', 'cilekmallow', 'cikokurabiye', 'limonjole', 'nanelolipop', 'misir'][i] + '.webp'; new Image().src = sp.img; });
 /* ---------- The five epic maps: species ---------- */
 const ARENA = sp3("arena", [
   ["Tiro Acemi", "card", 1, 2, "#b45309", "Tahta kılıcıyla ilk dövüşüne hazırlanır.", {"card": 1}],
@@ -2501,6 +2503,7 @@ const CHEFS = [
   hero('lale', 15000, 160, { coat:'#ff8fc8', trim:'#ffd23f', hat:'crown', hc:'#ffd23f', skin:'#e8b48a', hair:'#ffd23f', long:true, cape:'#c9a6ff' }, { gold:3 }),
   hero('kakao', 22000, 240, { coat:'#6b3d1f', trim:'#fff6c2', hat:'bandana', hc:'#e8423f', skin:'#d9a27a', beard:'#3a2a20' }, { dmg:.15 }),
 ];
+CHEFS.forEach(f => { f.pic = 'cap-' + f.id; });
 /* captains of the five epic maps */
 const ARENA_C = [
   hero('tiber', 0, 0, { coat:'#c0392b', trim:'#ffd23f', hat:'galea', hc:'#b8c4cf', crest:'#e8423f', skin:'#e0a985', hair:'#3a2a20' }, {}),
@@ -4248,7 +4251,7 @@ function spImg(sp){ let im = SP_IMG[sp.img]; if (!im){ im = SP_IMG[sp.img] = new
 // a picture creature breathes and bobs a little; false while the picture is still loading
 function drawImgSp(sp, w, t, b){
   const im = spImg(sp); if (!im) return false;
-  const ph = b.ph || 0, puff = sp === PUFFER || sp === SHROOM || sp.kind === 'coco', br = 1 + Math.sin(t * (puff ? 4 : 2.4) + ph) * (puff ? .06 : .03), k = w * 1.02 * (sp.big ? 1.08 : 1) * br / Math.max(im.naturalWidth, im.naturalHeight);
+  const ph = b.ph || 0, puff = sp === PUFFER || sp === SHROOM || sp.kind === 'coco' || sp.kind === 'popcorn', br = 1 + Math.sin(t * (puff ? 4 : 2.4) + ph) * (puff ? .06 : .03), k = w * 1.02 * (sp.big ? 1.08 : 1) * br / Math.max(im.naturalWidth, im.naturalHeight);
   const iw = im.naturalWidth * k, ih = im.naturalHeight * k, bob = Math.sin(t * 2.2 + ph) * w * .025, tilt = Math.sin(t * 1.8 + ph) * .04;
   cx.save(); cx.translate(0, bob); cx.rotate(tilt); cx.drawImage(im, -iw / 2, -ih / 2, iw, ih); cx.restore(); return true;
 }
