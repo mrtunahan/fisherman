@@ -25,7 +25,7 @@ const { chromium } = require('playwright');
     S.turn = 14; S.blocks = []; A.nextTurn(); document.getElementById('layer').hidden = true; o.noBoss15 = !S.blocks.some(x => x.boss);
     K.setWorld('castle'); K.newGame('free', true); o.mapK.push(A.mapK());
     // reinforce past the cap speaks of power; human maps speak of warriors
-    K.setWorld('samurai'); o.words = [A.T('r_species'), A.T('aq_h')]; K.setWorld('sea'); o.wordsSea = A.T('r_species');
+    K.setWorld('arena'); o.words = [A.T('r_species'), A.T('aq_h')]; K.setWorld('sea'); o.wordsSea = A.T('r_species');
     return o; });
   await p.waitForTimeout(3500);
   // map screen, map card and profile
@@ -47,7 +47,7 @@ const { chromium } = require('playwright');
   check(r.boss10 === 1 && r.boss20 === 2 && r.boss30 === 3 && r.noBoss15, 'Arcane: 10, 20, 30. turlarda 1., 2., 3. boss; arada boss yok');
   check(!r.spaceBefore && r.spaceAfter && r.arcaneDown === 3, 'Arcane’in 3 bossu yenilince Uzay açılır');
   check(r.mapK[0] === 1 && r.mapK[1] === 2, 'Harita zorluğu: Arcane ×1, Kale ×2');
-  check(r.words[0] === 'Savaşçı' && r.words[1] === 'Savaşçı Defteri' && r.wordsSea === 'Tür', 'Samuray Vadisi savaşçı diliyle konuşur');
+  check(r.words[0] === 'Savaşçı' && r.words[1] === 'Savaşçı Defteri' && r.wordsSea === 'Tür', 'Güneş Arenası savaşçı diliyle konuşur');
   check(road.tiles === 25 && road.locked >= 22 && road.soonN === 15 && road.soon && road.name && road.path, 'Harita yolu: 25 durak, açılmayanlar kilitli, yeni 15 harita yakında, yol çizili');
   check(road.card.tag === 'HARİTA 02 / 25' && road.card.name === 'Büyü Kulesi' && /Halka Gezegeni/.test(road.card.next || '') && !road.after.atlas && road.after.world === 'arcane', 'Harita kartı: numara, ad, sonraki harita; Oyuna gir haritayı başlatır');
   check(prof.tabs === 'dex,caps,skins,badges,quests,events' && prof.rods === 3 && prof.dex === 10, 'Profil: 6 alt sekme, 3 olta, 10 koleksiyon');
