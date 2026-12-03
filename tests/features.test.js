@@ -21,10 +21,10 @@ const { chromium } = require('playwright');
   await p.click('#shopBtn'); await p.click('#lbBtn'); await p.waitForTimeout(100); await p.click('#lbClose'); await p.waitForTimeout(100); out.swap = await p.evaluate(() => document.getElementById('layer').hidden);
   // 2. maps: locks, buying with diamonds, weekly event
   await p.click('#mapBtn'); await p.waitForTimeout(300);
-  const lockedPlayed = () => p.evaluate(() => [...document.querySelectorAll('.atl-tile.lock')].filter(x => +x.dataset.i < 10).map(x => x.dataset.w));
+  const lockedPlayed = () => p.evaluate(() => [...document.querySelectorAll('.rn.lock:not(.soon) .rb')].map(x => x.dataset.w));
   out.locked = await lockedPlayed();
   await p.screenshot({ path:'gr_maps.png' });
-  await p.click('.atl-tile[data-w="space"]'); await p.waitForTimeout(300); await p.click('.atl-go'); await p.waitForTimeout(500);
+  await p.click('.wbuy[data-buy="space"]'); await p.waitForTimeout(500);
   out.afterBuy = [await lockedPlayed(), await p.evaluate(() => localStorage.getItem('sekme-gems'))];
   await p.click('.atl-back');
   // 3. quests progress

@@ -4,7 +4,9 @@ Harita ekranı oyunun tek kaynak dosyası `src/hooook.html` içindedir. Bu belge
 
 - Oyun açılış ekranından sonra doğrudan bu ekranla başlar (`launchFlow` içinde `openAtlas()`); alttaki **Harita** düğmesi de onu açar.
 - 25 harita `ATLAS` listesinde, yoldaki sırayla durur. İlk 10'u oynanır (`MAPS`); kalanlar "Yakında" görünür.
-- Seçilen haritanın teması bütün ekranı kaplar: `maps/<id>.webp` bulanıklaştırılmış arka plan, büyük görsel ve şeritteki kutucuk olarak kullanılır.
+- Ekran tam sayfa, kıvrımlı bir yoldur: 25 durak aşağıdan yukarı dizilir, her durağın dairesinde haritanın tema görseli (`maps/<id>.webp`) durur. Yanındaki etikette tema satırı, ad, yenilen bosslar, durum ve kilitliyse elmasla açma düğmesi yer alır. Açık haritalara kadar olan yol sarı çizgiyle çizilir.
+- Yol kaydırıldıkça ekranın ortasındaki haritanın teması bütün ekranı kaplar (iki resim arasında yumuşak geçiş); ekran oyuncunun bulunduğu haritada açılır.
+- Kilitli ya da yakında gelecek bir durağa dokunulunca durak sallanır, tema yine o haritaya geçer.
 - Bir haritaya girince önce harita kartı açılır (`openMapCard`); kartın resmi `maps/card-<id>.webp`, yazıları oyunun dilinde canlı çizilir. "Oyuna gir" oyunu başlatır.
 - Görseller `tools/atlas-art.py` ile tasarımcının PNG ve atlas klasörlerinden üretilir ve `assets/maps` içinde durur; `tools/build.js` bunları `www/maps` ve `play/maps` içine kopyalar.
 
@@ -70,11 +72,10 @@ function buyMap(w){ const U = UNLOCK[w]; if (!U || gems < U.gems) return false; 
 const UNLOCK = { space:{ turn:15, gems:30 }, dino:{ turn:25, gems:50 }, candy:{ turn:35, gems:70 }, arena:{ turn:40, gems:80 }, samurai:{ turn:50, gems:90 }, viking:{ turn:60, gems:100 }, egypt:{ turn:70, gems:110 }, castle:{ turn:80, gems:120 } };
 ```
 
-## 3. Harita ekranı ve harita kartı (JavaScript)
+## 3. Harita yolu ve harita kartı (JavaScript)
 
 ```js
-/* ---------- The map screen: every map in road order, the whole screen in the chosen map's colours ---------- */
-let atlasIdx = -1;
+/* ---------- The map screen: the winding road of every map; the map in view fills the screen with its theme ---------- */
 const atName = m => T(m.name), atPic = id => 'maps/' + id + '.webp', atArt = id => 'maps/card-' + id + '.webp';
 function atState(m){
   const played = MAPS.includes(m.id);
@@ -87,53 +88,48 @@ function openAtlas(){
   if (S && (S.phase === 'fire' || S.phase === 'settle')) return;
   if ($('atlas')) return;
   closeShop();
+  const N = ATLAS.length, GAP = 132, TOPPAD = 40, H = N * GAP + 150, xs = i => (i % 2 ? 71 : 29) + Math.sin(i * 2.1) * 4, ys = i => H - 150 - i * GAP;
+  const node = (m, i) => { const st = atState(m), on = m.id === WORLD, done = st.kind === 'open' && bossesDone(m.id), x = xs(i), y = ys(i);
+    const pips = st.kind === 'open' ? `<span class="rpips">${Array.from({ length:bossN(m.id) }, (_, j) => `<u class="${j < bossesDown(m.id) ? 'on' : ''}"></u>`).join('')}</span>` : '';
+    const buy = st.kind === 'lock' && st.price ? `<button class="wbuy" type="button" data-buy="${m.id}" ${st.canBuy ? '' : 'disabled'}>${svg('gem')}${st.price}</button>` : '';
+    const hard = st.kind === 'open' && MAP_K[m.id] > 1 ? `<small>${T('rm_hard', { n:Math.round((MAP_K[m.id] - 1) * 100) })}</small>` : '';
+    return `<div class="rn${on ? ' on' : ''}${st.kind === 'open' ? '' : ' lock'}${st.kind === 'soon' ? ' soon' : ''}${done ? ' done' : ''}${x > 50 ? ' rt' : ''}" style="left:${x}%;top:${y}px;--i:${Math.max(0, 10 - Math.abs(i - Math.max(0, ATLAS.findIndex(q => q.id === WORLD))))};--c:${m.color}" data-i="${i}">
+      <button type="button" class="rb" data-w="${m.id}" aria-label="${i + 1}. ${atName(m)}"><img alt="" src="${atPic(m.id)}" loading="lazy">${done ? '<i class="rk">✓</i>' : ''}${st.kind === 'lock' ? '<i class="rl">🔒</i>' : ''}<em class="rnum">${i + 1}</em></button>
+      <div class="rt2"><small class="rth">${T(m.theme)}</small><b>${atName(m)}</b>${pips}<span>${st.kind === 'soon' ? T('at_soon') : st.text}</span>${buy}${hard}</div></div>`; };
   const el = document.createElement('div'); el.id = 'atlas'; el.className = 'atl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('at_h'));
   el.innerHTML = `<div class="atl-bg" aria-hidden="true"><img alt=""><img alt=""></div>
-    <div class="atl-in">
-      <header class="atl-top"><button type="button" class="atl-round atl-back" aria-label="${T('at_back')}">${svg('close')}</button><div class="atl-ttl"><small>${T('at_h')}</small><b class="atl-count"></b></div><button type="button" class="atl-rods" aria-label="${T('h_h')}">${rodSVG('')}<b></b></button></header>
-      <figure class="atl-hero"><img alt=""><figcaption><small class="atl-theme"></small><h1 class="atl-name"></h1><span class="atl-pips"></span></figcaption>
-        <button type="button" class="atl-round atl-prev" aria-label="‹">‹</button><button type="button" class="atl-round atl-next" aria-label="›">›</button></figure>
-      <p class="atl-status" aria-live="polite"></p>
-      <div class="atl-rail" role="listbox" aria-label="${T('at_h')}">${ATLAS.map((m, i) => `<button type="button" role="option" class="atl-tile" data-w="${m.id}" data-i="${i}" style="background-image:url('${atPic(m.id)}')" aria-label="${i + 1}. ${atName(m)}"><b>${i + 1}</b><i class="atl-lk" aria-hidden="true">🔒</i></button>`).join('')}</div>
-      <button type="button" class="atl-go"></button>
-    </div>`;
+    <header class="atl-top"><button type="button" class="atl-round atl-back" aria-label="${T('at_back')}">${svg('close')}</button><div class="atl-ttl"><small>${T('at_h')}</small><b class="atl-count"></b></div><button type="button" class="atl-rods" aria-label="${T('h_h')}">${rodSVG('')}<b></b></button></header>
+    <div class="atl-scroll"><p class="atl-note">${T('rm_note')}</p><div class="road" style="height:${H}px"><svg class="rpath" aria-hidden="true"><path class="rp0"/><path class="rp1"/></svg>${ATLAS.map(node).join('')}</div></div>`;
   document.body.appendChild(el); document.body.classList.add('atlas-open');
-  const bg = [...el.querySelectorAll('.atl-bg img')], hero = el.querySelector('.atl-hero img'), rail = el.querySelector('.atl-rail');
-  let front = 0;
-  const show = (i, first) => {
-    atlasIdx = Math.max(0, Math.min(ATLAS.length - 1, i)); const m = ATLAS[atlasIdx], st = atState(m);
-    el.style.setProperty('--c', m.color);
+  const bg = [...el.querySelectorAll('.atl-bg img')], sc = el.querySelector('.atl-scroll'), road = el.querySelector('.road'); let front = 0, shown = '';
+  // the theme of the map in view fills the screen
+  const theme = i => { const m = ATLAS[i]; if (!m || m.id === shown) return; shown = m.id; el.style.setProperty('--c', m.color);
     const nb = bg[1 - front]; nb.src = atPic(m.id); nb.classList.add('on'); bg[front].classList.remove('on'); front = 1 - front;
-    if (!first && !SET.calm){ hero.animate([{ opacity:.3, transform:'scale(.96)' }, { opacity:1, transform:'none' }], { duration:260, easing:'cubic-bezier(.2,.8,.3,1.2)' }); }
-    hero.src = atPic(m.id); el.querySelector('.atl-name').textContent = atName(m); el.querySelector('.atl-theme').textContent = T(m.theme);
-    el.querySelector('.atl-count').textContent = String(atlasIdx + 1).padStart(2, '0') + ' / ' + ATLAS.length;
-    el.querySelector('.atl-pips').innerHTML = st.kind === 'open' ? Array.from({ length:bossN(m.id) }, (_, j) => `<u class="${j < bossesDown(m.id) ? 'on' : ''}"></u>`).join('') : '';
-    el.querySelector('.atl-status').textContent = st.text;
-    el.classList.toggle('lock', st.kind !== 'open'); el.classList.toggle('soon', st.kind === 'soon');
-    const go = el.querySelector('.atl-go');
-    go.innerHTML = st.kind === 'open' ? `▶ ${T('at_go')}` : st.kind === 'lock' && st.price ? `${svg('gem')} ${T('at_buy', { n:st.price })}` : T('at_soon');
-    go.disabled = st.kind === 'soon' || (st.kind === 'lock' && !st.canBuy);
-    el.querySelector('.atl-prev').disabled = atlasIdx === 0; el.querySelector('.atl-next').disabled = atlasIdx === ATLAS.length - 1;
-    [...rail.children].forEach((t, j) => { const mm = ATLAS[j], s2 = atState(mm); t.setAttribute('aria-selected', String(j === atlasIdx)); t.classList.toggle('lock', s2.kind !== 'open'); t.classList.toggle('on', mm.id === WORLD); });
-    const tile = rail.children[atlasIdx]; rail.scrollTo({ left:tile.offsetLeft - (rail.clientWidth - tile.clientWidth) / 2, behavior:first || SET.calm ? 'auto' : 'smooth' });
-    const r = el.querySelector('.atl-rods b'); r.textContent = heartsNow() + '/' + heartMax();
-  };
+    el.querySelector('.atl-count').textContent = String(i + 1).padStart(2, '0') + ' / ' + N + ' · ' + atName(m); };
+  const nearest = () => { const r = sc.getBoundingClientRect(), mid = r.top + r.height * .5; let best = 0, bd = 1e9;
+    el.querySelectorAll('.rn').forEach(n => { const b = n.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - mid); if (d < bd){ bd = d; best = +n.dataset.i; } }); return best; };
+  let raf = 0; sc.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; theme(nearest()); }); }, { passive:true });
   const close = () => { el.remove(); document.body.classList.remove('atlas-open'); };
   el.querySelector('.atl-back').addEventListener('click', close);
   el.querySelector('.atl-rods').addEventListener('click', openHearts);
-  el.querySelector('.atl-prev').addEventListener('click', () => show(atlasIdx - 1));
-  el.querySelector('.atl-next').addEventListener('click', () => show(atlasIdx + 1));
-  rail.addEventListener('click', e => { const t = e.target.closest('.atl-tile'); if (t) show(+t.dataset.i); });
-  el.querySelector('.atl-go').addEventListener('click', () => { const m = ATLAS[atlasIdx], st = atState(m);
-    if (st.kind === 'open') openMapCard(m, close);
-    else if (st.kind === 'lock' && st.canBuy && buyMap(m.id)) show(atlasIdx); });
-  // swipe the picture to move between maps
-  let sx = null; const fig = el.querySelector('.atl-hero');
-  fig.addEventListener('pointerdown', e => { sx = e.clientX; }); fig.addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) show(atlasIdx + (dx < 0 ? 1 : -1) * (document.dir === 'rtl' ? -1 : 1)); });
-  el.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(atlasIdx - 1); if (e.key === 'ArrowRight') show(atlasIdx + 1); if (e.key === 'Escape' && !document.querySelector('.mcard')) close(); });
-  show(Math.max(0, ATLAS.findIndex(m => m.id === WORLD)), true);
-  el.querySelector('.atl-go').focus({ preventScroll:true });
-  const iv = setInterval(() => { if (!el.isConnected){ clearInterval(iv); return; } const r = el.querySelector('.atl-rods b'); if (r) r.textContent = heartsNow() + '/' + heartMax(); }, 1000);
+  road.addEventListener('click', e => {
+    const buy = e.target.closest('.wbuy'); if (buy){ if (buyMap(buy.dataset.buy)){ close(); openAtlas(); } return; }
+    const b = e.target.closest('.rb'); if (!b) return; const i = +b.closest('.rn').dataset.i, m = ATLAS[i], st = atState(m); theme(i);
+    if (st.kind === 'open'){ openMapCard(m, close); return; }
+    const n = b.closest('.rn'); n.classList.remove('nope'); void n.offsetWidth; n.classList.add('nope'); blip(220, .08, 'square', .04); });
+  el.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('.mcard')) close(); });
+  // draw the winding road through the stops, roll the walked part out and bring the current map to the middle
+  const drawPath = () => { const W = road.clientWidth; if (!W) return; road.style.setProperty('--lw', Math.max(80, Math.round(W * .71 - 66)) + 'px'); const pts = ATLAS.map((_, i) => [xs(i) / 100 * W, ys(i) + 40]);
+    const curve = upto => { let d = `M${pts[0][0]} ${pts[0][1] + 70}L${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i <= upto; i++){ const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], my = (y0 + y1) / 2; d += `C${x0} ${my} ${x1} ${my} ${x1} ${y1}`; } return d; };
+    const svgEl = road.querySelector('svg'); svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`); svgEl.setAttribute('width', W); svgEl.setAttribute('height', H);
+    road.querySelector('.rp0').setAttribute('d', curve(pts.length - 1));
+    let walked = 0; ATLAS.forEach((m, i) => { if (atState(m).kind === 'open') walked = i; });
+    const p1 = road.querySelector('.rp1'); p1.setAttribute('d', curve(walked)); const len = p1.getTotalLength ? p1.getTotalLength() : 1000; p1.style.strokeDasharray = len; p1.style.strokeDashoffset = SET.calm ? 0 : len;
+    requestAnimationFrame(() => { p1.style.transition = SET.calm ? 'none' : 'stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)'; p1.style.strokeDashoffset = 0; }); };
+  const cur = Math.max(0, ATLAS.findIndex(m => m.id === WORLD)); theme(cur);
+  requestAnimationFrame(() => { drawPath(); const n = road.querySelector(`.rn[data-i="${cur}"]`); if (n) sc.scrollTop = n.offsetTop + road.offsetTop - sc.clientHeight / 2 + 40; setTimeout(() => n?.querySelector('.rb').focus({ preventScroll:true }), 300); });
+  const setRods = () => { const r = el.querySelector('.atl-rods b'); if (r) r.textContent = heartsNow() + '/' + heartMax(); }; setRods();
+  const iv = setInterval(() => { if (!el.isConnected){ clearInterval(iv); return; } setRods(); }, 1000);
 }
 /* the map card: the map's picture with its captain, the next map and how to open it, and the way in */
 function openMapCard(m, closeAtlas){
@@ -166,42 +162,55 @@ function switchWorld(w){
 ## 4. Görünüm ve animasyonlar (CSS)
 
 ```css
-/* ---------- map screen ---------- */
-.atl{--c:#09baca;position:fixed;inset:0;z-index:100;color:#fff;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,#061322)}
-.atl-bg{position:absolute;inset:-30px}
-.atl-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) saturate(1.15) brightness(.78);transform:scale(1.08);opacity:0;transition:opacity .5s ease}
+/* ---------- map screen: the road over the theme of the map in view ---------- */
+.atl{--c:#09baca;position:fixed;inset:0;z-index:100;color:#fff;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,#061322);display:flex;flex-direction:column}
+.atl-bg{position:absolute;inset:-24px;z-index:0}
+.atl-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(4px) saturate(1.1) brightness(.9);transform:scale(1.04);opacity:0;transition:opacity .6s ease}
 .atl-bg img.on{opacity:1}
-.atl-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 35%,transparent),color-mix(in srgb,var(--c) 18%,#050b16) 80%)}
-.atl-in{position:relative;z-index:1;height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));box-sizing:border-box}
-.atl-in > *{flex-shrink:0}
-.atl-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.atl-ttl{display:grid;justify-items:center;line-height:1.1}.atl-ttl small{font:700 .72rem var(--display);letter-spacing:.14em;text-transform:uppercase;opacity:.85}.atl-ttl b{font:700 1.15rem var(--display)}
-.atl-round{width:44px;height:44px;border-radius:50%;border:2.5px solid #fff;background:rgba(5,12,24,.35);color:#fff;display:grid;place-items:center;font:700 1.6rem/1 var(--display);cursor:pointer;padding:0;backdrop-filter:blur(4px)}
-.atl-round svg{width:20px;height:20px}.atl-round:disabled{opacity:.35;cursor:default}
-.atl-rods{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:999px;border:2.5px solid #fff;background:rgba(5,12,24,.35);color:#fff;font:700 .95rem var(--display);cursor:pointer}
+.atl-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,24,.55),rgba(5,12,24,.08) 22%,rgba(5,12,24,.08) 70%,rgba(5,12,24,.5))}
+.atl-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px 8px;box-sizing:border-box;flex:none}
+.atl-ttl{display:grid;justify-items:center;line-height:1.15;text-align:center;min-width:0}.atl-ttl small{font:700 .72rem var(--display);letter-spacing:.14em;text-transform:uppercase;opacity:.9}.atl-ttl b{font:700 .98rem var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.atl-round{width:44px;height:44px;flex:none;border-radius:50%;border:2.5px solid #fff;background:rgba(5,12,24,.45);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.atl-round svg{width:20px;height:20px}
+.atl-rods{display:flex;align-items:center;gap:6px;height:44px;flex:none;padding:0 12px;border-radius:999px;border:2.5px solid #fff;background:rgba(5,12,24,.45);color:#fff;font:700 .95rem var(--display);cursor:pointer}
 .atl-rods svg.rod{width:22px;height:22px}.atl-rods svg.rod path{stroke:#fff}
-.atl-hero{position:relative;margin:0;flex:1 1 auto!important;min-height:200px;border-radius:26px;overflow:hidden;border:3px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.35);background:color-mix(in srgb,var(--c) 40%,#061322);touch-action:pan-y}
-.atl-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
-.atl-hero figcaption{position:absolute;inset:auto 0 0;padding:70px 18px 16px;background:linear-gradient(transparent,rgba(4,9,18,.86))}
-.atl-hero small{font:700 .74rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.88}
-.atl-hero h1{margin:4px 0 8px;font:700 clamp(1.8rem,8.4vw,2.6rem)/1.04 var(--display);text-shadow:0 3px 0 rgba(0,0,0,.35)}
-.atl-pips{display:flex;flex-wrap:wrap;gap:5px}.atl-pips u{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.15)}.atl-pips u.on{background:#ff4d4d}
-.atl-hero .atl-round{position:absolute;top:50%;margin-top:-22px}.atl-prev{left:10px}.atl-next{right:10px}
-.atl.lock .atl-hero img{filter:grayscale(.55) brightness(.75)}
-.atl-status{margin:0;min-height:1.3em;font:700 .92rem/1.3 var(--display);text-align:center;text-shadow:0 1px 0 rgba(0,0,0,.4)}
-.atl-rail{display:flex;gap:9px;overflow-x:auto;padding:6px 4px;scrollbar-width:none;scroll-snap-type:x proximity}
-.atl-rail::-webkit-scrollbar{display:none}
-.atl-tile{position:relative;flex:0 0 auto;width:58px;height:58px;border-radius:14px;border:2.5px solid rgba(255,255,255,.55);background-size:cover;background-position:center;cursor:pointer;padding:0;scroll-snap-align:center;transition:transform .15s}
-.atl-tile b{position:absolute;right:2px;bottom:2px;font:700 .66rem var(--display);background:rgba(4,9,18,.8);color:#fff;border-radius:6px;padding:0 4px}
-.atl-tile .atl-lk{display:none;position:absolute;left:2px;top:1px;font-style:normal;font-size:.8rem}
-.atl-tile.lock{filter:grayscale(.85) brightness(.7)}.atl-tile.lock .atl-lk{display:block}
-.atl-tile[aria-selected="true"]{border-color:#fff;box-shadow:0 0 0 3px var(--c),0 4px 0 rgba(0,0,0,.3);transform:translateY(-3px) scale(1.06)}
-.atl-tile.on::after{content:'';position:absolute;left:50%;bottom:-9px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff}
-.atl-go{height:58px;border-radius:999px;border:3px solid #0a1a2e;background:var(--yellow);color:#0a1a2e;font:700 1.2rem var(--display);box-shadow:0 6px 0 #0a1a2e;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.atl-go svg{width:20px;height:20px}
-.atl-go:active{translate:0 4px;box-shadow:0 2px 0 #0a1a2e}
-.atl-go:disabled{background:#c9ccd3;color:#3b4252;cursor:default;box-shadow:0 6px 0 #3b4252;border-color:#3b4252}
+.atl-scroll{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:560px;margin:0 auto;padding:0 16px max(20px,env(safe-area-inset-bottom));box-sizing:border-box;scrollbar-width:none}
+.atl-scroll::-webkit-scrollbar{display:none}
+.atl-note{margin:6px auto 0;max-width:420px;text-align:center;font:700 .8rem/1.35 var(--display);background:rgba(5,12,24,.45);border:2px solid rgba(255,255,255,.5);border-radius:14px;padding:8px 12px}
+.road{position:relative;flex:none;margin:4px 0 8px;overflow:visible}
+.rpath{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.rpath path{fill:none;stroke-linecap:round}
+.rpath .rp0{stroke:rgba(255,255,255,.75);stroke-width:10;stroke-dasharray:.1 17;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.rpath .rp1{stroke:var(--yellow);stroke-width:8;filter:drop-shadow(0 3px 0 rgba(10,26,46,.6))}
+.rn{position:absolute;width:80px;height:80px;margin-left:-40px;animation:rnin .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 45ms)}
+.rn.rt{text-align:end}
+.rn .rb{position:relative;width:80px;height:80px;border-radius:50%;border:4px solid #fff;background:var(--c);box-shadow:0 5px 0 rgba(10,26,46,.7),0 0 0 3px var(--c);display:grid;place-items:center;padding:0;cursor:pointer;transition:transform .15s}
+.rn .rb:active{transform:translateY(2px) scale(.96)}
+.rn .rb img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.rn.lock .rb img{filter:grayscale(.8) brightness(.8)}.rn.soon .rb{opacity:.85}
+.rn .rl{position:absolute;inset:auto auto -4px -4px;font-style:normal;font-size:20px}
+.rn .rk{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;background:#00a95c;color:#fff;border:2.5px solid #fff;display:grid;place-items:center;font:700 .8rem var(--display);font-style:normal}
+.rn .rnum{position:absolute;bottom:-8px;right:-4px;font:700 .72rem var(--display);font-style:normal;background:var(--yellow);color:#0a1a2e;border:2px solid #0a1a2e;border-radius:999px;padding:0 6px}
+.rn.on .rb{margin:-8px;width:96px;height:96px;box-shadow:0 0 0 6px rgba(255,232,0,.45),0 5px 0 rgba(10,26,46,.7);animation:rnbob 1.8s ease-in-out infinite}
+.rn.on .rb::after{content:'';position:absolute;inset:-12px;border-radius:50%;border:3px dashed var(--yellow);animation:rnspin 8s linear infinite}
+.rn .rt2{position:absolute;top:50%;left:calc(100% + 14px);transform:translateY(-50%);width:max-content;max-width:var(--lw,120px);display:grid;gap:3px;background:#fff8e6;color:#0a1a2e;border:2.5px solid #0a1a2e;border-radius:16px;padding:7px 11px;box-shadow:0 4px 0 rgba(10,26,46,.75)}
+.rn.rt .rt2{left:auto;right:calc(100% + 14px)}
+.rn .rt2 .rth{font:700 .64rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:#4a5866}
+.rn .rt2 b{font:700 .95rem/1.1 var(--display)}
+.rn .rt2 span{font:600 .68rem/1.25 var(--display);color:#3b4252}
+.rn .rt2 small:not(.rth){font:700 .64rem var(--display);color:#8a3414;letter-spacing:.02em}
+.rn .rt2 .wbuy{justify-self:start;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;font:700 .74rem var(--display);border:2px solid #0a1a2e;border-radius:999px;background:var(--yellow);color:#0a1a2e;cursor:pointer}
+.rn .rt2 .wbuy svg{width:14px;height:14px}.rn .rt2 .wbuy:disabled{background:#d8d8d8;color:#555;cursor:default}
+.rn.rt .rt2 .wbuy{justify-self:end}
+.rpips{display:flex;flex-wrap:wrap;gap:3px}.rn.rt .rpips{justify-content:flex-end}
+.rpips u{width:9px;height:9px;border-radius:50%;border:1.5px solid #0a1a2e;background:#fff}.rpips u.on{background:#e8423f}
+.rn.nope{animation:rnno .4s}
+@keyframes rnin{from{opacity:0;transform:translateY(24px) scale(.7)}}
+@keyframes rnbob{50%{transform:translateY(-5px)}}
+@keyframes rnspin{to{transform:rotate(360deg)}}
+@keyframes rnno{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .atl button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.rn,.rn.on .rb,.rn.on .rb::after,.atl-bg img{animation:none;transition:none}}
 /* the sheets (shop, rods, events, reward) open above the map screen while it is up */
 body.atlas-open .layer{position:fixed;z-index:110;background:rgba(5,12,24,.55)}
 /* ---------- map card ---------- */
@@ -226,4 +235,4 @@ body.atlas-open .layer{position:fixed;z-index:110;background:rgba(5,12,24,.55)}
 
 ## 5. Metinler
 
-Harita adları `w_<id>`, tema satırları `wt_<id>` anahtarlarıyla 6 dilde tanımlıdır. Ekranın kendi metinleri: `at_h`, `at_soon`, `at_soon_d`, `at_go`, `at_buy`, `at_back`; kartın metinleri: `mc_tag`, `mc_nexth`, `mc_next`, `mc_open`, `mc_soon`, `mc_play`.
+Harita adları `w_<id>`, tema satırları `wt_<id>` anahtarlarıyla 6 dilde tanımlıdır. Ekranın kendi metinleri: `at_h`, `at_soon`, `at_soon_d`, `at_back`, `rm_note`, `rm_done`, `rm_hard`, `lock_boss`; kartın metinleri: `mc_tag`, `mc_nexth`, `mc_next`, `mc_open`, `mc_soon`, `mc_play`.
