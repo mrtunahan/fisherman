@@ -6,7 +6,7 @@
 - hooook-giris-base.webp: the same with "Maceraya dal!" and "Oyna" painted out; the game writes the
   words in the player's language on top of it.
 Both are 1024 x (TOP + 1536 + BOTTOM); the game places them so the original poster stays in view.
-Run: python3 tools/splash-art.py
+Run: python3 tools/splash-art.py, then npm run build. It also writes both posters into src/hooook.html.
 """
 from PIL import Image, ImageFilter
 import os
@@ -50,3 +50,11 @@ src = Image.open(os.path.join(BR, 'hooook-giris-src.webp')).convert('RGB'); asse
 extend(src).save(os.path.join(BR, 'hooook-giris-tr.webp'), 'WEBP', quality=74, method=6)
 extend(paint_out(src.copy())).save(os.path.join(BR, 'hooook-giris-base.webp'), 'WEBP', quality=74, method=6)
 for n in ('hooook-giris-tr.webp', 'hooook-giris-base.webp'): print(n, os.path.getsize(os.path.join(BR, n)))
+
+# write both posters into the game's source, so the next build ships them
+import base64, re
+SRC = os.path.join(HERE, '..', 'src', 'hooook.html'); html = open(SRC, encoding='utf8').read()
+for const, name in (('SPLASH_TR', 'hooook-giris-tr.webp'), ('SPLASH_BASE', 'hooook-giris-base.webp')):
+    uri = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(BR, name), 'rb').read()).decode()
+    html, n = re.subn(r"const " + const + r" = '[^']*';", lambda m: "const " + const + " = '" + uri + "';", html); assert n == 1, const
+open(SRC, 'w', encoding='utf8').write(html); print('src/hooook.html updated; now run: npm run build')
