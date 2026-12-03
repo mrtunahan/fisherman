@@ -2485,6 +2485,10 @@ const EGYPT_ALT = sp3("egypt", [
   ["Kızıl ibis", "bird", 81, 160, "#e8423f", "Nehrin üstünde alev gibi uçar.", {"c2": "#ff8a65", "beak": "#1f1d1a", "long": 1}],
 ]);
 const EGYPT_BOMB = {"c2": "#4f7cff", "style": "urn", "set": "egypt", "kind": "pot", "n": "Kum küpü", "note": "Vurulunca patlar, etrafındaki sekiz yaratığa hasar verir.", "col": "#c08a50"};
+/* the desert's creatures, from the designer's cards (assets/maps/sp-egypt-*.webp) */
+{ const F = ["skarabe", "colfaresi", "akrep", "kobra", "mumya", "karacakal", "ibis", "karakedi", "devakrep", "kraliyetmumyasi", "altinkobra", "tassfenks", "kumgolemi", "altinskarabe", "colfiravunu", "yesilskarabe", "fenektilkisi", "karaakrep", "benekliyilan", "kucukmumya", "kizilibis"];
+  [...EGYPT, ...EGYPT_ALT].forEach((sp, i) => { sp.img = 'maps/sp-egypt-' + F[i] + '.webp'; new Image().src = sp.img; });
+  EGYPT_BOMB.img = 'maps/sp-egypt-kumkupu.webp'; new Image().src = EGYPT_BOMB.img; }
 const CASTLE = sp3("castle", [
   ["Kale faresi", "beast", 1, 2, "#8b8f99", "Mutfaktan peynir aşırır.", {"ears": "round", "c2": "#ffd1e6", "small": 1}],
   ["Goblin", "beast", 3, 5, "#7bc950", "Parlak düğmeleri toplar.", {"ears": "long", "fang": 1, "c2": "#5d9a3c"}],
@@ -2568,6 +2572,7 @@ const EGYPT_C = [
   hero('nefer', 15000, 160, { coat:'#f2f0ea', trim:'#ffd23f', hat:'crown', hc:'#ffd23f', skin:'#c98b5e', hair:'#1f1d1a', long:true, cape:'#4f7cff' }, { gold:3 }),
   hero('ramses', 22000, 240, { coat:'#f2f0ea', trim:'#ffd23f', hat:'nemes', hc:'#ffd23f', skin:'#c98b5e', beard:'#1f1d1a', cape:'#e8423f' }, { dmg:.15 }),
 ];
+EGYPT_C.forEach(f => { f.pic = 'cap-' + f.id; });
 const CASTLE_C = [
   hero('demir', 0, 0, { coat:'#b8c4cf', trim:'#1f3f7a', hat:'knight', hc:'#b8c4cf', skin:'#f2c79c' }, {}),
   hero('ela', 5000, 60, { coat:'#5d7d68', trim:'#ffd23f', hat:'hood', hc:'#16a367', skin:'#f2c79c', hair:'#c0603a' }, { sight:2 }),
