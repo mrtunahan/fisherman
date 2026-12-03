@@ -2,7 +2,7 @@
 const path = require('path'), fsx = require('fs'); const PAGE = 'file://' + path.resolve(__dirname, '../www/index.html'); fsx.mkdirSync(path.join(__dirname, 'out'), { recursive:true }); process.chdir(path.join(__dirname, 'out'));
 const { chromium } = require('playwright');
 (async () => {
-  const b = await chromium.launch(); const errs = [];
+  const b = await chromium.launch({ args:['--allow-file-access-from-files'] }); const errs = [];
   const p = await b.newPage({ viewport:{ width:390, height:780 } }); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await p.goto(PAGE + '#debug');
   await p.evaluate(() => { localStorage.clear(); localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-wseen', 'true'); localStorage.setItem('sekme-lang', '"tr"'); });

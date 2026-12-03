@@ -1,6 +1,6 @@
 const path = require('path'), fsx = require('fs'); const PAGE = 'file://' + path.resolve(__dirname, '../www/index.html'); fsx.mkdirSync(path.join(__dirname, 'out'), { recursive:true }); process.chdir(path.join(__dirname, 'out'));
 const { chromium } = require('playwright'); const fs = require('fs');
-(async () => { const b = await chromium.launch(); const p = await b.newPage();
+(async () => { const b = await chromium.launch({ args:['--allow-file-access-from-files'] }); const p = await b.newPage();
   await p.goto(PAGE + '#debug'); await p.waitForTimeout(600);
   const srcText = fs.readFileSync(path.resolve(__dirname, '../src/hooook.html'), 'utf8'); const used = [...new Set([...srcText.matchAll(/\bT\('([a-zA-Z0-9_]+)'/g)].map(m => m[1]).concat([...srcText.matchAll(/data-ta?="([a-zA-Z0-9_]+)"/g)].map(m => m[1])))];
   const r = await p.evaluate(used => { const A = window.__sk.audit(), keys = new Set(used);

@@ -1,7 +1,7 @@
 // Launch flow: splash, then this week's events (first launch of the day), then the daily reward. New players skip to the game.
 const path = require('path'), fsx = require('fs'); const PAGE = 'file://' + path.resolve(__dirname, '../www/index.html'); fsx.mkdirSync(path.join(__dirname, 'out'), { recursive:true }); process.chdir(path.join(__dirname, 'out'));
 const { chromium } = require('playwright');
-(async () => { const b = await chromium.launch(); const errs = []; const p = await b.newPage({ viewport:{ width:390, height:844 } }); p.on('pageerror', e => errs.push(e.message));
+(async () => { const b = await chromium.launch({ args:['--allow-file-access-from-files'] }); const errs = []; const p = await b.newPage({ viewport:{ width:390, height:844 } }); p.on('pageerror', e => errs.push(e.message));
   const nav = () => p.evaluate(() => { const L = document.getElementById('layer'); return L.hidden ? null : (L.querySelector('[data-nav]') || {}).dataset?.nav || 'other'; });
   await p.goto(PAGE + '#debug');
   await p.evaluate(() => { localStorage.clear(); ['sekme-tut:3', 'sekme-wseen:true', 'sekme-runs:3', 'sekme-splashtest:true', 'sekme-lang:"tr"'].forEach(x => { const [k, v] = x.split(':'); localStorage.setItem(k, v); }); });

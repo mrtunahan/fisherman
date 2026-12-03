@@ -1,6 +1,6 @@
 const path = require('path'), fsx = require('fs'); const PAGE = 'file://' + path.resolve(__dirname, '../www/index.html'); fsx.mkdirSync(path.join(__dirname, 'out'), { recursive:true }); process.chdir(path.join(__dirname, 'out'));
 const { chromium } = require('playwright');
-(async () => { const b = await chromium.launch(); const errs = [];
+(async () => { const b = await chromium.launch({ args:['--allow-file-access-from-files'] }); const errs = [];
 for (const [l, w, h] of [['tr', 390, 800], ['ar', 360, 740], ['de', 1366, 768]]){
   const p = await b.newPage({ viewport:{ width:w, height:h }, deviceScaleFactor:1 }); p.on('pageerror', e => errs.push(e.message));
   await p.goto(PAGE + '#debug');

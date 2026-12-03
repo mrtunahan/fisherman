@@ -1,7 +1,7 @@
 // Bait powers: each captain slot has its power, it grows with the level, it can be bought up, and fair modes stay fair.
 const path = require('path'), fsx = require('fs'); const PAGE = 'file://' + path.resolve(__dirname, '../www/index.html'); fsx.mkdirSync(path.join(__dirname, 'out'), { recursive:true }); process.chdir(path.join(__dirname, 'out'));
 const { chromium } = require('playwright');
-(async () => { const b = await chromium.launch(); const errs = []; const p = await b.newPage(); p.on('pageerror', e => errs.push(e.message));
+(async () => { const b = await chromium.launch({ args:['--allow-file-access-from-files'] }); const errs = []; const p = await b.newPage(); p.on('pageerror', e => errs.push(e.message));
   await p.goto(PAGE + '#debug');
   await p.evaluate(() => { localStorage.clear(); localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-wseen', 'true'); localStorage.setItem('sekme-runs', '3'); const d = new Date(); localStorage.setItem('sekme-login', JSON.stringify({ last:Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), n:0 })); });
   await p.reload(); await p.waitForTimeout(700);

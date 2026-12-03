@@ -1,7 +1,7 @@
 // Rods and hearts, time attack, the map road with its bosses, map difficulty, the profile and the warrior wording.
 const path = require('path'), fsx = require('fs'); const PAGE = 'file://' + path.resolve(__dirname, '../www/index.html'); fsx.mkdirSync(path.join(__dirname, 'out'), { recursive:true }); process.chdir(path.join(__dirname, 'out'));
 const { chromium } = require('playwright');
-(async () => { const b = await chromium.launch(); const errs = []; const p = await b.newPage({ viewport:{ width:390, height:844 } }); p.on('pageerror', e => errs.push(e.message));
+(async () => { const b = await chromium.launch({ args:['--allow-file-access-from-files'] }); const errs = []; const p = await b.newPage({ viewport:{ width:390, height:844 } }); p.on('pageerror', e => errs.push(e.message));
   await p.goto(PAGE + '#debug');
   await p.evaluate(() => { localStorage.clear(); ['sekme-tut:3', 'sekme-wseen:true', 'sekme-runs:3', 'sekme-lang:"tr"', 'sekme-paytest:1'].forEach(x => { const i = x.indexOf(':'); localStorage.setItem(x.slice(0, i), x.slice(i + 1)); }); const d = new Date(); localStorage.setItem('sekme-login', JSON.stringify({ last:Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), n:0 })); });
   await p.reload(); await p.waitForTimeout(800);

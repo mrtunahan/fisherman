@@ -5,7 +5,7 @@ Harita ekranı oyunun tek kaynak dosyası `src/hooook.html` içindedir. Bu belge
 - Bu ekran oyunun ana ekranıdır: açılıştan sonra doğrudan açılır (`launchFlow`, açılış ekranının altında `openAtlas()`), oyundan üstteki **Haritalar** düğmesiyle (`#mapBtn`) ya da Android geri tuşuyla dönülür.
 - Üstte solda oltalar yan yana (`#homeRods`, dokununca olta ekranı), sağda altın kutusu (yığın halinde altın ikonu). İki kutu aynı boyda ve ekran kenarlarına aynı uzaklıktadır; oltalar hafifçe sallanır, eksik olta varsa altında `+1 9:32` sayacı görünür. Altta Atölye, Sıralama, Profil ve Ayarlar sekmeleri. Bu kutular ve sekmeler ortadaki haritanın rengine bürünür (`--mc`).
 - Ekran kıvrımlı bir yoldur: 25 durak aşağıdan yukarı dizilir, her durağın dairesinde haritanın tema görseli (`maps/<id>.webp`) durur; yanındaki kutu yalnızca haritanın adını, haritanın renginde gösterir.
-- Açık haritalara kadar olan yol sarı çizilir, üzerinde ışık noktaları akar; bir tekne önceki duraktan oyuncunun bulunduğu durağa yelken açar ve orada sallanarak bekler.
+- Açık haritalara kadar olan yol sarı çizilir, üzerinde ışık noktaları akar. Yolda tekne yok.
 - Yol kaydırıldıkça ekranın ortasındaki haritanın teması bütün ekranı kaplar; ekran oyuncunun bulunduğu haritada açılır.
 - Bir durağa dokunulunca harita kartı açılır (`openMapCard`): açık haritada oyun modu sorulur (Serbest / Zamana Karşı), kilitli haritada açılma koşulu ve elmas fiyatı görünür. Yakında gelecek haritalar kısa bir not gösterir.
 - Görseller `tools/atlas-art.py` ile tasarımcının PNG ve atlas klasörlerinden üretilir ve `assets/maps` içinde durur; `tools/build.js` bunları `www/maps` ve `play/maps` içine kopyalar.

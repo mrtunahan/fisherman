@@ -32,7 +32,7 @@ const audit = () => {
   return out;
 };
 (async () => {
-  const b = await chromium.launch(); const errs = []; const report = {};
+  const b = await chromium.launch({ args:['--allow-file-access-from-files'] }); const errs = []; const report = {};
   for (const [w, h] of SIZES) for (const lang of LANGS){
     if (w >= 768 && lang !== 'tr') continue;
     const p = await b.newPage({ viewport:{ width:w, height:h } }); p.on('pageerror', e => errs.push(e.message));
