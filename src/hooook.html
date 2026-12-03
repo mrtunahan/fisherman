@@ -2571,17 +2571,17 @@ const EGYPT_C = [
 ];
 EGYPT_C.forEach(f => { f.pic = 'cap-' + f.id; });
 const CASTLE_C = [
-  hero('demir', 0, 0, { coat:'#b8c4cf', trim:'#1f3f7a', hat:'knight', hc:'#b8c4cf', skin:'#f2c79c' }, {}),
-  hero('ela', 5000, 60, { coat:'#5d7d68', trim:'#ffd23f', hat:'hood', hc:'#16a367', skin:'#f2c79c', hair:'#c0603a' }, { sight:2 }),
-  hero('tolga', 9000, 100, { coat:'#8a5a36', trim:'#ffd23f', hat:'bandana', hc:'#3a2a20', skin:'#e0a985', beard:'#3a2a20' }, { income:2 }),
-  hero('ayla', 15000, 160, { coat:'#9d7fd1', trim:'#ffd23f', hat:'crown', hc:'#ffd23f', skin:'#f2c79c', hair:'#ffd23f', long:true, cape:'#e8423f' }, { gold:3 }),
-  hero('arda', 22000, 240, { coat:'#1f3f7a', trim:'#ffd23f', hat:'knight', hc:'#ffd23f', crest:'#e8423f', skin:'#f2c79c', cape:'#e8423f' }, { dmg:.15 }),
+  hero('demir', 0, 0, { drag:{ body:'#f5a524', belly:'#ffe8a8', wing:'#ffd23f', horn:'#fff2c9', baby:true }, coat:'#f5a524', trim:'#1f3f7a', hat:'knight', hc:'#b8c4cf', skin:'#f2c79c' }, {}),
+  hero('ela', 5000, 60, { drag:{ body:'#4fae3b', belly:'#e8e0a0', wing:'#9fd35a', horn:'#e0c890' }, coat:'#4fae3b', trim:'#ffd23f', hat:'hood', hc:'#16a367', skin:'#f2c79c', hair:'#c0603a' }, { sight:2 }),
+  hero('tolga', 9000, 100, { drag:{ body:'#d9572b', belly:'#f6d08a', wing:'#f39a2b', horn:'#ffe8a8' }, coat:'#d9572b', trim:'#ffd23f', hat:'bandana', hc:'#3a2a20', skin:'#e0a985', beard:'#3a2a20' }, { income:2 }),
+  hero('ayla', 15000, 160, { drag:{ body:'#3a3548', belly:'#8c86a8', wing:'#9d7fd1', horn:'#e9e7e0' }, coat:'#3a3548', trim:'#ffd23f', hat:'crown', hc:'#ffd23f', skin:'#f2c79c', hair:'#ffd23f', long:true, cape:'#e8423f' }, { gold:3 }),
+  hero('arda', 22000, 240, { drag:{ body:'#c8382e', belly:'#ffd98a', wing:'#a82a35', horn:'#ffd23f', crown:true }, coat:'#c8382e', trim:'#ffd23f', hat:'knight', hc:'#ffd23f', crest:'#e8423f', skin:'#f2c79c', cape:'#e8423f' }, { dmg:.15 }),
 ];
 CASTLE_C.forEach(f => { f.pic = 'cap-' + f.id; });
 /* The map registry: everything that differs between maps lives here */
 const MAPS = ['sea', 'arcane', 'space', 'dino', 'candy', 'arena', 'samurai', 'viking', 'egypt', 'castle'];
 const MAPDEF = {
-  sea:{ key:'', day:'', fld:'Sea', name:'w_sea', desc:'w_sea_d', list:FISH, alt:SEA, bomb:PUFFER, chars:FISHERS, paper:'#f2f0ea', thumb:'#d9edf2', floor:'#0078bf', line:'#5ec4c4', spark:'rgba(0,120,191,.55)' },
+  sea:{ key:'', day:'', fld:'Sea', name:'w_sea', desc:'w_sea_d', list:FISH, alt:SEA, bomb:PUFFER, chars:FISHERS, paper:'#f3e8d5', thumb:'#d9edf2', floor:'#0078bf', line:'#5ec4c4', spark:'rgba(0,120,191,.55)' },
   arcane:{ key:'-arc', day:'arc-', fld:'Arc', name:'w_arc', desc:'w_arc_d', list:MON, alt:MON_ALT, bomb:SHROOM, chars:MAGES, paper:'#efecf3', thumb:'#ece8f3', floor:'#4a3f66', line:'#c9a6ff', spark:'rgba(157,78,221,.55)' },
   space:{ key:'-space', day:'space-', fld:'Space', name:'w_space', desc:'w_space_d', list:SPACE, alt:SPACE_ALT, bomb:NOVA, chars:ASTROS, paper:'#eceef5', thumb:'#e6e9f3', floor:'#26305a', line:'#5ec4c4', spark:'rgba(94,196,196,.6)' },
   dino:{ key:'-dino', day:'dino-', fld:'Dino', name:'w_dino', desc:'w_dino_d', list:DINO, alt:DINO_ALT, bomb:COCO, chars:RANGERS, paper:'#f1efe2', thumb:'#eef3e0', floor:'#5aa04a', line:'#8fd19e', spark:'rgba(22,163,103,.5)' },
@@ -2592,6 +2592,13 @@ const MAPDEF = {
   egypt:{ key:'-egypt', day:'egypt-', fld:'Egypt', name:'w_egypt', desc:'w_egypt_d', list:EGYPT, alt:EGYPT_ALT, bomb:EGYPT_BOMB, chars:EGYPT_C, paper:'#f8f0dc', thumb:'#f6e8c6', floor:'#d9b56a', line:'#4f7cff', spark:'rgba(255,181,17,.55)', bump:'#4f7cff', stone:'#e0c890' },
   castle:{ key:'-castle', day:'castle-', fld:'Castle', name:'w_castle', desc:'w_castle_d', list:CASTLE, alt:CASTLE_ALT, bomb:CASTLE_BOMB, chars:CASTLE_C, paper:'#eeedf2', thumb:'#e6e6ee', floor:'#6f7380', line:'#ffd23f', spark:'rgba(255,108,47,.55)', bump:'#ff6c2f', stone:'#b8c4cf' },
 };
+/* the blue keep's board holds the dragons' treats */
+Object.assign(CASTLE_T.tr, {"r_fish": "Yem", "g_li4": "Süzülen <b>ejder yumurtaları</b> bir sonraki atış için +1 top verir. Parıldayan <b>altın yemler</b> fazladan 15 altın verir.", "g_li5": "Her turdan sonra ejderha yemleri bir sıra yaklaşır. <b>Surlara</b> ulaşırlarsa hendeğe düşerler ve bir kalbin gider. Kalplerin bitince oyun biter.", "g_sea_h": "Ejderha yemleri", "tut3a": "YEMLER SURLARA ULAŞIRSA", "escaped": "Yemler hendeğe düştü", "net": "Kalkan yemleri tuttu", "over_free": "Yemler hendeğe döküldü", "sh_line": "🐉 {t}. tur · {c} yem · {b} top", "combo": "{n} YEM!", "lb_anon": "Ejderha", "f_info": "Ejderhalar kalıcıdır; istediğin kadar toplayıp istediğini seçebilirsin. Bonus ve yem gücü serbest oyunda geçerli.", "new_sp": "Yeni yem: {s}", "unknown": "Bilinmeyen yem", "r_species": "Yem"});
+Object.assign(CASTLE_T.en, {"r_fish": "Treats", "g_li4": "Floating <b>dragon eggs</b> give +1 ball for the next throw. Shining <b>golden treats</b> give 15 extra gold.", "g_li5": "After every round the dragon treats come one row closer. If they reach the <b>walls</b> they fall into the moat and you lose a heart. When your hearts run out, the run ends.", "g_sea_h": "Dragon treats", "tut3a": "IF TREATS REACH THE WALLS", "escaped": "The treats fell into the moat", "net": "The shield caught the treats", "over_free": "The treats spilled into the moat", "sh_line": "🐉 Round {t} · {c} treats · {b} balls", "combo": "{n} TREATS!", "lb_anon": "Dragon", "f_info": "Dragons are yours for good; collect as many as you like and pick any one. The bonus and bait power apply in free play.", "new_sp": "New treat: {s}", "unknown": "Unknown treat", "r_species": "Treats"});
+Object.assign(CASTLE_T.es, {"r_fish": "Golosinas", "g_li4": "Los <b>huevos de dragón</b> flotantes dan +1 bola para el siguiente lanzamiento. Las <b>golosinas doradas</b> dan 15 de oro extra.", "g_li5": "Tras cada ronda las golosinas de los dragones se acercan una fila. Si llegan a las <b>murallas</b> caen al foso y pierdes un corazón. Cuando se acaban los corazones, termina la partida.", "g_sea_h": "Golosinas de dragón", "tut3a": "SI LAS GOLOSINAS LLEGAN A LAS MURALLAS", "escaped": "Las golosinas cayeron al foso", "net": "El escudo atrapó las golosinas", "over_free": "Las golosinas cayeron al foso", "sh_line": "🐉 Ronda {t} · {c} golosinas · {b} bolas", "combo": "¡{n} GOLOSINAS!", "lb_anon": "Dragón", "f_info": "Los dragones son tuyos para siempre; reúne los que quieras y elige uno. El bonus y el poder del cebo valen en juego libre.", "new_sp": "Nueva golosina: {s}", "unknown": "Golosina desconocida", "r_species": "Golosinas"});
+Object.assign(CASTLE_T.pt, {"r_fish": "Petiscos", "g_li4": "Os <b>ovos de dragão</b> flutuantes dão +1 bola para o próximo lançamento. Os <b>petiscos dourados</b> dão 15 de ouro extra.", "g_li5": "Depois de cada rodada os petiscos dos dragões chegam uma fileira mais perto. Se alcançarem as <b>muralhas</b>, caem no fosso e você perde um coração. Quando os corações acabam, a partida termina.", "g_sea_h": "Petiscos de dragão", "tut3a": "SE OS PETISCOS CHEGAREM ÀS MURALHAS", "escaped": "Os petiscos caíram no fosso", "net": "O escudo segurou os petiscos", "over_free": "Os petiscos caíram no fosso", "sh_line": "🐉 Rodada {t} · {c} petiscos · {b} bolas", "combo": "{n} PETISCOS!", "lb_anon": "Dragão", "f_info": "Os dragões são seus para sempre; junte quantos quiser e escolha um. O bônus e o poder da isca valem no jogo livre.", "new_sp": "Novo petisco: {s}", "unknown": "Petisco desconhecido", "r_species": "Petiscos"});
+Object.assign(CASTLE_T.de, {"r_fish": "Leckerbissen", "g_li4": "Schwebende <b>Dracheneier</b> geben +1 Ball für den nächsten Wurf. Glänzende <b>goldene Leckerbissen</b> bringen 15 Gold extra.", "g_li5": "Nach jeder Runde kommen die Drachenleckerbissen eine Reihe näher. Erreichen sie die <b>Mauern</b>, fallen sie in den Graben und du verlierst ein Herz. Sind die Herzen weg, endet der Lauf.", "g_sea_h": "Drachenleckerbissen", "tut3a": "ERREICHEN LECKERBISSEN DIE MAUERN", "escaped": "Die Leckerbissen fielen in den Graben", "net": "Der Schild hat die Leckerbissen gefangen", "over_free": "Die Leckerbissen sind in den Graben gefallen", "sh_line": "🐉 Runde {t} · {c} Leckerbissen · {b} Bälle", "combo": "{n} LECKERBISSEN!", "lb_anon": "Drache", "f_info": "Drachen gehören dir für immer; sammle so viele du willst und wähle einen. Bonus und Köderkraft gelten im freien Spiel.", "new_sp": "Neuer Leckerbissen: {s}", "unknown": "Unbekannter Leckerbissen", "r_species": "Leckerbissen"});
+Object.assign(CASTLE_T.ar, {"r_fish": "أطعمة", "g_li4": "<b>بيض التنين</b> العائم يمنح +1 كرة للرمية التالية. و<b>الأطعمة الذهبية</b> تمنح 15 ذهبًا إضافيًا.", "g_li5": "بعد كل جولة تقترب أطعمة التنانين صفًا. إذا وصلت إلى <b>الأسوار</b> تسقط في الخندق وتخسر قلبًا. وعندما تنفد القلوب تنتهي اللعبة.", "g_sea_h": "أطعمة التنانين", "tut3a": "إذا وصلت الأطعمة إلى الأسوار", "escaped": "سقطت الأطعمة في الخندق", "net": "أمسك الدرع الأطعمة", "over_free": "انسكبت الأطعمة في الخندق", "sh_line": "🐉 الجولة {t} · {c} طعام · {b} كرة", "combo": "{n} أطعمة!", "lb_anon": "تنين", "f_info": "التنانين لك إلى الأبد؛ اجمع منها ما شئت واختر أيًّا منها. المكافأة وقوة الطُعم سارية في اللعب الحر.", "new_sp": "طعام جديد: {s}", "unknown": "طعام مجهول", "r_species": "أطعمة"});
 /* the arena speaks of warriors you defeat */
 Object.assign(ARENA_T.tr, {"r_fish": "Yenilen", "r_species": "Savaşçı", "new_sp": "Yeni savaşçı: {s}", "unknown": "Bilinmeyen savaşçı", "aq_h": "Savaşçı Defteri", "aq_note": "Savaşçı Defteri {a}/{b}", "aq_empty": "Henüz kimse yok; yendikçe dolacak.", "g_sea_h": "Savaşçılar", "g_li4": "Yerdeki bonuslar bir sonraki atış için +1 top verir. Parıldayan <b>altın savaşçılar</b> fazladan 15 altın verir.", "g_li5": "Her turdan sonra savaşçılar bir sıra yaklaşır. <b>taş kapıya</b> ulaşırlarsa arenadan kaçarlar ve bir kalbin gider. Kalplerin bitince oyun biter.", "tut3a": "SAVAŞÇILAR SINIRA ULAŞIRSA", "escaped": "Savaşçılar sınırı aştı", "net": "Kalkan savaşçıları durdurdu", "over_free": "Savaşçılar sınırı geçti", "sh_line": "🏛️ {t}. tur · {c} savaşçı yendim · {b} top", "combo": "{n} SAVAŞÇI!"});
 Object.assign(ARENA_T.en, {"r_fish": "Defeated", "r_species": "Warriors", "new_sp": "New warrior: {s}", "unknown": "Unknown warrior", "aq_h": "Warrior Book", "aq_note": "Warrior Book {a}/{b}", "aq_empty": "Nobody here yet; it fills up as you win.", "g_sea_h": "Warriors", "g_li4": "Bonuses on the ground give +1 ball for the next throw. Shining <b>golden warriors</b> give 15 extra gold.", "g_li5": "After every round the warriors come one row closer. If they reach the <b>stone gate</b> they escape the arena and you lose a heart. When your hearts run out, the run ends.", "tut3a": "IF WARRIORS REACH THE LINE", "escaped": "The warriors broke through", "net": "The shield held the warriors", "over_free": "The warriors broke through", "sh_line": "🏛️ Round {t} · {c} warriors defeated · {b} balls", "combo": "{n} WARRIORS!"});
@@ -3986,7 +3993,7 @@ function drawSight(tr, tipX, tipY, t){
   for (let i = 0; i < P.length - 1; i++){
     const [x1, y1] = P[i], [x2, y2] = P[i + 1], d = Math.hypot(x2 - x1, y2 - y1); if (d < 1) continue;
     const a = [1, .65, .4, .25][i] || .2, rad = [3.2, 2.6, 2.1, 1.8][i] || 1.6;
-    cx.fillStyle = i ? `rgba(255,72,176,${a})` : '#1f1d1a';
+    cx.fillStyle = i ? `rgba(255,72,176,${a})` : WORLD === 'sea' ? '#2a98a6' : '#1f1d1a';
     for (let s2 = (16 - (walked + 16 - march) % 16) % 16; s2 < d; s2 += 16){ const f = s2 / d; cx.beginPath(); cx.arc(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f, rad, 0, 7); cx.fill(); }
     walked += d;
     if (i < P.length - 2){ const pr = 5 + ((t * 2 + i * .3) % 1) * 8; cx.strokeStyle = `rgba(255,72,176,${(1 - ((t * 2 + i * .3) % 1)) * a})`; cx.lineWidth = 2; cx.beginPath(); cx.arc(x2, y2, pr, 0, 7); cx.stroke();
@@ -4280,6 +4287,8 @@ function fisherThumb(f){
   cx.restore();
   cx = keep; return c.toDataURL();
 }
+let REEF = null;
+function seaReef(){ if (!REEF){ REEF = new Image(); REEF.src = 'maps/sea-reef.webp'; } return REEF.complete && REEF.naturalWidth ? REEF : null; }
 function seaPath(y, amp, k, sp, t){ cx.beginPath(); cx.moveTo(0, H + 2); cx.lineTo(0, y); for (let x = 0; x <= W; x += 6) cx.lineTo(x, y + Math.sin(x * k + t * sp) * amp + Math.sin(x * k * 2.3 - t * sp * .7) * amp * .35); cx.lineTo(W, H + 2); cx.closePath(); }
 function hookAt(x, y){ cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.8; cx.beginPath(); cx.moveTo(x, y - 7); cx.lineTo(x, y + 3); cx.arc(x - 4, y + 3, 4, 0, Math.PI, false); cx.lineTo(x - 8, y); cx.stroke(); }
 /* ---------- Academy world: dark creatures, the warding circle, wizards on a stone balcony ---------- */
@@ -5144,12 +5153,45 @@ function drawHero(L, t){
   if (L.hat === 'nemes'){ cx.beginPath(); cx.moveTo(sx - 6.6, hy + 2); cx.quadraticCurveTo(sx - 6, hy - 4.6, sx, hy - 4.6); cx.quadraticCurveTo(sx + 6, hy - 4.6, sx + 6.6, hy + 2); cx.lineTo(sx - 1, hy + 1); cx.lineTo(sx - 4, hy + 4); cx.lineTo(sx - 9, hy + 14); cx.lineTo(sx - 4.6, hy + 14); cx.lineTo(sx - 4, hy + 6); cx.closePath(); cx.fill(); cx.stroke(); cx.strokeStyle = '#ffd23f'; cx.lineWidth = 1.2; cx.beginPath(); for (let i = 0; i < 3; i++){ cx.moveTo(sx - 6.4 - i * .6, hy + 4 + i * 3.4); cx.lineTo(sx - 4.4 - i * .3, hy + 4 + i * 3.4); } cx.moveTo(sx - 5, hy - 2); cx.lineTo(sx + 5, hy - 2); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.5; cx.fillStyle = '#ffd23f'; cx.beginPath(); cx.arc(sx + 3, hy - 4, 1.4, 0, 7); cx.fill(); cx.stroke(); }
   if (L.hat === 'knight'){ cx.beginPath(); cx.moveTo(sx - 7, hy + 9); cx.lineTo(sx - 7.4, hy - 1); cx.quadraticCurveTo(sx, hy - 8, sx + 7.4, hy - 1); cx.lineTo(sx + 7, hy + 9); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = ink; cx.fillRect(sx - 1, hy + 1.6, 8, 1.6); cx.strokeStyle = 'rgba(31,29,26,.5)'; cx.beginPath(); cx.moveTo(sx + 3, hy + 4.6); cx.lineTo(sx + 3, hy + 8); cx.stroke(); cx.strokeStyle = ink; if (L.crest){ cx.fillStyle = L.crest; cx.beginPath(); cx.moveTo(sx - 2, hy - 4); cx.quadraticCurveTo(sx - 8, hy - 15 + Math.sin((t || 0) * 4) * 1.5, sx - 13, hy - 8); cx.quadraticCurveTo(sx - 7, hy - 9, sx - 2, hy - 4); cx.fill(); cx.stroke(); } }
 }
+/* the blue keep's dragons stand on the wall in place of the knights */
+function drawDragonHero(L, t){
+  const D = L.drag, ink = '#1f1d1a', fl = Math.sin(t * 3.2) * .18, k = D.baby ? .9 : 1;
+  cx.save(); cx.scale(k, k); cx.strokeStyle = ink; cx.lineWidth = 1.5; cx.lineJoin = 'round';
+  // tail curling behind
+  cx.fillStyle = D.body; cx.beginPath(); cx.moveTo(-12, -14); cx.quadraticCurveTo(-30, -14 + Math.sin(t * 2) * 2, -32, -26); cx.quadraticCurveTo(-27, -19, -10, -20); cx.closePath(); cx.fill(); cx.stroke();
+  cx.fillStyle = D.horn; cx.beginPath(); cx.moveTo(-32, -26); cx.lineTo(-36, -31); cx.lineTo(-29, -29); cx.closePath(); cx.fill(); cx.stroke();
+  // wings, flapping a little
+  for (const sd of [-1, 1]){ cx.save(); cx.translate(-6 + sd * 3, -28); cx.rotate(sd * (.25 + fl)); cx.fillStyle = D.wing; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(sd * 18, -16); cx.quadraticCurveTo(sd * 20, -6, sd * 22, 2); cx.quadraticCurveTo(sd * 15, -1, sd * 13, 6); cx.quadraticCurveTo(sd * 8, 2, sd * 4, 8); cx.closePath(); cx.fill(); cx.stroke();
+    cx.strokeStyle = 'rgba(31,29,26,.4)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(sd * 22, 2); cx.moveTo(0, 0); cx.lineTo(sd * 13, 6); cx.stroke(); cx.restore(); }
+  cx.strokeStyle = ink; cx.lineWidth = 1.5;
+  // body and belly
+  cx.fillStyle = D.body; cx.beginPath(); cx.ellipse(-5, -19, 10.5, 12, 0, 0, 7); cx.fill(); cx.stroke();
+  cx.fillStyle = D.belly; cx.beginPath(); cx.ellipse(-2.5, -17, 5.6, 8.5, .1, 0, 7); cx.fill(); cx.stroke();
+  cx.strokeStyle = 'rgba(31,29,26,.35)'; cx.lineWidth = 1; cx.beginPath(); for (const y of [-21, -17, -13]){ cx.moveTo(-7, y); cx.quadraticCurveTo(-2.5, y + 1.6, 2, y); } cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.5;
+  // back spikes
+  cx.fillStyle = D.horn; for (const [x, y] of [[-14, -24], [-15, -18], [-14, -12]]){ cx.beginPath(); cx.moveTo(x + 1, y - 3); cx.lineTo(x - 4, y); cx.lineTo(x + 1, y + 3); cx.closePath(); cx.fill(); cx.stroke(); }
+  // head with a snout
+  const hy = -36 + Math.sin(t * 2.4) * .8;
+  cx.fillStyle = D.body; cx.beginPath(); cx.ellipse(-5, hy, 9, 8, 0, 0, 7); cx.fill(); cx.stroke();
+  cx.beginPath(); cx.ellipse(3.5, hy + 2.5, 6.4, 4.6, .15, 0, 7); cx.fill(); cx.stroke();
+  cx.fillStyle = ink; cx.beginPath(); cx.arc(6.5, hy + 1.5, .9, 0, 7); cx.arc(8.4, hy + 2.6, .9, 0, 7); cx.fill();
+  cx.beginPath(); cx.moveTo(1, hy + 5); cx.quadraticCurveTo(4.5, hy + 7, 8.5, hy + 5); cx.stroke();
+  // horns
+  cx.fillStyle = D.horn; for (const x of [-11, -4]){ cx.beginPath(); cx.moveTo(x - 2, hy - 6); cx.quadraticCurveTo(x - 4, hy - 13, x - 7, hy - 15); cx.quadraticCurveTo(x - 1, hy - 12, x + 2, hy - 7); cx.closePath(); cx.fill(); cx.stroke(); }
+  // eye, blinking now and then
+  const bl = (t * .6) % 4 < .1;
+  if (bl){ cx.beginPath(); cx.moveTo(-6, hy - 1); cx.lineTo(-1, hy - 1); cx.stroke(); }
+  else { cx.fillStyle = '#fff'; cx.beginPath(); cx.ellipse(-3.5, hy - 1.5, 3.2, 3.6, 0, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = ink; cx.beginPath(); cx.arc(-2.6, hy - 1.2, 1.7, 0, 7); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(-2.1, hy - 2, .6, 0, 7); cx.fill(); }
+  cx.fillStyle = 'rgba(255,72,176,.35)'; cx.beginPath(); cx.ellipse(-7.5, hy + 3, 2.4, 1.4, 0, 0, 7); cx.fill();
+  if (D.crown){ cx.fillStyle = '#ffd23f'; cx.beginPath(); cx.moveTo(-12, hy - 6); cx.lineTo(-12, hy - 13); cx.lineTo(-8.5, hy - 9.5); cx.lineTo(-5, hy - 15); cx.lineTo(-1.5, hy - 9.5); cx.lineTo(2, hy - 13); cx.lineTo(2, hy - 6); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#e8423f'; cx.beginPath(); cx.arc(-5, hy - 8, 1.3, 0, 7); cx.fill(); }
+  cx.restore();
+}
 function heroThumb(f, map){
   const D = MAPDEF[map], c = document.createElement('canvas'), w = 120, h = 92; c.width = w * 2; c.height = h * 2;
   const keep = cx; cx = c.getContext('2d'); cx.scale(2, 2);
   cx.fillStyle = D.thumb; cx.fillRect(0, 0, w, h); cx.fillStyle = D.floor; cx.fillRect(0, 80, w, h - 80); cx.strokeStyle = D.line; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(0, 80); cx.lineTo(w, 80); cx.stroke();
   cx.save(); cx.translate(w / 2 + 2, 86); cx.scale(1.3, 1.3);
-  drawTool(map, -2, -18, -1.05, 30, 0, 9); drawHero(f.look, 0); drawStand(map, 0);
+  drawTool(map, -2, -18, -1.05, 30, 0, 9); (f.look.drag ? drawDragonHero : drawHero)(f.look, 0); drawStand(map, 0);
   cx.strokeStyle = f.look.coat; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(-6, -24); cx.lineTo(-2, -20); cx.stroke();
   cx.restore();
   cx = keep; return c.toDataURL();
@@ -5157,14 +5199,14 @@ function heroThumb(f, map){
 /* static background decoration per map, drawn once into the cached paper */
 function decorBg(g, map){
   if (EPIC[map]){ EPIC[map].decor(g); return; }
-  if (map === 'sea'){ g.save(); g.globalCompositeOperation = 'screen'; for (let i = 0; i < 5; i++){ const x = 30 + i * W / 4.2, gr = g.createLinearGradient(x, 0, x + 60, FLOOR * .8); gr.addColorStop(0, 'rgba(255,255,255,.3)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 26 + i * 4, 0); g.lineTo(x + 90, FLOOR * .8); g.lineTo(x + 40, FLOOR * .8); g.closePath(); g.fill(); } g.restore();
+  if (map === 'sea'){
     // the sea floor under the boat: the water is drawn see-through, so this shows tinted and deep
     if (H - FLOOR > 110){ const top = FLOOR + 40, dg = g.createLinearGradient(0, top, 0, H); dg.addColorStop(0, 'rgba(0,40,90,0)'); dg.addColorStop(1, 'rgba(0,40,90,.55)'); g.fillStyle = dg; g.fillRect(0, top, W, H - top);
       const sb = H - 26; g.fillStyle = '#d9b56a'; g.strokeStyle = '#1f1d1a'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, H); g.lineTo(0, sb); for (let x = 0; x <= W; x += 14) g.lineTo(x, sb + Math.sin(x * .025) * 7 + Math.sin(x * .07) * 2); g.lineTo(W, H); g.closePath(); g.fill(); g.stroke();
       g.lineCap = 'round'; for (let i = 0; i < 9; i++){ const x = (i * 53 + 18) % W, h = Math.min(34 + (i * 29) % 50, H - FLOOR - 75), base = sb + Math.sin(x * .025) * 7 + 4; g.strokeStyle = i % 3 ? '#2f8f5b' : '#5fb878'; g.lineWidth = 4; g.beginPath(); g.moveTo(x, base); for (let k = 1; k <= 6; k++) g.lineTo(x + Math.sin(k * 1.3 + i) * 6, base - h * k / 6); g.stroke(); }
       for (let i = 0; i < 5; i++){ const x = (i * 97 + 60) % W, y = sb + 12 + (i % 2) * 4; g.fillStyle = i % 2 ? '#8b8b8b' : '#a7a29a'; g.beginPath(); g.ellipse(x, y, 13 + i * 2, 8, 0, Math.PI, 0); g.fill(); g.strokeStyle = '#1f1d1a'; g.lineWidth = 1.2; g.stroke(); }
       g.fillStyle = '#ff8fc8'; for (const x of [W * .3, W * .74]){ const y = sb + 8; g.beginPath(); for (let k = 0; k < 10; k++){ const a = -Math.PI / 2 + k * Math.PI / 5, rr2 = k % 2 ? 2.6 : 6.5; g.lineTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2); } g.closePath(); g.fill(); g.stroke(); } }
-    g.strokeStyle = 'rgba(0,120,191,.12)'; g.lineWidth = 1.2; for (let i = 0; i < 9; i++){ const x = (i * 67 + 20) % W, y = 60 + (i * 113) % (FLOOR - 120); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 7, y - 4, x + 14, y); g.quadraticCurveTo(x + 21, y + 4, x + 28, y); g.stroke(); } }
+    g.strokeStyle = 'rgba(58,160,190,.3)'; g.lineWidth = 1.2; for (let i = 0; i < 9; i++){ const x = (i * 67 + 20) % W, y = 60 + (i * 113) % (FLOOR - 120); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 7, y - 4, x + 14, y); g.quadraticCurveTo(x + 21, y + 4, x + 28, y); g.stroke(); } }
   if (map === 'space'){ for (let i = 0; i < 60; i++){ const x = (i * 97.3) % W, y = (i * 61.7) % FLOOR, r = i % 7 ? .9 : 1.6; g.fillStyle = i % 5 ? 'rgba(31,29,26,.22)' : 'rgba(0,120,191,.35)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
     g.strokeStyle = 'rgba(31,29,26,.12)'; g.lineWidth = 1.4; g.beginPath(); g.arc(W - 46, 70, 26, 0, 7); g.stroke(); g.beginPath(); g.ellipse(W - 46, 70, 40, 9, -.3, 0, 7); g.stroke(); }
   if (map === 'arcane'){ g.strokeStyle = 'rgba(118,91,167,.12)'; g.lineWidth = 2; for (const x of [W * .2, W * .8]){ g.beginPath(); g.moveTo(x - 22, FLOOR * .62); g.lineTo(x - 22, FLOOR * .3); g.arc(x, FLOOR * .3, 22, Math.PI, 0); g.lineTo(x + 22, FLOOR * .62); g.stroke(); g.beginPath(); g.moveTo(x, FLOOR * .3 - 22); g.lineTo(x, FLOOR * .62); g.moveTo(x - 22, FLOOR * .42); g.lineTo(x + 22, FLOOR * .42); g.stroke(); }
@@ -5199,8 +5241,15 @@ function draw(){
   const danger = S.blocks.some(b => bottomOf(b) === ROWS - 2), y0 = (ROWS - 1) * CELL, lift = danger ? 6 + 3 * Math.sin(t * 5) : 0;
   if (ARCW) drawCourt(t, y0, lift); else if (NEWW) drawGround(MAPW, t, y0, lift); else {
   cx.globalCompositeOperation = 'source-over';
-  cx.fillStyle = 'rgba(94,196,196,.55)'; seaPath(y0 + 4 - lift, 5, .045, 1.6, t); cx.fill();
-  cx.fillStyle = 'rgba(0,120,191,.45)'; seaPath(y0 + 16 - lift * .6, 4, .06, -2.1, t); cx.fill();
+  { const sy = y0 + 4 - lift, wg = cx.createLinearGradient(0, sy, 0, H); wg.addColorStop(0, '#4dbac7'); wg.addColorStop(.2, '#3aafbe'); wg.addColorStop(1, '#2fa3b6');
+    cx.fillStyle = wg; seaPath(sy, 5, .045, 1.6, t); cx.fill();
+    cx.save(); seaPath(sy, 5, .045, 1.6, t); cx.clip();
+    // sun rays fall from the surface
+    for (let i = 0; i < 5; i++){ const x = W * (.08 + i * .21) + Math.sin(t * .4 + i * 1.7) * 8, w = 18 + (i % 3) * 8; cx.fillStyle = `rgba(255,255,255,${.06 + .03 * Math.sin(t * .8 + i)})`; cx.beginPath(); cx.moveTo(x, sy); cx.lineTo(x + w, sy); cx.lineTo(x + w + 60, H); cx.lineTo(x + 30, H); cx.closePath(); cx.fill(); }
+    // the coral reef on the sea floor
+    const reef = seaReef(); if (reef){ const ih = W * reef.naturalHeight / reef.naturalWidth, room = H - sy - 26; if (room > 50){ const hh = Math.min(ih, room), sh = reef.naturalHeight * hh / ih; cx.drawImage(reef, 0, reef.naturalHeight - sh, reef.naturalWidth, sh, 0, H - hh, W, hh); } }
+    cx.fillStyle = 'rgba(190,236,238,.55)'; cx.fillRect(0, sy - 8, W, 13);
+    cx.restore(); }
   
   cx.globalCompositeOperation = 'source-over';
   cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6; seaPath(y0 + 4 - lift, 5, .045, 1.6, t); cx.stroke();
@@ -5216,7 +5265,7 @@ function draw(){
     cx.globalCompositeOperation = 'source-over';
     if (b.hit > 0 && !SET.calm){ const q = b.hit * b.hit; cx.scale(1 + q * .1, 1 - q * .08); }
     const TR = Math.min(10, r.w * .18); rr(-r.w / 2 + 2.5, -r.h / 2 + 3.5, r.w, r.h, TR); cx.fillStyle = 'rgba(31,29,26,.85)'; cx.fill();
-    rr(-r.w / 2, -r.h / 2, r.w, r.h, TR); cx.fillStyle = b.type === 'bomb' ? '#f8c9da' : '#f4ecd6'; cx.fill(); if (b.type !== 'bomb'){ cx.fillStyle = `rgba(${ink.join(',')},.2)`; cx.fill(); }
+    rr(-r.w / 2, -r.h / 2, r.w, r.h, TR); cx.fillStyle = b.type === 'bomb' ? '#f8c9da' : MAPW === 'sea' ? '#f7ecd0' : '#f4ecd6'; cx.fill(); if (b.type !== 'bomb' && MAPW !== 'sea'){ cx.fillStyle = `rgba(${ink.join(',')},.2)`; cx.fill(); }
     if (b.type === 'bomb'){ cx.strokeStyle = `rgba(255,72,176,${.45 + .4 * Math.sin(t * 6 + b.ph)})`; cx.lineWidth = 2.5; rr(-r.w / 2 + 2.5, -r.h / 2 + 2.5, r.w - 5, r.h - 5, TR - 2); cx.stroke(); }
     cx.globalCompositeOperation = 'source-over';
     cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 2; rr(-r.w / 2, -r.h / 2, r.w, r.h, TR); cx.stroke();
@@ -5229,8 +5278,8 @@ function draw(){
     drawMods(b, r, t);
     // weight tag: hits left
     const tag = fmtN(b.hp); cx.font = '700 12px "Fredoka", "IBM Plex Sans Arabic", sans-serif'; const tw = cx.measureText(tag).width + 10;
-    rr(r.w / 2 - tw - 3, r.h / 2 - 18, tw, 15, 5); cx.fillStyle = '#fff'; cx.fill(); cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6; cx.stroke();
-    cx.fillStyle = b.type === 'bomb' ? '#e8423f' : '#1f1d1a'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(tag, r.w / 2 - tw / 2 - 3, r.h / 2 - 10.2);
+    rr(r.w / 2 - Math.max(tw, MAPW === 'sea' ? 17 : 0) - 3, r.h / 2 - (MAPW === 'sea' ? 20 : 18), Math.max(tw, MAPW === 'sea' ? 17 : 0), MAPW === 'sea' ? 17 : 15, MAPW === 'sea' ? 8.5 : 5); cx.fillStyle = '#fff'; cx.fill(); cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6; cx.stroke();
+    cx.fillStyle = b.type === 'bomb' ? '#e8423f' : '#1f1d1a'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(tag, r.w / 2 - Math.max(tw, MAPW === 'sea' ? 17 : 0) / 2 - 3, r.h / 2 - (MAPW === 'sea' ? 11.2 : 10.2));
     if (b.burn){ cx.setLineDash([3, 4]); cx.lineDashOffset = -t * 20; cx.strokeStyle = b.bc || '#ff6c2f'; cx.lineWidth = 2.5; rr(-r.w / 2 - 3, -r.h / 2 - 3, r.w + 6, r.h + 6, TR + 3); cx.stroke(); cx.setLineDash([]); }
     cx.restore();
   }
@@ -5258,7 +5307,7 @@ function draw(){
     const BS = MAPW === 'sea' ? 1.55 : 1.35;
     cx.save(); cx.translate(lx, by); cx.scale(BS, BS); cx.translate(-lx, -by);
     cx.save(); cx.translate(lx, by); cx.rotate(tilt);
-    if (ARCW) drawMage(charNow().look, t); else if (NEWW) drawHero(charNow().look, t); else drawFisher(charNow().look, t);
+    if (ARCW) drawMage(charNow().look, t); else if (NEWW) (charNow().look.drag ? drawDragonHero : drawHero)(charNow().look, t); else drawFisher(charNow().look, t);
     cx.restore();
     // hull in front of the body
     cx.save(); cx.translate(lx, by); cx.rotate(tilt);
@@ -5287,7 +5336,10 @@ function draw(){
       else if (MAPW === 'sea') { cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.1; const sway = Math.sin(t * 1.6) * 3; cx.beginPath(); cx.moveTo(tipX, tipY); cx.quadraticCurveTo(tipX + sway, tipY + 14, tipX + sway * 1.5, tipY + 28); cx.stroke(); hookAt(tipX + sway * 1.5 + 4, tipY + 30); }
     }
     const cnt = S.phase === 'fire' ? (S.toFire > 0 ? S.toFire : '') : ballsOut();
-    if (cnt !== ''){ cx.font = '600 12px "Fredoka", "IBM Plex Sans Arabic", sans-serif'; cx.fillStyle = '#f2f0ea'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('×' + fmtN(cnt) + (powTxt() ? ' ' + powTxt() : ''), Math.max(40, Math.min(W - 40, lx + 60)), FLOOR + 6); }
+    if (cnt !== ''){ const SEA = MAPW === 'sea', s2 = '×' + fmtN(cnt) + (powTxt() ? ' ' + powTxt() : ''), nx = Math.max(40, Math.min(W - 40, lx + (SEA ? 70 : 60))), ny = SEA ? FLOOR + 2 : FLOOR + 6;
+      cx.font = SEA ? '700 15px "Fredoka", "IBM Plex Sans Arabic", sans-serif' : '600 12px "Fredoka", "IBM Plex Sans Arabic", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      if (SEA){ cx.lineJoin = 'round'; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 3.4; cx.strokeText(s2, nx, ny); }
+      cx.fillStyle = '#f2f0ea'; cx.fillText(s2, nx, ny); }
   }
   // motion trails, then the thrown balls themselves
   if (!SET.calm){ cx.lineCap = 'round'; { const tr = skinNow().trail; cx.strokeStyle = tr === 'rainbow' ? `hsl(${(t * 240) % 360},90%,60%)` : tr || MAPDEF[MAPW].spark; } cx.lineWidth = R * 1.3; cx.globalAlpha = .28; cx.beginPath(); for (const b of S.flying){ if (b.tired) continue; cx.moveTo(b.x - b.vx * 18, b.y - b.vy * 18); cx.lineTo(b.x, b.y); } cx.stroke(); cx.globalAlpha = 1; }
