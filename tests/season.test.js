@@ -37,7 +37,7 @@ const { chromium } = require('playwright');
   if (inv) await p.click('#dvGo'); await p.waitForTimeout(400);
   const duel = await p.evaluate(() => { const S = window.__sk.state(); return [S.mode, S.world, S.target]; });
   const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg + ' ' + JSON.stringify({ r, r2, inv, duel })); process.exitCode = 1; } else console.log('ok   ' + msg); };
-  check(r.rods === '1/2 1/1 1/0' && r.overAfter === 3, 'Oyunda 3 kalp: üçüncü kaçışta oyun biter (' + r.rods + ')');
+  check(r.rods === '1/2 1/1 1/0' && r.overAfter === 3 && r.poolAfter === 2, 'Oyunda 3 kalp: üçüncü kaçışta oyun biter ve 1 olta düşer (' + r.rods + ', ' + r.poolAfter + ')');
   check(Array.isArray(r.events) && r.events.length === 3 && new Set(r.events).size === 3, 'Bu hafta 3 farklı etkinlik: ' + r.events);
   check(r.prism === 3, 'Prizma topu üçe böler');
   check(r.ampAvg > 1.9 && r.ampAvg < 2.1, 'Güç halkası 2 kat hasar');

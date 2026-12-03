@@ -21,7 +21,7 @@ Yemi fırlatıp sektirdiğin, yaratıkları sınıra ulaşmadan yakaladığın b
 
 ## Oltalar ve kalpler
 
-- **Oltalar** kalıcı hakkındır: en fazla 3 olta birikir, her 10 dakikada bir dolar. Can yükseltmesi en fazla 3 olta daha ekler. Bir haritada ya da zamana karşı modda ilk atışta **1 olta** harcanır. Menülerde gezinmek ve kayıtlı oyuna dönmek olta harcamaz.
+- **Oltalar** kalıcı hakkındır: en fazla 3 olta birikir, her 10 dakikada bir dolar. Can yükseltmesi en fazla 3 olta daha ekler. Oynamaya başlamak için en az 1 olta gerekir; olta, oyunun **3 kalbi bitince** (zamana karşı modda süre bitince ya da oyun yarıda bırakılıp yenisi başlatılınca) **1 adet** düşer ve 10 dakikalık sayaç o anda başlar. Menülerde gezinmek ve kayıtlı oyuna dönmek olta harcamaz.
 - **Kalpler** yalnızca oyunun içindedir: her oyunda **3 kalp** vardır, kalpler bitince oyun biter.
 - Olta beklemek istemezsen altınla (1 olta 120, hepsi en çok 300 altın) ya da ödüllü reklamla (günde 5 kez) doldurursun.
 
@@ -48,7 +48,7 @@ Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 pat
 
 - **Jokerler:** Her 5 turda 14 jokerden biri seçilir (zehir, bölünme, delici, patlama, şimşek, sekme, güç, mıknatıs, hız, takviye, çift atış, ekstra kalp, kalkan; zamana karşı modda ek süre). Jokerler seviye atlar. Top sınırı dolduysa Takviye jokeri top yerine güç verir.
 - **Atölye:** Altınla 9 kalıcı yükseltme alınır: gelir, hasar, başlangıç topu, olta, kalkan, şans, XP, güç ve joker seçeneği.
-- **Kaptanlar:** 10 haritada toplam 50 kaptan vardır. Her kaptanın yemine özel bir gücü vardır (kritik vuruş, delme, zincir, alev, patlama). Bu güç kaptan seviye atladıkça büyür, ayrıca altınla da yükseltilebilir.
+- **Kaptanlar:** 10 haritada toplam 50 kaptan vardır. Her kaptanın yemine özel bir gücü vardır (kritik vuruş, delme, zincir, alev, patlama). Bu güç kaptan seviye atladıkça büyür, ayrıca altınla da yükseltilebilir. Mercan Resifi'nin 5 kaptanı (Ali Kaptan, Kristof Kolomb, Kaptan Martı, Kara Sakal, Kaptan Kanca) Atölye'de ve Profil'de kendi portreleriyle görünür (`assets/maps/cap-*.webp`); oyunda da bu portrelere benzeyen şapka, sakal, ceket ve tekneleriyle çizilir.
 - **Görünümler:** 12 görünüm topun rengini, izini ve güç efektlerinin rengini değiştirir.
 - **Görevler ve etkinlikler:** Günlük, haftalık ve aylık görevler vardır. Her hafta 3 küresel etkinlik açılır ve her birinin haftalık hedefi elmas verir. 7 günlük giriş ödülü de vardır.
 - **Rozetler:** 19 rozet; her biri altın verir.
@@ -60,7 +60,7 @@ Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 pat
 - **Harita kartı:** Bir haritaya dokununca ortada açılır: haritanın kaptanlı resmi, numarası, sonraki haritanın nasıl açılacağı ve iki düğme (Serbest, Zamana Karşı). Kilitli haritada açılma koşulu ve elmasla açma görünür.
 - **Atölye:** Yükseltmeler, kaptanlar, görünümler ve elmas.
 - **Sıralama:** Serbest oyunun en iyi turu ve zamana karşı skoru dünya genelinde. Etkinlikler ve Düello da bu ekrandadır.
-- **Profil:** Oltaların ve rekorların. Alt sekmelerde koleksiyon (harita başına tür defteri), kaptanlar, görünümler, rozetler, görevler ve etkinlikler yer alır.
+- **Profil:** Oltaların ve rekorların. Alt sekmelerde koleksiyon (harita başına tür defteri), kaptanlar, görünümler, rozetler, görevler ve etkinlikler yer alır. Kaptanlar sekmesinde bir kaptanın resmine dokununca resim ekranın büyük kısmını kaplayacak şekilde büyür; herhangi bir yere dokununca kapanır.
 - **Rehber:** Bütün kurallar ve kartlar oyunun içinde, Ayarlar › Rehber'de anlatılır.
 
 ## Satın alma ve reklam
