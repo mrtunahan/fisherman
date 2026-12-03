@@ -6,12 +6,12 @@ const ROOT = path.resolve(__dirname, '..'), PAGE = 'file://' + path.join(ROOT, '
 
 // headline per screenshot and language; keep them short (two lines at most)
 const CAP = {
-  tr:['Nişan al, sektir,\nhepsini yakala!', 'Her 25 turda\ndev bir boss', '10 dünya,\n220 sevimli yaratık', 'Kaptanını seç,\nyem gücünü büyüt', 'Her hafta yeni\netkinlik ve görev', 'Arkadaşına\nbağlantıyla meydan oku'],
-  en:['Aim, bounce,\ncatch them all!', 'A giant boss\nevery 25 rounds', '10 worlds,\n220 cute creatures', 'Pick a captain,\npower up your bait', 'New events and\nquests every week', 'Challenge friends\nwith a link'],
-  es:['¡Apunta, rebota\ny atrápalos!', 'Un jefe gigante\ncada 25 rondas', '10 mundos,\n220 criaturas', 'Elige capitán,\nmejora tu cebo', 'Eventos y misiones\ncada semana', 'Reta a tus amigos\ncon un enlace'],
-  pt:['Mire, quique e\npegue todos!', 'Um chefe gigante\na cada 25 rodadas', '10 mundos,\n220 criaturas', 'Escolha o capitão,\nfortaleça a isca', 'Eventos e missões\ntoda semana', 'Desafie amigos\ncom um link'],
-  de:['Zielen, abprallen,\nalle fangen!', 'Alle 25 Runden\nein Riesenboss', '10 Welten,\n220 süße Wesen', 'Kapitän wählen,\nKöder verstärken', 'Jede Woche neue\nEvents und Aufgaben', 'Fordere Freunde\nper Link heraus'],
-  ar:['صوّب وارتدّ\nواصطدها كلها!', 'زعيم عملاق\nكل 25 جولة', '10 عوالم\nو220 مخلوقًا', 'اختر قبطانك\nوقوِّ طُعمك', 'فعاليات ومهام\nجديدة كل أسبوع', 'تحدَّ أصدقاءك\nبرابط'],
+  tr:['Nişan al, sektir,\nhepsini yakala!', 'Bossları yen,\nyeni haritayı aç', '10 dünya,\n220 sevimli yaratık', 'Kaptanını seç,\nyem gücünü büyüt', '180 saniye,\ndünya sıralaması', 'Arkadaşına\nbağlantıyla meydan oku'],
+  en:['Aim, bounce,\ncatch them all!', 'Beat the bosses,\nopen the next map', '10 worlds,\n220 cute creatures', 'Pick a captain,\npower up your bait', '180 seconds,\nworld ranking', 'Challenge friends\nwith a link'],
+  es:['¡Apunta, rebota\ny atrápalos!', 'Vence a los jefes,\nabre el mapa', '10 mundos,\n220 criaturas', 'Elige capitán,\nmejora tu cebo', '180 segundos,\nranking mundial', 'Reta a tus amigos\ncon un enlace'],
+  pt:['Mire, quique e\npegue todos!', 'Vença os chefes,\nabra o mapa', '10 mundos,\n220 criaturas', 'Escolha o capitão,\nfortaleça a isca', '180 segundos,\nranking mundial', 'Desafie amigos\ncom um link'],
+  de:['Zielen, abprallen,\nalle fangen!', 'Bosse besiegen,\nneue Karte öffnen', '10 Welten,\n220 süße Wesen', 'Kapitän wählen,\nKöder verstärken', '180 Sekunden,\nWeltrangliste', 'Fordere Freunde\nper Link heraus'],
+  ar:['صوّب وارتدّ\nواصطدها كلها!', 'اهزم الزعماء\nوافتح الخريطة', '10 عوالم\nو220 مخلوقًا', 'اختر قبطانك\nوقوِّ طُعمك', '180 ثانية\nوترتيب عالمي', 'تحدَّ أصدقاءك\nبرابط'],
 };
 const TAG = { tr:'Topu fırlat · sektir · yakala', en:'Throw · bounce · catch', es:'Lanza · rebota · atrapa', pt:'Lance · quique · pegue', de:'Werfen · abprallen · fangen', ar:'ارمِ · ارتدّ · اصطد' };
 const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#efe7f6', '#f8e8ec', '#e4eef3'];
@@ -41,13 +41,14 @@ const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#efe7f6', '#f8e8ec', '#e4eef3'];
     await setup('castle'); await board([[2, 0, 9000, null, { sz:2, boss:true }], [0, 0, 400, 'armor'], [5, 0, 310], [6, 1, 250, 'slide'], [0, 2, 330], [4, 2, 500, 'split'], [1, 3, 120], [6, 3, 180]], { turn:50, balls:60 });
     await p.evaluate(() => { window.__sk.shoot(64); for (let i = 0; i < 34; i++) window.__sk.tick(.033); }); await p.waitForTimeout(120); raw.push(await p.screenshot());
     // 3. ten worlds
-    await setup('samurai'); await p.evaluate(() => window.__sk.worlds()); await p.waitForTimeout(500); await p.evaluate(() => { const s = document.querySelector('#layer .sheet'); if (s) s.scrollTop = 1450; }); await p.waitForTimeout(200); raw.push(await p.screenshot());
+    await setup('samurai'); await p.evaluate(() => window.__sk.worlds()); await p.waitForTimeout(1900); raw.push(await p.screenshot());
     // 4. captains and bait powers
     await setup('arena'); await p.evaluate(() => window.__sk.shopTab('fish')); await p.waitForTimeout(500); raw.push(await p.screenshot());
-    // 5. weekly events
-    await setup('viking'); await p.evaluate(() => { window.__sk.board(); document.querySelector('[data-tab=events]').click(); }); await p.waitForTimeout(500); raw.push(await p.screenshot());
+    // 5. time attack: the clock in the middle, a +5 s clock on the board
+    await setup('viking'); await p.click('#mDaily'); await p.waitForTimeout(300); await board([[0, 0, 60], [2, 0, 80], [3, 0, 45], [5, 0, 70], [1, 1, 40], [4, 1, 55, 'armor'], [6, 1, 30], [0, 2, 25], [3, 2, 35], [5, 3, 20]], { turn:14, balls:18, obs:[{ c:2, r:4, kind:'clock', id:7, yo:0 }] });
+    await p.evaluate(() => { const S = window.__sk.state(); S.timeLeft = 97.4; S.broken = 42; S.paid = true; window.__sk.tick(.01); }); await p.waitForTimeout(300); raw.push(await p.screenshot());
     // 6. duel invitation over the egypt board
-    await p.goto(PAGE.replace('index.html', 'index.html?d=HK8C0FFEET88') + '#debug'); await p.evaluate(l => { localStorage.setItem('sekme-lang', JSON.stringify(l)); }, lang);
+    await setup('egypt');
     await p.goto(PAGE.replace('index.html', 'index.html?d=HK8C0FFEET88') + '#debug'); await p.waitForTimeout(1600); await p.addStyleTag({ content:'#toast{display:none!important}' }); raw.push(await p.screenshot());
     await p.close();
     // compose each screenshot: headline on a coloured ground, the game in a rounded phone frame
@@ -76,9 +77,9 @@ const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#efe7f6', '#f8e8ec', '#e4eef3'];
       const spots = [[10, 20, 150], [40, 200, 130], [0, 340, 140], [880, 10, 140], [900, 180, 120], [870, 330, 150], [250, 372, 112], [420, 384, 104], [580, 376, 108], [730, 380, 104]];
       pick.forEach(([m, i], k) => { const a = art.find(x => x.m === m); if (!a) return; const im = document.createElement('img'); im.src = a.sp[i].img; const [x, y, s] = spots[k];
         im.style.cssText = `position:absolute;width:${s}px;height:${s}px;left:${x}px;top:${y}px;transform:rotate(${(k % 2 ? 7 : -7)}deg)`; box.appendChild(im); });
-      const mid = document.createElement('div'); mid.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-66%);display:flex;flex-direction:column;align-items:center;gap:26px;background:#f8f3e9;border:6px solid #1f1d1a;border-radius:40px;box-shadow:10px 12px 0 #1f1d1a;padding:30px 56px 34px';
-      br.style.display = 'flex'; br.style.fontSize = '104px'; const ln = br.querySelector('.line'); if (ln) ln.style.clipPath = 'none'; mid.appendChild(br);
-      const t = document.createElement('div'); t.textContent = tag; t.style.cssText = "font:700 34px 'Fredoka','IBM Plex Sans Arabic',sans-serif;color:#1f1d1a"; mid.appendChild(t);
+      const mid = document.createElement('div'); mid.style.cssText = 'position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-62%);display:flex;flex-direction:row;align-items:center;gap:26px;background:#f8f3e9;border:6px solid #1f1d1a;border-radius:40px;box-shadow:10px 12px 0 #1f1d1a;padding:30px 56px 34px';
+      const lg = document.createElement('img'); lg.src = br.querySelector('img').src; lg.style.cssText = 'width:210px;height:210px;border-radius:44px;border:6px solid #1f1d1a;box-shadow:8px 10px 0 #1f1d1a;display:block'; mid.appendChild(lg);
+      const t = document.createElement('div'); t.textContent = tag; t.style.cssText = "font:700 36px/1.2 'Fredoka','IBM Plex Sans Arabic',sans-serif;color:#1f1d1a;max-width:470px"; mid.appendChild(t);
       box.appendChild(mid); document.body.appendChild(box); }, TAG[lang]);
     await g.evaluate(() => document.fonts.ready); await g.waitForTimeout(500); await g.screenshot({ path:path.join(out, 'feature-graphic.png') }); await g.close();
     console.log('done', lang);

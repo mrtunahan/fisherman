@@ -8,7 +8,7 @@
 | Telefon değişince ilerlemenin taşınması (bulut kaydı) | Yok | **Evet** |
 | Uygulama silinince ilerlemenin geri gelmesi | Yok (kayıt silinir) | **Evet** |
 | Herkesin skorunu gösteren skor tablosu | Uygulamada: yalnızca kendi rekorların görünür. claude.ai sürümünde: ortak tablo çalışıyor | **Evet** (uygulama için) |
-| Günlük tahtada arkadaşlarla sıralama | Paylaşım metni ile elle | **Evet** |
+| Zamana karşı modunda dünya sıralaması | Kendi skor sunucunla (`docs/SKOR-SUNUCUSU.md`) | **Evet** |
 
 Yani ilk Android sürümünü **sunucusuz yayınlayabilirsin**. Sunucu, oyuncu sayısı artınca eklenecek bir sonraki adım.
 
@@ -27,7 +27,7 @@ Oyun kodu sıralamayı tek bir yerden okuyup yazıyor (`Board`, `submitScore`, `
 
 Google'ın oyunlar için verdiği ücretsiz hizmet. Android'de oyuncu Google hesabıyla otomatik oturum açar, ayrı bir kayıt ekranı gerekmez.
 
-- **Skor tabloları:** Hazır arayüzü var. Günlük, haftalık ve tüm zamanlar sıralamalarını kendisi tutar. Önerilen tablolar: "En uzun av (tur)", "Günlük tahta", "Toplam yakalanan".
+- **Skor tabloları:** Hazır arayüzü var. Günlük, haftalık ve tüm zamanlar sıralamalarını kendisi tutar. Önerilen tablolar: "En uzun av (tur)", "Zamana karşı skoru", "Toplam yakalanan".
 - **Başarımlar:** Örneğin "İlk köpekbalığı", "10 kombo", "Tüm türler".
 - **Bulut kaydı (Saved Games):** Altın, yükseltmeler ve görülen türler Google hesabına kaydedilir. Telefon değişince geri gelir.
 - **Maliyet:** Ücretsiz. Kendi sunucunu yönetmezsin.
@@ -78,7 +78,7 @@ Supabase, Firebase'e benzer ama altında PostgreSQL var; SQL bilenler için raha
 Skoru telefon gönderdiği için kötü niyetli biri sahte skor yollayabilir. Önlemler:
 
 - Firebase'de App Check ve skor için makul üst sınırlar.
-- Günlük tahta zaten deterministik (aynı gün herkes aynı dizilişi görüyor). İleride skorla birlikte atış açıları da gönderilirse, sunucu oyunu yeniden oynatıp skoru doğrulayabilir. Bu güçlü ama daha ileri bir adım.
+- Düello tahtaları zaten deterministik (aynı kod herkese aynı dizilişi gösteriyor). İleride skorla birlikte atış açıları da gönderilirse, sunucu oyunu yeniden oynatıp skoru doğrulayabilir. Bu güçlü ama daha ileri bir adım.
 
 ## Mağaza formlarına etkisi
 

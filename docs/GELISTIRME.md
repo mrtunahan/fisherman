@@ -43,7 +43,7 @@ Tarayıcıda denemek için `npm run serve`, sonra `http://localhost:8080`. Adres
 
 - **bot**: 10 harita × 3 mod oyunu sonuna kadar oynar; çakışma, bozuk sayı, takılma arar
 - **cards**: 13 güç kartının her biri açıklamasındaki gibi mi
-- **mechanics**: Atölye yükseltmeleri, kaptan ve seviye bonusları, haftalık etkinlik, günlük tahta ve düellonun eşitliği
+- **mechanics**: Atölye yükseltmeleri, kaptan ve seviye bonusları, haftalık etkinlik, zamana karşı ve düellonun eşitliği
 - **deep-play**: boss, özel canlılar, engeller, görünümler, akvaryum
 - **features**: alt menü, harita kilitleri, görevler, ödüllü reklam, paylaşım kartı
 - **edge-cases**: düello kodu, 150. tur, haritalar arası kayıt, kalpler

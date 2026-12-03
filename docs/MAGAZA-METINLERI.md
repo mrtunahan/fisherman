@@ -31,7 +31,7 @@ Her dil için `store/<dil>/` klasöründe:
 | `feature-graphic.png` | 1024 × 500 | Öne çıkan grafik |
 | `store/icon-512.png` | 512 × 512 | Uygulama simgesi (değişmedi) |
 
-Ekran görüntüsü başlıkları: 1) Nişan al, sektir, hepsini yakala · 2) Her 25 turda dev bir boss · 3) 10 dünya, 220 sevimli yaratık · 4) Kaptanını seç, yem gücünü büyüt · 5) Her hafta yeni etkinlik ve görev · 6) Arkadaşına bağlantıyla meydan oku.
+Ekran görüntüsü başlıkları: 1) Nişan al, sektir, hepsini yakala · 2) Bossları yen, yeni haritayı aç · 3) 10 dünya, 220 sevimli yaratık · 4) Kaptanını seç, yem gücünü büyüt · 5) 180 saniye, dünya sıralaması · 6) Arkadaşına bağlantıyla meydan oku.
 
 İlk iki ekran görüntüsü en önemlisi: arama sonuçlarında çoğu zaman sadece onlar görünür. Bu yüzden ilk ikisi oyunun kendisini (nişan alma ve boss) gösteriyor.
 
@@ -65,9 +65,9 @@ Her yaratığın üstündeki sayı, kaç vuruşta yakalanacağını gösterir. Y
 • Uzay: astronotlar, uzaylılar ve gezegenler
 • Dino Vadisi: kaşifler ve sevimli dinozorlar
 • Şeker Diyarı: şekerciler ve yaramaz tatlılar
-• Gladyatör Arenası: aslanlar, boğalar ve filler
-• Samuray Vadisi: tilki ruhları, oniler ve ejderler
-• Viking Fiyordu: troller, deniz yılanı ve buz ejderi
+• Gladyatör Arenası: gladyatörler, lejyonerler ve Kolezyum Kralı
+• Samuray Vadisi: samuraylar, ninjalar ve Büyük Şogun
+• Viking Fiyordu: akıncılar, kalkan bakireleri ve Valhalla Lordu
 • Firavun Çölü: mumyalar, kobralar ve sfenks
 • Ejderha Kalesi: goblinler, zırhlar ve ejderhalar
 
@@ -75,15 +75,15 @@ Her yaratığın üstündeki sayı, kaç vuruşta yakalanacağını gösterir. Y
 Her dünyada 5 kaptan seni bekliyor. Her kaptanın yemi kendine özgü bir güçle atılır: kritik vuruş, delici yem, zincir, alev ve patlama. Kaptanın seviyesi arttıkça gücü de büyür.
 
 🎯 HER OYUN FARKLI
-• Her 25 turda dev bir boss: yen, hazine sandığını kap
+• Her haritanın bossları: hepsini yen, yolun devamını aç
 • Zırhlı, bölünen, kayan ve iyileştiren özel yaratıklar
 • Tamponlar, sekme taşları, ışınlanma kapıları, güç halkası, prizma ve zıplama yayı
-• 13 güç kartı: zehir, şimşek, bölünme, rikoşe ve fazlası
-• Oltaların ve kalplerin: her olta 3 can taşır, hepsi kırılınca oyun biter
+• 14 joker: zehir, şimşek, bölünme, rikoşe, ek süre ve fazlası
+• Her oyuna bir oltayla, 3 kalple çık; oltalar zamanla dolar
 
 🏆 REKABET VE ÖDÜLLER
 • Arkadaşına bağlantıyla meydan oku: aynı tahtada kim daha ileri gidecek?
-• Herkesin aynı tahtada yarıştığı günlük oyun
+• Zamana Karşı: 180 saniyede en çok yakalayan dünya sıralamasına girer
 • Her hafta 3 yeni etkinlik ve etkinlik görevleri
 • Günlük, haftalık ve aylık görevler
 • Rozetler, giriş takvimi, akvaryum koleksiyonu ve top görünümleri
@@ -126,9 +126,9 @@ The number on each creature shows how many hits it takes to catch it. Every roun
 • Space: astronauts, aliens and planets
 • Dino Valley: explorers and cute dinosaurs
 • Candy Land: candy makers and cheeky sweets
-• Gladiator Arena: lions, bulls and elephants
-• Samurai Valley: fox spirits, oni and dragons
-• Viking Fjord: trolls, a sea serpent and an ice dragon
+• Gladiator Arena: gladiators, legionaries and the Colosseum King
+• Samurai Valley: samurai, ninjas and the Great Shogun
+• Viking Fjord: raiders, shield-maidens and the Valhalla Lord
 • Pharaoh Desert: mummies, cobras and a sphinx
 • Dragon Castle: goblins, haunted armour and dragons
 
@@ -136,15 +136,15 @@ The number on each creature shows how many hits it takes to catch it. Every roun
 Five captains wait in every world. Each captain throws bait with a power of its own: critical hit, piercing bait, chain, flame and blast. Powers grow as your captain levels up.
 
 🎯 EVERY RUN IS DIFFERENT
-• A giant boss every 25 rounds: beat it and grab the treasure chest
+• Every map has its bosses: beat them all to open the road ahead
 • Armoured, splitting, sliding and healing creatures
 • Bumpers, bounce stones, portals, power rings, prisms and springs
-• 13 power cards: poison, lightning, split, ricochet and more
-• Rods and hearts: each rod carries 3 lives, the run ends when all rods break
+• 14 jokers: poison, lightning, split, ricochet, extra time and more
+• Each run takes one rod and gives you 3 hearts; rods refill over time
 
 🏆 COMPETE AND COLLECT
 • Challenge a friend with a link: who gets further on the same board?
-• A daily board where everyone plays the same puzzle
+• Time Attack: catch the most in 180 seconds and climb the world ranking
 • 3 new events every week with event goals
 • Daily, weekly and monthly quests
 • Badges, a login calendar, an aquarium collection and ball skins
@@ -188,15 +188,15 @@ Mar, Academia, Espacio, Valle Dino, País de los Dulces, Arena de Gladiadores, V
 Cada capitán lanza el cebo con su propio poder: golpe crítico, cebo perforante, cadena, llama y explosión. Los poderes crecen con el nivel del capitán.
 
 🎯 CADA PARTIDA ES DISTINTA
-• Un jefe gigante cada 25 rondas con cofre de tesoro
+• Cada mapa tiene sus jefes: vénce a todos para abrir el camino
 • Criaturas acorazadas, que se dividen, se deslizan o curan
 • Parachoques, piedras, portales, anillos de poder, prismas y muelles
-• 13 cartas de poder: veneno, rayo, división, rebote y más
-• Cañas y corazones: cada caña tiene 3 vidas
+• 14 comodines: veneno, rayo, división, rebote, tiempo extra y más
+• Cada partida usa una caña y te da 3 corazones; las cañas se recargan
 
 🏆 COMPITE Y COLECCIONA
 • Reta a un amigo con un enlace en el mismo tablero
-• Tablero diario igual para todos
+• Contrarreloj: atrapa lo máximo en 180 segundos y sube en el ranking mundial
 • 3 eventos nuevos cada semana
 • Misiones diarias, semanales y mensuales
 • Insignias, calendario de recompensas, acuario y aspectos de bola
@@ -239,15 +239,15 @@ Mar, Academia, Espaço, Vale Dino, Terra dos Doces, Arena dos Gladiadores, Vale 
 Cada capitão lança a isca com um poder próprio: golpe crítico, isca perfurante, corrente, chama e explosão. Os poderes crescem com o nível do capitão.
 
 🎯 CADA PARTIDA É DIFERENTE
-• Um chefe gigante a cada 25 rodadas com baú de tesouro
+• Cada mapa tem seus chefes: vença todos para abrir o caminho
 • Criaturas blindadas, que se dividem, deslizam ou curam
 • Para-choques, pedras, portais, anéis de poder, prismas e molas
-• 13 cartas de poder: veneno, raio, divisão, ricochete e mais
-• Varas e corações: cada vara tem 3 vidas
+• 14 coringas: veneno, raio, divisão, ricochete, tempo extra e mais
+• Cada partida usa uma vara e dá 3 corações; as varas recarregam
 
 🏆 COMPITA E COLECIONE
 • Desafie um amigo com um link no mesmo tabuleiro
-• Tabuleiro diário igual para todos
+• Contra o Tempo: pegue o máximo em 180 segundos e suba no ranking mundial
 • 3 eventos novos toda semana
 • Missões diárias, semanais e mensais
 • Emblemas, calendário de prêmios, aquário e visuais de bola
@@ -290,15 +290,15 @@ Meer, Akademie, Weltall, Dino-Tal, Zuckerland, Gladiatorenarena, Samurai-Tal, Wi
 Jeder Kapitän wirft seinen Köder mit eigener Kraft: kritischer Treffer, Durchschlag, Kette, Flamme und Explosion. Die Kräfte wachsen mit dem Level des Kapitäns.
 
 🎯 JEDER LAUF IST ANDERS
-• Alle 25 Runden ein Riesenboss mit Schatztruhe
+• Jede Karte hat ihre Bosse: besiege alle, dann geht der Weg weiter
 • Gepanzerte, sich teilende, gleitende und heilende Wesen
 • Puffer, Abprallsteine, Portale, Kraftringe, Prismen und Federn
-• 13 Kraftkarten: Gift, Blitz, Teilung, Abpraller und mehr
-• Angeln und Herzen: jede Angel trägt 3 Leben
+• 14 Joker: Gift, Blitz, Teilung, Abpraller, Extrazeit und mehr
+• Jedes Spiel kostet eine Angel und gibt dir 3 Herzen; Angeln füllen sich auf
 
 🏆 WETTKAMPF UND SAMMELN
 • Fordere Freunde per Link auf demselben Brett heraus
-• Tägliches Brett, für alle gleich
+• Zeitrennen: fange in 180 Sekunden am meisten und steig in der Weltrangliste
 • Jede Woche 3 neue Events
 • Tägliche, wöchentliche und monatliche Aufgaben
 • Abzeichen, Login-Kalender, Aquarium und Ball-Skins
@@ -341,15 +341,15 @@ Diğer isim seçenekleri: `Hooook: صوّب واصطد`
 كل قبطان يرمي طُعمه بقوة خاصة: ضربة حرجة، طُعم خارق، سلسلة، لهب وانفجار. وتكبر القوة مع مستوى القبطان.
 
 🎯 كل جولة مختلفة
-• زعيم عملاق كل 25 جولة مع صندوق كنز
+• لكل خريطة زعماؤها: اهزمهم جميعًا ليُفتح الطريق
 • مخلوقات مدرعة ومنقسمة ومنزلقة وشافية
 • مصدّات وحجارة ارتداد وبوابات وحلقات قوة ومناشير ونوابض
-• 13 بطاقة قوة: سُم وبرق وانقسام وارتداد والمزيد
-• الصنارات والقلوب: كل صنارة تحمل 3 أرواح
+• 14 ورقة: سُم وبرق وانقسام وارتداد ووقت إضافي والمزيد
+• كل لعبة تستهلك صنارة وتمنحك 3 قلوب؛ وتمتلئ الصنارات مع الوقت
 
 🏆 نافِس واجمع
 • تحدَّ صديقك برابط على اللوحة نفسها
-• لوحة يومية واحدة للجميع
+• ضد الوقت: اصطد أكثر ما يمكن في 180 ثانية وتقدّم في الترتيب العالمي
 • 3 فعاليات جديدة كل أسبوع
 • مهام يومية وأسبوعية وشهرية
 • شارات وتقويم دخول وحوض أسماك ومظاهر للكرة
