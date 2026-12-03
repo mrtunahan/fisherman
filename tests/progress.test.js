@@ -30,8 +30,8 @@ const { chromium } = require('playwright');
   await p.waitForTimeout(3500);
   // map screen, map card and profile
   await p.evaluate(() => { document.getElementById('layer').hidden = true; window.__sk.state().phase = 'aim'; }); await p.click('#mapBtn'); await p.waitForTimeout(1600);
-  const road = await p.evaluate(() => ({ tiles:document.querySelectorAll('#atlas .rn').length, locked:document.querySelectorAll('#atlas .rn.lock').length, soonN:document.querySelectorAll('#atlas .rn.soon').length, theme:getComputedStyle(document.getElementById('atlas')).getPropertyValue('--c').trim(), name:document.querySelector('.atl-count').textContent, path:!!document.querySelector('.rp1').getAttribute('d') }));
-  await p.click('.rb[data-w="volcano"]'); await p.waitForTimeout(300); road.soon = await p.evaluate(() => !document.querySelector('.mcard') && /Köz Dağı/.test(document.querySelector('.atl-count').textContent));
+  const road = await p.evaluate(() => ({ tiles:document.querySelectorAll('#atlas .rn').length, locked:document.querySelectorAll('#atlas .rn.lock').length, soonN:document.querySelectorAll('#atlas .rn.soon').length, theme:getComputedStyle(document.getElementById('atlas')).getPropertyValue('--c').trim(), name:document.body.style.getPropertyValue('--mc'), path:!!document.querySelector('.rp1').getAttribute('d') }));
+  await p.click('.rb[data-w="volcano"]'); await p.waitForTimeout(300); road.soon = await p.evaluate(() => !document.querySelector('.mcard') && document.body.style.getPropertyValue('--mc') === '#ff734e');
   await p.click('.rb[data-w="arcane"]'); await p.waitForTimeout(400);
   road.card = await p.evaluate(() => ({ tag:document.querySelector('.mc-tag').textContent, name:document.querySelector('.mc-body h2').textContent, next:document.querySelector('.mc-body p')?.textContent }));
   await p.click('.mc-go'); await p.waitForTimeout(500); road.after = await p.evaluate(() => ({ atlas:!!document.getElementById('atlas'), world:window.__sk.state().world }));

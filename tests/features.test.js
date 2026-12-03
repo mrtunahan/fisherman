@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
   }
   // the map button opens one map screen, however often it is pressed
   await p.click('#mapBtn'); await p.evaluate(() => document.getElementById('mapBtn').click()); await p.waitForTimeout(150);
-  out.dbl_mapBtn = [await p.evaluate(() => document.querySelectorAll('#atlas').length), true]; await p.click('.atl-back'); await p.waitForTimeout(100);
+  out.dbl_mapBtn = [await p.evaluate(() => document.querySelectorAll('#atlas').length), true]; await p.evaluate(() => window.__sk.closeAtlas()); await p.waitForTimeout(100);
   // switching from one bottom sheet to another and closing leaves nothing behind
   await p.click('#shopBtn'); await p.click('#lbBtn'); await p.waitForTimeout(100); await p.click('#lbClose'); await p.waitForTimeout(100); out.swap = await p.evaluate(() => document.getElementById('layer').hidden);
   // 2. maps: locks, buying with diamonds, weekly event
@@ -26,7 +26,7 @@ const { chromium } = require('playwright');
   await p.screenshot({ path:'gr_maps.png' });
   await p.click('.wbuy[data-buy="space"]'); await p.waitForTimeout(500);
   out.afterBuy = [await lockedPlayed(), await p.evaluate(() => localStorage.getItem('sekme-gems'))];
-  await p.click('.atl-back');
+  await p.evaluate(() => window.__sk.closeAtlas());
   // 3. quests progress
   await p.evaluate(() => { const K = window.__sk; for (let i = 0; i < 4; i++){ K.state().blocks.forEach(x => { x.hp = 1; }); K.shoot(70 + i * 10); let n = 0; while (K.state().phase === 'fire' && n++ < 5000) K.tick(.033); } });
   await p.waitForTimeout(1200);

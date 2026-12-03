@@ -56,7 +56,7 @@ Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 pat
 ## Ekranlar
 
 - **Açılış:** Hooook logosu, canlı bir deniz sahnesinde. Oyun yalnızca "Başlamak için dokun" düğmesiyle açılır. Ardından günde bir kez haftanın etkinlikleri, sonra günlük ödül gelir.
-- **Haritalar:** Açılıştan sonra ilk gelen ekran; Harita düğmesi de onu açar. 25 harita kıvrımlı bir yolun durakları; her durakta haritanın görseli, adı, teması, yenilen bosslar, kilitli haritanın koşulu ve elmasla açma görünür. Yol kaydırıldıkça ortadaki haritanın teması bütün ekranı kaplar.
+- **Haritalar (ana ekran):** Açılıştan sonra gelen ana ekran; oyundan Harita sekmesiyle dönülür. Üstte mod seçimi ve altın, altta sekmeler durur; sekmeler ortadaki haritanın rengine bürünür. 25 harita kıvrımlı bir yolun durakları; her durakta haritanın görseli, adı, teması, yenilen bosslar, kilitli haritanın koşulu ve elmasla açma görünür. Yol kaydırıldıkça ortadaki haritanın teması bütün ekranı kaplar.
 - **Harita kartı:** Bir haritaya girince ortada açılır: haritanın kaptanlı resmi, numarası, sonraki haritanın nasıl açılacağı ve "Oyuna gir".
 - **Atölye:** Yükseltmeler, kaptanlar, görünümler ve elmas.
 - **Sıralama:** Serbest oyunun en iyi turu ve zamana karşı skoru dünya genelinde. Etkinlikler ve Düello da bu ekrandadır.

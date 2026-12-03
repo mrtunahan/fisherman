@@ -471,13 +471,13 @@ header > .brand{justify-self:start}header > .seg{justify-self:center}header > .p
 .atl-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(4px) saturate(1.1) brightness(.9);transform:scale(1.04);opacity:0;transition:opacity .6s ease}
 .atl-bg img.on{opacity:1}
 .atl-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,24,.55),rgba(5,12,24,.08) 22%,rgba(5,12,24,.08) 70%,rgba(5,12,24,.5))}
-.atl-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px 8px;box-sizing:border-box;flex:none}
-.atl-ttl{display:grid;justify-items:center;line-height:1.15;text-align:center;min-width:0}.atl-ttl small{font:700 .72rem var(--display);letter-spacing:.14em;text-transform:uppercase;opacity:.9}.atl-ttl b{font:700 .98rem var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.atl{box-sizing:border-box}
+.atl-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:10px;width:100%;margin:0 auto;padding:4px 2px 6px;box-sizing:border-box;flex:none}
 .atl-round{width:44px;height:44px;flex:none;border-radius:50%;border:2.5px solid #fff;background:rgba(5,12,24,.45);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .atl-round svg{width:20px;height:20px}
 .atl-rods{display:flex;align-items:center;gap:6px;height:44px;flex:none;padding:0 12px;border-radius:999px;border:2.5px solid #fff;background:rgba(5,12,24,.45);color:#fff;font:700 .95rem var(--display);cursor:pointer}
 .atl-rods svg.rod{width:22px;height:22px}.atl-rods svg.rod path{stroke:#fff}
-.atl-scroll{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:560px;margin:0 auto;padding:0 16px max(20px,env(safe-area-inset-bottom));box-sizing:border-box;scrollbar-width:none}
+.atl-scroll{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:560px;margin:0 auto;padding:0 0 12px;box-sizing:border-box;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent)}
 .atl-scroll::-webkit-scrollbar{display:none}
 .atl-note{margin:6px auto 0;max-width:420px;text-align:center;font:700 .8rem/1.35 var(--display);background:rgba(5,12,24,.45);border:2px solid rgba(255,255,255,.5);border-radius:14px;padding:8px 12px}
 .road{position:relative;flex:none;margin:4px 0 8px;overflow:visible}
@@ -514,6 +514,13 @@ header > .brand{justify-self:start}header > .seg{justify-self:center}header > .p
 @keyframes rnno{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .atl button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.rn,.rn.on .rb,.rn.on .rb::after,.atl-bg img{animation:none;transition:none}}
+/* home screen: the app's header and tabs stay above the map screen, the tabs in the colours of the map in view */
+body.atlas-open .app > header,body.atlas-open .nav{position:relative;z-index:105}
+body.atlas-open .app > header > .brand{visibility:hidden}
+body.atlas-open .nav .nb{background:color-mix(in srgb,var(--mc,#09baca) 55%,#0a1a2e);color:#fff;border-color:#fff;box-shadow:0 4px 0 rgba(5,12,24,.75);transition:background .5s}
+body.atlas-open .nav .nb svg *{stroke:currentColor}
+body.atlas-open .nav .nb[aria-current="true"]{background:var(--yellow);color:var(--ink);border-color:var(--ink)}
+body.atlas-open .app > header .seg{box-shadow:0 4px 0 rgba(5,12,24,.6)}
 /* the sheets (shop, rods, events, reward) open above the map screen while it is up */
 body.atlas-open .layer{position:fixed;z-index:110;background:rgba(5,12,24,.55)}
 /* ---------- map card ---------- */
@@ -2689,26 +2696,29 @@ function openAtlas(){
       <div class="rt2"><small class="rth">${T(m.theme)}</small><b>${atName(m)}</b>${pips}<span>${st.kind === 'soon' ? T('at_soon') : st.text}</span>${buy}${hard}</div></div>`; };
   const el = document.createElement('div'); el.id = 'atlas'; el.className = 'atl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('at_h'));
   el.innerHTML = `<div class="atl-bg" aria-hidden="true"><img alt=""><img alt=""></div>
-    <header class="atl-top"><button type="button" class="atl-round atl-back" aria-label="${T('at_back')}">${svg('close')}</button><div class="atl-ttl"><small>${T('at_h')}</small><b class="atl-count"></b></div><button type="button" class="atl-rods" aria-label="${T('h_h')}">${rodSVG('')}<b></b></button></header>
+    <div class="atl-top"><button type="button" class="atl-rods" aria-label="${T('h_h')}">${rodSVG('')}<b></b></button></div>
     <div class="atl-scroll"><p class="atl-note">${T('rm_note')}</p><div class="road" style="height:${H}px"><svg class="rpath" aria-hidden="true"><path class="rp0"/><path class="rp1"/></svg>${ATLAS.map(node).join('')}</div></div>`;
-  document.body.appendChild(el); document.body.classList.add('atlas-open');
+  document.body.appendChild(el); document.body.classList.add('atlas-open'); homeNav();
   const bg = [...el.querySelectorAll('.atl-bg img')], sc = el.querySelector('.atl-scroll'), road = el.querySelector('.road'); let front = 0, shown = '';
   // the theme of the map in view fills the screen
-  const theme = i => { const m = ATLAS[i]; if (!m || m.id === shown) return; shown = m.id; el.style.setProperty('--c', m.color);
-    const nb = bg[1 - front]; nb.src = atPic(m.id); nb.classList.add('on'); bg[front].classList.remove('on'); front = 1 - front;
-    el.querySelector('.atl-count').textContent = String(i + 1).padStart(2, '0') + ' / ' + N + ' · ' + atName(m); };
+  const theme = i => { const m = ATLAS[i]; if (!m || m.id === shown) return; shown = m.id; el.style.setProperty('--c', m.color); document.body.style.setProperty('--mc', m.color);
+    const nb = bg[1 - front]; nb.src = atPic(m.id); nb.classList.add('on'); bg[front].classList.remove('on'); front = 1 - front;};
   const nearest = () => { const r = sc.getBoundingClientRect(), mid = r.top + r.height * .5; let best = 0, bd = 1e9;
     el.querySelectorAll('.rn').forEach(n => { const b = n.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - mid); if (d < bd){ bd = d; best = +n.dataset.i; } }); return best; };
   let raf = 0; sc.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; theme(nearest()); }); }, { passive:true });
-  const close = () => { el.remove(); document.body.classList.remove('atlas-open'); };
-  el.querySelector('.atl-back').addEventListener('click', close);
+  const close = closeAtlas;
+  // the home screen sits between the app's own header and tabs; the road takes the game area's width
+  const place = () => { if (!el.isConnected){ removeEventListener('resize', place); return; } const hd = document.querySelector('.app > header').getBoundingClientRect(), st = $('stage').getBoundingClientRect(), nv = document.querySelector('.nav').getBoundingClientRect();
+    const navUnder = nv.left < st.right && nv.right > st.left;
+    el.style.paddingTop = Math.round(hd.bottom + 4) + 'px'; el.style.paddingBottom = Math.round(navUnder ? innerHeight - nv.top + 6 : 8) + 'px';
+    el.style.paddingLeft = Math.round(st.left) + 'px'; el.style.paddingRight = Math.round(innerWidth - st.right) + 'px'; };
+  place(); addEventListener('resize', place);
   el.querySelector('.atl-rods').addEventListener('click', openHearts);
   road.addEventListener('click', e => {
     const buy = e.target.closest('.wbuy'); if (buy){ if (buyMap(buy.dataset.buy)){ close(); openAtlas(); } return; }
     const b = e.target.closest('.rb'); if (!b) return; const i = +b.closest('.rn').dataset.i, m = ATLAS[i], st = atState(m); theme(i);
     if (st.kind === 'open'){ openMapCard(m, close); return; }
     const n = b.closest('.rn'); n.classList.remove('nope'); void n.offsetWidth; n.classList.add('nope'); blip(220, .08, 'square', .04); });
-  el.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('.mcard')) close(); });
   // draw the winding road through the stops, roll the walked part out and bring the current map to the middle
   const drawPath = () => { const W = road.clientWidth; if (!W) return; road.style.setProperty('--lw', Math.max(80, Math.round(W * .71 - 66)) + 'px'); const pts = ATLAS.map((_, i) => [xs(i) / 100 * W, ys(i) + 40]);
     const curve = upto => { let d = `M${pts[0][0]} ${pts[0][1] + 70}L${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i <= upto; i++){ const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], my = (y0 + y1) / 2; d += `C${x0} ${my} ${x1} ${my} ${x1} ${y1}`; } return d; };
@@ -2744,6 +2754,10 @@ function openMapCard(m, closeAtlas){
 }
 // the old entry point opens the map screen
 function openWorlds(){ openAtlas(); }
+// the map screen is the home screen: leaving it (a map's card, time attack) shows the game; the Map tab is marked while it is up
+function closeAtlas(){ $('atlas')?.remove(); document.body.classList.remove('atlas-open'); homeNav(); }
+function homeNav(){ const L = $('layer'), sheet = !L.hidden && L.querySelector(':scope > [data-nav]'); if (sheet) return;
+  ['mapBtn', 'shopBtn', 'lbBtn', 'profBtn', 'setBtn'].forEach(id => $(id).setAttribute('aria-current', id === 'mapBtn' && $('atlas') ? 'true' : 'false')); }
 function switchWorld(w){
   if (S && S.phase !== 'over' && S.phase !== 'nohearts' && S.phase !== 'fire' && S.phase !== 'settle') saveRun();
   setWorld(w); wipe(); newGame(mode === 'duel' ? 'free' : mode); blip(523, .1, 'triangle', .06); setTimeout(() => blip(784, .14, 'triangle', .06), 90);
@@ -5191,7 +5205,7 @@ $('shopBtn').addEventListener('click', () => openShop('up'));
 $('livesBtn').addEventListener('click', openHearts);
 $('setBtn').addEventListener('click', openSettings);
 $('profBtn').addEventListener('click', () => openProfile());
-const setMode = m => { if (S && S.phase !== 'fire' && S.phase !== 'settle') saveRun(); ls.set('sekme-mode', m); $('mFree').setAttribute('aria-pressed', m === 'free'); $('mDaily').setAttribute('aria-pressed', m === 'time'); hudKey = ''; newGame(m); };
+const setMode = m => { if (S && S.phase !== 'fire' && S.phase !== 'settle') saveRun(); ls.set('sekme-mode', m); $('mFree').setAttribute('aria-pressed', m === 'free'); $('mDaily').setAttribute('aria-pressed', m === 'time'); hudKey = ''; newGame(m); if (m === 'time') closeAtlas(); };
 $('mFree').addEventListener('click', () => setMode('free'));
 $('mDaily').addEventListener('click', () => setMode('time'));
 addEventListener('resize', fit);
@@ -5202,7 +5216,7 @@ if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 if (location.hash === '#debug') window.__sk = { art: () => MAPS.map(m => { const D = MAPDEF[m], list = [...D.list.map(x => [x, 'list']), ...D.alt.map(x => [x, 'alt']), [D.bomb, 'bomb']];
     return { m, name:T(D.name), sp:list.map(([x, kind]) => { const c = document.createElement('canvas'); c.width = c.height = 240; const keep = cx; cx = c.getContext('2d'); cx.translate(120, 120); cx.scale(3.2, 3.2);
       try{ drawSpecies(x, 54, .35, { ph:0, dir:1, hit:0, max:x.from || 1, type:kind === 'bomb' ? 'bomb' : 'n', v:kind === 'alt' ? 1 : 0, c:0, r:0 }); } finally { cx = keep; } return { n:x.n, kind, from:x.from || 0, img:c.toDataURL('image/png') }; }),
-      caps:D.chars.map(f => ({ id:f.id, name:T('fn_' + f.id), role:T('fr_' + f.id), img:charThumb(f) })) }; }), lite: () => LITE, hearts: openHearts, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, i18n: () => ({ I18N, ARC, NEUTRAL, SPACE_T, SP_TXT, all:MAPS.flatMap(m => [...MAPDEF[m].list, ...MAPDEF[m].alt, MAPDEF[m].bomb]).map(x => x.n) }), audit: () => ({ isOpen, bossScene, bossesDone, bossesDown, nextTurn, mapK, scoreOf, aimTrace, rollCards, heartMax, hitBlock, eventNow, upv, levelBonus, dexDone, Qs:() => Qs, qProg,  T, setLang, setWorld, I18N, MAPS, BADGES, CARDS:Object.keys(CARDS), EVENTS, QUESTS, SKINS, SHOP:Object.keys(SHOP), chars:allChars().map(c => c.id), PW, pwOf, buyPower, charLevel, fisherOf, selId, wallet:() => wallet, lateMul, hpFor, eventsNow }), quests: () => Qs, aquarium: openAquarium, login: openLogin, xp: () => xpMap, skins: () => skins, spawnBoss, cellFree, rewardAd, isOpen, snapShare, resultCard, openLayer, state: () => S, draw, setWorld, parseDuel, duelCode, runKey, lv, speedNow, endVolley, nextTurn, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; if (!localStorage.getItem('sekme-paytest')) S.paid = true; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
+      caps:D.chars.map(f => ({ id:f.id, name:T('fn_' + f.id), role:T('fr_' + f.id), img:charThumb(f) })) }; }), lite: () => LITE, hearts: openHearts, closeAtlas, home: openAtlas, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, i18n: () => ({ I18N, ARC, NEUTRAL, SPACE_T, SP_TXT, all:MAPS.flatMap(m => [...MAPDEF[m].list, ...MAPDEF[m].alt, MAPDEF[m].bomb]).map(x => x.n) }), audit: () => ({ isOpen, bossScene, bossesDone, bossesDown, nextTurn, mapK, scoreOf, aimTrace, rollCards, heartMax, hitBlock, eventNow, upv, levelBonus, dexDone, Qs:() => Qs, qProg,  T, setLang, setWorld, I18N, MAPS, BADGES, CARDS:Object.keys(CARDS), EVENTS, QUESTS, SKINS, SHOP:Object.keys(SHOP), chars:allChars().map(c => c.id), PW, pwOf, buyPower, charLevel, fisherOf, selId, wallet:() => wallet, lateMul, hpFor, eventsNow }), quests: () => Qs, aquarium: openAquarium, login: openLogin, xp: () => xpMap, skins: () => skins, spawnBoss, cellFree, rewardAd, isOpen, snapShare, resultCard, openLayer, state: () => S, draw, setWorld, parseDuel, duelCode, runKey, lv, speedNow, endVolley, nextTurn, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; if (!localStorage.getItem('sekme-paytest')) S.paid = true; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
 
 /* ---------- Closing sheets the expected ways: Android back, Esc, a tap outside; the open sheet's button is marked ---------- */
@@ -5215,12 +5229,12 @@ function closeTop(){
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && closeTop()) e.preventDefault(); });
 $('layer').addEventListener('click', e => { if (e.target === $('layer')) closeTop(); });
 { const NAVMAP = { maps:'mapBtn', aqua:'profBtn', shop:'shopBtn', board:'lbBtn', profile:'profBtn', settings:'setBtn', guide:'setBtn' };
-  const mark = () => { const L = $('layer'), cur = L.hidden ? null : L.querySelector(':scope > [data-nav]'), on = cur && NAVMAP[cur.dataset.nav];
+  const mark = () => { const L = $('layer'), cur = L.hidden ? null : L.querySelector(':scope > [data-nav]'), on = cur ? NAVMAP[cur.dataset.nav] : $('atlas') ? 'mapBtn' : null;
     ['mapBtn', 'shopBtn', 'lbBtn', 'profBtn', 'setBtn'].forEach(id => $(id).setAttribute('aria-current', id === on ? 'true' : 'false'));
     if (cur && (cur.dataset.nav === 'maps' || cur.dataset.nav === 'board')){ const sn = ls.get('sekme-navseen', []); if (!sn.includes(cur.dataset.nav)){ sn.push(cur.dataset.nav); ls.set('sekme-navseen', sn); } } updateDots(); };
   new MutationObserver(mark).observe($('layer'), { childList:true, attributes:true, attributeFilter:['hidden'] }); mark(); }
 { const AppP = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-  if (AppP) AppP.addListener('backButton', () => { if (closeTop()) return; if (S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); AppP.minimizeApp(); }); }
+  if (AppP) AppP.addListener('backButton', () => { if (closeTop()) return; if (document.querySelector('.mcard')){ document.querySelector('.mcard .mc-x')?.click(); return; } if (!$('atlas') && S && S.phase !== 'fire' && S.phase !== 'settle'){ if (S.phase === 'aim' || S.phase === 'card') saveRun(); openAtlas(); return; } if (S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); AppP.minimizeApp(); }); }
 applyLang(); adsInit(); iapInit();
 { const m0 = ls.get('sekme-mode', 'free') === 'time' ? 'time' : 'free'; $('mFree').setAttribute('aria-pressed', m0 === 'free'); $('mDaily').setAttribute('aria-pressed', m0 === 'time'); newGame(m0); }
 renderControls(); renderPurse(); fit(); requestAnimationFrame(loop);

@@ -8,7 +8,7 @@ for (const [l, w, h] of [['tr', 390, 800], ['ar', 360, 740], ['de', 1366, 768]])
   await p.reload(); await p.waitForTimeout(800);
   await p.evaluate(() => window.__sk.worlds()); await p.waitForTimeout(300); await p.screenshot({ path:`mu_${l}_1.png` });
   await p.evaluate(() => { document.querySelector('.rb[data-w="portal"]').click(); }); await p.waitForTimeout(400); await p.screenshot({ path:`mu_${l}_2.png` });
-  await p.evaluate(() => document.querySelector('.atl-back').click()); await p.waitForTimeout(200);
+  await p.evaluate(() => window.__sk.closeAtlas()); await p.waitForTimeout(200);
   console.log(l, 'hscroll', await p.evaluate(() => document.documentElement.scrollWidth > innerWidth));
   // accept a duel by code
   await p.evaluate(() => { window.__sk.board(); document.querySelector('[data-tab=duel]').click(); }); await p.waitForTimeout(300);
