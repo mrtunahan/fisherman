@@ -5286,10 +5286,11 @@ function openEvents(done){
 }
 function launchFlow(){
   const fresh = ls.get('sekme-runs', 0) < 1 || ls.get('sekme-tut', 0) < 3, duel = /[?&#]d=/.test(location.search + location.hash);
+  // the home screen is built under the splash, so the game never shows between the two
+  const home = !duel && !fresh && S && S.phase === 'aim'; if (home) openAtlas();
   showSplash(() => {
     if (duel){ duelInvite(); return; }
-    if (fresh || !S || S.phase !== 'aim') return;
-    openAtlas();
+    if (!home) return;
     const reward = () => { if (loginState().due || streakAtRisk()) openLogin(); };
     if (ls.get('sekme-evday', 0) !== today()){ ls.set('sekme-evday', today()); openEvents(reward); } else reward();
   });
