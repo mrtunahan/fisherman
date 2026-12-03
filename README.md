@@ -27,22 +27,22 @@ Yemi fırlatıp sektirdiğin, yaratıkları sınıra ulaşmadan yakaladığın b
 
 ## Haritalar ve bosslar
 
-Haritalar bir **yol haritası** üzerinde sırayla açılır. Her haritada, bir sonraki haritanın eşiğine kadar **her 10 turda bir boss** gelir; bir haritanın bütün bosslarını yenince yolun devamı açılır. Yenilen bosslar oyunlar arasında birikir; istersen sonraki haritayı elmasla da açabilirsin. Her boss yenilince haritanın bütün bosslarının sıralandığı kısa bir sahne çıkar.
+Haritalar sırayla açılır; oyun açılış ekranından sonra doğrudan **Haritalar** ekranıyla başlar. Bu ekranda 25 harita yer alır: ilk 10'u oynanır, kalan 15'i yakında gelecek haritalardır. Seçilen haritanın teması bütün ekranı kaplar; bir haritaya girince önce o haritanın kartı açılır, "Oyuna gir" ile oyun başlar. Her haritada, bir sonraki haritanın eşiğine kadar **her 10 turda bir boss** gelir; bir haritanın bütün bosslarını yenince yolun devamı açılır. Yenilen bosslar oyunlar arasında birikir; istersen sonraki haritayı elmasla da açabilirsin. Her boss yenilince haritanın bütün bosslarının sıralandığı kısa bir sahne çıkar.
 
 | # | Harita | Boss | Zorluk ve ödül |
 |---|---|---|---|
-| 1 | Deniz | 3 | ×1 |
-| 2 | Akademi | 3 | ×1 |
-| 3 | Uzay | 4 | ×1.1 |
-| 4 | Dino Vadisi | 5 | ×1.2 |
-| 5 | Şeker Diyarı | 6 | ×1.3 |
-| 6 | Gladyatör Arenası | 7 | ×1.4 |
-| 7 | Samuray Vadisi | 8 | ×1.5 |
+| 1 | Mercan Resifi | 3 | ×1 |
+| 2 | Büyü Kulesi | 3 | ×1 |
+| 3 | Halka Gezegeni | 4 | ×1.1 |
+| 4 | Dinozor Vadisi | 5 | ×1.2 |
+| 5 | Şeker Krallığı | 6 | ×1.3 |
+| 6 | Güneş Arenası | 7 | ×1.4 |
+| 7 | Sakura Geçidi | 8 | ×1.5 |
 | 8 | Viking Fiyordu | 9 | ×1.6 |
-| 9 | Firavun Çölü | 10 | ×1.8 |
-| 10 | Ejderha Kalesi | 10 | ×2 |
+| 9 | Firavun Kumları | 10 | ×1.8 |
+| 10 | Mavi Hisar | 10 | ×2 |
 
-Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 patlayan bomba. Gladyatör Arenası, Samuray Vadisi ve Viking Fiyordu'nda yaratıkların yerini kart tarzı insan savaşçılar alır; bu haritalarda metinler de "savaşçı" ve "yendin" diliyle yazılır. Tahtada ayrıca altın yaratıklar, zırhlı, bölünen, kayan ve iyileştiren yaratıklar, tamponlar, sekme taşları, kapılar ve yardımcılar (güç halkası, prizma, zıplama yayı) çıkar.
+Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 patlayan bomba. Güneş Arenası, Sakura Geçidi ve Viking Fiyordu'nda yaratıkların yerini kart tarzı insan savaşçılar alır; bu haritalarda metinler de "savaşçı" ve "yendin" diliyle yazılır. Tahtada ayrıca altın yaratıklar, zırhlı, bölünen, kayan ve iyileştiren yaratıklar, tamponlar, sekme taşları, kapılar ve yardımcılar (güç halkası, prizma, zıplama yayı) çıkar.
 
 ## İlerleme
 
@@ -56,7 +56,8 @@ Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 pat
 ## Ekranlar
 
 - **Açılış:** Hooook logosu, canlı bir deniz sahnesinde. Oyun yalnızca "Başlamak için dokun" düğmesiyle açılır. Ardından günde bir kez haftanın etkinlikleri, sonra günlük ödül gelir.
-- **Harita:** Hareketli yol haritası. Bulunduğun harita, yenilen bosslar, kilitli haritaların koşulu ve elmasla açma burada görünür.
+- **Haritalar:** Açılıştan sonra ilk gelen ekran; Harita düğmesi de onu açar. 25 harita bir şeritte durur, seçilen haritanın teması bütün ekranı kaplar; büyük görsel, tema, yenilen bosslar, kilitli haritanın koşulu ve elmasla açma burada görünür.
+- **Harita kartı:** Bir haritaya girince ortada açılır: haritanın kaptanlı resmi, numarası, sonraki haritanın nasıl açılacağı ve "Oyuna gir".
 - **Atölye:** Yükseltmeler, kaptanlar, görünümler ve elmas.
 - **Sıralama:** Serbest oyunun en iyi turu ve zamana karşı skoru dünya genelinde. Etkinlikler ve Düello da bu ekrandadır.
 - **Profil:** Oltaların ve rekorların. Alt sekmelerde koleksiyon (harita başına tür defteri), kaptanlar, görünümler, rozetler, görevler ve etkinlikler yer alır.
@@ -87,7 +88,7 @@ Ardından tarayıcıda `http://localhost:8080` adresini aç. Adresin sonuna `#de
 | `www/` | Uygulamaya giren derlenmiş oyun ve gömülü yazı tipleri |
 | `play/` | Tarayıcı sürümü (GitHub Pages) |
 | `android/` | Capacitor'ın ürettiği Android Studio projesi |
-| `assets/` | Simge, açılış ekranı ve logo kaynakları |
+| `assets/` | Simge, açılış ekranı ve logo kaynakları; `assets/maps` harita ekranı görselleri (`tools/atlas-art.py` üretir) |
 | `server/` | İsteğe bağlı sıralama ve kayıt sunucusu |
 | `store/` | Play Store görselleri ve 6 dilde metinler |
 | `tests/` | Otomatik testler (Playwright) |

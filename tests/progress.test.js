@@ -28,10 +28,14 @@ const { chromium } = require('playwright');
     K.setWorld('samurai'); o.words = [A.T('r_species'), A.T('aq_h')]; K.setWorld('sea'); o.wordsSea = A.T('r_species');
     return o; });
   await p.waitForTimeout(3500);
-  // roadmap and profile
+  // map screen, map card and profile
   await p.evaluate(() => { document.getElementById('layer').hidden = true; window.__sk.state().phase = 'aim'; }); await p.click('#mapBtn'); await p.waitForTimeout(1600);
-  const road = await p.evaluate(() => ({ nodes:document.querySelectorAll('.road .rn').length, locked:document.querySelectorAll('.road .rn.lock').length, path:!!document.querySelector('.rp1').getAttribute('d'), events:!!document.querySelector('.road-sheet .evbox'), dex:!!document.querySelector('.road-sheet .aqrow') }));
-  await p.screenshot({ path:'pr_road.png' }); await p.click('#wClose'); await p.click('#profBtn'); await p.waitForTimeout(600);
+  const road = await p.evaluate(() => ({ tiles:document.querySelectorAll('#atlas .atl-tile').length, locked:document.querySelectorAll('#atlas .atl-tile.lock').length, theme:getComputedStyle(document.getElementById('atlas')).getPropertyValue('--c').trim(), name:document.querySelector('.atl-name').textContent }));
+  await p.click('.atl-tile[data-w="volcano"]'); await p.waitForTimeout(300); road.soon = await p.evaluate(() => document.querySelector('.atl-go').disabled);
+  await p.click('.atl-tile[data-w="arcane"]'); await p.waitForTimeout(300); await p.click('.atl-go'); await p.waitForTimeout(400);
+  road.card = await p.evaluate(() => ({ tag:document.querySelector('.mc-tag').textContent, name:document.querySelector('.mc-body h2').textContent, next:document.querySelector('.mc-body p')?.textContent }));
+  await p.click('.mc-go'); await p.waitForTimeout(500); road.after = await p.evaluate(() => ({ atlas:!!document.getElementById('atlas'), world:window.__sk.state().world }));
+  await p.click('#profBtn'); await p.waitForTimeout(600);
   const prof = await p.evaluate(() => ({ tabs:[...document.querySelectorAll('.pftabs button')].map(b => b.dataset.tab).join(), rods:document.querySelectorAll('.pfrods svg.rod').length, dex:document.querySelectorAll('.pfgrid .pfc').length }));
   await p.screenshot({ path:'pr_profile.png' });
   const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg + ' ' + JSON.stringify({ r, road, prof })); process.exitCode = 1; } else console.log('ok   ' + msg); };
@@ -44,6 +48,7 @@ const { chromium } = require('playwright');
   check(!r.spaceBefore && r.spaceAfter && r.arcaneDown === 3, 'Arcane’in 3 bossu yenilince Uzay açılır');
   check(r.mapK[0] === 1 && r.mapK[1] === 2, 'Harita zorluğu: Arcane ×1, Kale ×2');
   check(r.words[0] === 'Savaşçı' && r.words[1] === 'Savaşçı Defteri' && r.wordsSea === 'Tür', 'Samuray Vadisi savaşçı diliyle konuşur');
-  check(road.nodes === 10 && road.locked >= 7 && road.path && !road.events && !road.dex, 'Harita sekmesi yalnızca 10 duraklı yol');
+  check(road.tiles === 25 && road.locked >= 22 && road.soon && road.name, 'Harita ekranı: 25 harita, açılmayanlar kilitli, yeni 15 harita yakında');
+  check(road.card.tag === 'HARİTA 02 / 25' && road.card.name === 'Büyü Kulesi' && /Halka Gezegeni/.test(road.card.next || '') && !road.after.atlas && road.after.world === 'arcane', 'Harita kartı: numara, ad, sonraki harita; Oyuna gir haritayı başlatır');
   check(prof.tabs === 'dex,caps,skins,badges,quests,events' && prof.rods === 3 && prof.dex === 10, 'Profil: 6 alt sekme, 3 olta, 10 koleksiyon');
   console.log('errors', JSON.stringify(errs)); await b.close(); })();

@@ -41,7 +41,7 @@ const audit = () => {
       localStorage.setItem('sekme-seen', JSON.stringify(['Hamsi', 'Karides', 'İstavrit', 'Denizyıldızı'])); const d = new Date(); localStorage.setItem('sekme-login', JSON.stringify({ last:Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), n:0 })); }, lang);
     await p.reload(); await p.waitForTimeout(900);
     for (const [sc, js] of SCREENS){
-      await p.evaluate(() => { const L = document.getElementById('layer'); L.replaceChildren(); L.hidden = true; const S = window.__sk.state(); if (S.phase !== 'aim') S.phase = 'aim'; });
+      await p.evaluate(() => { document.getElementById('atlas')?.remove(); document.querySelector('.mcard')?.remove(); document.body.classList.remove('atlas-open'); const L = document.getElementById('layer'); L.replaceChildren(); L.hidden = true; const S = window.__sk.state(); if (S.phase !== 'aim') S.phase = 'aim'; });
       if (js) await p.evaluate(js); await p.waitForTimeout(250);
       const r = await p.evaluate(audit); const key = `${w}x${h}/${lang}/${sc}`; const bad = Object.entries(r).filter(([k, v]) => k === 'hscroll' ? v : v.length);
       if (bad.length) report[key] = Object.fromEntries(bad);

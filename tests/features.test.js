@@ -8,21 +8,25 @@ const { chromium } = require('playwright');
   await p.reload(); await p.waitForTimeout(900);
   const out = {};
   // 1. double tap on every bottom button: one sheet, one close
-  for (const id of ['mapBtn', 'shopBtn', 'lbBtn', 'setBtn']){
+  for (const id of ['shopBtn', 'lbBtn', 'setBtn']){
     await p.click('#' + id); await p.click('#' + id); await p.waitForTimeout(150);
     const n = await p.evaluate(() => document.querySelectorAll('#layer > .sheet').length);
     await p.evaluate(() => { const c = document.querySelector('#layer .sheet .acts .ctl'); c.click(); }); await p.waitForTimeout(100);
     out['dbl_' + id] = [n, await p.evaluate(() => document.getElementById('layer').hidden)];
   }
+  // the map button opens one map screen, however often it is pressed
+  await p.click('#mapBtn'); await p.evaluate(() => document.getElementById('mapBtn').click()); await p.waitForTimeout(150);
+  out.dbl_mapBtn = [await p.evaluate(() => document.querySelectorAll('#atlas').length), true]; await p.click('.atl-back'); await p.waitForTimeout(100);
   // switching from one bottom sheet to another and closing leaves nothing behind
   await p.click('#shopBtn'); await p.click('#lbBtn'); await p.waitForTimeout(100); await p.click('#lbClose'); await p.waitForTimeout(100); out.swap = await p.evaluate(() => document.getElementById('layer').hidden);
   // 2. maps: locks, buying with diamonds, weekly event
   await p.click('#mapBtn'); await p.waitForTimeout(300);
-  out.locked = await p.evaluate(() => [...document.querySelectorAll('.rn.lock .rb')].map(x => x.dataset.w));
+  const lockedPlayed = () => p.evaluate(() => [...document.querySelectorAll('.atl-tile.lock')].filter(x => +x.dataset.i < 10).map(x => x.dataset.w));
+  out.locked = await lockedPlayed();
   await p.screenshot({ path:'gr_maps.png' });
-  await p.click('.wbuy[data-buy="space"]'); await p.waitForTimeout(500);
-  out.afterBuy = await p.evaluate(() => [[...document.querySelectorAll('.rn.lock .rb')].map(x => x.dataset.w), localStorage.getItem('sekme-gems')]);
-  await p.click('#wClose');
+  await p.click('.atl-tile[data-w="space"]'); await p.waitForTimeout(300); await p.click('.atl-go'); await p.waitForTimeout(500);
+  out.afterBuy = [await lockedPlayed(), await p.evaluate(() => localStorage.getItem('sekme-gems'))];
+  await p.click('.atl-back');
   // 3. quests progress
   await p.evaluate(() => { const K = window.__sk; for (let i = 0; i < 4; i++){ K.state().blocks.forEach(x => { x.hp = 1; }); K.shoot(70 + i * 10); let n = 0; while (K.state().phase === 'fire' && n++ < 5000) K.tick(.033); } });
   await p.waitForTimeout(1200);

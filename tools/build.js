@@ -32,10 +32,15 @@ const out = path.resolve(root, process.argv[2] || 'www/index.html');
 fs.mkdirSync(path.dirname(out), { recursive:true });
 fs.writeFileSync(out, page);
 console.log('wrote', path.relative(root, out), page.length, 'bytes');
+// the map screen's pictures (made by tools/atlas-art.py) sit next to the page in maps/
+const copyMaps = dir => { const src = path.join(root, 'assets/maps'), dst = path.join(dir, 'maps'); if (!fs.existsSync(src)) return; fs.mkdirSync(dst, { recursive:true });
+  for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(dst, f)); };
+copyMaps(path.dirname(out));
 // the same page is the web version on GitHub Pages (mrtunahan.github.io/fisherman/play/): duel links open it
 if (!process.argv[2]){
   const play = path.join(root, 'play'); fs.mkdirSync(path.join(play, 'fonts'), { recursive:true });
   fs.writeFileSync(path.join(play, 'index.html'), page);
   for (const f of fs.readdirSync(path.join(root, 'www/fonts'))) fs.copyFileSync(path.join(root, 'www/fonts', f), path.join(play, 'fonts', f));
+  copyMaps(play);
   console.log('wrote play/index.html');
 }
