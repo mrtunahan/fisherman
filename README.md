@@ -27,7 +27,7 @@ Yemi fırlatıp sektirdiğin, yaratıkları sınıra ulaşmadan yakaladığın b
 
 ## Haritalar ve bosslar
 
-Haritalar sırayla açılır; oyun açılış ekranından sonra doğrudan **Haritalar** ekranıyla başlar. Bu ekran kıvrımlı bir yoldur: 25 harita aşağıdan yukarı sıralanır, ilk 10'u oynanır, kalan 15'i yakında gelecek haritalardır. Yol kaydırıldıkça ekranın ortasındaki haritanın teması bütün ekranı kaplar; bir haritaya girince önce o haritanın kartı açılır, "Oyuna gir" ile oyun başlar. Her haritada, bir sonraki haritanın eşiğine kadar **her 10 turda bir boss** gelir; bir haritanın bütün bosslarını yenince yolun devamı açılır. Yenilen bosslar oyunlar arasında birikir; istersen sonraki haritayı elmasla da açabilirsin. Her boss yenilince haritanın bütün bosslarının sıralandığı kısa bir sahne çıkar.
+Haritalar sırayla açılır; oyun açılış ekranından sonra doğrudan ana ekran olan **Haritalar** ekranıyla başlar. Bu ekran kıvrımlı bir yoldur: 25 harita aşağıdan yukarı sıralanır, ilk 10'u oynanır, kalan 15'i yakında gelecek haritalardır. Yol kaydırıldıkça ortadaki haritanın teması bütün ekranı kaplar. Bir haritaya dokununca kartı açılır ve oyun modu sorulur: Serbest ya da Zamana Karşı. Her haritada, bir sonraki haritanın eşiğine kadar **her 10 turda bir boss** gelir; bir haritanın bütün bosslarını yenince yolun devamı açılır. Yenilen bosslar oyunlar arasında birikir; istersen sonraki haritayı elmasla da açabilirsin. Her boss yenilince haritanın bütün bosslarının sıralandığı kısa bir sahne çıkar.
 
 | # | Harita | Boss | Zorluk ve ödül |
 |---|---|---|---|
@@ -56,8 +56,8 @@ Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 pat
 ## Ekranlar
 
 - **Açılış:** Hooook logosu, canlı bir deniz sahnesinde. Oyun yalnızca "Başlamak için dokun" düğmesiyle açılır. Ardından günde bir kez haftanın etkinlikleri, sonra günlük ödül gelir.
-- **Haritalar (ana ekran):** Açılıştan sonra gelen ana ekran; oyundan Harita sekmesiyle dönülür. Üstte mod seçimi ve altın, altta sekmeler durur; sekmeler ortadaki haritanın rengine bürünür. 25 harita kıvrımlı bir yolun durakları; her durakta haritanın görseli, adı, teması, yenilen bosslar, kilitli haritanın koşulu ve elmasla açma görünür. Yol kaydırıldıkça ortadaki haritanın teması bütün ekranı kaplar.
-- **Harita kartı:** Bir haritaya girince ortada açılır: haritanın kaptanlı resmi, numarası, sonraki haritanın nasıl açılacağı ve "Oyuna gir".
+- **Haritalar (ana ekran):** Açılıştan sonra gelen ekran; oyundan üstteki Haritalar düğmesiyle dönülür. Üstte solda oltalar, sağda altın; altta Atölye, Sıralama, Profil, Ayarlar sekmeleri durur ve hepsi ortadaki haritanın rengine bürünür. Yolda bir tekne oyuncunun bulunduğu haritaya ilerler; her durağın yanında yalnızca haritanın adı yazar.
+- **Harita kartı:** Bir haritaya dokununca ortada açılır: haritanın kaptanlı resmi, numarası, sonraki haritanın nasıl açılacağı ve iki düğme (Serbest, Zamana Karşı). Kilitli haritada açılma koşulu ve elmasla açma görünür.
 - **Atölye:** Yükseltmeler, kaptanlar, görünümler ve elmas.
 - **Sıralama:** Serbest oyunun en iyi turu ve zamana karşı skoru dünya genelinde. Etkinlikler ve Düello da bu ekrandadır.
 - **Profil:** Oltaların ve rekorların. Alt sekmelerde koleksiyon (harita başına tür defteri), kaptanlar, görünümler, rozetler, görevler ve etkinlikler yer alır.

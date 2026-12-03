@@ -12,13 +12,13 @@ const { chromium } = require('playwright');
     o.rods0 = K.hp().n; o.hearts = S.hearts; K.shoot(80); o.rods1 = K.hp().n; run(); S.phase = 'aim'; K.shoot(80); o.rods2 = K.hp().n; run();
     K.setHp(0, Date.now()); K.newGame('free', true); S = K.state(); document.getElementById('layer').hidden = true; K.shoot(80); o.noRod = [S.phase, document.querySelector('#layer [data-nav]')?.dataset.nav];
     // time attack
-    K.setHp(3, Date.now()); document.getElementById('layer').hidden = true; document.getElementById('mDaily').click(); S = K.state(); document.getElementById('layer').hidden = true;
+    K.setHp(3, Date.now()); document.getElementById('layer').hidden = true; K.mode('time'); S = K.state(); document.getElementById('layer').hidden = true;
     o.ta0 = [S.mode, S.timeLeft]; K.shoot(80); run(); o.taRod = K.hp().n;
     const t1 = S.timeLeft;
     S.blocks = []; S.obs = [{ c:3, r:5, kind:'clock', id:77, yo:0 }]; S.phase = 'aim'; S.balls = 1; S.launchX = 210; K.shoot(90 - .001); const ran = run(); o.clock = Math.round((S.timeLeft - t1 + ran * .033) * 10) / 10; o.clockGone = !S.obs.some(x => x.kind === 'clock');
     S.broken = 17; S.phase = 'aim'; for (let i = 0; i < 400 && S.phase !== 'over'; i++) K.tick(.5); o.taOver = [S.phase, document.querySelector('#layer .big')?.textContent];
     // map road: a boss every 10 rounds on the sea, the third opens nothing (arcane is open anyway); arcane's three open space
-    document.getElementById('mFree').click(); K.setWorld('arcane'); K.newGame('free', true); S = K.state(); document.getElementById('layer').hidden = true;
+    K.mode('free'); K.setWorld('arcane'); K.newGame('free', true); S = K.state(); document.getElementById('layer').hidden = true;
     o.spaceBefore = A.isOpen('space'); o.mapK = [A.mapK()];
     for (const t of [9, 19, 29]){ S.turn = t; S.blocks = []; S.paid = true; A.nextTurn(); document.getElementById('layer').hidden = true; S.phase = 'aim'; const B = S.blocks.find(x => x.boss); o['boss' + (t + 1)] = B ? B.k : 0; if (B){ B.hp = 1; A.hitBlock(B, { n:0, walls:0 }); } }
     o.spaceAfter = A.isOpen('space'); o.arcaneDown = A.bossesDown('arcane');

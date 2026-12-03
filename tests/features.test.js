@@ -24,7 +24,7 @@ const { chromium } = require('playwright');
   const lockedPlayed = () => p.evaluate(() => [...document.querySelectorAll('.rn.lock:not(.soon) .rb')].map(x => x.dataset.w));
   out.locked = await lockedPlayed();
   await p.screenshot({ path:'gr_maps.png' });
-  await p.click('.wbuy[data-buy="space"]'); await p.waitForTimeout(500);
+  await p.click('.rb[data-w="space"]'); await p.waitForTimeout(400); await p.click('.mc-buy'); await p.waitForTimeout(500);
   out.afterBuy = [await lockedPlayed(), await p.evaluate(() => localStorage.getItem('sekme-gems'))];
   await p.evaluate(() => window.__sk.closeAtlas());
   // 3. quests progress

@@ -45,7 +45,7 @@ const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#efe7f6', '#f8e8ec', '#e4eef3'];
     // 4. captains and bait powers
     await setup('arena'); await p.evaluate(() => window.__sk.shopTab('fish')); await p.waitForTimeout(500); raw.push(await p.screenshot());
     // 5. time attack: the clock in the middle, a +5 s clock on the board
-    await setup('viking'); await p.click('#mDaily'); await p.waitForTimeout(300); await board([[0, 0, 60], [2, 0, 80], [3, 0, 45], [5, 0, 70], [1, 1, 40], [4, 1, 55, 'armor'], [6, 1, 30], [0, 2, 25], [3, 2, 35], [5, 3, 20]], { turn:14, balls:18, obs:[{ c:2, r:4, kind:'clock', id:7, yo:0 }] });
+    await setup('viking'); await p.evaluate(() => window.__sk.mode('time')); await p.waitForTimeout(300); await board([[0, 0, 60], [2, 0, 80], [3, 0, 45], [5, 0, 70], [1, 1, 40], [4, 1, 55, 'armor'], [6, 1, 30], [0, 2, 25], [3, 2, 35], [5, 3, 20]], { turn:14, balls:18, obs:[{ c:2, r:4, kind:'clock', id:7, yo:0 }] });
     await p.evaluate(() => { const S = window.__sk.state(); S.timeLeft = 97.4; S.broken = 42; S.paid = true; window.__sk.tick(.01); }); await p.waitForTimeout(300); raw.push(await p.screenshot());
     // 6. duel invitation over the egypt board
     await setup('egypt');
