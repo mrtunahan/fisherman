@@ -485,51 +485,47 @@ body.atlas-open .homeb{visibility:hidden}header > .purse{justify-self:end;grid-c
 .atl-scroll{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:560px;margin:0 auto;padding:0 0 12px;box-sizing:border-box;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent)}
 .atl-scroll::-webkit-scrollbar{display:none}
 .atl-note{margin:6px auto 0;max-width:420px;text-align:center;font:700 .8rem/1.35 var(--display);background:#0e4a50;border:2px solid rgba(255,255,255,.5);border-radius:14px;padding:8px 12px}
-.road{position:relative;flex:none;margin:4px 0 8px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round' stroke-width='2' opacity='.32'%3E%3Cpath d='M10 20q6-5 12 0t12 0'/%3E%3Cpath d='M70 62q6-5 12 0t12 0'/%3E%3Cpath d='M84 14q4-3 8 0'/%3E%3Cpath d='M22 74q4-3 8 0'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 90px}
+.road{position:relative;flex:none;margin:4px 0 8px;overflow:hidden}
+.atl-sea,.atl-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.atl-sea{z-index:0}.atl-sky{z-index:2}
 .decos{position:absolute;inset:0;pointer-events:none}
 .dc{position:absolute;display:block;pointer-events:none}
-.dc-isle{width:calc(var(--iw) * .42 * var(--s));aspect-ratio:80/64;transform:translate(-50%,-50%)}.dc-isle svg{width:100%;height:100%;display:block}
-.dc-cloud{width:calc(var(--iw) * .55);aspect-ratio:2;transform:translateX(-50%);filter:drop-shadow(0 6px 0 rgba(10,80,110,.18));animation:dcdrift 14s ease-in-out infinite alternate;animation-delay:var(--d,0s)}.dc-cloud svg{width:100%;height:100%;display:block}
-@keyframes dcdrift{to{margin-left:18px}}
+.dc-isle{width:calc(var(--iw) * .34 * var(--s));aspect-ratio:80/64;transform:translate(-50%,-50%)}.dc-isle svg{width:100%;height:100%;display:block}
 .rpath{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.rpath path{fill:none;stroke-linecap:butt}
-.rpath .rp0{stroke:rgba(6,70,96,.28);stroke-width:30;transform:translateY(8px)}
-.rpath .rpe{stroke:#4a2c12;stroke-width:26}
-.rpath .rpu{stroke:#b9a184;stroke-width:18;stroke-dasharray:8 2.5}
-.rpath .rp1{stroke:#d9a064;stroke-width:18;stroke-dasharray:8 2.5}
-.rpath .rpr{stroke:rgba(255,236,200,.55);stroke-width:2;stroke-dasharray:8 2.5;transform:translateY(-6px)}
+.rpath .rp1{display:none}
+.rpath .bsh{fill:none;stroke:rgba(6,70,96,.25);stroke-width:26;stroke-linecap:round}
+.rpath .bpl line{stroke:#a89a8a;stroke-width:6.5;stroke-linecap:round}
+.rpath .bpo line{stroke:#6b5a4a;stroke-width:3.2;stroke-linecap:round}
+.rpath .brl{fill:none;stroke:#7a6a5a;stroke-width:2.4}
+.rpath .br{opacity:.8}.rpath .br.on{opacity:1}
+.rpath .br.on .bpl line{stroke:#d9a064;filter:drop-shadow(0 1.5px 0 #5b3a1c)}
+.rpath .br.on .bpo line{stroke:#5b3a1c}.rpath .br.on .brl{stroke:#c9a46a}
 .rn{position:absolute;width:var(--iw);height:var(--ih);margin-left:calc(var(--iw) / -2);animation:rnin .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 45ms)}
 .rn .rb{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;transition:transform .15s;-webkit-tap-highlight-color:transparent}
 .rn .rb:active{transform:translateY(2px) scale(.97)}
-.atl .rn .rb:focus-visible{outline:none}.atl .rn .rb:focus-visible .is-dome{outline:3px solid #fff;outline-offset:3px}
+.atl .rn .rb:focus-visible{outline:none}.atl .rn .rb:focus-visible .is-img{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px #fff)}
 .rn .rb > i{position:absolute;display:block;font-style:normal}
-.rn .is-sh{left:-5%;right:-5%;bottom:-2%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,.35) 72%,transparent);animation:isfoam 3.2s ease-in-out infinite}
-@keyframes isfoam{50%{transform:scale(1.04,1.1)}}
-.rn .is-rock{left:3%;right:3%;top:42%;bottom:7%;border-radius:14% 14% 48% 48% / 22% 22% 70% 70%;background:repeating-linear-gradient(97deg,transparent 0 11px,rgba(0,0,0,.16) 11px 13px,rgba(255,255,255,.07) 13px 21px),linear-gradient(180deg,color-mix(in srgb,var(--rock),#fff 22%),var(--rock) 38%,color-mix(in srgb,var(--rock),#000 42%));box-shadow:inset 0 -7px 0 rgba(0,0,0,.2),0 7px 0 rgba(6,70,96,.3)}
-.rn .is-top{left:0;right:0;top:27%;height:36%;border-radius:50%;background:radial-gradient(ellipse at 50% 32%,color-mix(in srgb,var(--top),#fff 22%),var(--top) 62%,color-mix(in srgb,var(--top),#000 18%));box-shadow:inset 0 -6px 0 color-mix(in srgb,var(--top),#000 30%),0 2px 0 rgba(0,0,0,.2)}
-.rn .is-top::before,.rn .is-top::after{content:'';position:absolute;bottom:34%;width:19%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,color-mix(in srgb,var(--bush),#fff 30%),var(--bush) 60%,color-mix(in srgb,var(--bush),#000 30%));box-shadow:9px 6px 0 -3px var(--bush)}
-.rn .is-top::before{left:3%}.rn .is-top::after{right:5%;width:15%}
-.rn .is-dome{left:14%;right:14%;bottom:43%;height:64%;overflow:hidden;border-radius:50% 50% 46% 46% / 64% 64% 36% 36%;border:3px solid rgba(255,255,255,.92);background:var(--c);box-shadow:0 5px 0 rgba(0,0,0,.25),0 0 0 2px rgba(0,0,0,.15)}
-.rn .is-dome img{width:100%;height:100%;object-fit:cover;display:block}
-.rn .is-dome::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(150deg,rgba(255,255,255,.45),transparent 32%),radial-gradient(ellipse at 50% 110%,rgba(0,0,0,.35),transparent 55%)}
-.rn.lock .is-dome img{filter:grayscale(.85) brightness(.75)}.rn.lock .is-top,.rn.lock .is-rock{filter:saturate(.45) brightness(.92)}.rn.soon .rb{opacity:.8}
-.rn .is-ring{left:-4%;right:-4%;top:21%;height:48%;border-radius:50%;border:4px solid #ffe14a;box-shadow:0 0 16px 4px rgba(255,225,74,.85),inset 0 0 14px rgba(255,225,74,.7);animation:isglow 1.6s ease-in-out infinite}
-@keyframes isglow{50%{box-shadow:0 0 26px 8px rgba(255,225,74,.95),inset 0 0 20px rgba(255,225,74,.85)}}
-.rn.on .is-dome{border-color:#ffe14a;box-shadow:0 0 18px 4px rgba(255,225,74,.8),0 5px 0 rgba(0,0,0,.25);animation:rnbob 1.8s ease-in-out infinite}
-.rn .rl{left:50%;top:12%;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#1a2a3a;color:#fff;border:2.5px solid #fff;display:grid!important;place-items:center;font-size:20px}
-.rn .rk{top:-4%;right:12%;width:32px;height:32px;border-radius:50%;background:linear-gradient(#3fd06a,#13a14a);color:#fff;border:3px solid #fff;display:grid!important;place-items:center;font:900 1rem var(--display);box-shadow:0 3px 0 rgba(0,0,0,.3)}
-.rn .rnum{position:absolute;bottom:6%;right:13%;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:900 1rem/1 var(--display);font-style:normal;background:radial-gradient(circle at 40% 32%,#fff3a0,#ffd23f 60%,#f0a91a);color:#2a1d08;border:3px solid #3a2a10;box-shadow:0 3px 0 rgba(0,0,0,.35)}
-.rn.rt .rnum{right:auto;left:13%}
-.rn .rt2{position:absolute;top:30%;left:calc(100% - 2px);transform:translateY(-50%);width:max-content;max-width:var(--lw,120px);display:grid;background-color:#125a60;background-image:linear-gradient(180deg,#1b6f75,#0e4a50);color:#fff;border:2.5px solid #cdeeea;border-radius:999px;padding:7px 16px;box-shadow:0 4px 0 rgba(5,40,50,.55),inset 0 2px 0 rgba(255,255,255,.18);text-shadow:0 2px 0 rgba(0,0,0,.35);z-index:2}
+.rn .is-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 0 rgba(6,70,96,.22));pointer-events:none}
+.rn .is-sh{left:6%;right:6%;bottom:2%;height:24%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,.22) 70%,transparent)}
+.rn.lock .is-img{filter:grayscale(.75) brightness(.82) drop-shadow(0 8px 0 rgba(6,70,96,.22))}.rn.soon .rb{opacity:.85}
+.rn .is-ring{left:0;right:0;top:34%;height:52%;border-radius:50%;border:4px solid #ffe14a;box-shadow:0 0 18px 6px rgba(255,225,74,.8),inset 0 0 16px rgba(255,225,74,.6);animation:isglow 1.6s ease-in-out infinite}
+@keyframes isglow{50%{box-shadow:0 0 30px 10px rgba(255,225,74,.95),inset 0 0 22px rgba(255,225,74,.8)}}
+.rn.on .is-img{filter:drop-shadow(0 0 10px rgba(255,225,74,.9)) drop-shadow(0 8px 0 rgba(6,70,96,.22));animation:rnbob 2.2s ease-in-out infinite}
+.rn .rl{left:50%;top:36%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#1a2a3a;color:#fff;border:3px solid #fff;display:grid!important;place-items:center;font-size:21px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.rn .rk{top:6%;right:12%;width:34px;height:34px;border-radius:50%;background:linear-gradient(#3fd06a,#13a14a);color:#fff;border:3px solid #fff;display:grid!important;place-items:center;font:900 1.05rem var(--display);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.rn.rt .rk{right:auto;left:10%}
+.rn .rnum{position:absolute;bottom:8%;right:16%;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:900 1.05rem/1 var(--display);font-style:normal;background:radial-gradient(circle at 40% 32%,#fff3a0,#ffd23f 60%,#f0a91a);color:#2a1d08;border:3px solid #3a2a10;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.rn.rt .rnum{right:auto;left:16%}
+.rn .rt2{position:absolute;top:50%;left:calc(100% - 14px);transform:translateY(-50%);width:max-content;max-width:var(--lw,120px);display:grid;background-color:#125a60;background-image:linear-gradient(180deg,#1b6f75,#0e4a50);color:#fff;border:2.5px solid #cdeeea;border-radius:999px;padding:7px 16px;box-shadow:0 4px 0 rgba(5,40,50,.55),inset 0 2px 0 rgba(255,255,255,.18);text-shadow:0 2px 0 rgba(0,0,0,.35);z-index:2;pointer-events:none}
 .rn.lock .rt2{background-color:#3f5a5f;background-image:linear-gradient(180deg,#4d6a70,#33494e)}.rn.on .rt2{border-color:#ffe14a;box-shadow:0 4px 0 rgba(5,40,50,.55),0 0 0 3px rgba(255,225,74,.4)}
-.rn.rt .rt2{left:auto;right:calc(100% - 2px)}
+.rn.rt .rt2{left:auto;right:calc(100% - 14px)}
 .rn .rt2 b{font:700 1.02rem/1.15 var(--display);text-align:center;overflow-wrap:anywhere}
 .rn.nope{animation:rnno .4s}
 @keyframes rnin{from{opacity:0;transform:translateY(24px) scale(.7)}}
-@keyframes rnbob{50%{transform:translateY(-4px)}}
+@keyframes rnbob{50%{transform:translateY(-5px)}}
 @keyframes rnno{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .atl button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.rn,.rn.on .is-dome,.rn .is-ring,.rn .is-sh,.dc-cloud{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.rn,.rn.on .is-img,.rn .is-ring{animation:none;transition:none}}
 /* home screen: the app's header and tabs stay above the map screen, the tabs in the colours of the map in view */
 body.atlas-open .app > header,body.atlas-open .nav{position:relative;z-index:105}
 body.atlas-open .app > header > .brand{visibility:hidden}
@@ -3478,12 +3474,77 @@ const dailyOf = w => w === 'all' ? Math.max(...MAPS.map(dailyOf)) : ls.get('sekm
 const taOf = w => w === 'all' ? Math.max(...MAPS.map(taOf)) : ls.get('sekme-ta' + MAPDEF[w].key, 0);
 /* ---------- The map screen: the winding road of every map; the map in view fills the screen with its theme ---------- */
 const warmed = new Set();
-// island ground: top, rock, bushes (maps not listed are green with grey-brown rock)
-const ISLE = { _:['#62c043', '#7c6a57', '#2f8a3a'], space:['#cf6c40', '#8c4733', '#7a3a26'], candy:['#ffb0d0', '#8e7468', '#ff6fa8'], egypt:['#ecc97a', '#b48a52', '#5f9a3a'],
-  ice:['#eef8ff', '#7ea4bf', '#b9dcf0'], aurora:['#e8f5ff', '#6c8da8', '#2f7d6a'], volcano:['#6d4b40', '#3f2f2b', '#ff7a3a'], ghost:['#4f7a69', '#4a4a57', '#2c5248'],
-  phoenix:['#e4a04c', '#8c5336', '#c8452f'], mine:['#8e82a6', '#59506a', '#b98cff'], gears:['#c9a46a', '#6e6052', '#7a8a3a'], portal:['#7d61c4', '#463768', '#e2b84a'],
-  sky:['#ffffff', '#b2c8dc', '#dfeaf5'], atlantis:['#f0dca2', '#7a8a7c', '#2f9a8a'], viking:['#62b04a', '#6e7378', '#2c6e3a'], beacon:['#64b84a', '#71767c', '#2f8a3a'], arcane:['#5fb04a', '#6f6478', '#2f7a3a'] };
-const CLOUD = '<svg viewBox="0 0 100 50"><path d="M16 44Q3 44 6 33Q9 23 22 26Q26 9 44 13Q56 2 69 15Q87 11 88 27Q99 31 94 41Q92 45 84 45Z" fill="#fff"/><path d="M10 40Q30 46 50 41Q72 46 92 39Q92 45 84 45H16Q8 45 10 40Z" fill="#d6eef5"/></svg>';
+// what lives around each map's island on the map screen (sea layer: dolphin, koi, whale, turtle, boat, bubble; sky layer: the rest)
+const LIFE = { sea:['dolphin', 'turtle', 'bubble'], arcane:['sparkle', 'balloon'], space:['ufo', 'star'], dino:['ptero', 'koi'], candy:['balloon', 'sparkle'], arena:['gull', 'boat'],
+  samurai:['koi', 'petal'], viking:['whale', 'boat'], egypt:['gull', 'koi'], castle:['dragon', 'gull'], volcano:['ember', 'dragon'], ice:['whale', 'snow'], jungle:['dolphin', 'gull'],
+  fungi:['firefly', 'turtle'], rail:['boat', 'gull'], beacon:['boat', 'dolphin', 'gull'], ghost:['ghost', 'firefly'], sky:['balloon', 'gull'], gears:['balloon', 'koi'], mine:['firefly', 'whale'],
+  hive:['bee', 'gull'], atlantis:['dolphin', 'turtle', 'bubble'], aurora:['whale', 'snow'], phoenix:['phoenix', 'ember'], portal:['ufo', 'sparkle'] };
+const LIFE_SEA = new Set(['dolphin', 'koi', 'whale', 'turtle', 'boat', 'bubble']);
+const SPR = {}, spr = k => { let im = SPR[k]; if (!im){ im = SPR[k] = new Image(); im.decoding = 'async'; im.src = 'maps/spr-' + k + '.webp'; } return im.complete && im.naturalWidth ? im : null; };
+/* the living sea of the map screen: waves, sparkles and splashes under the islands; birds, dragons, balloons and clouds over them */
+function atlasLife(el, road, IW, cx, cy){
+  if (SET.calm) return;
+  const sea = el.querySelector('.atl-sea'), sky = el.querySelector('.atl-sky'), a = sea.getContext('2d'), b = sky.getContext('2d'); let cw = 0, ch = 0, dpr = 1;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cw = el.clientWidth; ch = el.clientHeight; for (const c of [sea, sky]){ c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); } };
+  size(); addEventListener('resize', size);
+  const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const acts = []; ATLAS.forEach((m, i) => { (LIFE[m.id] || []).forEach((k, j) => acts.push({ k, i, r:rnd(i * 7 + j * 3 + 1), r2:rnd(i * 11 + j * 5 + 2), sea:LIFE_SEA.has(k) })); if (i % 3 === 2 && !(LIFE[m.id] || []).includes('gull')) acts.push({ k:'gull', i, r:rnd(i * 5), r2:rnd(i * 9), sea:false }); });
+  ['koi', 'dolphin'].forEach(spr); acts.forEach(x => { if (!/sparkle|star|firefly|ember|snow|petal|bee|bubble/.test(x.k)) spr(x.k); });
+  const pic = (g, k, x, y, w, ang = 0, flip = false, sy = 1, al = 1) => { const im = spr(k); if (!im) return; const h = w * im.naturalHeight / im.naturalWidth; g.save(); g.globalAlpha = al; g.translate(x, y); g.rotate(ang); g.scale(flip ? -1 : 1, sy); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore(); };
+  const ring = (g, x, y, r, al) => { if (al <= 0) return; g.strokeStyle = `rgba(255,255,255,${al})`; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, r, r * .38, 0, 0, 7); g.stroke(); };
+  const drops = (g, x, y, s, n) => { g.fillStyle = 'rgba(255,255,255,.9)'; for (let j = 0; j < n; j++){ const an = Math.PI * (1.1 + j / (n - 1) * .8), d = 6 + s * 16; g.beginPath(); g.arc(x + Math.cos(an) * d, y + Math.sin(an) * d * 1.2 - s * 6, 2.4 * (1 - s * .6), 0, 7); g.fill(); } };
+  const dot = (g, x, y, r, c, glow) => { if (glow){ const gr = g.createRadialGradient(x, y, 0, x, y, r * 3.2); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 3.2, 0, 7); g.fill(); } g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const star4 = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(x, y - r); g.quadraticCurveTo(x, y, x + r, y); g.quadraticCurveTo(x, y, x, y + r); g.quadraticCurveTo(x, y, x - r, y); g.quadraticCurveTo(x, y, x, y - r); g.fill(); };
+  const cloud = (g, x, y, w, al) => { g.save(); g.globalAlpha = al; g.fillStyle = 'rgba(30,110,140,.18)'; g.beginPath(); g.ellipse(x, y + w * .26, w * .5, w * .08, 0, 0, 7); g.fill(); g.fillStyle = '#fff';
+    for (const [dx, dy, r] of [[-.3, .05, .2], [-.08, -.08, .27], [.18, -.02, .22], [.36, .08, .15], [0, .1, .25]]){ g.beginPath(); g.arc(x + dx * w, y + dy * w, r * w, 0, 7); g.fill(); }
+    g.fillStyle = '#dcefff'; g.fillRect(x - w * .45, y + w * .12, w * .9, w * .1); g.restore(); };
+  const frame = now => {
+    if (!el.isConnected){ removeEventListener('resize', size); return; } requestAnimationFrame(frame);
+    const t = now / 1000, er = el.getBoundingClientRect(), rr = road.getBoundingClientRect(), ox = rr.left - er.left, oy = rr.top - er.top, W = rr.width, y0 = -oy - 120, y1 = -oy + ch + 120;
+    for (const g of [a, b]){ g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cw, ch); g.translate(ox, oy); }
+    // sea: drifting wave marks and twinkles
+    a.lineCap = 'round'; const cs = 64, r0 = Math.floor(y0 / cs);
+    for (let r = r0; r * cs < y1; r++) for (let c = -1; c * cs < W + cs; c++){ const sd = rnd(r * 97 + c * 13), x = c * cs + sd * cs + Math.sin(t * .6 + sd * 9) * 7, y = r * cs + rnd(r * 7 + c * 31) * cs;
+      a.strokeStyle = `rgba(255,255,255,${.22 + .12 * Math.sin(t + sd * 6)})`; a.lineWidth = 2; a.beginPath(); a.moveTo(x - 9, y); a.quadraticCurveTo(x - 4.5, y - 4, x, y); a.quadraticCurveTo(x + 4.5, y + 4, x + 9, y); a.stroke();
+      const tw = Math.pow(Math.max(0, Math.sin(t * 1.7 + sd * 40)), 12); if (tw > .05) star4(a, x + 20, y + 22, 2 + tw * 4, `rgba(255,255,255,${tw})`); }
+    // foam rings around the islands in view
+    for (let i = 0; i < ATLAS.length; i++){ const y = cy(i); if (y < y0 - IW || y > y1 + IW) continue; const x = cx(i) / 100 * W; for (let j = 0; j < 2; j++){ const s = (t * .35 + j * .5) % 1; ring(a, x, y + IW * .3, IW * (.44 + s * .16), .45 * (1 - s)); } }
+    for (const o of acts){ const iy = cy(o.i); if (iy < y0 - IW * 1.4 || iy > y1 + IW * 1.4) continue; const g = o.sea ? a : b, x0 = cx(o.i) / 100 * W, side = o.r < .5 ? -1 : 1, k = o.k, inr = cx(o.i) < 50 ? 1 : -1, wx = x0 + inr * IW * .64;
+      if (k === 'dolphin' || k === 'koi'){ const big = k === 'dolphin', P = (big ? 3.6 : 3) + o.r2 * 2, D = big ? 1.35 : .9, u = (t + o.r * 17) % P, ax = wx + inr * IW * o.r2 * .05, ay = iy + (big ? IW * (.36 + o.r * .08) : -IW * (.3 + o.r * .05)), dir = o.r2 < .5 ? 1 : -1, L = big ? 120 : 64, Hh = big ? 58 : 34;
+        if (u < D){ const s = u / D, x = ax + dir * (s - .5) * L, y = ay - Math.sin(Math.PI * s) * Hh, ang = Math.atan2(-Hh * Math.PI * Math.cos(Math.PI * s), dir * L);
+          pic(g, k, x, y, big ? 66 : 34, dir > 0 ? ang : ang + Math.PI, dir < 0); if (s < .2) drops(g, ax - dir * L / 2, ay, s * 5, 5); if (s > .8) drops(g, ax + dir * L / 2, ay, (s - .8) * 5, 5); }
+        const e = u - D; if (e > 0 && e < 1){ ring(g, ax + dir * L / 2, ay, 8 + e * 26, .8 * (1 - e)); } if (u < .6) ring(g, ax - dir * L / 2, ay, 8 + u * 40, .8 * (1 - u / .6)); }
+      else if (k === 'whale'){ const P = 13, u = (t + o.r * 20) % P, ax = wx, ay = iy - IW * (.32 + o.r2 * .06); if (u < 7){ const al = Math.min(1, u / .8, (7 - u) / .8); pic(g, 'whale', ax, ay + (1 - al) * 18 + Math.sin(t * 2) * 2, 84, 0, side > 0, 1, al); ring(g, ax, ay + 26, 40 + Math.sin(t * 2) * 4, .5 * al); } }
+      else if (k === 'turtle'){ const an = t * .35 * (o.r2 < .5 ? 1 : -1) + o.r * 6, ax = wx, ay = iy + IW * .4; pic(g, 'turtle', ax + Math.cos(an) * 46, ay + Math.sin(an) * 18, 38, an + (o.r2 < .5 ? Math.PI / 2 : -Math.PI / 2), false, 1, .82); }
+      else if (k === 'boat'){ const sw = Math.sin(t / 7 + o.r * 6), x = wx + sw * IW * .22, y = iy + IW * .42 + Math.sin(t * 2 + o.r) * 2, fl = Math.cos(t / 7 + o.r * 6) < 0;
+        a.strokeStyle = 'rgba(255,255,255,.55)'; a.lineWidth = 2; a.beginPath(); a.moveTo(x + (fl ? 22 : -22), y + 14); a.lineTo(x + (fl ? 48 : -48), y + 8); a.moveTo(x + (fl ? 22 : -22), y + 18); a.lineTo(x + (fl ? 46 : -46), y + 22); a.stroke(); pic(g, 'boat', x, y, 50, Math.sin(t * 1.6) * .06, fl); }
+      else if (k === 'bubble'){ for (let j = 0; j < 7; j++){ const sd = rnd(o.i * 31 + j), s = (t * .4 + sd) % 1, x = wx - 15 + sd * 30 + Math.sin(t * 2 + j) * 4, y = iy + IW * .5 - s * 50; a.strokeStyle = `rgba(255,255,255,${.8 * (1 - s)})`; a.lineWidth = 1.5; a.beginPath(); a.arc(x, y, 2 + sd * 3, 0, 7); a.stroke(); } }
+      else if (k === 'gull'){ const P = 16 + o.r2 * 10, s = ((t + o.r * 40) % P) / P, dir = o.r < .5 ? 1 : -1, x = dir > 0 ? -50 + s * (W + 100) : W + 50 - s * (W + 100), y = iy - IW * (.3 + o.r2 * .4) + Math.sin(s * Math.PI * 5) * 14;
+        pic(g, 'gull', x, y, 40, Math.sin(s * Math.PI * 5) * .12, dir < 0, .72 + .28 * Math.sin(t * 8 + o.r * 9)); }
+      else if (k === 'dragon' || k === 'ptero' || k === 'phoenix'){ const dirS = o.r2 < .5 ? 1 : -1, an = t * .42 * dirS + o.r * 6, x = x0 + Math.cos(an) * IW * .78, y = iy - IW * .28 + Math.sin(an) * IW * .3, vx = -Math.sin(an) * dirS, w = k === 'dragon' ? 78 : k === 'ptero' ? 60 : 72;
+        if (k === 'phoenix') for (let j = 0; j < 8; j++){ const s2 = ((t * 2 + j / 8) % 1), back = s2 * 34; dot(g, x - Math.sign(vx) * (20 + back), y + 6 + Math.sin(t * 9 + j) * 4, 3 * (1 - s2), `rgba(255,${150 + 80 * (1 - s2) | 0},40,${1 - s2})`, true); }
+        const fire = k === 'dragon' && (t + o.r * 10) % 6 < 1.1; if (fire) for (let j = 0; j < 9; j++){ const s2 = ((t * 3 + j / 9) % 1); dot(g, x + Math.sign(vx) * (w * .48 + s2 * 44), y - 6 + Math.sin(j * 3 + t * 20) * s2 * 8, 3 + s2 * 5, `rgba(255,${200 - s2 * 140 | 0},40,${1 - s2})`, true); }
+        pic(g, k, x, y + Math.sin(t * 7) * 3, w, 0, vx < 0, .78 + .22 * Math.sin(t * 7 + o.r * 5)); }
+      else if (k === 'ufo'){ const x = x0 + Math.sin(t * .6 + o.r * 6) * IW * .55, y = iy - IW * .62 + Math.sin(t * 1.4) * 9, beam = (t + o.r * 9) % 7 < 2;
+        if (beam){ g.fillStyle = 'rgba(160,255,200,.28)'; g.beginPath(); g.moveTo(x - 10, y + 12); g.lineTo(x + 10, y + 12); g.lineTo(x + 36, y + 96); g.lineTo(x - 36, y + 96); g.fill(); }
+        pic(g, 'ufo', x, y, 56, Math.sin(t * 2) * .08); }
+      else if (k === 'balloon'){ pic(g, 'balloon', x0 + Math.sin(t * .22 + o.r * 6) * IW * .8, iy - IW * .5 + Math.sin(t * .5 + o.r * 4) * 22, 40, Math.sin(t * .9) * .06); }
+      else if (k === 'ghost'){ const x = x0 + Math.sin(t * .55 + o.r * 6) * IW * .55; pic(g, 'ghost', x, iy - IW * .28 + Math.sin(t * 1.7) * 10, 40, Math.sin(t * 1.2) * .1, Math.cos(t * .55 + o.r * 6) < 0, 1, .55 + .3 * Math.sin(t * 2)); }
+      else { const n = k === 'snow' ? 22 : k === 'bee' ? 6 : 12, col = ATLAS[o.i].color;
+        for (let j = 0; j < n; j++){ const sd = rnd(o.i * 53 + j * 7 + k.length), sd2 = rnd(o.i * 19 + j * 13), bx = x0 + (sd - .5) * IW * 1.3, by = iy - IW * .35 + (sd2 - .5) * IW * .9;
+          if (k === 'sparkle' || k === 'star'){ const tw = Math.pow(Math.max(0, Math.sin(t * 2 + sd * 30)), 3); if (tw > .05) star4(g, bx, by, 2 + tw * 6, k === 'star' ? `rgba(255,250,200,${tw})` : `rgba(255,255,255,${tw})`); if (tw > .05 && k === 'sparkle') dot(g, bx, by, 1.5, col, true); }
+          else if (k === 'firefly'){ dot(g, bx + Math.sin(t * .8 + sd * 9) * 18, by + Math.cos(t * .6 + sd2 * 9) * 14, 2, `rgba(220,255,120,${.5 + .5 * Math.sin(t * 3 + sd * 20)})`, true); }
+          else if (k === 'ember'){ const s2 = (t * .35 + sd) % 1; dot(g, bx + Math.sin(t * 2 + j) * 6, iy - s2 * IW * .8, 2.2 * (1 - s2) + .6, `rgba(255,${120 + 100 * (1 - s2) | 0},40,${1 - s2})`, true); }
+          else if (k === 'snow'){ const s2 = (t * .12 + sd2) % 1; dot(g, bx + Math.sin(t + sd * 9) * 10, iy - IW * .8 + s2 * IW * 1.3, 1.6 + sd * 1.6, `rgba(255,255,255,${.9 * Math.min(1, (1 - s2) * 4)})`); }
+          else if (k === 'petal'){ const s2 = (t * .1 + sd2) % 1, x = bx + Math.sin(t * .9 + sd * 9) * 16 + s2 * 30, y = iy - IW * .7 + s2 * IW * 1.2; g.save(); g.translate(x, y); g.rotate(t * 2 + sd * 9); g.fillStyle = `rgba(255,170,200,${Math.min(1, (1 - s2) * 4)})`; g.beginPath(); g.ellipse(0, 0, 4, 2.2, 0, 0, 7); g.fill(); g.restore(); }
+          else if (k === 'bee'){ const x = x0 + Math.sin(t * 2.1 * (1 + sd) + sd * 9) * IW * .32, y = iy - IW * .3 + Math.cos(t * 2.9 * (1 + sd2) + sd2 * 9) * IW * .16; g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.ellipse(x - 1, y - 4, 3, 2, -.5 + Math.sin(t * 40) * .4, 0, 7); g.ellipse(x + 2, y - 4, 3, 2, .5 - Math.sin(t * 40) * .4, 0, 7); g.fill(); g.fillStyle = '#ffc928'; g.beginPath(); g.ellipse(x, y, 4.5, 3, 0, 0, 7); g.fill(); g.fillStyle = '#2a1d08'; g.fillRect(x - 1, y - 3, 1.6, 6); }
+        } }
+    }
+    // a few soft clouds drift along the edges, over everything
+    const cg = IW * 2.3; for (let r = Math.floor(y0 / cg); r * cg < y1 + cg; r++){ const sd = rnd(r * 71 + 5), ed = sd < .5 ? W * .04 : W * .96; cloud(b, ed + Math.sin(t * .07 + sd * 9) * 26, r * cg + sd * cg * .5, IW * (.5 + sd * .25), .9); }
+  };
+  requestAnimationFrame(frame);
+}
 const ISLET = ['<svg viewBox="0 0 80 64"><ellipse cx="40" cy="55" rx="39" ry="8" fill="#fff" opacity=".35"/><path d="M5 42Q6 31 40 31Q74 31 75 42Q72 57 40 58Q8 57 5 42Z" fill="#7c6a57"/><path d="M5 42Q8 54 40 56Q72 54 75 42" fill="none" stroke="#5a4b3c" stroke-width="3"/><ellipse cx="40" cy="36" rx="35" ry="9" fill="#62c043"/><path d="M28 34V27" stroke="#6b4a2a" stroke-width="3"/><path d="M28 3L17 21H39ZM28 11L15 29H41Z" fill="#2f7d3a"/><path d="M52 34V29" stroke="#6b4a2a" stroke-width="3"/><path d="M52 12L44 25H60ZM52 18L42 31H62Z" fill="#3f9a45"/></svg>',
   '<svg viewBox="0 0 80 64"><ellipse cx="40" cy="55" rx="34" ry="7" fill="#fff" opacity=".35"/><path d="M12 44Q14 34 40 34Q66 34 68 44Q64 56 40 57Q16 56 12 44Z" fill="#e9d29a"/><path d="M40 38Q36 22 44 8" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><path d="M44 8Q30 2 20 12Q32 8 44 8ZM44 8Q58 0 68 10Q56 6 44 8ZM44 8Q36 14 30 24Q40 14 44 8ZM44 8Q54 14 58 24Q50 13 44 8Z" fill="#2f9a45" stroke="#2f9a45" stroke-width="2" stroke-linejoin="round"/></svg>',
   '<svg viewBox="0 0 80 64"><ellipse cx="40" cy="55" rx="30" ry="6" fill="#fff" opacity=".35"/><path d="M14 50Q16 36 30 33Q38 22 50 30Q64 32 66 50Q40 58 14 50Z" fill="#8a8f96"/><path d="M30 33Q36 40 34 52M50 30Q46 40 52 52" fill="none" stroke="#6a6f76" stroke-width="2"/><path d="M18 46Q30 42 40 46" fill="none" stroke="#a8adb4" stroke-width="2"/></svg>',
@@ -3501,17 +3562,17 @@ function openAtlas(){
   if ($('atlas')) return;
   closeShop();
   // each map is an island in a turquoise sea; wooden bridges zigzag up from one to the next
-  const RW = Math.min(560, ($('stage').getBoundingClientRect().width || innerWidth)), IW = Math.round(Math.max(136, Math.min(196, RW * .44))), IH = Math.round(IW * .95);
-  const N = ATLAS.length, GAP = Math.round(IW * 1.02), H = N * GAP + IH + 40, xs = i => (i % 2 ? 71 : 29) + Math.sin(i * 2.1) * 3, ys = i => H - IH - 24 - i * GAP;
-  const node = (m, i) => { const st = atState(m), on = m.id === WORLD, done = st.kind === 'open' && bossesDone(m.id), x = xs(i), y = ys(i), g = ISLE[m.id] || ISLE._;
-    return `<div class="rn${on ? ' on' : ''}${st.kind === 'open' ? '' : ' lock'}${st.kind === 'soon' ? ' soon' : ''}${done ? ' done' : ''}${x > 50 ? ' rt' : ''}" style="left:${x}%;top:${y}px;--i:${Math.max(0, 10 - Math.abs(i - Math.max(0, ATLAS.findIndex(q => q.id === WORLD))))};--c:${m.color};--top:${g[0]};--rock:${g[1]};--bush:${g[2]}" data-i="${i}">
-      <button type="button" class="rb" data-w="${m.id}" aria-label="${i + 1}. ${atName(m)}"><i class="is-sh"></i><i class="is-rock"></i><i class="is-top"></i>${on ? '<i class="is-ring"></i>' : ''}<i class="is-dome"><img alt="" src="${atPic(m.id)}" loading="lazy"></i>${done ? '<i class="rk">✓</i>' : ''}${st.kind === 'lock' ? '<i class="rl">🔒</i>' : ''}<em class="rnum">${i + 1}</em></button>
+  const RW = Math.min(560, ($('stage').getBoundingClientRect().width || innerWidth)), IW = Math.round(Math.max(150, Math.min(250, RW * .58))), IH = IW;
+  const N = ATLAS.length, GAP = Math.round(IW * .8), H = N * GAP + IH * .8 + 40, xs = i => (i % 2 ? 70 : 30) + Math.sin(i * 2.1) * 2.5, ys = i => H - IH - 24 - IH * .45 - i * GAP, cyOf = i => ys(i) + IH * .55;
+  const node = (m, i) => { const st = atState(m), on = m.id === WORLD, done = st.kind === 'open' && bossesDone(m.id), x = xs(i), y = ys(i);
+    return `<div class="rn${on ? ' on' : ''}${st.kind === 'open' ? '' : ' lock'}${st.kind === 'soon' ? ' soon' : ''}${done ? ' done' : ''}${x > 50 ? ' rt' : ''}" style="left:${x}%;top:${y}px;z-index:${N - i + 5};--i:${Math.max(0, 10 - Math.abs(i - Math.max(0, ATLAS.findIndex(q => q.id === WORLD))))};--c:${m.color}" data-i="${i}">
+      <button type="button" class="rb" data-w="${m.id}" aria-label="${i + 1}. ${atName(m)}"><i class="is-sh"></i>${on ? '<i class="is-ring"></i>' : ''}<img class="is-img" alt="" src="maps/isle-${m.id}.webp" loading="lazy" decoding="async">${done ? '<i class="rk">✓</i>' : ''}${st.kind === 'lock' ? '<i class="rl">🔒</i>' : ''}<em class="rnum">${i + 1}</em></button>
       <div class="rt2"><b>${atName(m)}</b></div></div>`; };
-  // little islets, trees and clouds out at the edges, between the stops
-  const deco = Array.from({ length:N }, (_, i) => { const r = i % 2, y = ys(i) + GAP * .62, k = (i * 7 + 3) % 4;
-    return `<i class="dc dc-isle" style="left:${r ? 2 : 98}%;top:${Math.round(y)}px;--s:${(.75 + ((i * 37) % 5) / 10).toFixed(2)}">${ISLET[k]}</i>` + (i % 3 === 1 ? `<i class="dc dc-cloud" style="left:${r ? 93 : 7}%;top:${Math.round(ys(i) - GAP * .1)}px;--d:${(i % 4) * -3}s">${CLOUD}</i>` : ''); }).join('');
+  // little islets out at the edges, between the stops
+  const deco = Array.from({ length:N }, (_, i) => { const r = i % 2, y = ys(i) + GAP * .25, k = (i * 7 + 3) % 4;
+    return `<i class="dc dc-isle" style="left:${r ? 3 : 97}%;top:${Math.round(y)}px;--s:${(.6 + ((i * 37) % 5) / 12).toFixed(2)}">${ISLET[k]}</i>`; }).join('');
   const el = document.createElement('div'); el.id = 'atlas'; el.className = 'atl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('at_h'));
-  el.innerHTML = `<div class="atl-scroll"><p class="atl-note">${T('rm_note')}</p><div class="road" style="height:${H}px;--iw:${IW}px;--ih:${IH}px"><div class="decos" aria-hidden="true">${deco}</div><svg class="rpath" aria-hidden="true"><path class="rp0"/><path class="rpe"/><path class="rpu"/><path class="rp1"/><path class="rpr"/></svg>${ATLAS.map(node).join('')}</div></div>`;
+  el.innerHTML = `<canvas class="atl-sea" aria-hidden="true"></canvas><div class="atl-scroll"><p class="atl-note">${T('rm_note')}</p><div class="road" style="height:${H}px;--iw:${IW}px;--ih:${IH}px"><div class="decos" aria-hidden="true">${deco}</div><svg class="rpath" aria-hidden="true"><path class="rp1"/><g class="bridges"></g></svg>${ATLAS.map(node).join('')}</div></div><canvas class="atl-sky" aria-hidden="true"></canvas>`;
   document.body.appendChild(el); document.body.classList.add('atlas-open'); homeNav();
   const sc = el.querySelector('.atl-scroll'), road = el.querySelector('.road'); let shown = '';
   // the map in view colours the top bar and the tabs
@@ -3534,15 +3595,24 @@ function openAtlas(){
     if (st.kind !== 'soon'){ openMapCard(m, close); return; } toast(T('at_soon_d'), 1600);
     const n = b.closest('.rn'); n.classList.remove('nope'); void n.offsetWidth; n.classList.add('nope'); blip(220, .08, 'square', .04); });
   // draw the winding road through the stops, roll the walked part out and bring the current map to the middle
-  const drawPath = () => { const W = road.clientWidth; if (!W) return; road.style.setProperty('--lw', Math.max(80, Math.round(W * .71 - IW / 2 - 4)) + 'px'); const pts = ATLAS.map((_, i) => [xs(i) / 100 * W, ys(i) + IH * .47]);
-    const curve = upto => { let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i <= upto; i++){ const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], dy = (y0 - y1) * .3; d += `C${x0 + (x1 - x0) * .35} ${y0 - dy} ${x1 - (x1 - x0) * .35} ${y1 + dy} ${x1} ${y1}`; } return d; };
+  const drawPath = () => { const W = road.clientWidth; if (!W) return; road.style.setProperty('--lw', Math.max(80, Math.round(W * .7 - IW * .36))+ 'px'); const pts = ATLAS.map((_, i) => [xs(i) / 100 * W, cyOf(i)]);
     const svgEl = road.querySelector('svg'); svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`); svgEl.setAttribute('width', W); svgEl.setAttribute('height', H);
-    const all = curve(pts.length - 1); ['rp0', 'rpe', 'rpu'].forEach(c => road.querySelector('.' + c).setAttribute('d', all));
     let walked = 0; ATLAS.forEach((m, i) => { if (atState(m).kind === 'open') walked = i; });
-    ['rp1', 'rpr'].forEach(c => road.querySelector('.' + c).setAttribute('d', curve(walked)));
+    road.querySelector('.rp1').setAttribute('d', pts.slice(0, walked + 1).map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(''));
+    // a plank bridge between each pair: a sagging curve, planks across it, rope rails and posts on both sides
+    let out = ''; for (let i = 1; i < pts.length; i++){ const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + 10, len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(6, Math.round(len / 9)), on = i <= walked;
+      const P = t => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y1];
+      let planks = '', railA = '', railB = '', shadow = '', posts = '';
+      for (let j = 0; j <= n; j++){ const t = j / n, [px, py] = P(t), [qx, qy] = P(Math.min(1, t + .01)), [rx, ry] = P(Math.max(0, t - .01)), dx = qx - rx, dy = qy - ry, dl = Math.hypot(dx, dy) || 1, nx = -dy / dl, ny = dx / dl, hw = 12;
+        planks += `<line x1="${(px - nx * hw).toFixed(1)}" y1="${(py - ny * hw).toFixed(1)}" x2="${(px + nx * hw).toFixed(1)}" y2="${(py + ny * hw).toFixed(1)}"/>`;
+        railA += `${j ? 'L' : 'M'}${(px - nx * (hw + 1)).toFixed(1)} ${(py - ny * (hw + 1) - 7).toFixed(1)}`; railB += `${j ? 'L' : 'M'}${(px + nx * (hw + 1)).toFixed(1)} ${(py + ny * (hw + 1) - 7).toFixed(1)}`;
+        shadow += `${j ? 'L' : 'M'}${px.toFixed(1)} ${(py + 12).toFixed(1)}`;
+        if (j % 4 === 0) for (const sgn of [-1, 1]){ const bx = px + sgn * nx * (hw + 1), by = py + sgn * ny * (hw + 1); posts += `<line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${(by - 9).toFixed(1)}"/>`; } }
+      out += `<g class="br${on ? ' on' : ''}"><path class="bsh" d="${shadow}"/><g class="bpl">${planks}</g><g class="bpo">${posts}</g><path class="brl" d="${railA}"/><path class="brl" d="${railB}"/></g>`; }
+    road.querySelector('.bridges').innerHTML = out;
   };
   const cur = Math.max(0, ATLAS.findIndex(m => m.id === WORLD)); theme(cur);
-  requestAnimationFrame(() => { drawPath(); const n = road.querySelector(`.rn[data-i="${cur}"]`); if (n) sc.scrollTop = n.offsetTop + road.offsetTop - sc.clientHeight / 2 + IH / 2; setTimeout(() => n?.querySelector('.rb').focus({ preventScroll:true }), 300); });
+  requestAnimationFrame(() => { drawPath(); atlasLife(el, road, IW, xs, cyOf); const n = road.querySelector(`.rn[data-i="${cur}"]`); if (n) sc.scrollTop = n.offsetTop + road.offsetTop - sc.clientHeight / 2 + IH * .55; setTimeout(() => n?.querySelector('.rb').focus({ preventScroll:true }), 300); });
   const setRods = () => { const r = $('homeRods'), n = heartsNow(), mx = heartMax(), key = n + '/' + mx + (n < mx ? mmss(nextHeartIn()) : ''); if (r.dataset.k === key) return; r.dataset.k = key;
     r.setAttribute('aria-label', T('h_h') + ' ' + n + '/' + mx);
     r.innerHTML = `<span class="hr-row">${Array.from({ length:mx }, (_, j) => rodSVG(j < n ? '' : 'off')).join('')}</span>${n < mx ? `<small dir="ltr">+1 ${mmss(nextHeartIn())}</small>` : ''}`; }; setRods();
