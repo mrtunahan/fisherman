@@ -43,7 +43,7 @@ const { chromium } = require('playwright');
     S.obs = [{ c:3, r:4, kind:'bump', id:11, yo:0 }, { c:5, r:3, kind:'stone', id:12, yo:0 }, { c:0, r:5, kind:'portal', id:13, pair:14, yo:0 }, { c:6, r:5, kind:'portal', id:14, pair:13, yo:0 }]; });
   await p.waitForTimeout(500); await p.screenshot({ path:'dp_board.png' });
   // skins and levels
-  await p.evaluate(() => window.__sk.shopTab('skin')); await p.waitForTimeout(300); await p.click('.up.skin:nth-of-type(8) .buy'); await p.waitForTimeout(200); await p.screenshot({ path:'dp_skins.png' });
+  await p.evaluate(() => window.__sk.shopTab('skin')); await p.waitForTimeout(300); await p.click('.bcard:nth-of-type(8) .bbuy'); await p.waitForTimeout(200); await p.screenshot({ path:'dp_skins.png' });
   out.skin = await p.evaluate(() => window.__sk.skins());
   await p.click('button[data-tab="fish"]'); await p.waitForTimeout(200); await p.screenshot({ path:'dp_levels.png' }); out.xp = await p.evaluate(() => window.__sk.xp());
   await p.evaluate(() => document.getElementById('shopClose').click());

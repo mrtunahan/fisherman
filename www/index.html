@@ -959,6 +959,77 @@ button.pfc{cursor:pointer}button.pfc:active{transform:translateY(2px)}
 .evlist .evcard.got{background:#f1fbf3!important}
 .evlist .evcard.got .evn{color:#15803d!important;font-weight:900!important}
 .evlist .evcard.got::after{content:"✓";position:absolute;top:8px;inset-inline-end:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#22a344;color:#fff;font:900 .8rem/1 var(--display);border:2px solid var(--ink)}
+
+/* parchment in a gold and rope frame: workshop and rod refill share the profile's look */
+.sheet.shop.parch{--navy:#1d2a44;--gold:#f2b82c;--brown:#6b4420;border:3px solid var(--brown);border-radius:24px;outline:2px dashed #b9852f;outline-offset:-9px;box-shadow:0 0 0 3px #e3b04a,0 0 0 5px var(--brown),0 7px 0 5px var(--brown);background-color:#f5e4bd;background-image:radial-gradient(ellipse at 50% 0,#fdf3da 0,#f5e4bd 55%,#ecd49f 100%)}
+.parch .top h2{color:var(--navy)}
+.parch.ws .top h2{font-family:Georgia,"Times New Roman",serif;font-weight:900;letter-spacing:.03em}
+.parch .top .note{color:var(--navy)}.parch.ws .top .note::before,.parch.ws .top .note::after{background:var(--navy)}
+.parch .wv{border-color:var(--brown);box-shadow:0 2px 0 var(--brown)}
+.parch.ws .wv:first-child{background:#1d2a44;color:#fff;border-color:var(--gold)}
+.parch .tabs:not(.wtabs) button{border-color:var(--brown)!important;background:#fdf6e3;color:var(--navy);box-shadow:0 2px 0 var(--brown);font-family:Georgia,"Times New Roman",serif!important;font-weight:800!important}
+.parch .tabs:not(.wtabs) button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--gold)!important;box-shadow:0 2px 0 var(--brown),0 0 0 2px var(--gold)}
+.parch .ups{border-color:rgba(107,68,32,.5);background:rgba(253,246,227,.8)}
+.parch .ups.baits{border:0;background:none;padding:0}
+.parch #shopInfo{border-color:rgba(107,68,32,.55);color:var(--navy)}
+.parch .acts .ctl{border:2.5px solid var(--brown)!important;background-color:#f8cc45!important;background-image:linear-gradient(180deg,#ffe27a,#f6be2a)!important;box-shadow:0 4px 0 var(--brown),inset 0 2px 0 rgba(255,255,255,.5)!important;color:var(--navy)!important;font-family:Georgia,"Times New Roman",serif!important;font-weight:900!important}
+/* bait panel */
+.bait{display:flex;flex-direction:column;gap:10px}
+.bbanner{position:relative;display:flex;align-items:center;min-height:118px;border:3px solid var(--gold,#f2b82c);border-radius:16px;box-shadow:0 0 0 2px #6b4420,0 4px 0 2px #6b4420;background:#2a5a8a center/cover no-repeat;overflow:hidden;padding:12px}
+.bbt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:52%}
+.bbt b{font:900 1.7rem/1 Georgia,"Times New Roman",serif;color:#fff;text-shadow:0 2px 0 #0e203c,0 0 10px rgba(0,0,0,.4);overflow-wrap:anywhere}
+.bsel{font:800 .82rem/1 var(--display);color:#14532d;background-color:#9ee37d;background-image:linear-gradient(#c6f5a8,#7fd35c);border:2px solid #1f5c2a;border-radius:999px;padding:5px 12px;box-shadow:0 2px 0 #1f5c2a}
+.bbanner img{position:absolute;z-index:2;inset-inline-end:16%;top:50%;width:92px;height:92px;transform:translateY(-50%);filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));animation:bFloat 2.4s ease-in-out infinite alternate}
+.btrail{position:absolute;z-index:1;inset-inline-end:2%;top:50%;width:30%;height:10px;transform:translateY(-50%);border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,236,170,.85));filter:blur(2px)}
+[dir="rtl"] .btrail{background:linear-gradient(270deg,rgba(255,255,255,0),rgba(255,236,170,.85))}
+@keyframes bFloat{from{transform:translateY(-56%) rotate(-8deg)}to{transform:translateY(-44%) rotate(8deg)}}
+.bcount{margin:0;text-align:center;font:800 .74rem/1.3 var(--display);color:var(--navy,#1d2a44)}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bcard{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 5px 8px;border:2px solid #b08a52;border-radius:14px;background:#fbf1d9;box-shadow:0 2px 0 rgba(107,68,32,.45);animation:pfIn .3s calc(var(--i) * 25ms) both}
+.bcard img{width:62px;height:62px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.bcard b{display:flex;align-items:center;justify-content:center;gap:5px;max-width:100%;font:900 .78rem/1.1 var(--display);color:var(--navy,#1d2a44);text-align:center;overflow-wrap:normal;word-break:normal;min-width:0}
+.bcard b span{min-width:0;hyphens:auto;overflow-wrap:anywhere}
+.bcard b i{flex:none;width:10px;height:10px;border-radius:50%;border:1.5px solid #1f1d1a}
+.bbuy{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;max-width:110px;min-height:36px;border:2px solid #6b4420;border-radius:999px;background-color:#f8cc45;background-image:linear-gradient(#ffe27a,#f6be2a);box-shadow:0 2px 0 #6b4420;font:900 .84rem/1 var(--display);color:#1d2a44;cursor:pointer;padding:4px 6px}
+.bbuy svg{width:15px;height:15px}.bbuy svg.coin3{width:20px;height:20px;margin-block:-4px}
+.bbuy.on{background-color:#a9e98a;background-image:linear-gradient(#c6f5a8,#7fd35c);border-color:#1f5c2a;color:#14532d;box-shadow:0 2px 0 #1f5c2a}
+.bbuy:disabled:not(.on){background-color:#e2ddd2;background-image:none;color:#4f4a40;cursor:default}
+.bbuy:disabled:not(.on) svg.coin3{filter:grayscale(1)}
+.bcard.on{background:#fff3c4;border-color:var(--gold,#f2b82c);box-shadow:0 0 0 2px var(--gold,#f2b82c),0 0 14px 2px rgba(242,184,44,.6)}
+@keyframes pfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bbanner img,.bcard{animation:none}}
+/* profile name, editable in place */
+.pfname{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.profile .pfname h2{min-width:0}
+.pfnedit{flex:none;width:40px;height:36px;border-radius:999px;border:2px solid #6b4420;background:#fff3c4;color:#1d2a44;font:700 .9rem/1 var(--display);cursor:pointer;display:grid;place-items:center}
+.pfnin{width:100%;min-width:0;box-sizing:border-box;border:2px solid #6b4420;border-radius:12px;background:#fffaf0;padding:6px 10px;font:900 1.1rem var(--display);color:#1d2a44;text-align:center;text-transform:uppercase}
+/* rod refill */
+.hsheet.parch .top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.hsheet.parch .top .ttl{text-align:center}
+.hsheet.parch .top h2{font:900 1.6rem/1.1 Georgia,"Times New Roman",serif;margin:0;text-transform:none}
+.hsheet.parch .wv{display:flex;align-items:center;gap:5px;padding:4px 10px 4px 6px;border:2px solid var(--gold);border-radius:999px;background:#1d2a44;color:#fff;font:800 1rem var(--display)}
+.hsheet.parch .wv svg{width:22px;height:22px;margin-block:-4px}
+.rfhero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:center}
+.rfart svg{display:block;width:100%;height:auto}
+.rfst{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding-inline-start:10px;border-inline-start:2px solid rgba(107,68,32,.4)}
+.rfn{text-align:center;font:900 1.25rem/1 Georgia,"Times New Roman",serif;color:#fff;background:#1d2a44;border:2.5px solid var(--gold);border-radius:999px;padding:8px 6px;box-shadow:0 3px 0 var(--brown)}
+.rft{text-align:center;font:800 .82rem/1.2 var(--display);color:var(--navy);background:#fff3c4;border:2px solid var(--brown);border-radius:999px;padding:6px;font-variant-numeric:tabular-nums}
+.rft.full{color:#14532d;background-color:#a9e98a;background-image:linear-gradient(#c6f5a8,#7fd35c);border-color:#1f5c2a}
+.rfnote{display:flex;align-items:center;gap:10px;margin:0;padding:8px 2px;border-top:2px dashed rgba(107,68,32,.45);border-bottom:2px dashed rgba(107,68,32,.45);font:700 .76rem/1.3 var(--display);color:var(--navy)}
+.rfnote span{flex:none;color:#e0413a;font-size:1.3rem;padding-inline-end:10px;border-inline-end:2px solid rgba(107,68,32,.4)}
+.parch .ups.rfl{border:0;background:none;padding:0}
+.rfl .up{grid-template-columns:52px minmax(0,1fr) auto!important;border-bottom:2px dashed rgba(107,68,32,.45)!important}
+.rfl .up:last-child{border-bottom:0!important}
+.rfl .up > i.rfi{width:48px;height:44px;border:0!important;background:none!important;box-shadow:none!important;padding-inline-end:6px;border-inline-end:2px solid rgba(107,68,32,.4)!important;border-radius:0!important}
+.rfl .up > i.rfi svg{width:36px!important;height:36px!important}
+.rfl .up > i.rods3{display:flex;gap:0}.rfl .up > i.rods3 svg.rod{width:16px!important;height:30px!important}
+.rfl .up b{font:900 1.05rem/1.15 Georgia,"Times New Roman",serif!important;color:var(--navy);text-transform:none!important}
+.rfl .up span{color:#4a4031}
+.rfl .buy{min-width:84px;justify-content:center;border:2px solid var(--brown)!important;border-radius:14px!important;background-color:#f8cc45!important;background-image:linear-gradient(#ffe27a,#f6be2a)!important;box-shadow:0 3px 0 var(--brown)!important;color:var(--navy)!important;font:900 1rem/1 var(--display)!important}
+.rfl .buy svg.coin3{width:22px;height:22px;margin-block:-4px}
+.rfl .buy:disabled{background-color:#e2ddd2!important;background-image:none!important;color:#4f4a40!important}
+.rfl .buy:disabled svg.coin3{filter:grayscale(1)}
+@media (max-width:360px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bbt b{font-size:1.3rem}.bbanner img{width:74px;height:74px}.bcard img{width:50px;height:50px}.bcard b{font-size:.72rem}.bbuy{font-size:.74rem}.rfn{font-size:1.05rem}}
 </style>
 </head>
 <body>
@@ -2314,7 +2385,7 @@ function openShop(tab){
   if (S.phase === 'fire' || S.phase === 'settle') return;
   if (typeof tab === 'string') shopTab = tab;
   const L = openLayer('shop'); if (!L) return;
-  const sh = document.createElement('div'); sh.dataset.nav = 'shop'; sh.className = 'sheet shop ws';
+  const sh = document.createElement('div'); sh.dataset.nav = 'shop'; sh.className = 'sheet shop ws parch';
   const draw = () => {
     const tabs = [['up', T('tab_up')], ['fish', T('tab_fish')], ['skin', T('tab_skin')], ['gems', T('tab_gems')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${shopTab === k}">${n}</button>`).join('');
     sh.innerHTML = `<div class="top"><span class="tools" aria-hidden="true">${WS_ART}</span><div class="ttl"><h2>${T('shop_h')}</h2><p class="note">${T('shop_note')}</p></div><div class="wallet"><span class="wv">${COIN}<span>${fmtN(wallet)}</span></span><span class="wv gemv">${svg('gem')}<span>${fmtN(gems)}</span></span></div></div>
@@ -2334,11 +2405,7 @@ function openShop(tab){
         list.appendChild(row);
       });
     } else if (shopTab === 'skin'){
-      info.textContent = T('sk_info');
-      SKINS.forEach(k => { const own = skins.own.includes(k.id), on = skins.sel === k.id, row = document.createElement('div'); row.className = 'up skin';
-        row.innerHTML = `<img alt="" src="${skinThumb(k)}"><div><b>${T('sk_' + k.id)}</b>${k.fx ? `<span class="pwl"><i style="background:${k.fx === 'rainbow' ? 'conic-gradient(#e8423f,#ffe800,#00a95c,#5ec4c4,#9d4edd,#e8423f)' : k.fx}"></i>${T('sk_fx')}</span>` : ''}</div><button class="buy${on ? ' on' : ''}" type="button" ${on || (!own && (k.gems ? gems < k.gems : wallet < (k.g || 0))) ? 'disabled' : ''}>${on ? T('f_on') : own ? T('f_sel') : k.gems ? svg('gem') + k.gems : COIN + fmtN(k.g)}</button>`;
-        row.querySelector('.buy').addEventListener('click', () => { if (!own){ if (k.gems){ if (gems < k.gems) return; gems -= k.gems; saveGems(); } else { if (wallet < k.g) return; wallet -= k.g; saveWallet(); renderPurse(); } skins.own.push(k.id); sCard(); } skins.sel = k.id; saveSkins(); draw(); });
-        list.appendChild(row); });
+      info.textContent = T('sk_info'); list.classList.add('baits'); list.appendChild(baitPanel(SKINS, { buy:true, after:draw }));
     } else if (shopTab === 'fish'){
       info.textContent = T('f_info');
       charList().forEach(f => {
@@ -2415,20 +2482,26 @@ let shownRods = '';
 function renderRods(){ const el = $('rods'); if (!el) return; const n = Math.max(0, S.hearts || 0), top = Math.max(HEARTS_PER_ROD, n), k = n + '|' + top; if (k === shownRods) return; shownRods = k; el.innerHTML = Array.from({ length:top }, (_, i) => heartSVG(i < n ? 'pip' : 'pip off')).join(''); }
 function rodBreak(){ S.broken_r = (S.broken_r || 0) + 1; heartBreak(); }
 const heartSVG = cls => `<svg class="${cls || ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${'M12 20.5s-8-4.8-8-10.8A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.7c0 6-8 10.8-8 10.8z'}"/></svg>`;
+const RACK_ART = (n, max) => { const cols = ['#2f6fd6', '#e0413a', '#5aa83a', '#f0a020', '#8a4fe0', '#1fa3a3']; let rods = '';
+  for (let i = 0; i < max; i++){ const x = 30 + i * (64 / Math.max(1, max - 1 || 1)) * (max > 1 ? 1 : 0) + (max === 1 ? 32 : 0), on = i < n, c = on ? cols[i % cols.length] : '#b8ad97';
+    rods += `<g opacity="${on ? 1 : .55}"><path d="M${x} 78L${x + 14} 8" stroke="#1f1d1a" stroke-width="6" stroke-linecap="round"/><path d="M${x} 78L${x + 14} 8" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/><path d="M${x + 14} 8q10 22 4 44" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8"/><circle cx="${x + 4}" cy="60" r="6" fill="#d9d4c8" stroke="#1f1d1a" stroke-width="2"/></g>`; }
+  return `<svg viewBox="0 0 130 100"><path d="M6 86c14-10 28 4 42-4s28 6 42-2 22 4 34 0v14H6z" fill="#7ccbe0" opacity=".7"/><g stroke="#1f1d1a" stroke-width="2.2" stroke-linejoin="round"><rect x="16" y="66" width="98" height="10" rx="3" fill="#c98b4a"/><rect x="22" y="76" width="8" height="18" fill="#a86b33"/><rect x="100" y="76" width="8" height="18" fill="#a86b33"/><path d="M4 94h122" stroke-width="3"/></g>${rods}</svg>`; };
+const CLAP_ART = '<svg viewBox="0 0 40 40"><g stroke="#1f1d1a" stroke-width="2" stroke-linejoin="round"><rect x="5" y="15" width="30" height="20" rx="3" fill="#2f6fd6"/><path d="M5 9l28-5 2 8-28 5z" fill="#fff"/><path d="M11 8l3 7M19 6.5l3 7M27 5l3 7" stroke-width="3"/><path d="M17 20v10l9-5z" fill="#ffd23f"/></g></svg>';
+Object.assign(I18N.tr, { rf_h:'Olta Tazeleme' }); Object.assign(I18N.en, { rf_h:'Rod Refill' }); Object.assign(I18N.es, { rf_h:'Recargar cañas' }); Object.assign(I18N.pt, { rf_h:'Recarregar varas' }); Object.assign(I18N.de, { rf_h:'Ruten auffüllen' }); Object.assign(I18N.ar, { rf_h:'تعبئة السنارات' });
 function openHearts(){
   if (S.phase === 'fire' || S.phase === 'settle') return;
   const L = openLayer('hearts'); if (!L) return;
-  const sh = document.createElement('div'); sh.dataset.nav = 'hearts'; sh.className = 'sheet shop hsheet';
+  const sh = document.createElement('div'); sh.dataset.nav = 'hearts'; sh.className = 'sheet shop hsheet parch';
   let iv = 0;
   const draw = () => {
     const n = heartsNow(), max = heartMax(), miss = Math.max(0, max - n), fill = Math.min(REFILL_COST, miss * HEART_COST);
-    sh.innerHTML = `<div class="top"><div><p class="note">${T('h_note')}</p><h2>${n ? T('h_h') : T('h_none')}</h2></div><div class="wallet"><span class="wv">${svg('coin')}<span>${fmtN(wallet)}</span></span></div></div>
-      <div class="hbig rodsbig">${Array.from({ length:max }, (_, i) => rodSVG(i < n ? '' : 'off')).join('')}</div>
-      <p class="htime" id="hTime">${n >= max ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) })}</p>
-      <div class="ups">
-        <div class="up"><i class="hi">${rodSVG('')}</i><div><b>${T('h_buy1')}</b></div><button class="buy" type="button" id="hOne" ${miss < 1 || wallet < HEART_COST ? 'disabled' : ''}>${svg('coin')}${HEART_COST}</button></div>
-        <div class="up"><i class="hi">${rodSVG('')}</i><div><b>${T('rw_heart')}</b><span>${T('rw_left', { n:rwLeft() })}</span></div><button class="buy" type="button" id="hAd" ${miss < 1 || rwLeft() < 1 ? 'disabled' : ''}>▶</button></div>
-        <div class="up"><i class="hi">${rodSVG('')}</i><div><b>${T('h_fill')}</b><span>+${miss}</span></div><button class="buy" type="button" id="hAll" ${miss < 2 || wallet < fill ? 'disabled' : ''}>${svg('coin')}${fill}</button></div>
+    sh.innerHTML = `<div class="top"><div class="ttl"><h2>${n ? T('rf_h') : T('h_none')}</h2></div><div class="wallet"><span class="wv">${COIN}<span>${fmtN(wallet)}</span></span></div></div>
+      <div class="rfhero"><span class="rfart" aria-hidden="true">${RACK_ART(n, max)}</span><div class="rfst"><b class="rfn">${T('pf_rods', { n, m:max })}</b><span class="rft${n >= max ? ' full' : ''}" id="hTime">${n >= max ? '✓ ' + T('h_full') : T('h_next', { t:mmss(nextHeartIn()) })}</span></div></div>
+      <p class="rfnote"><span aria-hidden="true">❤</span>${T('h_note')}</p>
+      <div class="ups rfl">
+        <div class="up"><i class="rfi">${COIN}</i><div><b>${T('h_buy1')}</b></div><button class="buy" type="button" id="hOne" ${miss < 1 || wallet < HEART_COST ? 'disabled' : ''}>${COIN}${HEART_COST}</button></div>
+        <div class="up"><i class="rfi">${CLAP_ART}</i><div><b>${T('rw_heart')}</b><span>${T('rw_left', { n:rwLeft() })}</span></div><button class="buy" type="button" id="hAd" aria-label="${T('rw_heart')}" ${miss < 1 || rwLeft() < 1 ? 'disabled' : ''}>▶</button></div>
+        <div class="up"><i class="rfi rods3">${rodSVG('')}${rodSVG('')}${rodSVG('')}</i><div><b>${T('h_fill')}</b><span>+${miss}</span></div><button class="buy" type="button" id="hAll" ${miss < 2 || wallet < fill ? 'disabled' : ''}>${COIN}${fill}</button></div>
       </div>
       <div class="acts"><button class="ctl" type="button" id="hClose">${svg('close')}${T('close')}</button>${S.phase === 'nohearts' || S.phase === 'over' || (S.phase === 'aim' && !S.paid) ? `<button class="ctl primary" type="button" id="hPlay" ${n < 1 ? 'disabled' : ''}>${T('h_play')}</button>` : ''}</div>`;
     const buy = (k, cost) => { wallet -= cost; saveWallet(); renderPurse(); setHearts(Math.min(heartMax(), hp.n + k)); hudKey = ''; renderHud(); toast(T('h_bought', { n:k })); sCard(); draw(); };
@@ -2440,7 +2513,7 @@ function openHearts(){
   };
   draw(); L.appendChild(sh); sh.querySelector('#hClose').focus();
   let last = heartsNow();
-  iv = setInterval(() => { if (!sh.isConnected){ clearInterval(iv); return; } const n = heartsNow(); if (n !== last){ last = n; draw(); return; } const el = sh.querySelector('#hTime'); if (el) el.textContent = n >= heartMax() ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) }); }, 1000);
+  iv = setInterval(() => { if (!sh.isConnected){ clearInterval(iv); return; } const n = heartsNow(); if (n !== last){ last = n; draw(); return; } const el = sh.querySelector('#hTime'); if (el) el.textContent = n >= heartMax() ? '✓ ' + T('h_full') : T('h_next', { t:mmss(nextHeartIn()) }); }, 1000);
 }
 function renderHearts(){
   const h = $('hearts'), n = Math.max(0, S.hearts || 0);
@@ -3926,6 +3999,50 @@ function drawSkinBall(b, sk, t){
   cx.fillStyle = sk.c2; cx.beginPath(); cx.arc(x + 1.2, y + 1.4, R * .5, 0, 7); cx.fill();
   cx.fillStyle = 'rgba(255,255,255,.85)'; cx.beginPath(); cx.arc(x - 2, y - 2.2, 1.8, 0, 7); cx.fill();
 }
+Object.assign(I18N.tr, { pf_skins:'Yemler', tab_skin:'Yemler', pf_skins_n:'{a}/{b} yeme sahipsin. Yenileri Atölye’de.', sk_info:'Yemler topun, izinin ve yem efektlerinin rengini değiştirir. Oyun avantajı vermez.' });
+Object.assign(I18N.en, { pf_skins:'Baits', tab_skin:'Baits', pf_skins_n:'You own {a}/{b} baits. Find more in the Workshop.', sk_info:'Baits change the colour of your ball, its trail and its bait effects. They give no advantage.' });
+Object.assign(I18N.es, { pf_skins:'Cebos', tab_skin:'Cebos', pf_skins_n:'Tienes {a}/{b} cebos. Más en el Taller.', sk_info:'Los cebos cambian el color de la bola, su estela y sus efectos. No dan ventaja.' });
+Object.assign(I18N.pt, { pf_skins:'Iscas', tab_skin:'Iscas', pf_skins_n:'Você tem {a}/{b} iscas. Mais na Oficina.', sk_info:'As iscas mudam a cor da bola, do rastro e dos efeitos. Não dão vantagem.' });
+Object.assign(I18N.de, { pf_skins:'Köder', tab_skin:'Köder', pf_skins_n:'Du hast {a}/{b} Köder. Mehr in der Werkstatt.', sk_info:'Köder ändern die Farbe des Balls, seiner Spur und seiner Effekte. Sie bringen keinen Vorteil.' });
+Object.assign(I18N.ar, { pf_skins:'الطُعوم', tab_skin:'الطُعوم', pf_skins_n:'لديك {a}/{b} من الطُعوم. المزيد في الورشة.', sk_info:'تغيّر الطُعوم لون الكرة وأثرها ومؤثراتها. لا تمنح أفضلية.' });
+/* bait looks as drawn orbs */
+const ORB = {
+  def:'<path d="M10 50a40 40 0 0 1 80 0z" fill="#f0477f"/><path d="M10 50a40 40 0 0 0 80 0z" fill="#fbf3e4"/><path d="M10 50h80" stroke="#1f1d1a" stroke-width="3"/><circle cx="50" cy="8" r="5" fill="none" stroke="#b07a1a" stroke-width="3"/>',
+  gold:'<circle cx="50" cy="50" r="40" fill="url(#oG)"/><g fill="#c98a12" opacity=".55">' + [[34,30],[52,24],[68,34],[28,48],[46,42],[62,50],[76,54],[36,64],[54,60],[68,70],[46,78]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('') + '</g>',
+  ice:'<circle cx="50" cy="50" r="40" fill="url(#oI)"/><path d="M50 10L30 34 50 50 70 34zM30 34L12 50l18 18 20-18M70 34l18 16-18 18-20-18M30 68l20 22 20-22" fill="none" stroke="#fff" stroke-width="2.4" opacity=".9"/>',
+  fire:'<circle cx="50" cy="50" r="40" fill="#7a1d0c"/><path d="M50 84c-16 0-26-11-24-25 2-12 12-16 12-28 8 6 10 14 10 20 4-6 4-14 2-22 14 8 22 22 22 34 0 12-10 21-22 21z" fill="#ff7a1a"/><path d="M50 82c-8 0-13-6-12-13 1-7 7-9 8-16 5 5 6 9 6 13 3-3 4-7 3-11 7 5 9 11 9 16 0 6-6 11-14 11z" fill="#ffe14d"/>',
+  sakura:'<circle cx="50" cy="50" r="40" fill="url(#oS)"/>' + [0,72,144,216,288].map(a => `<ellipse cx="50" cy="34" rx="9" ry="14" fill="#fff" stroke="#e8579a" stroke-width="1.6" transform="rotate(${a} 50 50)"/>`).join('') + '<circle cx="50" cy="50" r="6" fill="#ffd23f"/>',
+  emerald:'<circle cx="50" cy="50" r="40" fill="url(#oE)"/><path d="M50 10L28 30l22 14 22-14zM28 30L12 52l16 18 22-26M72 30l16 22-16 18-22-26M28 70l22 20 22-20" fill="none" stroke="#b9ffd7" stroke-width="2.4" opacity=".8"/>',
+  neon:'<circle cx="50" cy="50" r="40" fill="#2a1240"/><circle cx="50" cy="50" r="28" fill="none" stroke="#00ffd0" stroke-width="7"/><circle cx="50" cy="50" r="28" fill="none" stroke="#ff48b0" stroke-width="3" stroke-dasharray="20 14"/><circle cx="50" cy="50" r="12" fill="#43206a"/>',
+  rainbow:'<clipPath id="oRc"><circle cx="50" cy="50" r="40"/></clipPath><g clip-path="url(#oRc)" transform="rotate(-25 50 50)">' + ['#e8423f','#ff9a1f','#ffe14d','#4cc95b','#33a8f0','#8a4fe0'].map((c, i) => `<rect x="0" y="${8 + i * 14}" width="100" height="15" fill="${c}"/>`).join('') + '</g>',
+  royal:'<circle cx="50" cy="50" r="40" fill="url(#oR)"/><path d="M50 22c6 8 6 16 0 24-6-8-6-16 0-24zM50 46c-6-8-18-8-20 2 6-2 12 0 14 6M50 46c6-8 18-8 20 2-6-2-12 0-14 6M38 60h24M50 54v24" fill="#ffd23f" stroke="#a26a00" stroke-width="2.4" stroke-linejoin="round"/>',
+  shadow:'<circle cx="50" cy="50" r="40" fill="url(#oD)"/><path d="M28 56c2-18 22-28 36-18 10 8 4 22-8 20-8-2-8-12 0-12" fill="none" stroke="#b892ff" stroke-width="5" stroke-linecap="round"/><path d="M70 40c4 14-6 30-24 30" fill="none" stroke="#6a4c93" stroke-width="5" stroke-linecap="round"/>',
+  lava:'<circle cx="50" cy="50" r="40" fill="#2a1a16"/><path d="M50 12l-6 20 12 10-8 14 14 8M44 32L22 36M56 42l22-6M48 56l-20 14M62 64l6 20M22 36l-8 18M78 36l8 16" fill="none" stroke="#ff7a1a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 12l-6 20 12 10-8 14 14 8M44 32L22 36M56 42l22-6M48 56l-20 14M62 64l6 20" fill="none" stroke="#ffe14d" stroke-width="1.6" stroke-linecap="round"/>',
+  star:'<circle cx="50" cy="50" r="40" fill="url(#oT)"/><circle cx="26" cy="30" r="1.8" fill="#fff"/><circle cx="74" cy="66" r="1.6" fill="#fff"/><circle cx="70" cy="26" r="1.2" fill="#fff"/><path d="M50 22l7.6 15.4 17 2.5-12.3 12 2.9 16.9L50 60.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#ffd23f" stroke="#a26a00" stroke-width="2.4" stroke-linejoin="round"/>'
+};
+const ORB_DEFS = '<defs><radialGradient id="oG" cx=".35" cy=".3"><stop offset="0" stop-color="#fff3a6"/><stop offset=".55" stop-color="#ffc21a"/><stop offset="1" stop-color="#c47a00"/></radialGradient><radialGradient id="oI" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#bfe8ff"/><stop offset="1" stop-color="#6aa6d8"/></radialGradient><radialGradient id="oS" cx=".35" cy=".3"><stop offset="0" stop-color="#fff0f6"/><stop offset="1" stop-color="#f27bb0"/></radialGradient><radialGradient id="oE" cx=".35" cy=".3"><stop offset="0" stop-color="#8bf0b4"/><stop offset=".6" stop-color="#18a957"/><stop offset="1" stop-color="#0b5f30"/></radialGradient><radialGradient id="oR" cx=".35" cy=".3"><stop offset="0" stop-color="#b98cf0"/><stop offset="1" stop-color="#4b1d86"/></radialGradient><radialGradient id="oD" cx=".35" cy=".3"><stop offset="0" stop-color="#6b5a8a"/><stop offset="1" stop-color="#16121f"/></radialGradient><radialGradient id="oT" cx=".35" cy=".3"><stop offset="0" stop-color="#3a5fa8"/><stop offset="1" stop-color="#0c1a3a"/></radialGradient></defs>';
+const orbCache = {};
+function skinOrb(sk){
+  const id = ORB[sk.id] ? sk.id : 'def'; if (orbCache[id]) return orbCache[id];
+  const svgS = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${ORB_DEFS}${ORB[id]}<circle cx="50" cy="50" r="40" fill="none" stroke="#1f1d1a" stroke-width="3.5"/><ellipse cx="36" cy="30" rx="11" ry="7" fill="#fff" opacity=".55" transform="rotate(-30 36 30)"/></svg>`;
+  return (orbCache[id] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgS));
+}
+const skinDot = sk => sk.fx === 'rainbow' ? 'conic-gradient(#e8423f,#ffe800,#00a95c,#5ec4c4,#9d4edd,#e8423f)' : (sk.fx || sk.c || '#ff48b0');
+/* the bait panel: the chosen bait flying over the sea, then every bait in a grid */
+function baitPanel(list, opts){
+  const box = document.createElement('div'); box.className = 'bait';
+  const cur = skinNow();
+  box.innerHTML = `<div class="bbanner" style="background-image:linear-gradient(90deg,rgba(14,32,60,.92) 0,rgba(14,32,60,.55) 42%,rgba(14,32,60,0) 70%),url(${atPic(WORLD)})"><div class="bbt"><b>${T('sk_' + cur.id)}</b><span class="bsel">✓ ${T('pf_sel')}</span></div><img alt="" src="${skinOrb(cur)}"><i class="btrail" aria-hidden="true"></i></div>
+    ${opts.count ? `<p class="bcount">${opts.count}</p>` : ''}<div class="bgrid"></div>`;
+  const g = box.querySelector('.bgrid');
+  list.forEach((k, i) => { const own = skins.own.includes(k.id), on = skins.sel === k.id, price = !own ? (k.gems ? svg('gem') + k.gems : COIN + fmtN(k.g || 0)) : '', poor = !own && (k.gems ? gems < k.gems : wallet < (k.g || 0));
+    const c = document.createElement('div'); c.className = 'bcard' + (on ? ' on' : '') + (own ? ' own' : ''); c.style.setProperty('--i', i);
+    c.innerHTML = `<img alt="" src="${skinOrb(k)}"><b><i style="background:${skinDot(k)}"></i><span>${T('sk_' + k.id)}</span></b><button type="button" class="bbuy${on ? ' on' : ''}${!own && k.gems ? ' gem' : ''}" ${on || (poor && opts.buy) || (!own && !opts.buy) ? 'disabled' : ''}>${on ? '✓ ' + T('pf_sel') : own ? T('f_sel') : price}</button>`;
+    c.querySelector('.bbuy').addEventListener('click', () => { if (on) return; if (!own){ if (!opts.buy) return; if (k.gems){ if (gems < k.gems) return; gems -= k.gems; saveGems(); } else { if (wallet < k.g) return; wallet -= k.g; saveWallet(); renderPurse(); } skins.own.push(k.id); }
+      skins.sel = k.id; saveSkins(); sCard(); opts.after(); });
+    g.appendChild(c); });
+  return box;
+}
 function skinThumb(sk){
   const c = document.createElement('canvas'); c.width = c.height = 88; const keep = cx; cx = c.getContext('2d'); cx.scale(4, 4);
   cx.fillStyle = '#f2f0ea'; cx.fillRect(0, 0, 22, 22);
@@ -4003,14 +4120,33 @@ Object.assign(I18N.de, { duel_s1:'Wähle eine Karte.', duel_s2:'Schick den Link 
 Object.assign(I18N.ar, { duel_s1:'اختر خريطة.', duel_s2:'أرسل الرابط إلى صديق والعب أنت أيضًا على اللوحة نفسها.', duel_s3:'عندما يفتح صديقك الرابط تظهر اللوحة نفسها؛ يفوز من يصل أبعد.', duel_send:'أرسل الرابط والعب', duel_rw:'فوز', duel_rt:'تعادل', duel_rl:'خسارة', duel_share0:'مبارزة Hooook! لنتنافس على اللوحة نفسها في {m}:', duel_share2:'مبارزة Hooook! وصلت إلى الجولة {t} في {m}. تغلّب عليّ على اللوحة نفسها:' });
 let pfTab = 'dex';
 /* the player's own picture: one from the collection, or a photo from the device (kept on this device only) */
-Object.assign(I18N.tr, { av_h:'Profil resmi', av_up:'Fotoğraf yükle', av_def:'Kaptanım', av_caps:'Kaptanlar', av_sp:'Koleksiyon', av_bad:'Bu resim yüklenemedi', av_full:'Resim çok büyük, başka bir resim dene', av_edit:'Profil resmini değiştir', pf_n_caps:'{a}/{b} kaptan', pf_sel:'Seçili' });
-Object.assign(I18N.en, { av_h:'Profile picture', av_up:'Upload a photo', av_def:'My captain', av_caps:'Captains', av_sp:'Collection', av_bad:'That picture could not be loaded', av_full:'The picture is too big, try another', av_edit:'Change profile picture', pf_n_caps:'{a}/{b} captains', pf_sel:'Selected' });
-Object.assign(I18N.es, { av_h:'Foto de perfil', av_up:'Subir una foto', av_def:'Mi capitán', av_caps:'Capitanes', av_sp:'Colección', av_bad:'No se pudo cargar esa imagen', av_full:'La imagen es demasiado grande, prueba otra', av_edit:'Cambiar foto de perfil', pf_n_caps:'{a}/{b} capitanes', pf_sel:'Elegido' });
-Object.assign(I18N.pt, { av_h:'Foto do perfil', av_up:'Enviar uma foto', av_def:'Meu capitão', av_caps:'Capitães', av_sp:'Coleção', av_bad:'Não foi possível carregar a imagem', av_full:'A imagem é grande demais, tente outra', av_edit:'Trocar foto do perfil', pf_n_caps:'{a}/{b} capitães', pf_sel:'Escolhido' });
-Object.assign(I18N.de, { av_h:'Profilbild', av_up:'Foto hochladen', av_def:'Mein Kapitän', av_caps:'Kapitäne', av_sp:'Sammlung', av_bad:'Das Bild konnte nicht geladen werden', av_full:'Das Bild ist zu groß, versuch ein anderes', av_edit:'Profilbild ändern', pf_n_caps:'{a}/{b} Kapitäne', pf_sel:'Gewählt' });
-Object.assign(I18N.ar, { av_h:'صورة الملف', av_up:'رفع صورة', av_def:'قبطاني', av_caps:'القباطنة', av_sp:'المجموعة', av_bad:'تعذر تحميل الصورة', av_full:'الصورة كبيرة جدًا، جرّب أخرى', av_edit:'تغيير صورة الملف', pf_n_caps:'{a}/{b} قبطان', pf_sel:'مختار' });
+Object.assign(I18N.tr, { nm_edit:'Adını değiştir', av_h:'Profil resmi', av_up:'Fotoğraf yükle', av_def:'Kaptanım', av_caps:'Kaptanlar', av_sp:'Koleksiyon', av_bad:'Bu resim yüklenemedi', av_full:'Resim çok büyük, başka bir resim dene', av_edit:'Profil resmini değiştir', pf_n_caps:'{a}/{b} kaptan', pf_sel:'Seçili' });
+Object.assign(I18N.en, { nm_edit:'Change your name', av_h:'Profile picture', av_up:'Upload a photo', av_def:'My captain', av_caps:'Captains', av_sp:'Collection', av_bad:'That picture could not be loaded', av_full:'The picture is too big, try another', av_edit:'Change profile picture', pf_n_caps:'{a}/{b} captains', pf_sel:'Selected' });
+Object.assign(I18N.es, { nm_edit:'Cambiar tu nombre', av_h:'Foto de perfil', av_up:'Subir una foto', av_def:'Mi capitán', av_caps:'Capitanes', av_sp:'Colección', av_bad:'No se pudo cargar esa imagen', av_full:'La imagen es demasiado grande, prueba otra', av_edit:'Cambiar foto de perfil', pf_n_caps:'{a}/{b} capitanes', pf_sel:'Elegido' });
+Object.assign(I18N.pt, { nm_edit:'Mudar seu nome', av_h:'Foto do perfil', av_up:'Enviar uma foto', av_def:'Meu capitão', av_caps:'Capitães', av_sp:'Coleção', av_bad:'Não foi possível carregar a imagem', av_full:'A imagem é grande demais, tente outra', av_edit:'Trocar foto do perfil', pf_n_caps:'{a}/{b} capitães', pf_sel:'Escolhido' });
+Object.assign(I18N.de, { nm_edit:'Namen ändern', av_h:'Profilbild', av_up:'Foto hochladen', av_def:'Mein Kapitän', av_caps:'Kapitäne', av_sp:'Sammlung', av_bad:'Das Bild konnte nicht geladen werden', av_full:'Das Bild ist zu groß, versuch ein anderes', av_edit:'Profilbild ändern', pf_n_caps:'{a}/{b} Kapitäne', pf_sel:'Gewählt' });
+Object.assign(I18N.ar, { nm_edit:'تغيير اسمك', av_h:'صورة الملف', av_up:'رفع صورة', av_def:'قبطاني', av_caps:'القباطنة', av_sp:'المجموعة', av_bad:'تعذر تحميل الصورة', av_full:'الصورة كبيرة جدًا، جرّب أخرى', av_edit:'تغيير صورة الملف', pf_n_caps:'{a}/{b} قبطان', pf_sel:'مختار' });
 const avatarSrc = () => { const v = ls.get('sekme-avatar', ''); return typeof v === 'string' && v ? v : charThumb(fisherOf(selId())); };
 const qa = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+/* a creature picture becomes a round portrait of its head: trim the empty edges, then take the top of the body */
+function headCrop(src){
+  return new Promise((ok, bad) => { const im = new Image(); im.onload = () => { try{
+    const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+    const d = g.getImageData(0, 0, w, h).data; let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2){ if (d[(y * w + x) * 4 + 3] > 40){ if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    if (x1 <= x0 || y1 <= y0){ x0 = 0; y0 = 0; x1 = w; y1 = h; }
+    const bw = x1 - x0, bh = y1 - y0, tall = bh > bw * .9;
+    // tall creatures: the head is on top. Wide ones (fish): the head is the end with more body in it
+    let side, sx, sy;
+    if (tall){ side = Math.max(8, bw * .78); sx = x0 + (bw - side) / 2; sy = y0 - side * .04; }
+    else { const mass = (a, b) => { let m = 0; for (let x = a; x < b; x += 2) for (let y = y0; y < y1; y += 2) if (d[(y * w + x) * 4 + 3] > 40) m++; return m; };
+      side = Math.max(8, Math.min(bw, bh * 1.2)); const third = Math.round(bw / 3), left = mass(x0, x0 + third) >= mass(x1 - third, x1);
+      sx = left ? x0 - side * .04 : x1 - side + side * .04; sy = y0 + (bh - side) / 2; }
+    const o = document.createElement('canvas'), N = 192; o.width = o.height = N; const q = o.getContext('2d');
+    const gr = q.createRadialGradient(N / 2, N * .4, 10, N / 2, N / 2, N * .7); gr.addColorStop(0, '#fff8e1'); gr.addColorStop(1, '#f1d99c'); q.fillStyle = gr; q.fillRect(0, 0, N, N);
+    const pad = side * .06; q.drawImage(c, sx - pad, sy - pad, side + pad * 2, side + pad * 2, 0, 0, N, N);
+    ok(o.toDataURL('image/jpeg', .88)); }catch(e){ bad(e); } }; im.onerror = bad; im.src = src; });
+}
 function openAvatarPick(done){
   document.querySelector('.avpick')?.remove();
   const z = document.createElement('div'); z.className = 'avpick'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', T('av_h'));
@@ -4019,14 +4155,14 @@ function openAvatarPick(done){
   z.innerHTML = `<div class="avbox"><h3>${T('av_h')}</h3>
     <div class="avtop"><label class="avup" tabindex="0">${svg('share')}<span>${T('av_up')}</span><input type="file" accept="image/*" hidden></label><button type="button" class="avdef">${T('av_def')}</button></div>
     <p class="avh">${T('av_caps')}</p><div class="avgrid">${caps.map(f => cell(charThumb(f), T('fn_' + f.id))).join('')}</div>
-    ${sps.length ? `<p class="avh">${T('av_sp')}</p><div class="avgrid">${sps.map(sp => cell(sp.img, spName(sp))).join('')}</div>` : ''}
+    ${sps.length ? `<p class="avh">${T('av_sp')}</p><div class="avgrid">${sps.map(sp => cell(sp.img, spName(sp)).replace('class="avc"', 'class="avc sp" data-sp="1"')).join('')}</div>` : ''}
     <button type="button" class="ctl avx">${svg('close')}${T('close')}</button></div>`;
   const shut = () => { z.remove(); document.removeEventListener('keydown', key); }, key = e => { if (e.key === 'Escape') shut(); };
   const pick = v => { try{ ls.set('sekme-avatar', v); }catch(e){ toast(T('av_full')); return; } sCard(); shut(); if (done) done(); };
   z.addEventListener('click', e => { if (e.target === z) shut(); }); document.addEventListener('keydown', key);
   z.querySelector('.avx').addEventListener('click', shut);
   z.querySelector('.avdef').addEventListener('click', () => pick(''));
-  z.querySelectorAll('.avc').forEach(b => b.addEventListener('click', () => pick(b.dataset.src)));
+  z.querySelectorAll('.avc').forEach(b => b.addEventListener('click', () => { if (b.dataset.sp) headCrop(b.dataset.src).then(pick, () => pick(b.dataset.src)); else pick(b.dataset.src); }));
   const inp = z.querySelector('input'); z.querySelector('.avup').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); inp.click(); } });
   inp.addEventListener('change', () => {
     const f = inp.files && inp.files[0]; if (!f) return;
@@ -4047,16 +4183,20 @@ function openProfile(tab){
     const rods = heartsNow(), rmax = heartMax(), owned = allChars().filter(f => !f.cost || fishers.own.includes(f.id)), sk = SKINS.filter(k => skins.own.includes(k.id) || k.id === 'def');
     const TABS = [['dex', 'pf_dex', 'book'], ['caps', 'pf_caps', 'crown'], ['skins', 'pf_skins', 'power'], ['badges', 'lb_badges', 'trophy'], ['quests', 'lb_quests', 'income'], ['events', 'lb_events', 'speed']];
     const TB = TABS.find(x => x[0] === pfTab) || TABS[0], tabName = T(TB[1]), tabIc = svg(TB[2]);
-    sh.innerHTML = `<div class="pfhead"><button type="button" class="pfav" aria-label="${T('av_edit')}"><img alt="" src="${qa(avatarSrc())}"><i class="pfed" aria-hidden="true">✎</i></button><div class="pfwho"><p class="note">${T('pf_note')}</p><h2></h2>
+    sh.innerHTML = `<div class="pfhead"><button type="button" class="pfav" aria-label="${T('av_edit')}"><img alt="" src="${qa(avatarSrc())}"><i class="pfed" aria-hidden="true">✎</i></button><div class="pfwho"><div class="pfname"><h2></h2><button type="button" class="pfnedit" aria-label="${T('nm_edit')}">✎</button></div>
       <div class="pfstats"><span><b>${fmtN(bestOf('all'))}</b>${T('pf_best')}</span><span><b>${fmtN(taOf('all'))}</b>${T('pf_ta')}</span><span><b>${fmtN(stats.catch)}</b>${T('pf_catch')}</span><span><b>${fmtN(ls.get('sekme-bosses', 0))}</b>${T('pf_boss')}</span></div></div></div>
       <button type="button" class="pfrods" id="pfRods"><span class="prw">${Array.from({ length:rmax }, (_, i) => rodSVG(i < rods ? '' : 'off')).join('')}</span><span class="prt"><b>${T('pf_rods', { n:rods, m:rmax })}</b><small id="pfRodT">${rods >= rmax ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) })}</small></span></button>
       <div class="tabs pftabs" role="group">${TABS.map(([k, t, ic]) => `<button type="button" data-tab="${k}" aria-pressed="${pfTab === k}">${svg(ic)}<span>${T(t)}</span></button>`).join('')}</div>
       <div class="pfbody"></div>
       <div class="acts"><button class="ctl" type="button" id="pfClose">${svg('close')}${T('close')}</button></div>`;
     sh.querySelector('.pfwho h2').textContent = pname();
+    sh.querySelector('.pfnedit').addEventListener('click', () => { const box = sh.querySelector('.pfname'), inp = document.createElement('input'); inp.className = 'pfnin'; inp.maxLength = 20; inp.value = ls.get('sekme-pname', '') || pname(); inp.setAttribute('aria-label', T('nm_edit')); inp.autocomplete = 'off';
+      box.replaceChildren(inp); inp.focus(); inp.select(); let done = false;
+      const save = ok => { if (done) return; done = true; if (ok){ const v = inp.value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20); ls.set('sekme-pname', v); lastSubmit = ''; submitScore(); } draw(); };
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); save(true); } else if (e.key === 'Escape'){ e.preventDefault(); save(false); } }); inp.addEventListener('blur', () => save(true)); });
     sh.querySelector('.pfav').addEventListener('click', () => openAvatarPick(draw));
-    const body = sh.querySelector('.pfbody'), sec = (right, center) => body.insertAdjacentHTML('beforeend', `<h3 class="pfsec${center ? ' c' : ''}">${center ? '' : tabIc + `<span>${tabName}</span>`}${right ? `<small>${right}</small>` : ''}</h3>`);
-    if (pfTab === 'dex'){ sec(''); const g = document.createElement('div'); g.className = 'pfgrid maps';
+    const body = sh.querySelector('.pfbody'), sec = right => { if (right) body.insertAdjacentHTML('beforeend', `<h3 class="pfsec c"><small>${right}</small></h3>`); };
+    if (pfTab === 'dex'){ const g = document.createElement('div'); g.className = 'pfgrid maps';
       MAPS.forEach((m, i) => { const all = dexOf(m), got = all.filter(sp => seen.has(sp.n)).length, open = isOpen(m), c = document.createElement('button'); c.type = 'button'; c.className = 'pfc pfmap' + (got === all.length ? ' full' : '') + (open ? '' : ' lock'); c.style.setProperty('--i', i);
         c.innerHTML = `<img alt="" src="${atPic(m)}" loading="lazy"><b>${T(MAPDEF[m].name)}</b><em>${got}/${all.length}${got === all.length ? ' ✓' : ''}</em>`;
         if (open) c.addEventListener('click', () => openAquarium(m)); else c.disabled = true; g.appendChild(c); });
@@ -4066,16 +4206,10 @@ function openProfile(tab){
         c.innerHTML = `<button type="button" class="pfzoom" aria-label="${T('fn_' + f.id)}"><img alt="" src="${charThumb(f)}"></button><div class="pcx"><b>${T('fn_' + f.id)}</b><em>${T('lv', { n:charLevel(f.id) })}</em></div>`;
         c.querySelector('.pfzoom').addEventListener('click', e => zoomCap(f, e.currentTarget)); g.appendChild(c); });
       body.appendChild(g); }
-    else if (pfTab === 'skins'){ sec(''); const cur = SKINS.find(k => k.id === skins.sel) || sk[0];
-      body.insertAdjacentHTML('beforeend', `<p class="pfline">${T('pf_skins_n', { a:sk.length, b:SKINS.length })}</p><div class="pfprev" style="background-image:url(${atPic(WORLD)})"><img alt="" src="${skinThumb(cur)}"></div>`);
-      const g = document.createElement('div'); g.className = 'pfgrid skins';
-      sk.forEach((k, i) => { const on = skins.sel === k.id, c = document.createElement('button'); c.type = 'button'; c.className = 'pfc pfskin' + (on ? ' on' : ''); c.style.setProperty('--i', i);
-        c.innerHTML = `<img alt="" src="${skinThumb(k)}"><b>${T('sk_' + k.id)}</b><em>${on ? T('pf_sel') + ' ✓' : T('pf_use')}</em>`;
-        c.addEventListener('click', () => { skins.sel = k.id; saveSkins(); sCard(); draw(); }); g.appendChild(c); });
-      body.appendChild(g); }
+    else if (pfTab === 'skins'){ body.appendChild(baitPanel(sk, { buy:false, count:T('pf_skins_n', { a:sk.length, b:SKINS.length }), after:draw })); }
     else { const BL = pfTab === 'badges' ? badgeList() : pfTab === 'quests' ? questList() : eventList(); BL.box.classList.add('pfin');
-      if (pfTab === 'badges'){ sec(T('b_note', { a:BL.n, b:BL.of }), true); BL.box.querySelectorAll('.bdg').forEach(d => { d.tabIndex = 0; d.setAttribute('role', 'button'); const say = () => toast(d.children[1].textContent + ': ' + d.children[2].textContent, 2400); d.addEventListener('click', say); d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); say(); } }); }); }
-      if (pfTab === 'events') sec(T('ev_note', { n:eventDaysLeft() }), true);
+      if (pfTab === 'badges'){ sec(T('b_note', { a:BL.n, b:BL.of })); BL.box.querySelectorAll('.bdg').forEach(d => { d.tabIndex = 0; d.setAttribute('role', 'button'); const say = () => toast(d.children[1].textContent + ': ' + d.children[2].textContent, 2400); d.addEventListener('click', say); d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); say(); } }); }); }
+      if (pfTab === 'events') sec(T('ev_note', { n:eventDaysLeft() }));
       body.appendChild(BL.box); }
     sh.querySelectorAll('.pftabs button').forEach(b => b.addEventListener('click', () => { pfTab = b.dataset.tab; draw(); sh.querySelector(`.pftabs button[data-tab="${pfTab}"]`).focus(); }));
     sh.querySelector('#pfRods').addEventListener('click', openHearts);
