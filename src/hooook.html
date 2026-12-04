@@ -687,6 +687,48 @@ button.pfc{cursor:pointer}button.pfc:active{transform:translateY(2px)}
 @keyframes bShuffle{from{transform:rotate(-9deg) translateX(-2px)}to{transform:rotate(9deg) translateX(2px)}}
 @keyframes bShine{from{transform:scale(1);box-shadow:var(--sh2)}to{transform:scale(1.07);box-shadow:var(--sh2),0 0 12px 3px rgba(255,210,63,.85)}}
 @media (prefers-reduced-motion:reduce){.bossic,.bossic img{animation:none!important}}
+/* the workshop, as the designer drew it */
+.sheet.shop.ws{border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 var(--ink);background:linear-gradient(180deg,#fbf3e1 0,#f6ead2 92px,#cfe7e3 112px,#f7efdf 124px,#f7efdf);padding:14px 14px 16px;gap:12px}
+.sheet.shop.ws .top{display:grid;grid-template-columns:70px minmax(0,1fr) auto;align-items:center;gap:6px;margin-bottom:2px}
+.sheet.shop.ws .top .tools svg{display:block;width:78px;height:60px;margin-inline-start:-6px}
+.sheet.shop.ws .top .ttl{text-align:center;min-width:0}
+.sheet.shop.ws .top h2{font:900 2rem/1 var(--display);font-stretch:100%;letter-spacing:.02em;text-transform:uppercase;margin:0;color:var(--ink)}
+.sheet.shop.ws .top .note{margin:4px 0 0;font:700 .74rem/1.1 var(--display);text-transform:none;letter-spacing:0;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px}
+.sheet.shop.ws .top .note::before,.sheet.shop.ws .top .note::after{content:"";flex:0 1 14px;height:2px;background:var(--ink)}
+.sheet.shop.ws .wallet{display:flex;flex-direction:column;align-items:stretch;gap:5px;font:700 1rem/1 var(--display)}
+.sheet.shop.ws .wv{display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 10px 4px 6px;border:2px solid var(--ink);border-radius:999px;box-shadow:0 2px 0 var(--ink);background:linear-gradient(#ffe45c,#ffc800);color:var(--ink)}
+.sheet.shop.ws .wv svg{width:20px;height:20px;margin-block:-3px}
+.sheet.shop.ws .wv.gemv{background:#fffaf0;color:var(--ink);font-size:1rem}
+.sheet.shop.ws .wv.gemv svg{width:17px;height:17px;color:#1aa3e8}
+.sheet.shop.ws .tabs:not(.wtabs){display:grid;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr);grid-template-columns:none!important;gap:4px;border:0;background:none;box-shadow:none}
+.sheet.shop.ws .tabs:not(.wtabs) button{border:2px solid var(--ink)!important;border-radius:12px;background:#fbf5e6;color:var(--ink);font:700 .78rem/1.1 var(--display);text-transform:none;letter-spacing:0;padding:10px 2px;box-shadow:0 2px 0 var(--ink);white-space:normal;overflow-wrap:normal;overflow:visible;min-width:0}
+.sheet.shop.ws .tabs:not(.wtabs) button[aria-pressed="true"]{background:#1d2a44;color:#fff}
+.sheet.shop.ws .ups{border:1.5px solid rgba(31,29,26,.35);border-radius:14px;background:#fbf6ea;padding:0 10px}
+.sheet.shop.ws .up{gap:10px;padding:11px 0;border-bottom:1.5px dashed rgba(31,29,26,.55)}
+.sheet.shop.ws .up:last-child{border-bottom:0}
+.sheet.shop.ws .up > i{width:44px;height:44px;border:2px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink)}
+.sheet.shop.ws .up > i svg{width:22px;height:22px}
+.sheet.shop.ws .up b{font:800 1rem/1.15 var(--display);text-transform:none;font-stretch:100%}
+.sheet.shop.ws .up span{font:500 .72rem/1.3 var(--display);color:#3b3934}
+.sheet.shop.ws .pips{gap:3px;margin:4px 0 3px}
+.sheet.shop.ws .pips u{width:13px;height:7px;border:1.5px solid #1d2a44;border-radius:2px}
+.sheet.shop.ws .pips u.on{background:#1d2a44}
+.sheet.shop.ws .buy{border:2px solid var(--ink);border-radius:14px;background:linear-gradient(#ffe24d,#ffc400);box-shadow:0 3px 0 var(--ink);font:800 .98rem/1 var(--display);font-stretch:100%;padding:8px 9px;gap:4px;min-width:66px}
+.sheet.shop.ws .buy svg{width:16px;height:16px}
+.sheet.shop.ws .buy svg.coin3{width:21px;height:21px;margin-block:-4px}
+.sheet.shop.ws .buy:disabled{background:linear-gradient(#e6e3dc,#cfcbc2);color:#4a4740;opacity:1;box-shadow:0 3px 0 var(--ink)}
+.sheet.shop.ws .buy:disabled svg.coin3{filter:grayscale(1) brightness(1.05)}
+.sheet.shop.ws .buy.pwb{max-width:none;font-size:.86rem;padding-inline:8px}
+.sheet.shop.ws .buy.on{background:var(--green);color:#fff}
+.sheet.shop.ws .buy.gemb{background:#cfeafb}
+.sheet.shop.ws .buy:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.sheet.shop.ws #shopInfo{border:1.5px dashed rgba(31,29,26,.55);border-radius:14px;padding:9px 12px;text-align:center;font:600 .72rem/1.35 var(--display);text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.sheet.shop.ws #shopInfo:empty{display:none}
+.sheet.shop.ws .ups > .note{padding-top:10px;margin:0}
+.sheet.shop.ws .acts{justify-content:center}
+.sheet.shop.ws .acts .ctl{flex:0 1 220px;border-radius:999px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#fbf5e6;font:800 1rem var(--display);text-transform:none;letter-spacing:0;padding:11px}
+.sheet.shop.ws .acts .ctl.primary{background:var(--pink)}
+@media (max-width:360px){.sheet.shop.ws .top{grid-template-columns:52px minmax(0,1fr) auto}.sheet.shop.ws .top .tools svg{width:58px;height:46px}.sheet.shop.ws .top h2{font-size:1.6rem}.sheet.shop.ws .tabs:not(.wtabs){grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.sheet.shop.ws .tabs:not(.wtabs) button{font-size:.74rem;padding:8px 2px}}
 </style>
 
 <div class="app">
@@ -2041,10 +2083,10 @@ function openShop(tab){
   if (S.phase === 'fire' || S.phase === 'settle') return;
   if (typeof tab === 'string') shopTab = tab;
   const L = openLayer('shop'); if (!L) return;
-  const sh = document.createElement('div'); sh.dataset.nav = 'shop'; sh.className = 'sheet shop';
+  const sh = document.createElement('div'); sh.dataset.nav = 'shop'; sh.className = 'sheet shop ws';
   const draw = () => {
     const tabs = [['up', T('tab_up')], ['fish', T('tab_fish')], ['skin', T('tab_skin')], ['gems', T('tab_gems')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${shopTab === k}">${n}</button>`).join('');
-    sh.innerHTML = `<div class="top"><div><p class="note">${T('shop_note')}</p><h2>${T('shop_h')}</h2></div><div class="wallet"><span class="wv">${svg('coin')}<span>${fmtN(wallet)}</span></span><span class="wv gemv">${svg('gem')}<span>${fmtN(gems)}</span></span></div></div>
+    sh.innerHTML = `<div class="top"><span class="tools" aria-hidden="true">${WS_ART}</span><div class="ttl"><h2>${T('shop_h')}</h2><p class="note">${T('shop_note')}</p></div><div class="wallet"><span class="wv">${COIN}<span>${fmtN(wallet)}</span></span><span class="wv gemv">${svg('gem')}<span>${fmtN(gems)}</span></span></div></div>
       <div class="tabs" role="group">${tabs}</div><div class="ups"></div><p class="note" id="shopInfo"></p>
       <div class="acts"><button class="ctl" type="button" id="shopClose">${svg('close')}${T('close')}</button>${S.phase === 'over' || S.turn <= 1 ? `<button class="ctl primary" type="button" id="shopPlay">${T('new_game')}</button>` : ''}</div>`;
     sh.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { shopTab = b.dataset.tab; draw(); }));
@@ -2055,7 +2097,7 @@ function openShop(tab){
       Object.keys(SHOP).forEach(k => {
         const U = SHOP[k], l = ups[k] || 0, maxed = l >= U.cost.length, cost = U.cost[l], row = document.createElement('div'); row.className = 'up';
         row.innerHTML = `<i>${svg(U.icon)}</i><div><b>${U.name}</b><div class="pips">${U.cost.map((_, i) => `<u class="${i < l ? 'on' : ''}"></u>`).join('')}</div><span>${maxed ? U.desc(U.val[l]) : T('next') + U.desc(U.val[l + 1])}</span></div>
-          <button class="buy" type="button" ${maxed || wallet < cost ? 'disabled' : ''}>${maxed ? T('maxed') : svg('coin') + fmtN(cost)}</button>`;
+          <button class="buy" type="button" ${maxed || wallet < cost ? 'disabled' : ''}>${maxed ? T('maxed') : COIN + fmtN(cost)}</button>`;
         row.querySelector('i').style.background = U.color;
         row.querySelector('.buy').addEventListener('click', () => { if (maxed || wallet < cost) return; wallet -= cost; ups[k] = l + 1; saveWallet(); renderPurse(); sCard(); if (!restart()) draw(); });
         list.appendChild(row);
@@ -2063,7 +2105,7 @@ function openShop(tab){
     } else if (shopTab === 'skin'){
       info.textContent = T('sk_info');
       SKINS.forEach(k => { const own = skins.own.includes(k.id), on = skins.sel === k.id, row = document.createElement('div'); row.className = 'up skin';
-        row.innerHTML = `<img alt="" src="${skinThumb(k)}"><div><b>${T('sk_' + k.id)}</b>${k.fx ? `<span class="pwl"><i style="background:${k.fx === 'rainbow' ? 'conic-gradient(#e8423f,#ffe800,#00a95c,#5ec4c4,#9d4edd,#e8423f)' : k.fx}"></i>${T('sk_fx')}</span>` : ''}</div><button class="buy${on ? ' on' : ''}" type="button" ${on || (!own && (k.gems ? gems < k.gems : wallet < (k.g || 0))) ? 'disabled' : ''}>${on ? T('f_on') : own ? T('f_sel') : k.gems ? svg('gem') + k.gems : svg('coin') + fmtN(k.g)}</button>`;
+        row.innerHTML = `<img alt="" src="${skinThumb(k)}"><div><b>${T('sk_' + k.id)}</b>${k.fx ? `<span class="pwl"><i style="background:${k.fx === 'rainbow' ? 'conic-gradient(#e8423f,#ffe800,#00a95c,#5ec4c4,#9d4edd,#e8423f)' : k.fx}"></i>${T('sk_fx')}</span>` : ''}</div><button class="buy${on ? ' on' : ''}" type="button" ${on || (!own && (k.gems ? gems < k.gems : wallet < (k.g || 0))) ? 'disabled' : ''}>${on ? T('f_on') : own ? T('f_sel') : k.gems ? svg('gem') + k.gems : COIN + fmtN(k.g)}</button>`;
         row.querySelector('.buy').addEventListener('click', () => { if (!own){ if (k.gems){ if (gems < k.gems) return; gems -= k.gems; saveGems(); } else { if (wallet < k.g) return; wallet -= k.g; saveWallet(); renderPurse(); } skins.own.push(k.id); sCard(); } skins.sel = k.id; saveSkins(); draw(); });
         list.appendChild(row); });
     } else if (shopTab === 'fish'){
@@ -2071,7 +2113,7 @@ function openShop(tab){
       charList().forEach(f => {
         const own = !f.cost || fishers.own.includes(f.id), on = selId() === f.id, row = document.createElement('div'); row.className = 'up fisher';
         row.innerHTML = `<img alt="" src="${charThumb(f)}"><div><b>${T('fn_' + f.id)}</b><em class="role">${T('fr_' + f.id)} · ${T('lv', { n:charLevel(f.id) })}${charLevel(f.id) > 1 ? ' · ' + T('lv_d', { d:Math.round(levelBonus(f.id) * 100) }) : ''}</em><span>${T('fd_' + f.id)}</span><span class="pwl"><i style="background:${pwFx(pwSlot(f))}"></i><b>${T('pw_h')}: ${T('pw_' + PW[pwSlot(f)].id)}</b> · ${pwTxt(pwSlot(f), charLevel(f.id))}</span></div>
-          <div class="buys">${own && charLevel(f.id) < LV_XP.length ? `<button class="buy pwb" type="button" ${wallet < PW_COST[charLevel(f.id) - 1] ? 'disabled' : ''}>${T('pw_up')} ${svg('coin')}${fmtN(PW_COST[charLevel(f.id) - 1])}</button>` : ''}<button class="buy${on ? ' on' : ''}" type="button" ${on || (!own && wallet < f.cost) ? 'disabled' : ''}>${on ? T('f_on') : own ? T('f_sel') : svg('coin') + fmtN(f.cost)}</button>${!own && f.gems ? `<button class="buy gemb" type="button" ${gems < f.gems ? 'disabled' : ''}>${svg('gem')}${f.gems}</button>` : ''}</div>`;
+          <div class="buys">${own && charLevel(f.id) < LV_XP.length ? `<button class="buy pwb" type="button" ${wallet < PW_COST[charLevel(f.id) - 1] ? 'disabled' : ''}>${T('pw_up')} ${COIN}${fmtN(PW_COST[charLevel(f.id) - 1])}</button>` : ''}<button class="buy${on ? ' on' : ''}" type="button" ${on || (!own && wallet < f.cost) ? 'disabled' : ''}>${on ? T('f_on') : own ? T('f_sel') : COIN + fmtN(f.cost)}</button>${!own && f.gems ? `<button class="buy gemb" type="button" ${gems < f.gems ? 'disabled' : ''}>${svg('gem')}${f.gems}</button>` : ''}</div>`;
         row.querySelector('.pwb')?.addEventListener('click', () => { if (buyPower(f)) draw(); });
         row.querySelector('.gemb')?.addEventListener('click', () => { if (gems < f.gems) return; gems -= f.gems; saveGems(); fishers.own.push(f.id); setSel(f.id); saveFishers(); sCard(); if (S.mode === 'free' && S.phase !== 'over'){ S.fisher = f.id; if (S.turn <= 1){ restart(); return; } } draw(); });
         row.querySelector('.buy').addEventListener('click', () => {
@@ -2103,7 +2145,7 @@ function openShop(tab){
       const h2 = document.createElement('p'); h2.className = 'note'; h2.textContent = T('g_ex'); list.appendChild(h2);
       EXCHANGE.forEach(x => {
         const row = document.createElement('div'); row.className = 'up';
-        row.innerHTML = `<i>${svg('coin')}</i><div><b>${fmtN(x.c)}</b><span>${svg('gem')} ${fmtN(x.g)} → ${svg('coin')} ${fmtN(x.c)}</span></div><button class="buy" type="button" ${gems < x.g ? 'disabled' : ''}>${svg('gem')}${fmtN(x.g)}</button>`;
+        row.innerHTML = `<i>${COIN}</i><div><b>${fmtN(x.c)}</b><span>${svg('gem')} ${fmtN(x.g)} → ${COIN} ${fmtN(x.c)}</span></div><button class="buy" type="button" ${gems < x.g ? 'disabled' : ''}>${svg('gem')}${fmtN(x.g)}</button>`;
         row.querySelector('i').style.background = 'var(--yellow)';
         row.querySelector('.buy').addEventListener('click', () => { if (gems < x.g) return; gems -= x.g; wallet += x.c; saveGems(); saveWallet(); renderPurse(); sCard(); toast(T('g_got', { n:fmtN(x.c) })); draw(); });
         list.appendChild(row);
@@ -2121,6 +2163,7 @@ function openLayer(kind){
   L.hidden = false; L.replaceChildren(); L.classList.remove('pick'); return L;
 }
 function closeShop(){ const L = $('layer'); L.replaceChildren(); L.classList.remove('pick'); if (shopBack && shopBack.length){ shopBack.forEach(n => L.appendChild(n)); } else L.hidden = true; shopBack = null; }
+const WS_ART = '<svg viewBox="0 0 96 72"><g stroke="#1f1d1a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="34" cy="58" rx="27" ry="9" fill="#c99a5b"/><ellipse cx="34" cy="55" rx="21" ry="6.5" fill="#dcb174"/><ellipse cx="34" cy="53" rx="13" ry="4" fill="#c99a5b"/><path d="M14 55c6 4 34 4 40 0M20 59c8 3 22 3 28 0" fill="none" stroke-width="1.4"/><path d="M30 60L60 16" stroke="#7a4a22" stroke-width="7"/><path d="M30 60L60 16" stroke="#b9773f" stroke-width="3.4"/><path d="M44 8l25 13-5 9-25-13z" fill="#9aa3ab"/><path d="M45 9l23 12" stroke="#e5ebef" stroke-width="1.4"/><path d="M62 30l4-8 12 6c6 3 7 9 3 12" fill="#9aa3ab"/><path d="M80 10v34c0 10-9 15-17 12-6-2-8-8-8-8l6-4" fill="none" stroke="#5d666e" stroke-width="5"/><path d="M80 10v34c0 10-9 15-17 12-6-2-8-8-8-8l6-4" fill="none" stroke="#b8c1c8" stroke-width="2"/><circle cx="80" cy="7" r="4" fill="#9aa3ab"/></g></svg>';
 const COIN = '<svg class="coin3" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="cg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".45" stop-color="#ffd21f"/><stop offset="1" stop-color="#f08a00"/></linearGradient><linearGradient id="cg4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e98a00"/><stop offset=".5" stop-color="#ffc21a"/><stop offset="1" stop-color="#c86a00"/></linearGradient></defs><g stroke="#5a3000" stroke-width="1.4"><path d="M2 24.5v3c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-3" fill="url(#cg4)"/><ellipse cx="9.5" cy="24.5" rx="7.5" ry="3" fill="#ffd84a"/><path d="M2 20v3c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-3" fill="url(#cg4)"/><ellipse cx="9.5" cy="20" rx="7.5" ry="3" fill="#ffe46b"/></g><circle cx="19.5" cy="15" r="11.3" fill="#b35f00" stroke="#5a3000" stroke-width="1.6"/><circle cx="18.6" cy="14.2" r="10.2" fill="url(#cg3)"/><circle cx="18.6" cy="14.2" r="7.1" fill="none" stroke="#c26f00" stroke-width="1.3"/><path d="M18.6 8.6l1.75 3.55 3.9.57-2.83 2.75.67 3.88-3.49-1.83-3.49 1.83.67-3.88-2.83-2.75 3.9-.57z" fill="#fff1a8" stroke="#a85800" stroke-width="1" stroke-linejoin="round"/><path d="M10.8 10.5a8.6 8.6 0 0 1 5.4-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".9"/><path d="M28 2.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="#fff" stroke="#fff" stroke-width=".4" stroke-linejoin="round"/></svg>';
 function renderPurse(){ $('purse').innerHTML = `${COIN}<span>${fmtN(wallet)}</span>`; updateDots(); }
 let bumpT = 0;
