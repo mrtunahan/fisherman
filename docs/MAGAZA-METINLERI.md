@@ -60,16 +60,16 @@ Nişan al, topu fırlat, duvarlardan sektir ve yaratıkları yakala! Hooook, tek
 Her yaratığın üstündeki sayı, kaç vuruşta yakalanacağını gösterir. Yaratıklar her turda bir sıra yaklaşır. Doğru açıyı bul, toplarını sektir, zincirleme vuruşlarla tahtayı temizle. Her tur bir zeka oyunu, her atış yeni bir strateji.
 
 🌍 10 FARKLI DÜNYA
-• Mercan Resifi: balıklar, ahtapotlar ve balon balıkları
-• Büyü Kulesi: büyücüler ve karanlık canavarlar
-• Halka Gezegeni: astronotlar, uzaylılar ve gezegenler
-• Dinozor Vadisi: kaşifler ve sevimli dinozorlar
-• Şeker Krallığı: şekerciler ve yaramaz tatlılar
-• Güneş Arenası: gladyatörler, lejyonerler ve Kolezyum Kralı
-• Sakura Geçidi: samuraylar, ninjalar ve Büyük Şogun
+• Mercan Koyu: balıklar, ahtapotlar ve balon balıkları
+• Büyülü Göl: büyücüler ve karanlık canavarlar
+• Yıldız Denizi: astronotlar, uzaylılar ve gezegenler
+• Dino Bataklığı: kaşifler ve sevimli dinozorlar
+• Şurup Irmağı: şekerciler ve yaramaz tatlılar
+• Arena Havuzu: gladyatörler, lejyonerler ve Kolezyum Kralı
+• Sakura Nehri: samuraylar, ninjalar ve Büyük Şogun
 • Viking Fiyordu: akıncılar, kalkan bakireleri ve Valhalla Lordu
-• Firavun Kumları: mumyalar, kobralar ve sfenks
-• Mavi Hisar: goblinler, zırhlar ve ejderhalar
+• Nil Kıyısı: mumyalar, kobralar ve sfenks
+• Ejder Gölü: goblinler, zırhlar ve ejderhalar
 
 🎣 50 KAPTAN VE YEM GÜÇLERİ
 Her dünyada 5 kaptan seni bekliyor. Her kaptanın yemi kendine özgü bir güçle atılır: kritik vuruş, delici yem, zincir, alev ve patlama. Kaptanın seviyesi arttıkça gücü de büyür.
@@ -121,16 +121,16 @@ Aim, throw, bounce off the walls and catch them all! Hooook is a one-finger ball
 The number on each creature shows how many hits it takes to catch it. Every round the creatures move one row closer. Find the perfect angle, bounce your balls and clear the board with chain combos. Every round is a little brain teaser, every shot a new strategy.
 
 🌍 10 WORLDS
-• Coral Reef: fish, octopuses and pufferfish
-• Wizard Tower: wizards and shadowy monsters
-• Ring Planet: astronauts, aliens and planets
-• Dinosaur Valley: explorers and cute dinosaurs
-• Candy Kingdom: candy makers and cheeky sweets
-• Sun Arena: gladiators, legionaries and the Colosseum King
-• Sakura Pass: samurai, ninjas and the Great Shogun
+• Coral Cove: fish, octopuses and pufferfish
+• Enchanted Lake: wizards and shadowy monsters
+• Star Sea: astronauts, aliens and planets
+• Dino Swamp: explorers and cute dinosaurs
+• Syrup River: candy makers and cheeky sweets
+• Arena Pool: gladiators, legionaries and the Colosseum King
+• Sakura River: samurai, ninjas and the Great Shogun
 • Viking Fjord: raiders, shield-maidens and the Valhalla Lord
-• Pharaoh’s Sands: mummies, cobras and a sphinx
-• Blue Citadel: goblins, haunted armour and dragons
+• Nile Shore: mummies, cobras and a sphinx
+• Dragon Lake: goblins, haunted armour and dragons
 
 🎣 50 CAPTAINS AND BAIT POWERS
 Five captains wait in every world. Each captain throws bait with a power of its own: critical hit, piercing bait, chain, flame and blast. Powers grow as your captain levels up.
