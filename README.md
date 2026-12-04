@@ -44,6 +44,8 @@ Haritalar sırayla açılır; oyun açılış ekranından sonra doğrudan ana ek
 
 Dinozor Vadisi'nde tahta parşömen renktedir; alt kısımda çit, çimen ve volkanlı, eğrelti otlu, fosilli bir manzara vardır. Kâşif tahta bir sandıkta durur, top sayısı yanında yazar; taşlar pastel renkli, can rozetleri yuvarlaktır.
 
+Güneş Arenası'nda tahta mavi gökyüzüdür; üstte bayraklı, güneş madalyonlu bir taş kemer, zemin çizgisinin hemen üstünde seyircili arena tribünleri, altta kırmızı-altın korkuluk ve kum zemin vardır. Şeker Krallığı'nda kurabiye sırasının altında pembe krema akar, zemin çikolatalı pasta katmanlarıdır; çerçeve külah gibi, top sayısı pembe bir etikette yazar. Sakura Geçidi'nde bambu çitin altında dağlı, toriili, taş fenerli bir manzara vardır. Bu üç haritada da taşlar pastel renkli, can rozetleri yuvarlaktır.
+
 Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 patlayan bomba. Güneş Arenası'nda metinler "savaşçı" ve "yendin" diliyle yazılır. Sakura Geçidi'nde metinler "ruh" der. Tahtada ayrıca altın yaratıklar, zırhlı, bölünen, kayan ve iyileştiren yaratıklar, tamponlar, sekme taşları, kapılar ve yardımcılar (güç halkası, prizma, zıplama yayı) çıkar.
 
 ## İlerleme
