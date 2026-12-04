@@ -729,6 +729,63 @@ button.pfc{cursor:pointer}button.pfc:active{transform:translateY(2px)}
 .sheet.shop.ws .acts .ctl{flex:0 1 220px;border-radius:999px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#fbf5e6;font:800 1rem var(--display);text-transform:none;letter-spacing:0;padding:11px}
 .sheet.shop.ws .acts .ctl.primary{background:var(--pink)}
 @media (max-width:360px){.sheet.shop.ws .top{grid-template-columns:52px minmax(0,1fr) auto}.sheet.shop.ws .top .tools svg{width:58px;height:46px}.sheet.shop.ws .top h2{font-size:1.6rem}.sheet.shop.ws .tabs:not(.wtabs){grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.sheet.shop.ws .tabs:not(.wtabs) button{font-size:.74rem;padding:8px 2px}}
+/* the leaderboard, as the designer drew it */
+.sheet.shop.lbs{border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 var(--ink);background:linear-gradient(180deg,#fbf3e1 0,#f6ead2 88px,color-mix(in srgb,var(--lbc) 30%,#f6ead2) 104px,#f7efdf 118px,#f7efdf);padding:14px 14px 16px;gap:12px}
+.lbs .top{display:grid;grid-template-columns:84px minmax(0,1fr) 30px;align-items:center;gap:4px}
+.lbs .top .tools svg{display:block;width:92px;height:62px;margin-inline-start:-8px}
+.lbs .top .ttl{text-align:center;min-width:0}
+.lbs .top h2{font:900 2rem/1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin:0;padding:0;color:var(--ink)}
+.lbs .top .note{margin:5px 0 0;font:700 .72rem/1.15 var(--display);text-transform:none;letter-spacing:0;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px}
+.lbs .top h2::after{content:"";display:block;width:70%;height:3px;margin:6px auto 0;border-radius:3px;background:var(--ink)}
+.lbs.main .top .note{display:none}
+.lbs .tabs:not(.wtabs){display:grid;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr);grid-template-columns:none!important;gap:4px;border:0;background:none;box-shadow:none}
+.lbs .tabs:not(.wtabs) button{border:2px solid var(--ink)!important;border-radius:12px;background:#fbf5e6;color:var(--ink);font:700 .74rem/1.1 var(--display);text-transform:none;letter-spacing:0;padding:10px 2px;box-shadow:0 2px 0 var(--ink);white-space:normal;min-width:0}
+.lbs .tabs:not(.wtabs) button[aria-pressed="true"]{background:#1d2a44;color:#fff}
+.lbpanel{display:flex;flex-direction:column;gap:10px;border:1.5px solid rgba(31,29,26,.35);border-radius:16px;background:#fbf6ea;padding:10px}
+.lbpick{display:flex;align-items:center;gap:10px;font:800 .95rem var(--display);color:var(--ink)}
+.lbsel{position:relative;flex:1;min-width:0;display:flex;align-items:center;border:2px solid var(--ink);border-radius:14px;background:#fffaf0;box-shadow:0 2px 0 var(--ink)}
+.lbsel img{position:absolute;inset-inline-start:7px;width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ink);pointer-events:none}
+.lbsel select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%231f1d1a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center/20px;padding:10px 36px 10px 46px;font:800 1rem var(--display);color:var(--ink);cursor:pointer;border-radius:14px}
+[dir="rtl"] .lbsel select{background-position:left 10px center;padding:10px 46px 10px 36px}
+.podium{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--lbc) 40%,#fff) center/cover no-repeat;border:2px solid var(--ink);box-shadow:inset 0 -40px 40px -20px rgba(0,0,0,.25)}
+.podium::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--lbc) 50%,#e9d3a4) 55%);pointer-events:none}
+.pods{position:absolute;left:12%;right:12%;bottom:9%;z-index:1;display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:0}
+.pod{display:flex;flex-direction:column;align-items:center;min-width:0}
+.pod .box{width:100%;display:grid;place-items:center;border:2px solid #3b2410;border-radius:4px;background-color:#8a5526;background-image:repeating-linear-gradient(0deg,#9a5f2c 0 9px,#8a5526 9px 11px);box-shadow:inset 0 3px 0 rgba(255,255,255,.25),inset 0 -4px 0 rgba(0,0,0,.2)}
+.pod .box b{font:900 1.7rem/1 var(--display);color:#fff4d6;text-shadow:0 2px 0 #3b2410}
+.pod.p1 .box{height:62px;border-radius:5px 5px 4px 4px}.pod.p1 .box b{font-size:2rem;padding:4px 12px;border:2px dashed rgba(255,244,214,.6);border-radius:50%}
+.pod.p2 .box{height:44px;border-inline-end:0}.pod.p3 .box{height:34px;border-inline-start:0}
+.pod .who{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:4px;max-width:100%}
+.pod .av{width:46px;height:46px;border-radius:50%;border:3px solid #c9c4ba;background:#fffaf0;overflow:hidden;display:grid;place-items:center;box-shadow:0 2px 0 rgba(31,29,26,.6)}
+.pod.p1 .av{width:56px;height:56px;border-color:#ffc400}.pod.p2 .av{border-color:#cfd6dc}.pod.p3 .av{border-color:#d58a4a}
+.pod .av img{width:100%;height:100%;object-fit:cover}
+.pod .av .lbq{font:900 1.2rem var(--display);font-style:normal;color:var(--ink2)}
+.pod:not(.on) .av{opacity:.75;border-style:dashed}
+.pod small{max-width:100%;font:800 .66rem/1.2 var(--display);color:var(--ink);background:#fffaf0;border:1.5px solid var(--ink);border-radius:999px;padding:1px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod small:empty{display:none}
+.lbhead{margin:2px 0 0;text-align:center;font:900 1.05rem/1.25 Georgia,"Times New Roman",serif;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px}
+.lbhead.long{font:600 .8rem/1.35 var(--display)}.lbhead.long::before,.lbhead.long::after{display:none}
+.lbs .lb .rw{border-bottom:1.5px dashed rgba(31,29,26,.45)}
+.lbhead::before,.lbhead::after{content:"";flex:0 0 18px;height:2px;background:var(--ink);border-radius:2px}
+.lbs .lb:empty{display:none}
+.lbs .lb .rw.top1,.lbs .lb .rw.top2,.lbs .lb .rw.top3{display:none}
+.lbme{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:14px;background:#fffaf0;padding:6px 8px;box-shadow:0 2px 0 var(--ink)}
+.lbme svg{width:30px;height:34px;flex:none}
+.lbme span{flex:1;min-width:0;font:800 1rem/1.15 var(--display);color:var(--ink);overflow-wrap:anywhere}
+.lbs em{font-style:normal}
+.lbme em,.lbr em{flex:none;border:2px solid var(--ink);border-radius:12px;background:linear-gradient(#ffe24d,#ffc400);box-shadow:0 2px 0 var(--ink);padding:5px 12px;font:800 .95rem/1 var(--display);color:var(--ink);white-space:nowrap}
+.lbrh{display:flex;align-items:center;gap:10px;margin:4px 0 0;padding-top:10px;border-top:1.5px dashed rgba(31,29,26,.5);font:900 1.05rem/1.2 Georgia,"Times New Roman",serif;color:var(--ink);justify-content:center}
+.lbrh::before,.lbrh::after{content:"";flex:1 1 0;max-width:70px;height:2px;background:var(--ink)}
+.lbrecs{display:flex;flex-direction:column}
+.lbr{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1.5px dashed rgba(31,29,26,.45)}
+.lbr:last-child{border-bottom:0}
+.lbr img{width:52px;height:34px;object-fit:cover;border:2px solid var(--ink);border-radius:9px;flex:none}
+.lbr span{flex:1;min-width:0;font:700 .95rem/1.15 var(--display);color:var(--ink);overflow-wrap:anywhere}
+.lbs .acts{display:flex;gap:10px}
+.lbs .acts .ctl{flex:1;border-radius:999px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#fbf5e6;font:800 1rem var(--display);text-transform:none;letter-spacing:0;padding:11px;justify-content:center}
+.lbs .acts .ctl.primary{background-color:#fffaf0;background-image:linear-gradient(color-mix(in srgb,var(--lbc) 35%,#fff),color-mix(in srgb,var(--lbc) 35%,#fff));color:var(--ink)}
+.lbs .acts .ctl:disabled{background:#e2dfd8;color:#4f4c45;box-shadow:0 3px 0 rgba(31,29,26,.5);opacity:1}
+@media (max-width:360px){.lbs .top{grid-template-columns:60px minmax(0,1fr) 10px}.lbs .top .tools svg{width:66px;height:46px}.lbs .top h2{font-size:1.55rem}.lbs .tabs:not(.wtabs){grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.pod .av{width:38px;height:38px}.pod.p1 .av{width:46px;height:46px}.lbme span,.lbr span{font-size:.84rem}.lbme em,.lbr em{padding:5px 8px;font-size:.84rem}.lbsel select{font-size:.86rem;padding-inline:42px 30px;text-overflow:clip}.lbpick{gap:6px;font-size:.84rem}}
 </style>
 
 <div class="app">
@@ -2805,7 +2862,7 @@ const myBest = () => bestOf('all'), myDaily = () => dailyOf('all');
 let lastSubmit = '';
 function submitScore(){
   if (Board.kind === 'local') return;
-  const row = { best:bestOf('all'), ta:taOf('all'), day:today(), dayTurn:dailyOf('all'), species:seen.size, at:Date.now() }; MAPS.forEach(m => { row['best' + MAPDEF[m].fld] = bestOf(m); row['day' + MAPDEF[m].fld] = dailyOf(m); }); const key = JSON.stringify(Object.assign({}, row, { at:0 }));
+  const row = { cap:selId(), best:bestOf('all'), ta:taOf('all'), day:today(), dayTurn:dailyOf('all'), species:seen.size, at:Date.now() }; MAPS.forEach(m => { row['best' + MAPDEF[m].fld] = bestOf(m); row['day' + MAPDEF[m].fld] = dailyOf(m); }); const key = JSON.stringify(Object.assign({}, row, { at:0 }));
   if (key === lastSubmit || (!row.best && !row.ta)) return; lastSubmit = key;
   if (Board.kind === 'api'){ api('/api/score', { id:pid, name:pname(), row }).catch(() => { lastSubmit = ''; }); return; }
   Board.db.doc('scores/' + Board.me).set(row).catch(() => { lastSubmit = ''; });
@@ -2817,10 +2874,11 @@ async function loadBoard(tab, w){
   const apiNames = {}; if (Board.kind === 'api') rows.forEach(r => { apiNames[r.id] = { name:r.name }; });
   // older rows only had one record, which was always the sea
   const val = r => { if (tab === 'time') return r.ta || 0; const p = tab === 'today' ? 'day' : 'best', all = tab === 'today' ? r.dayTurn : r.best; if (w === 'all') return all; const v = r[p + MAPDEF[w].fld]; if (v != null) return v; return w === 'sea' && r[p + 'Arc'] == null ? all : 0; };
-  rows = rows.map(r => ({ id:r.id, v:+val(r) || 0 })).filter(r => r.v > 0);
+  rows = rows.map(r => ({ id:r.id, cap:typeof r.cap === 'string' ? r.cap : '', v:+val(r) || 0 })).filter(r => r.v > 0);
   rows.sort((a, b) => b.v - a.v); rows = rows.slice(0, 50);
   let names = apiNames; if (Board.kind !== 'api') try{ names = await Board.user.profiles(rows.map(r => r.id)); }catch(e){}
-  return rows.map((r, i) => ({ rank:i + 1, v:r.v, me:r.id === Board.me, name:(names[r.id] && names[r.id].name) || T('lb_anon') }));
+  const picOf = n => { const u = n && (n.avatar || n.avatarUrl || n.picture || n.image || n.photo); return typeof u === 'string' && /^(https:|data:image\/)/.test(u) ? u : ''; };
+  return rows.map((r, i) => ({ rank:i + 1, v:r.v, cap:r.cap, pic:picOf(names[r.id]), me:r.id === Board.me, name:(names[r.id] && names[r.id].name) || T('lb_anon') }));
 }
 /* ---------- Maps: each world keeps its own run and records ---------- */
 const runKey = (m, w) => 'sekme-run-' + m + MAPDEF[w || WORLD].key;
@@ -3785,36 +3843,61 @@ function openProfile(tab){
   draw(); L.appendChild(sh);
   const iv = setInterval(() => { if (!sh.isConnected){ clearInterval(iv); return; } const el = sh.querySelector('#pfRodT'); if (el) el.textContent = heartsNow() >= heartMax() ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) }); }, 1000);
 }
+/* the leaderboard, as the designer drew it: a podium on the chosen map's shore with the world's top three on it */
+Object.assign(I18N.tr, { lb_map:'Harita', lb_mine:'En iyi turun', lb_mine_t:'En iyi puanın', lb_recs:'Harita rekorların', lb_pill:'{n} tur' });
+Object.assign(I18N.en, { lb_map:'Map', lb_mine:'Your best round', lb_mine_t:'Your best score', lb_recs:'Your map records', lb_pill:'{n} rounds' });
+Object.assign(I18N.es, { lb_map:'Mapa', lb_mine:'Tu mejor ronda', lb_mine_t:'Tu mejor puntuación', lb_recs:'Tus récords por mapa', lb_pill:'{n} rondas' });
+Object.assign(I18N.pt, { lb_map:'Mapa', lb_mine:'Sua melhor rodada', lb_mine_t:'Sua melhor pontuação', lb_recs:'Seus recordes por mapa', lb_pill:'{n} rodadas' });
+Object.assign(I18N.de, { lb_map:'Karte', lb_mine:'Deine beste Runde', lb_mine_t:'Deine beste Punktzahl', lb_recs:'Deine Kartenrekorde', lb_pill:'{n} Runden' });
+Object.assign(I18N.ar, { lb_map:'الخريطة', lb_mine:'أفضل جولة لك', lb_mine_t:'أفضل نتيجة لك', lb_recs:'أرقامك في الخرائط', lb_pill:'{n} جولة' });
+const LB_ART = '<svg viewBox="0 0 120 80"><g stroke="#1f1d1a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 66c10-8 22 6 32-2s22 6 32-2 22 6 32-2 14 4 18 2" fill="none" stroke="#7a5a2a" stroke-width="7"/><path d="M4 66c10-8 22 6 32-2s22 6 32-2 22 6 32-2 14 4 18 2" fill="none" stroke="#e0b765" stroke-width="3.4" stroke-dasharray="5 4"/><path d="M42 74h34l-3-8H45z" fill="#c98a12"/><path d="M50 66h18l-2-12h-14z" fill="#e8a817"/><path d="M36 10h46v8c0 16-10 28-23 28S36 34 36 18z" fill="#ffcf2e"/><path d="M36 16H26c0 12 8 18 14 18M82 16h10c0 12-8 18-14 18" fill="none" stroke-width="3.4"/><path d="M42 14c0 14 5 24 12 27" fill="none" stroke="#fff3b0" stroke-width="2.4"/><path d="M59 17l3 6 6.6.9-4.8 4.6 1.2 6.5L59 32l-5.9 3 1.2-6.5-4.8-4.6 6.6-.9z" fill="#fff1a8"/></g></svg>';
+const MEDAL = '<svg viewBox="0 0 32 36" aria-hidden="true"><g stroke="#1f1d1a" stroke-width="1.6" stroke-linejoin="round"><path d="M9 20l-5 13 6-2 3 5 4-12zM23 20l5 13-6-2-3 5-4-12z" fill="#e8423f"/><circle cx="16" cy="14" r="11.5" fill="#ffcf2e"/><circle cx="16" cy="14" r="8" fill="#ffe46b"/><path d="M16 8.5l1.7 3.5 3.8.5-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.5z" fill="#f6a400"/></g></svg>';
+function lbAvatar(r){
+  if (!r) return '<i class="lbq">?</i>';
+  const pic = r.pic || (r.me ? charThumb(fisherOf(selId())) : r.cap && allChars().find(f => f.id === r.cap) ? charThumb(allChars().find(f => f.id === r.cap)) : '');
+  if (pic) return `<img alt="" src="${String(pic).replace(/"/g, '&quot;')}">`;
+  return `<i class="lbq">${(r.name || '?').trim().charAt(0).toLocaleUpperCase(LOCALE[LANG]) || '?'}</i>`;
+}
 function openBoard(){
   if (S.phase === 'fire' || S.phase === 'settle') return;
   const L = openLayer('board'); if (!L) return;
-  const sh = document.createElement('div'); sh.dataset.nav = 'board'; sh.className = 'sheet shop';
+  const sh = document.createElement('div'); sh.dataset.nav = 'board'; sh.className = 'sheet shop lbs';
   if (['badges', 'quests', 'today'].includes(lbTab)) lbTab = 'all';
-  const w = lbWorld || WORLD, duelTab = lbTab === 'duel', evTab = lbTab === 'events' || duelTab, questTab = lbTab === 'quests', badgeTab = lbTab === 'badges' || questTab || evTab, mine = lbTab === 'time' ? taOf('all') : bestOf(w);
+  const w = lbWorld || WORLD, duelTab = lbTab === 'duel', evTab = lbTab === 'events' || duelTab, questTab = lbTab === 'quests', badgeTab = lbTab === 'badges' || questTab || evTab, timeTab = lbTab === 'time', mine = timeTab ? taOf('all') : bestOf(w);
+  const tw = MAPS.includes(w) && !timeTab ? w : WORLD, tm = ATLAS.find(m => m.id === tw);
+  sh.style.setProperty('--lbc', (tm && tm.color) || '#09baca'); if (!badgeTab) sh.classList.add('main');
   const tabs = [['all', T('lb_all')], ['time', T('mode_time')], ['events', T('lb_events')], ['duel', T('duel_tab')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${lbTab === k}">${n}</button>`).join('');
-  const wtabs = badgeTab || lbTab === 'time' ? '' : `<div class="tabs wtabs" role="group">${[['all', 'lb_w_all'], ...MAPS.map(m => [m, MAPDEF[m].name])].map(([k, n]) => `<button type="button" data-w="${k}" aria-pressed="${w === k}">${T(n)}</button>`).join('')}</div>`;
+  const pickW = badgeTab || timeTab ? '' : `<label class="lbpick"><span>${T('lb_map')}</span><span class="lbsel"><img alt="" src="${atPic(tw)}"><select id="lbW" aria-label="${T('lb_map')}">${[['all', 'lb_w_all'], ...MAPS.map(m => [m, MAPDEF[m].name])].map(([k, n]) => `<option value="${k}"${w === k ? ' selected' : ''}>${T(n)}</option>`).join('')}</select></span></label>`;
   const BL = duelTab ? duelBox() : evTab ? eventList() : questTab ? questList() : badgeTab ? badgeList() : null;
-  sh.innerHTML = `<div class="top"><div><p class="note">${duelTab ? T('duel_p') : evTab ? T('ev_note', { n:eventDaysLeft() }) : questTab ? T('q_note') : badgeTab ? T('b_note', { a:BL.n, b:BL.of }) : T('lb_note')}</p><h2>${duelTab ? T('duel_h') : evTab ? T('ev_h2') : questTab ? T('q_h') : badgeTab ? T('lb_badges') : T('lb_h')}</h2></div></div>
-    <div class="tabs" role="group">${tabs}</div>${wtabs}
-    ${badgeTab ? '<div id="bdBox"></div>' : `<div class="lb" id="lbList"><p class="lbmsg">${Board.kind !== 'local' ? T('lb_loading') : T('lb_local')}</p></div>
-    <p class="note">${lbTab === 'time' ? T('ta_best', { n:fmtN(mine) }) : T('lb_best', { n:fmtN(mine) })}</p>${lbTab === 'time' ? '' : `<p class="note">${MAPS.map(m => `${T(MAPDEF[m].name)}: ${fmtN(bestOf(m))}`).join(' · ')}</p>`}`}
+  const recs = MAPS.filter(m => bestOf(m) > 0).sort((a, b) => bestOf(b) - bestOf(a));
+  const pill = n => timeTab ? T('ta_score', { n:fmtN(n) }) : T('lb_pill', { n:fmtN(n) });
+  sh.innerHTML = `<div class="top"><span class="tools" aria-hidden="true">${LB_ART}</span><div class="ttl"><h2>${duelTab ? T('duel_h') : evTab ? T('ev_h2') : questTab ? T('q_h') : badgeTab ? T('lb_badges') : T('lb_h')}</h2><p class="note">${duelTab ? T('duel_p') : evTab ? T('ev_note', { n:eventDaysLeft() }) : questTab ? T('q_note') : badgeTab ? T('b_note', { a:BL.n, b:BL.of }) : T('lb_note')}</p></div></div>
+    <div class="tabs" role="group">${tabs}</div>
+    ${badgeTab ? '<div id="bdBox"></div>' : `<div class="lbpanel">${pickW}
+      <div class="podium" style="background-image:url(${atPic(tw)})"><div class="pods">${[2, 1, 3].map(k => `<div class="pod p${k}"><div class="who"><span class="av">${lbAvatar(null)}</span><small></small></div><div class="box"><b>${k}</b></div></div>`).join('')}</div></div>
+      <p class="lbhead${Board.kind === 'local' ? ' long' : ''}" id="lbHead">${Board.kind !== 'local' ? T('lb_loading') : T('lb_local')}</p>
+      <div class="lb" id="lbList"></div>
+      <div class="lbme">${MEDAL}<span>${timeTab ? T('lb_mine_t') : T('lb_mine')}</span><em>${pill(mine)}</em></div>
+      ${timeTab || !recs.length ? '' : `<h3 class="lbrh"><span>${T('lb_recs')}</span></h3><div class="lbrecs">${recs.map(m => `<div class="lbr"><img alt="" src="${atPic(m)}"><span>${T(MAPDEF[m].name)}</span><em>${pill(bestOf(m))}</em></div>`).join('')}</div>`}</div>`}
     <div class="acts"><button class="ctl" type="button" id="lbClose">${svg('close')}${T('close')}</button>${badgeTab ? '' : `<button class="ctl primary" type="button" id="lbShare" ${mine ? '' : 'disabled'}>${svg('share')}<span>${T('share')}</span></button>`}</div>`;
   const again = () => { const back = shopBack; closeShop(); shopBack = back; openBoard(); };
   sh.querySelectorAll('.tabs button[data-tab]').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.tab; again(); }));
-  sh.querySelectorAll('.tabs button[data-w]').forEach(b => b.addEventListener('click', () => { lbWorld = b.dataset.w; again(); }));
+  sh.querySelector('#lbW')?.addEventListener('change', e => { lbWorld = e.target.value; again(); });
   sh.querySelector('#lbClose').addEventListener('click', closeShop);
   sh.querySelector('#lbShare')?.addEventListener('click', e => shareText(brag(mine), e.currentTarget));
   if (badgeTab) sh.querySelector('#bdBox').replaceWith(BL.box);
-  L.appendChild(sh); sh.querySelector('#lbClose').focus();
+  L.appendChild(sh); sh.querySelector('#lbClose').focus({ preventScroll:true }); sh.scrollTop = 0;
   if (badgeTab || Board.kind === 'local') return;
-  const box = sh.querySelector('#lbList'), timer = setTimeout(() => { box.innerHTML = `<p class="lbmsg">${T('lb_fail')}</p>`; }, 10000);
+  const head = sh.querySelector('#lbHead'), box = sh.querySelector('#lbList'), timer = setTimeout(() => { head.textContent = T('lb_fail'); }, 10000);
   submitScore();
   loadBoard(lbTab, w).then(rows => {
     clearTimeout(timer); box.replaceChildren();
-    if (!rows.length){ box.innerHTML = `<p class="lbmsg">${T('lb_empty')}</p>`; return; }
+    if (!rows.length){ head.textContent = T('lb_empty'); return; }
+    head.hidden = true;
     if (rows[0].me){ Board.wasTop = true; checkBadges(); }
-    rows.forEach(r => { const d = document.createElement('div'); d.className = 'rw' + (r.me ? ' me' : '') + (r.rank <= 3 ? ' top' + r.rank : ''); d.innerHTML = '<b></b><span></span><em></em>'; d.children[0].textContent = r.rank; d.children[1].textContent = r.me ? `${r.name} (${T('lb_you')})` : r.name; d.children[2].textContent = lbTab === 'time' ? T('ta_score', { n:fmtN(r.v) }) : T('lb_turn', { n:fmtN(r.v) }); box.appendChild(d); });
-  }).catch(() => { clearTimeout(timer); box.innerHTML = `<p class="lbmsg">${T('lb_fail')}</p>`; });
+    rows.slice(0, 3).forEach(r => { const pod = sh.querySelector('.pod.p' + r.rank); pod.classList.add('on'); pod.querySelector('.av').innerHTML = lbAvatar(r); const nm = pod.querySelector('small'); nm.textContent = r.me ? T('lb_you') : r.name; pod.title = r.name + ' · ' + pill(r.v); });
+    rows.forEach(r => { const d = document.createElement('div'); d.className = 'rw' + (r.me ? ' me' : '') + (r.rank <= 3 ? ' top' + r.rank : ''); d.innerHTML = '<b></b><span></span><em></em>'; d.children[0].textContent = r.rank; d.children[1].textContent = r.me ? `${r.name} (${T('lb_you')})` : r.name; d.children[2].textContent = timeTab ? T('ta_score', { n:fmtN(r.v) }) : T('lb_turn', { n:fmtN(r.v) }); box.appendChild(d); });
+  }).catch(() => { clearTimeout(timer); head.textContent = T('lb_fail'); });
 }
 
 /* ---------- Diamonds: bought with real money in the Android app (Google Play Billing via RevenueCat), exchanged for gold ---------- */
@@ -5541,7 +5624,7 @@ document.addEventListener('pointerdown', () => musicSync(), { passive:true });
 document.addEventListener('visibilitychange', () => { musicSync(); if (document.hidden){ saveXp(); scheduleNotes(); } if (document.hidden && S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); });
 if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 
-if (location.hash === '#debug') window.__sk = { capArt: (k = 3.2) => { const c = document.createElement('canvas'); c.width = 1000; c.height = 300; const keep = cx; cx = c.getContext('2d');
+if (location.hash === '#debug') window.__sk = { fakeBoard: () => { Board.kind = 'api'; }, capArt: (k = 3.2) => { const c = document.createElement('canvas'); c.width = 1000; c.height = 300; const keep = cx; cx = c.getContext('2d');
     cx.fillStyle = '#e9f3f4'; cx.fillRect(0, 0, 1000, 300); cx.fillStyle = '#5ec4c4'; cx.fillRect(0, 240, 1000, 60);
     FISHERS.forEach((f, i) => { cx.save(); cx.translate(100 + i * 200, 240); cx.scale(k, k); drawFisher(f.look, 1);
       cx.fillStyle = f.look.boat; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(-32, -10); cx.lineTo(32, -10); cx.quadraticCurveTo(28, 6, 20, 8); cx.lineTo(-20, 8); cx.quadraticCurveTo(-28, 6, -32, -10); cx.closePath(); cx.fill(); cx.stroke();

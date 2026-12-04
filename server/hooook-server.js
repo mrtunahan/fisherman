@@ -36,7 +36,8 @@ const body = req => new Promise((ok, bad) => {
 const ID = /^[0-9a-f]{16,40}$/;
 const int = v => (Number.isInteger(v) && v >= 0 && v < 1e7) ? v : 0;
 const clean = s => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 20);
-const FIELDS = ['best', 'ta', 'dayTurn', 'day', 'species', 'bestSea', 'bestArc', 'bestSpace', 'bestDino', 'bestCandy', 'daySea', 'dayArc', 'daySpace', 'dayDino', 'dayCandy'];
+const MAPF = ['Sea', 'Arc', 'Space', 'Dino', 'Candy', 'Arena', 'Samurai', 'Viking', 'Egypt', 'Castle'];
+const FIELDS = ['best', 'ta', 'dayTurn', 'day', 'species', ...MAPF.map(m => 'best' + m), ...MAPF.map(m => 'day' + m)];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode = () => { let c; do { c = Array.from(crypto.randomBytes(8), b => CODE_CHARS[b % CODE_CHARS.length]).join(''); } while (db.saves[c]); return c; };
 
@@ -51,6 +52,7 @@ http.createServer(async (req, res) => {
       const b = await body(req); if (!ID.test(b.id || '')) return send(res, 400, { error:'id' });
       const row = { name:clean(b.name) || 'Player', at:Date.now() };
       FIELDS.forEach(k => { row[k] = int(b.row && b.row[k]); });
+      row.cap = b.row && typeof b.row.cap === 'string' && /^[a-z0-9_-]{1,16}$/.test(b.row.cap) ? b.row.cap : '';
       // a record never goes down
       const old = db.scores[b.id] || {};
       FIELDS.filter(k => k.startsWith('best') || k === 'ta').forEach(k => { row[k] = Math.max(row[k], int(old[k])); });
