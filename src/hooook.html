@@ -538,7 +538,7 @@ body.atlas-open .layer{position:fixed;z-index:110;background:rgba(5,12,24,.55)}
 .mcard{--c:#09baca;position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(4,9,18,.6);backdrop-filter:blur(3px);animation:mcin .22s ease}
 .mcard.out{animation:mcout .18s ease forwards}
 .mc{width:min(100%,380px);border-radius:28px;background:#0e2033;border:5px solid #0e2033;box-shadow:0 12px 0 rgba(0,0,0,.35),0 30px 60px rgba(0,0,0,.4);overflow:hidden;animation:mcpop .35s cubic-bezier(.3,1.5,.5,1)}
-.mc-art{position:relative;aspect-ratio:560/375;border-bottom:5px solid #0e2033}
+.mc-art{position:relative;aspect-ratio:560/375;border-bottom:5px solid #0e2033;background:#0e2033 center/cover no-repeat}
 .mc-art img{display:block;width:100%;height:100%;object-fit:cover}
 .mc-tag{position:absolute;left:3.6%;top:5.7%;height:13.7%;min-width:39%;display:flex;align-items:center;justify-content:center;padding:0 10px;box-sizing:border-box;border-radius:999px;background:#fff8e1;border:3px solid #0e2033;color:#0e2033;font:700 clamp(.72rem,3.4vw,.92rem) var(--display);letter-spacing:.06em;white-space:nowrap}
 .mc-x{position:absolute;right:3.2%;top:5.1%;width:12.5%;aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid #0e2033;color:#0e2033;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -2785,6 +2785,7 @@ const bestOf = w => w === 'all' ? Math.max(...MAPS.map(bestOf)) : ls.get('sekme-
 const dailyOf = w => w === 'all' ? Math.max(...MAPS.map(dailyOf)) : ls.get('sekme-daily-' + MAPDEF[w].day + today(), 0);
 const taOf = w => w === 'all' ? Math.max(...MAPS.map(taOf)) : ls.get('sekme-ta' + MAPDEF[w].key, 0);
 /* ---------- The map screen: the winding road of every map; the map in view fills the screen with its theme ---------- */
+const warmed = new Set();
 const atName = m => T(m.name), atPic = id => 'maps/' + id + '.webp', atArt = id => 'maps/card-' + id + '.webp';
 function atState(m){
   const played = MAPS.includes(m.id);
@@ -2820,6 +2821,9 @@ function openAtlas(){
     el.style.paddingTop = Math.round(hd.bottom + 4) + 'px'; el.style.paddingBottom = Math.round(navUnder ? innerHeight - nv.top + 6 : 8) + 'px';
     el.style.paddingLeft = Math.round(st.left) + 'px'; el.style.paddingRight = Math.round(innerWidth - st.right) + 'px'; };
   place(); addEventListener('resize', place);
+  const warm = id => { if (!warmed.has(id)){ warmed.add(id); const im = new Image(); im.decoding = 'async'; im.src = atArt(id); } };
+  setTimeout(() => { warm(WORLD); ATLAS.forEach(m => { if (atState(m).kind !== 'soon') warm(m.id); }); }, 120);
+  road.addEventListener('pointerdown', e => { const b = e.target.closest('.rb'); if (b) warm(ATLAS[+b.closest('.rn').dataset.i].id); }, { passive:true });
   road.addEventListener('click', e => {
     const b = e.target.closest('.rb'); if (!b) return; const i = +b.closest('.rn').dataset.i, m = ATLAS[i], st = atState(m); theme(i);
     if (st.kind !== 'soon'){ openMapCard(m, close); return; } toast(T('at_soon_d'), 1600);
@@ -2860,7 +2864,7 @@ function openMapCard(m, closeAtlas){
   const nextTxt = !nAt ? '' : !nx ? T('mc_soon', { s:atName(nAt) }) : isOpen(nx) ? T('mc_open', { s:atName(nAt) }) : T('mc_next', { n:bossN(m.id), s:atName(nAt) });
   const bd = document.createElement('div'); bd.className = 'mcard'; bd.style.setProperty('--c', m.color);
   bd.innerHTML = `<div class="mc" role="dialog" aria-modal="true" aria-label="${atName(m)}">
-      <div class="mc-art"><img alt="" src="${atArt(m.id)}"><span class="mc-tag">${T('mc_tag', { a:String(i + 1).padStart(2, '0'), b:ATLAS.length })}</span><button type="button" class="mc-x" aria-label="${T('close')}">${svg('close')}</button></div>
+      <div class="mc-art" style="background-image:url(${atPic(m.id)})"><img alt="" src="${atArt(m.id)}" decoding="sync"><span class="mc-tag">${T('mc_tag', { a:String(i + 1).padStart(2, '0'), b:ATLAS.length })}</span><button type="button" class="mc-x" aria-label="${T('close')}">${svg('close')}</button></div>
       <div class="mc-body"><h2></h2>${nextTxt ? `<small>${T('mc_nexth')}</small><p></p>` : ''}
         ${nx && !isOpen(nx) ? `<span class="mc-pips">${Array.from({ length:bossN(m.id) }, (_, j) => `<u class="${j < bossesDown(m.id) ? 'on' : ''}"></u>`).join('')}<em>${bossesDown(m.id)}/${bossN(m.id)}</em></span>` : ''}
         ${lock ? `<p class="mc-lock">🔒 ${st.text}</p>${st.price ? `<button type="button" class="mc-buy" ${st.canBuy ? '' : 'disabled'}>${svg('gem')} ${st.price} · ${T('lock_gems')}</button>` : ''}`
