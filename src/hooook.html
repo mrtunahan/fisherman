@@ -817,7 +817,7 @@ button.pfc{cursor:pointer}button.pfc:active{transform:translateY(2px)}
 .pfsec::after{content:"";order:2;flex:1;height:2px;background:var(--navy);opacity:.7}
 .pfsec small{order:3;flex:none;font:800 .7rem var(--display);color:var(--navy)}
 .pfsec.c{justify-content:center}.pfsec.c::after{display:none}
-.pfsec.c small{order:0;font-size:.82rem;border:2px solid var(--brown);border-radius:999px;background:#fff3c4;padding:4px 14px}
+.pfsec.c small{order:0;flex:0 1 auto;min-width:0;text-align:center;line-height:1.3;font-size:.82rem;border:2px solid var(--brown);border-radius:999px;background:#fff3c4;padding:4px 14px}
 .profile .pfgrid{margin-top:0;gap:8px}
 .profile .pfc{border:2px solid var(--brown);border-radius:14px;background:#fdf6e3;box-shadow:0 2px 0 var(--brown)}
 .profile .pfgrid.maps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -894,6 +894,63 @@ button.pfc{cursor:pointer}button.pfc:active{transform:translateY(2px)}
 .avc:active{transform:scale(.94)}
 .avx{align-self:center;border-radius:999px;padding:10px 28px}
 @media (max-width:360px){.profile .pftabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.profile .pfmap b{overflow-wrap:anywhere;hyphens:auto}.profile .pftabs button{padding-inline:1px}.profile .pfav{width:66px;height:66px}.profile .pfwho h2{font-size:1.15rem}.profile .pfstats b{font-size:.86rem}.profile .pftabs button{font-size:0.64rem}}
+
+.lbdd{position:relative;flex:1;min-width:0}
+.lbs .lbsel{position:relative;width:100%;display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:14px;background:#fffaf0;box-shadow:0 2px 0 var(--ink);padding:6px 10px 6px 7px;cursor:pointer;text-align:start;color:var(--ink)}
+.lbs .lbsel img,.lball{position:static;flex:none;width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ink)}
+.lball{display:grid;place-items:center;background:#ffe24d;box-sizing:border-box}.lball svg{width:17px;height:17px}
+.lbs .lbsel b{flex:1;min-width:0;font:800 1rem/1.15 var(--display);overflow-wrap:anywhere}
+.lbchev{flex:none;width:12px;height:12px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateY(-3px) rotate(45deg);border-radius:2px;transition:transform .2s}
+.lbsel[aria-expanded="true"] .lbchev{transform:translateY(2px) rotate(-135deg)}
+.lbmenu{position:absolute;z-index:30;top:calc(100% + 6px);inset-inline:0;max-height:min(330px,52vh);overflow-y:auto;display:flex;flex-direction:column;gap:2px;padding:6px;border:2.5px solid var(--ink);border-radius:16px;background:#fbf6ea;box-shadow:0 6px 0 var(--ink),0 14px 30px rgba(0,0,0,.25);animation:lbDrop .16s ease-out}
+@keyframes lbDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.lbopt{display:flex;align-items:center;gap:9px;width:100%;padding:6px 8px;border:2px solid transparent;border-radius:12px;background:none;cursor:pointer;text-align:start;color:var(--ink);font:700 .9rem/1.15 var(--display)}
+.lbopt img{flex:none;width:40px;height:28px;object-fit:cover;border:1.5px solid var(--ink);border-radius:8px}
+.lbopt .lball{width:28px;height:28px;margin-inline:6px}
+.lbopt span{flex:1;min-width:0;overflow-wrap:anywhere}
+.lbopt em{flex:none;font:800 .76rem/1 var(--display);font-style:normal;border:1.5px solid var(--ink);border-radius:999px;background:#ffe24d;padding:3px 8px}
+.lbopt small{flex:none;font:800 .66rem/1 var(--display);text-transform:uppercase;color:#5d5a52;border:1.5px dashed #8b877d;border-radius:999px;padding:3px 7px}
+.lbopt:hover:not([disabled]),.lbopt:focus-visible{background:color-mix(in srgb,var(--lbc) 22%,#fff);border-color:var(--ink);outline:none}
+.lbopt.on{background:#1d2a44;color:#fff;border-color:#1d2a44}.lbopt.on em{color:var(--ink)}
+.lbopt[disabled]{cursor:default;color:#5d5a52}.lbopt[disabled] img{filter:grayscale(1);opacity:.55}
+.lbs .top h2,.ws .top h2,.profile .pfwho h2{white-space:nowrap}
+
+.dlink{display:flex;flex-direction:column;gap:10px}
+.dsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dsteps li{display:flex;align-items:flex-start;gap:9px;font:600 .84rem/1.3 var(--display);color:var(--ink)}
+.dsteps i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 .8rem var(--display);font-style:normal;background:#1d2a44;color:#fff}
+.dmaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.dmap{position:relative;display:flex;flex-direction:column;padding:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fffaf0;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.dmap img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.dmap span{font:800 .68rem/1.15 var(--display);color:var(--ink);padding:4px 5px;text-align:center;overflow-wrap:anywhere}
+.dmap em{position:absolute;top:4px;inset-inline-end:4px;font-style:normal;font-size:.8rem}
+.dmap[aria-pressed="true"]{border-color:#1d2a44;box-shadow:0 0 0 3px #ffc400,0 2px 0 var(--ink)}
+.dmap[aria-pressed="true"] span{background:#1d2a44;color:#fff}
+.dmap[disabled]{cursor:default;filter:grayscale(.9);opacity:.55}
+.dsend{justify-content:center;gap:8px;border-radius:999px!important}
+.drec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.drec span{display:flex;flex-direction:column;align-items:center;border:2px solid var(--ink);border-radius:12px;background:#fffaf0;padding:5px 2px;font:700 .68rem var(--display);color:var(--ink2)}
+.drec b{font:900 1.15rem var(--display);color:var(--ink)}
+
+/* weekly event cards: a coloured badge, the goal, a progress bar and the reward */
+.evlist .evcard{position:relative;grid-template-columns:72px minmax(0,1fr)!important;gap:12px!important;align-items:stretch;border:2px solid var(--ink)!important;border-radius:18px!important;padding:10px!important;background:#fffdf7!important;box-shadow:0 4px 0 var(--ink)!important;overflow:hidden}
+.evlist .evcard::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(var(--ea),var(--eb))}
+[dir="rtl"] .evlist .evcard::before{inset:0 0 0 auto}
+.evlist .evcard > i{width:72px!important;height:72px!important;align-self:center;border:2px solid var(--ink)!important;border-radius:20px!important;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 45%),linear-gradient(145deg,var(--ea),var(--eb))!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 3px 0 var(--ink)!important}
+.evlist .evcard > i svg{width:52px!important;height:52px!important;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.evlist .evcard b{font:900 1rem/1.15 var(--display)!important;text-transform:none!important;color:var(--ink)!important}
+.evlist .evcard span{font:500 .78rem/1.3 var(--display)!important;color:#45423b!important;margin-top:2px}
+.evlist .evcard small{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--ea) 18%,#fff);border:1.5px solid color-mix(in srgb,var(--eb) 55%,#000);font:800 .7rem/1.2 var(--display)!important;color:var(--ink)!important}
+.evlist .evcard small svg{width:12px;height:12px;flex:none}
+.evp{display:flex;align-items:center;gap:8px;margin-top:8px}
+.evlist .evcard .bar2{flex:1;margin:0!important;height:12px!important;border:2px solid var(--ink)!important;border-radius:999px;background:#eee8da!important;overflow:hidden}
+.evlist .evcard .bar2 i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ea),var(--eb))!important}
+.evr{flex:none;display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border:2px solid var(--ink);border-radius:999px;background:#dff3ff;font:900 .78rem/1 var(--display)!important;font-style:normal;color:var(--ink)!important}
+.evr svg{width:14px;height:14px;color:#1aa3e8}
+.evn{display:block;margin-top:4px;font:700 .7rem var(--display)!important;font-style:normal;color:#5a564d!important}
+.evlist .evcard.got{background:#f1fbf3!important}
+.evlist .evcard.got .evn{color:#15803d!important;font-weight:900!important}
+.evlist .evcard.got::after{content:"✓";position:absolute;top:8px;inset-inline-end:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#22a344;color:#fff;font:900 .8rem/1 var(--display);border:2px solid var(--ink)}
 </style>
 
 <div class="app">
@@ -3196,7 +3253,7 @@ function startDuel(d){
 /* Duel by link: the web game on GitHub Pages opens straight into the same board; whoever finishes sends a rematch link back */
 const PLAY_URL = 'https://mrtunahan.github.io/fisherman/play/';
 const duelLink = (seed, turn, w) => PLAY_URL + '?d=' + duelCode(seed, turn, w);
-function duelShare(btn){ const c = duelCode(S.seed, S.turn, S.world); shareText(T('duel_share', { t:fmtN(S.turn), c }) + '\n' + duelLink(S.seed, S.turn, S.world) + (isApp() ? '\n' + STORE_URL : ''), btn); }
+function duelShare(btn){ shareText(T('duel_share2', { t:fmtN(S.turn), m:T(MAPDEF[S.world].name) }) + '\n' + duelLink(S.seed, S.turn, S.world) + (isApp() ? '\n' + STORE_URL : ''), btn); }
 const duelRec = () => ls.get('sekme-duelrec', { w:0, l:0, t:0 });
 function noteDuel(res){ const r = duelRec(); r[res === 'duel_win' ? 'w' : res === 'duel_tie' ? 't' : 'l']++; ls.set('sekme-duelrec', r); }
 function duelInvite(){
@@ -3337,10 +3394,23 @@ function qSection(title, Q, rw, bonus, left){
   const f = document.createElement('p'); f.className = 'note'; f.innerHTML = `${svg('gem')} ${Q.bonus ? T('q_bonus_got') : T('q_bonus', { n:bonus })}`; sec.appendChild(f);
   return sec;
 }
+/* weekly events: a colour and a drawn badge each */
+const EV_LOOK = {
+  gold:['#f7b500', '#ff8a00', '<ellipse cx="32" cy="46" rx="16" ry="6" fill="#ffd54a"/><path d="M16 40v6c0 3.3 7.2 6 16 6s16-2.7 16-6v-6" fill="#f0a400"/><ellipse cx="32" cy="40" rx="16" ry="6" fill="#ffe27a"/><path d="M16 32v8c0 3.3 7.2 6 16 6s16-2.7 16-6v-8" fill="#f0a400"/><ellipse cx="32" cy="32" rx="16" ry="6" fill="#ffe98f"/><circle cx="32" cy="22" r="12" fill="#fff3b0" stroke="#e08a00" stroke-width="3"/><path d="M32 15.5l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#f0a400"/>'],
+  swift:['#22c3ee', '#2563eb', '<path d="M8 24h14M5 32h13M8 40h12" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M37 8L22 35h11l-4 21 17-29H35z" fill="#fff59d" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'],
+  rich:['#a855f7', '#6d28d9', '<path d="M24 16h16l-3 6H27z" fill="#e9d5ff"/><path d="M27 22h10c9 4 14 12 14 20 0 8-8 12-19 12S13 50 13 42c0-8 5-16 14-20z" fill="#fff" opacity=".95"/><path d="M27 22h10" stroke="#7c3aed" stroke-width="3"/><text x="32" y="47" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="18" fill="#7c3aed">$</text>'],
+  crystal:['#ff5fa2', '#e11d74', '<path d="M18 12h10v20a4 4 0 0 0 8 0V12h10v20a14 14 0 0 1-28 0z" fill="#fff"/><path d="M18 12h10v7H18zM36 12h10v7H36z" fill="#bfe3ff"/><path d="M50 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2zM12 42l1.5 3 3 1.5-3 1.5L12 51l-1.5-3-3-1.5 3-1.5z" fill="#fff59d"/>'],
+  lucky:['#34d399', '#059669', '<g fill="#fff"><circle cx="24" cy="24" r="9"/><circle cx="40" cy="24" r="9"/><circle cx="24" cy="40" r="9"/><circle cx="40" cy="40" r="9"/></g><circle cx="32" cy="32" r="5" fill="#a7f3d0"/><path d="M36 38c6 6 8 12 8 18" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>'],
+  xp:['#fb923c', '#ea580c', '<path d="M32 8l6.5 13.2 14.5 2.1-10.5 10.2 2.5 14.5L32 41.2 19 48l2.5-14.5L11 23.3l14.5-2.1z" fill="#fff"/><path d="M32 22v14M26 28l6-6 6 6" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'],
+  helper:['#60a5fa', '#4f46e5', '<path d="M10 50C18 20 30 14 36 30s14 10 18-8" stroke="#fff" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/><circle cx="12" cy="48" r="7" fill="#fff"/><circle cx="35" cy="28" r="7" fill="#fde68a"/><circle cx="54" cy="20" r="7" fill="#fff"/>'],
+  boss:['#f43f5e', '#9f1239', '<path d="M10 22l11 10 11-18 11 18 11-10-5 26H15z" fill="#ffd54a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect x="15" y="48" width="34" height="6" rx="2" fill="#fff"/><circle cx="32" cy="36" r="4" fill="#f43f5e"/>']
+};
+const evArt = id => { const L = EV_LOOK[id] || EV_LOOK.gold; return `<svg viewBox="0 0 64 64" aria-hidden="true">${L[2]}</svg>`; };
 function eventList(){
   if (EVG.id !== weekNo()) EVG = evGoals(); const box = document.createElement('div'); box.className = 'quests evlist';
   eventsNow().forEach(E => { const [k, n] = EV_GOAL[E.id], p = Math.min(n, EVG.p[E.id] || 0), done = EVG.done.includes(E.id), d = document.createElement('div'); d.className = 'evcard' + (done ? ' got' : '');
-    d.innerHTML = `<i>${svg(E.ic)}</i><div><b>${T('ev_' + E.id)}</b><span>${T('ev_' + E.id + '_d')}</span><small>${T('ev_goal')}: ${T('q_' + k, { n:fmtN(n) })}</small><div class="bar2"><i style="width:${p / n * 100}%"></i></div><em>${done ? '✓' : fmtN(p) + ' / ' + fmtN(n)} · ${svg('gem')}${EV_REWARD}</em></div>`;
+    const L = EV_LOOK[E.id] || EV_LOOK.gold; d.style.setProperty('--ea', L[0]); d.style.setProperty('--eb', L[1]);
+    d.innerHTML = `<i>${evArt(E.id)}</i><div><b>${T('ev_' + E.id)}</b><span>${T('ev_' + E.id + '_d')}</span><small>${T('ev_goal')}: ${T('q_' + k, { n:fmtN(n) })}</small><div class="evp"><div class="bar2"><i style="width:${p / n * 100}%"></i></div><em class="evr">${svg('gem')}${EV_REWARD}</em></div><em class="evn">${done ? '✓ ' + fmtN(n) + ' / ' + fmtN(n) : fmtN(p) + ' / ' + fmtN(n)}</em></div>`;
     box.appendChild(d); });
   const f = document.createElement('p'); f.className = 'note'; f.textContent = T('ev_free'); box.appendChild(f);
   return { box, n:EVG.done.length, of:3 };
@@ -3902,13 +3972,26 @@ async function shareText(text, btn){
 }
 let lbTab = 'all', lbWorld = null;
 function duelBox(){
-  const box = document.createElement('div'); box.className = 'duel';
-  box.innerHTML = `<p>${T('duel_link')}</p><p class="note">${T('duel_rec', duelRec())}</p><div class="drow"><input id="duelIn" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${T('duel_code')}" aria-label="${T('duel_code')}"><button class="ctl primary" type="button" id="duelGo">${T('duel_go')}</button></div><button class="ctl" type="button" id="duelNew">${T('duel_new')}</button>`;
-  box.querySelector('#duelGo').addEventListener('click', () => { const d = parseDuel(box.querySelector('#duelIn').value); if (!d){ toast(T('duel_bad')); return; } startDuel(d); });
-  box.querySelector('#duelIn').addEventListener('keydown', e => { if (e.key === 'Enter') box.querySelector('#duelGo').click(); });
-  box.querySelector('#duelNew').addEventListener('click', () => startDuel({ w:WORLD, seed:(Math.random() * 2 ** 31) | 0, target:0 }));
+  const box = document.createElement('div'); box.className = 'duel dlink'; let dw = isOpen(WORLD) ? WORLD : 'sea';
+  const r = duelRec();
+  box.innerHTML = `<ol class="dsteps"><li><i>1</i><span>${T('duel_s1')}</span></li><li><i>2</i><span>${T('duel_s2')}</span></li><li><i>3</i><span>${T('duel_s3')}</span></li></ol>
+    <div class="dmaps" role="group" aria-label="${T('lb_map')}">${MAPS.map(m => `<button type="button" class="dmap" data-w="${m}" aria-pressed="${m === dw}"${isOpen(m) ? '' : ' disabled'}><img alt="" src="${atPic(m)}" loading="lazy"><span>${T(MAPDEF[m].name)}</span>${isOpen(m) ? '' : '<em>🔒</em>'}</button>`).join('')}</div>
+    <button type="button" class="ctl primary dsend" id="duelNew">${svg('share')}<span>${T('duel_send')}</span></button>
+    <div class="drec"><span><b>${fmtN(r.w)}</b>${T('duel_rw')}</span><span><b>${fmtN(r.t)}</b>${T('duel_rt')}</span><span><b>${fmtN(r.l)}</b>${T('duel_rl')}</span></div>`;
+  box.querySelectorAll('.dmap').forEach(b => b.addEventListener('click', () => { if (b.disabled) return; dw = b.dataset.w; box.querySelectorAll('.dmap').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); }));
+  box.querySelector('#duelNew').addEventListener('click', async e => {
+    const d = { w:dw, seed:(Math.random() * 2 ** 31) | 0, target:0 };
+    await shareText(T('duel_share0', { m:T(MAPDEF[dw].name) }) + '\n' + duelLink(d.seed, 0, dw) + (isApp() ? '\n' + STORE_URL : ''), e.currentTarget);
+    setTimeout(() => startDuel(d), 900);
+  });
   return { box, n:0, of:0 };
 }
+Object.assign(I18N.tr, { duel_s1:'Bir harita seç.', duel_s2:'Linki arkadaşına gönder, sen de aynı tahtada oyna.', duel_s3:'Arkadaşın linke dokununca aynı tahta açılır; kim daha ileri giderse kazanır.', duel_send:'Link gönder ve oyna', duel_rw:'Galibiyet', duel_rt:'Beraberlik', duel_rl:'Yenilgi', duel_share0:'Hooook düellosu! {m} haritasında aynı tahtada yarışalım:', duel_share2:'Hooook düellosu! {m} haritasında {t}. tura geldim. Aynı tahtada beni geç:' });
+Object.assign(I18N.en, { duel_s1:'Pick a map.', duel_s2:'Send the link to a friend and play the same board yourself.', duel_s3:'When your friend taps the link the same board opens; whoever gets further wins.', duel_send:'Send link and play', duel_rw:'Wins', duel_rt:'Ties', duel_rl:'Losses', duel_share0:'Hooook duel! Let us race on the same board in {m}:', duel_share2:'Hooook duel! I reached round {t} in {m}. Beat me on the same board:' });
+Object.assign(I18N.es, { duel_s1:'Elige un mapa.', duel_s2:'Envía el enlace a un amigo y juega tú también el mismo tablero.', duel_s3:'Cuando tu amigo toque el enlace se abre el mismo tablero; gana quien llegue más lejos.', duel_send:'Enviar enlace y jugar', duel_rw:'Victorias', duel_rt:'Empates', duel_rl:'Derrotas', duel_share0:'¡Duelo de Hooook! Compitamos en el mismo tablero de {m}:', duel_share2:'¡Duelo de Hooook! Llegué a la ronda {t} en {m}. Supérame en el mismo tablero:' });
+Object.assign(I18N.pt, { duel_s1:'Escolha um mapa.', duel_s2:'Envie o link para um amigo e jogue você também o mesmo tabuleiro.', duel_s3:'Quando seu amigo tocar no link, o mesmo tabuleiro abre; vence quem for mais longe.', duel_send:'Enviar link e jogar', duel_rw:'Vitórias', duel_rt:'Empates', duel_rl:'Derrotas', duel_share0:'Duelo no Hooook! Vamos disputar no mesmo tabuleiro em {m}:', duel_share2:'Duelo no Hooook! Cheguei à rodada {t} em {m}. Me supere no mesmo tabuleiro:' });
+Object.assign(I18N.de, { duel_s1:'Wähle eine Karte.', duel_s2:'Schick den Link an einen Freund und spiel selbst dasselbe Brett.', duel_s3:'Tippt dein Freund auf den Link, öffnet sich dasselbe Brett; wer weiter kommt, gewinnt.', duel_send:'Link senden und spielen', duel_rw:'Siege', duel_rt:'Remis', duel_rl:'Niederlagen', duel_share0:'Hooook-Duell! Lass uns auf demselben Brett in {m} antreten:', duel_share2:'Hooook-Duell! Ich habe in {m} Runde {t} erreicht. Schlag mich auf demselben Brett:' });
+Object.assign(I18N.ar, { duel_s1:'اختر خريطة.', duel_s2:'أرسل الرابط إلى صديق والعب أنت أيضًا على اللوحة نفسها.', duel_s3:'عندما يفتح صديقك الرابط تظهر اللوحة نفسها؛ يفوز من يصل أبعد.', duel_send:'أرسل الرابط والعب', duel_rw:'فوز', duel_rt:'تعادل', duel_rl:'خسارة', duel_share0:'مبارزة Hooook! لنتنافس على اللوحة نفسها في {m}:', duel_share2:'مبارزة Hooook! وصلت إلى الجولة {t} في {m}. تغلّب عليّ على اللوحة نفسها:' });
 let pfTab = 'dex';
 /* the player's own picture: one from the collection, or a photo from the device (kept on this device only) */
 Object.assign(I18N.tr, { av_h:'Profil resmi', av_up:'Fotoğraf yükle', av_def:'Kaptanım', av_caps:'Kaptanlar', av_sp:'Koleksiyon', av_bad:'Bu resim yüklenemedi', av_full:'Resim çok büyük, başka bir resim dene', av_edit:'Profil resmini değiştir', pf_n_caps:'{a}/{b} kaptan', pf_sel:'Seçili' });
@@ -4014,9 +4097,12 @@ function openBoard(){
   if (['badges', 'quests', 'today'].includes(lbTab)) lbTab = 'all';
   const w = lbWorld || WORLD, duelTab = lbTab === 'duel', evTab = lbTab === 'events' || duelTab, questTab = lbTab === 'quests', badgeTab = lbTab === 'badges' || questTab || evTab, timeTab = lbTab === 'time', mine = timeTab ? taOf('all') : bestOf(w);
   const tw = MAPS.includes(w) && !timeTab ? w : WORLD, tm = ATLAS.find(m => m.id === tw);
-  sh.style.setProperty('--lbc', (tm && tm.color) || '#09baca'); if (!badgeTab) sh.classList.add('main');
+  sh.style.setProperty('--lbc', (tm && tm.color) || '#09baca'); if (!badgeTab || duelTab) sh.classList.add('main');
   const tabs = [['all', T('lb_all')], ['time', T('mode_time')], ['events', T('lb_events')], ['duel', T('duel_tab')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${lbTab === k}">${n}</button>`).join('');
-  const pickW = badgeTab || timeTab ? '' : `<label class="lbpick"><span>${T('lb_map')}</span><span class="lbsel"><img alt="" src="${atPic(tw)}"><select id="lbW" aria-label="${T('lb_map')}">${[['all', 'lb_w_all'], ...MAPS.map(m => [m, MAPDEF[m].name])].map(([k, n]) => `<option value="${k}"${w === k ? ' selected' : ''}>${T(n)}</option>`).join('')}</select></span></label>`;
+  const wName = w === 'all' ? T('lb_w_all') : T(MAPDEF[w].name), wPic = w === 'all' ? '' : atPic(w);
+  const ddItem = m => { const play = MAPS.includes(m.id), on = w === m.id; return `<button type="button" role="option" class="lbopt${on ? ' on' : ''}" data-w="${m.id}" aria-selected="${on}"${play ? '' : ' disabled aria-disabled="true"'}><img alt="" src="${atPic(m.id)}" loading="lazy"><span>${atName(m)}</span>${play ? (bestOf(m.id) ? `<em>${fmtN(bestOf(m.id))}</em>` : '') : `<small>${T('at_soon')}</small>`}</button>`; };
+  const pickW = badgeTab || timeTab ? '' : `<div class="lbpick"><span id="lbWl">${T('lb_map')}</span><div class="lbdd"><button type="button" class="lbsel" id="lbW" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbWl lbW">${wPic ? `<img alt="" src="${wPic}">` : `<i class="lball">${svg('trophy')}</i>`}<b>${wName}</b><i class="lbchev" aria-hidden="true"></i></button>
+      <div class="lbmenu" role="listbox" aria-label="${T('lb_map')}" hidden><button type="button" role="option" class="lbopt${w === 'all' ? ' on' : ''}" data-w="all" aria-selected="${w === 'all'}"><i class="lball">${svg('trophy')}</i><span>${T('lb_w_all')}</span>${bestOf('all') ? `<em>${fmtN(bestOf('all'))}</em>` : ''}</button>${ATLAS.map(ddItem).join('')}</div></div></div>`;
   const BL = duelTab ? duelBox() : evTab ? eventList() : questTab ? questList() : badgeTab ? badgeList() : null;
   const recs = MAPS.filter(m => bestOf(m) > 0).sort((a, b) => bestOf(b) - bestOf(a));
   const pill = n => timeTab ? T('ta_score', { n:fmtN(n) }) : T('lb_pill', { n:fmtN(n) });
@@ -4031,7 +4117,15 @@ function openBoard(){
     <div class="acts"><button class="ctl" type="button" id="lbClose">${svg('close')}${T('close')}</button>${badgeTab ? '' : `<button class="ctl primary" type="button" id="lbShare" ${mine ? '' : 'disabled'}>${svg('share')}<span>${T('share')}</span></button>`}</div>`;
   const again = () => { const back = shopBack; closeShop(); shopBack = back; openBoard(); };
   sh.querySelectorAll('.tabs button[data-tab]').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.tab; again(); }));
-  sh.querySelector('#lbW')?.addEventListener('change', e => { lbWorld = e.target.value; again(); });
+  { const btn = sh.querySelector('#lbW'), menu = sh.querySelector('.lbmenu');
+    if (btn){ const opts = () => [...menu.querySelectorAll('.lbopt:not([disabled])')];
+      const shut = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', out, true); };
+      const out = e => { if (!e.target.closest('.lbdd')) shut(); };
+      const open = () => { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.addEventListener('pointerdown', out, true); const cur = menu.querySelector('.lbopt.on') || opts()[0]; cur.scrollIntoView({ block:'nearest' }); cur.focus({ preventScroll:true }); };
+      btn.addEventListener('click', () => menu.hidden ? open() : shut());
+      menu.addEventListener('keydown', e => { const o = opts(), i = o.indexOf(document.activeElement);
+        if (e.key === 'Escape'){ e.preventDefault(); shut(); btn.focus(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); o[(i + (e.key === 'ArrowDown' ? 1 : -1) + o.length) % o.length].focus(); } });
+      menu.querySelectorAll('.lbopt').forEach(o => o.addEventListener('click', () => { if (o.disabled) return; shut(); if (o.dataset.w !== w){ lbWorld = o.dataset.w; again(); } })); } }
   sh.querySelector('#lbClose').addEventListener('click', closeShop);
   sh.querySelector('#lbShare')?.addEventListener('click', e => shareText(brag(mine), e.currentTarget));
   if (badgeTab) sh.querySelector('#bdBox').replaceWith(BL.box);
@@ -4049,6 +4143,9 @@ function openBoard(){
   }).catch(() => { clearTimeout(timer); head.textContent = T('lb_fail'); });
 }
 
+/* sheet titles shrink until they fit on one line, whatever the language */
+{ let q = 0; const fit = () => { q = 0; document.querySelectorAll('#layer .top h2, #layer .pfwho h2').forEach(h => { h.style.fontSize = ''; let f = parseFloat(getComputedStyle(h).fontSize); h.style.whiteSpace = ''; while (h.scrollWidth > h.clientWidth + 1 && f > 17){ f -= 1; h.style.fontSize = f + 'px'; } if (h.scrollWidth > h.clientWidth + 1){ h.style.whiteSpace = 'normal'; h.style.overflowWrap = 'anywhere'; } }); };
+  new MutationObserver(() => { if (!q) q = requestAnimationFrame(fit); }).observe($('layer'), { childList:true, subtree:true }); addEventListener('resize', () => { if (!q) q = requestAnimationFrame(fit); }); }
 /* ---------- Diamonds: bought with real money in the Android app (Google Play Billing via RevenueCat), exchanged for gold ---------- */
 const RC_KEY = 'goog_REPLACE_WITH_REVENUECAT_ANDROID_KEY';   // RevenueCat public Android key; see docs/ANDROID.md
 const PACKS = [{ id:'gems_small', gems:100, k:'pk_s' }, { id:'gems_medium', gems:550, k:'pk_m' }, { id:'gems_large', gems:1200, k:'pk_l' }];
@@ -4140,7 +4237,7 @@ function applyLang(){
   hudKey = ''; if (S){ renderHud(); renderDeck(); renderControls(); }
 }
 function setWorld(w){ WORLD = MAPS.includes(w) ? w : 'sea'; ls.set('sekme-world', WORLD); ls.set('sekme-wseen', true); document.documentElement.dataset.world = WORLD; bgCache = null; applyLang(); }
-function setLang(l){ if (!LANGS[l]) return; LANG = l; ls.set('sekme-lang', l); applyLang(); }
+function setLang(l){ if (!LANGS[l]) return; LANG = l; ls.set('sekme-lang', l); applyLang(); if ($('atlas')){ $('atlas').remove(); openAtlas(); } }
 
 /* ---------- Guide ---------- */
 function fishThumb(sp, known){
@@ -5773,7 +5870,11 @@ document.addEventListener('pointerdown', () => musicSync(), { passive:true });
 document.addEventListener('visibilitychange', () => { musicSync(); if (document.hidden){ saveXp(); scheduleNotes(); } if (document.hidden && S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); });
 if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
 
-if (location.hash === '#debug') window.__sk = { fakeBoard: () => { Board.kind = 'api'; }, capArt: (k = 3.2) => { const c = document.createElement('canvas'); c.width = 1000; c.height = 300; const keep = cx; cx = c.getContext('2d');
+if (location.hash === '#debug') window.__sk = { i18nGaps: () => { const out = {}; Object.keys(I18N).forEach(l => { if (l === 'tr') return; const miss = Object.keys(I18N.tr).filter(k => !(k in I18N[l])); if (miss.length) out[l] = miss; });
+    Object.keys(MAPTXT_ || {}).forEach(w => { const D = MAPTXT_[w]; Object.keys(I18N).forEach(l => { if (l === 'tr') return; const miss = Object.keys(D.tr || {}).filter(k => !((D[l] || {})[k] !== undefined)); if (miss.length) out[w + '.' + l] = miss; }); });
+    Object.keys(NEUTRAL).length && Object.keys(I18N).forEach(l => { if (l === 'tr') return; const miss = Object.keys(NEUTRAL.tr).filter(k => !((NEUTRAL[l] || {})[k] !== undefined)); if (miss.length) out['neutral.' + l] = miss; });
+    Object.keys(SP_TXT || {}).forEach(l => { const miss = MAPS.flatMap(m => MAPDEF[m].list).map(sp => sp.n).filter(n => !SP_TXT[l][n]); if (miss.length) out['sp.' + l] = miss; });
+    return out; }, fakeBoard: () => { Board.kind = 'api'; }, capArt: (k = 3.2) => { const c = document.createElement('canvas'); c.width = 1000; c.height = 300; const keep = cx; cx = c.getContext('2d');
     cx.fillStyle = '#e9f3f4'; cx.fillRect(0, 0, 1000, 300); cx.fillStyle = '#5ec4c4'; cx.fillRect(0, 240, 1000, 60);
     FISHERS.forEach((f, i) => { cx.save(); cx.translate(100 + i * 200, 240); cx.scale(k, k); drawFisher(f.look, 1);
       cx.fillStyle = f.look.boat; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(-32, -10); cx.lineTo(32, -10); cx.quadraticCurveTo(28, 6, 20, 8); cx.lineTo(-20, 8); cx.quadraticCurveTo(-28, 6, -32, -10); cx.closePath(); cx.fill(); cx.stroke();
