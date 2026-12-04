@@ -42,6 +42,8 @@ Haritalar sırayla açılır; oyun açılış ekranından sonra doğrudan ana ek
 | 9 | Firavun Kumları | 10 | ×1.8 |
 | 10 | Mavi Hisar | 10 | ×2 |
 
+Dinozor Vadisi'nde tahta parşömen renktedir; alt kısımda çit, çimen ve volkanlı, eğrelti otlu, fosilli bir manzara vardır. Kâşif tahta bir sandıkta durur, top sayısı yanında yazar; taşlar pastel renkli, can rozetleri yuvarlaktır.
+
 Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 patlayan bomba. Güneş Arenası'nda metinler "savaşçı" ve "yendin" diliyle yazılır. Sakura Geçidi'nde metinler "ruh" der. Tahtada ayrıca altın yaratıklar, zırhlı, bölünen, kayan ve iyileştiren yaratıklar, tamponlar, sekme taşları, kapılar ve yardımcılar (güç halkası, prizma, zıplama yayı) çıkar.
 
 ## İlerleme
@@ -73,6 +75,7 @@ Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 pat
 - **Atölye:** Yükseltmeler, kaptanlar, görünümler ve elmas.
 - **Sıralama:** Serbest oyunun en iyi turu ve zamana karşı skoru dünya genelinde. Düello da bu ekrandadır.
 - **Profil:** Oltaların ve rekorların. Alt sekmelerde koleksiyon (harita başına tür defteri), kaptanlar, görünümler, rozetler, görevler ve etkinlikler yer alır. Kaptanlar sekmesinde bir kaptanın resmine dokununca resim ekranın büyük kısmını kaplayacak şekilde büyür; herhangi bir yere dokununca kapanır.
+- **Ayarlar:** Parşömen sayfa, halat çerçeve ve büyük "AYARLAR" başlığı. Altın sayacı, dünya ikonlu dil seçimi (6 dil, seçili olan lacivert ve ✓), çizimli ikonlu açma-kapama satırları (ses, müzik, titreşim, otomatik hızlanma, hareketi azalt), Rehber ve Eğitimi tekrarla düğmeleri, büyük sarı "Oyuna dön" düğmesi.
 - **Rehber:** Bütün kurallar ve kartlar oyunun içinde, Ayarlar › Rehber'de anlatılır.
 
 ## Satın alma ve reklam
