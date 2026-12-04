@@ -1140,7 +1140,7 @@ html[data-world="dino"] .mapnm.two small{color:#5a3a1a}
 html[data-world="dino"] .mapnm.low{background-color:var(--pink);background-image:none;color:var(--ink)}
 
 /* every main window (workshop, ranking, profile, settings, rods, events, guide, collection) opens at one fixed size, whatever the tab; long content scrolls inside, the closing button stays at the bottom */
-.layer:not(.pick) > .sheet.shop:is(.ws,.lbs,.profile,.sets,.hsheet,.evsheet,.guide,.aqua){height:min(100%,800px);max-height:100%;overflow-y:auto;box-sizing:border-box}
+.layer:not(.pick) > .sheet.shop:is(.ws,.lbs,.profile,.sets,.hsheet,.evsheet,.guide,.aqua){max-width:440px;height:min(100%,960px);max-height:100%;overflow-y:auto;box-sizing:border-box}
 .layer:not(.pick) > .sheet.shop:is(.ws,.lbs,.profile,.sets,.hsheet,.evsheet,.guide,.aqua) > :last-child{margin-top:auto}
 .sheet.shop.ws .tabs:not(.wtabs) button{overflow:hidden;padding-inline:3px;text-align:center;justify-content:center}
 .sheet.shop.ws .up > .buy:not(.pwb){width:80px;min-width:80px;justify-content:center}
@@ -4709,7 +4709,14 @@ function applyLang(){
   document.querySelectorAll('[data-ta]').forEach(el => { el.setAttribute('aria-label', T(el.dataset.ta)); el.title = T(el.dataset.ta); });
   hudKey = ''; if (S){ renderHud(); renderDeck(); renderControls(); }
 }
-function setWorld(w){ WORLD = MAPS.includes(w) ? w : 'sea'; ls.set('sekme-world', WORLD); ls.set('sekme-wseen', true); document.documentElement.dataset.world = WORLD; bgCache = null; applyLang(); }
+function setWorld(w){ WORLD = MAPS.includes(w) ? w : 'sea'; ls.set('sekme-world', WORLD); ls.set('sekme-wseen', true); document.documentElement.dataset.world = WORLD; bgCache = null; applyLang(); warmChars(WORLD); }
+/* character pictures are fetched ahead of time: the map in view first, the rest once the page is idle, so tabs open with their faces already there */
+const WARM = new Map();
+function warmPic(src){ if (!src || WARM.has(src) || src.startsWith('data:')) return; const im = new Image(); im.decoding = 'async'; im.src = src; WARM.set(src, im); }
+function warmChars(w){ const one = m => MAPDEF[m].chars.forEach(f => { if (f.pic) warmPic('maps/' + f.pic + '-t.webp'); });
+  try { one(w); } catch (e) {}
+  const rest = () => { MAPS.forEach(m => { try { one(m); MAPDEF[m].chars.forEach(f => { if (f.pic && m === w) warmPic('maps/' + f.pic + '.webp'); }); } catch (e) {} }); };
+  (window.requestIdleCallback || (f => setTimeout(f, 1200)))(rest, { timeout:3000 }); }
 function setLang(l){ if (!LANGS[l]) return; LANG = l; ls.set('sekme-lang', l); applyLang(); if ($('atlas')){ $('atlas').remove(); openAtlas(); } }
 
 /* ---------- Guide ---------- */
@@ -6419,6 +6426,7 @@ cv.addEventListener('pointercancel', () => { aiming = false; if (S){ S.aim = nul
 $('fastBtn').addEventListener('click', () => { if (S.phase !== 'fire') return; S.fast = !S.fast; renderControls(); });
 $('recallBtn').addEventListener('click', recall);
 $('purse').addEventListener('click', openShop); $('homeRods').addEventListener('click', openHearts);
+warmChars(WORLD);
 $('lbBtn').addEventListener('click', openBoard);
 $('mapBtn').addEventListener('click', openAtlas);
 $('shopBtn').addEventListener('click', () => openShop('up'));
