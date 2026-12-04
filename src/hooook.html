@@ -1039,6 +1039,34 @@ html[data-world="space"] .mapnm::before,html[data-world="space"] .mapnm::after{c
 html[data-world="space"] .mapnm::after{margin-inline:6px 0}
 html[data-world="space"] .mapnm.two::before,html[data-world="space"] .mapnm.two::after{display:none}
 html[data-world="space"] .mapnm.low{background-color:var(--pink);background-image:none}
+
+/* duel: type, its option and every atlas map */
+.dlab{margin:4px 0 -2px!important;font:900 .72rem var(--display)!important;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)!important}
+.dmode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dmb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:6px 4px;border:2px solid var(--ink);border-radius:12px;background:#fffaf0;color:var(--ink);font:800 .74rem/1.15 var(--display);text-align:center;overflow-wrap:anywhere;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.dmb svg{width:20px;height:20px;flex:none}
+.dmb[aria-pressed="true"]{background-color:#ffd84a;box-shadow:0 0 0 2px #1d2a44,0 2px 0 var(--ink)}
+.dopts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dopts[hidden]{display:none}
+.dopts b{font:800 .76rem var(--display);color:var(--ink);margin-inline-end:2px}
+.dopt{min-width:56px;min-height:40px;padding:0 10px;border:2px solid var(--ink);border-radius:999px;background:#fffaf0;color:var(--ink);font:800 .8rem var(--display);cursor:pointer}
+.dopt[aria-pressed="true"]{background-color:#ffd84a}
+.dmd{margin:0!important;font:700 .78rem/1.35 var(--display)!important;color:var(--ink)!important;background:#eef6ff;border:1.5px dashed #1d2a44;border-radius:10px;padding:6px 8px}
+.dmap[aria-pressed="true"]{border-color:#1d2a44;box-shadow:0 0 0 3px #ffc400,0 2px 0 var(--ink)}
+.dmap[aria-pressed="true"] span{background:transparent;color:var(--ink)}
+.dmap[aria-pressed="true"]::after{content:"✓";position:absolute;top:4px;inset-inline-start:4px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#22a344;color:#fff;font:900 .72rem/1 var(--display);border:2px solid var(--ink)}
+.dmap.soon{filter:none;opacity:1;background:#ece8df}
+.dmap.soon img{filter:grayscale(1) brightness(.85)}
+.dmap.soon span{color:#4f4a40}
+.dmap small{position:absolute;top:4px;inset-inline-end:4px;padding:2px 6px;border-radius:999px;background:#1d2a44;color:#fff;font:800 10px/1.2 var(--display);text-transform:uppercase}
+@media (max-width:360px){.dmode{grid-template-columns:minmax(0,1fr)}.dmb{flex-direction:row;min-height:42px}}
+/* event badges: drawn like the game, with a tag saying what each does */
+.evlist .evcard > i{position:relative;overflow:visible!important;background-color:#fdf3dc!important;background-image:radial-gradient(circle at 50% 38%,#fffaf0,#f3e2b8)!important;box-shadow:inset 0 0 0 4px var(--ea),0 3px 0 var(--ink)!important}
+.evlist .evcard > i svg{filter:none!important;margin-top:-6px}
+.evtag{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);white-space:nowrap;padding:2px 6px;border:2px solid var(--ink);border-radius:999px;background-color:#1d2a44;color:#fff;font:800 10px/1.2 var(--display);text-decoration:none}
+.profile .evlist .evcard{border-color:var(--brown)!important;background-color:#fdf6e3!important;box-shadow:0 3px 0 var(--brown)!important}
+.profile .evlist .evcard > i{border-color:var(--brown)!important;box-shadow:inset 0 0 0 4px var(--ea),0 3px 0 var(--brown)!important}
+.profile .evtag{border-color:var(--brown)}
 </style>
 
 <div class="app">
@@ -2120,7 +2148,8 @@ const sCard = () => [0, 4, 7, 12].forEach((s, i) => setTimeout(() => blip(523 * 
 
 /* ---------- State ---------- */
 const TA_START = 180, TA_CARD = 20, TA_CLOCK = 5;
-const scoreOf = () => S.mode === 'time' ? S.broken : S.turn;
+const catchMode = () => S.mode === 'time' || S.mode === 'duel' && S.dm && S.dm !== 'far';
+const scoreOf = () => catchMode() ? S.broken : S.turn;
 const mmssT = v => { v = Math.max(0, Math.ceil(v)); return Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0'); };
 let S = null, mode = 'free';
 const lv = k => S.cards[k] || 0;
@@ -2133,26 +2162,28 @@ function newGame(m, fresh, opt){
       S = attachRng(o); S.world = WORLD; S.lives = 1; if (!(S.hearts > 0)) S.hearts = HEARTS_PER_ROD; if (S.paid === undefined) S.paid = true; S.fb = S.fb || {}; S.fisher = fisherOf(S.fisher).id; S.blocks.forEach(b => { b.yo = 0; b.xo = 0; }); S.rings.forEach(g => { g.yo = 0; }); S.obs = S.obs || [];
       parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1; hudKey = '';
       renderHud(); renderDeck(); renderControls(); toast(T('resume', { n:fmtN(S.turn) }), 2000);
-      refreshRivals(); if (S.offer) showOffer(S.offer); return;
+      refreshRivals(); duelWatch(); if (S.offer) showOffer(S.offer); return;
     }
   }
   dropRun(m);
   const seed = m === 'duel' && opt ? opt.seed : (Math.random() * 2 ** 31) | 0, fair = m !== 'free';
   const up = fair ? {} : Object.assign({}, ups), fsh = fisherOf(selId()), fb = fair ? {} : Object.assign({}, fsh.fb, { dmg:(fsh.fb.dmg || 0) + levelBonus(fsh.id), pw:pwOf(fsh.id) });
   S = { mode:m, world:WORLD, seed, rs:seed, target:opt && opt.target || 0, ev:m === 'free' ? eventsNow().map(e => e.id) : [], up, fisher:fsh.id, fb, lives:0, coins:0, turn:0, balls:1 + SHOP.balls.val[up.balls || 0] + (m === 'free' && eventsNow().some(e => e.id === 'rich') ? 3 : 0) + (m === 'free' && dexDone(WORLD) ? 1 : 0), launchX:W / 2, blocks:[], rings:[], obs:[], cards:{}, order:[], shield:0,
-    phase:'aim', timeLeft:m === 'time' ? TA_START : 0, flying:[], toFire:0, fireT:0, nextX:null, volleyT:0, fast:false, idx:0, hits:0, broken:0, collected:0, pending:0, aim:null };
+    dm:m === 'duel' ? (opt && opt.dm) || 'far' : '', duelOpt:m === 'duel' ? Object.assign({ w:WORLD, dm:'far', goal:0, secs:0, target:0, tc:0 }, opt || {}, { seed }) : null,
+    phase:'aim', timeLeft:m === 'time' ? TA_START : m === 'duel' && opt && opt.dm === 'time' ? opt.secs || 120 : 0, flying:[], toFire:0, fireT:0, nextX:null, volleyT:0, fast:false, idx:0, hits:0, broken:0, collected:0, pending:0, aim:null };
   attachRng(S); parts.length = 0; floats.length = 0; $('layer').hidden = true; shownLives = -1;
   S.lives = 1; S.hearts = HEARTS_PER_ROD; S.paid = false;
   { const sh = upv('shield'); if (sh){ S.shield = sh; S.cards.shield = sh; } }
-  nextTurn(true); refreshRivals(); renderHud(); renderDeck(); renderControls();
+  nextTurn(true); refreshRivals(); duelWatch(); duelPush(); renderHud(); renderDeck(); renderControls();
 }
 function hpFor(t){ return Math.round(t * Math.pow(1.03, t) * (t > 40 ? Math.pow(1.045, t - 40) : 1)); }
 /* After round 40 creature health gets an extra growth on top of the early curve, and that used to be a wall.
    The balls grow by that same extra, so what a player feels keeps following the early-game curve: harder little by little. */
 const LATE_FROM = 40, LATE_K = 1.035;
 function lateMul(){ const t = S ? S.turn : 0; return t <= LATE_FROM ? 1 : Math.pow(LATE_K, t - LATE_FROM); }
+const turnRng = (seed, t) => mulberry(((seed >>> 0) ^ Math.imul(t + 1, 0x9E3779B1)) >>> 0);
 function spawnRow(){
-  const t = S.turn, rnd = S.rng, cols = [...Array(COLS).keys()];
+  const t = S.turn, rnd = turnRng(S.seed, t), cols = [...Array(COLS).keys()];
   for (let i = cols.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [cols[i], cols[j]] = [cols[j], cols[i]]; }
   S.obs = S.obs || []; const rsv = bossCols(rnd); if (bossNow(t)) spawnBoss();
   { const keep = cols.filter(c => !rsv.includes(c) && cellFree(c, 0)); cols.length = 0; cols.push(...keep); }
@@ -2320,8 +2351,9 @@ function endVolley(){
 /* ---------- Cards ---------- */
 const SYN = { split:['ricochet', 'bolt', 'pierce'], ricochet:['split', 'power'], bolt:['split', 'double'], blast:['fire', 'bolt'], fire:['split', 'double'], pierce:['power', 'split'], power:['pierce', 'ricochet'], double:['bolt', 'fire', 'split'], magnet:['reinforce', 'speed'], speed:['magnet'] };
 function rollCards(){
+  const offR = turnRng(S.seed, S.turn * 31 + 7);
   const pool = Object.keys(CARDS).filter(k => lv(k) < CARDS[k].max && (k !== 'double' || S.turn >= 15) && (k !== 'time' || S.mode === 'time')), pick = [];
-  while (pick.length < 3 + upv('choice') && pool.length){ const tot = pool.reduce((a, k) => a + WEIGHT[k], 0); let x = S.rng() * tot, i = 0; while ((x -= WEIGHT[pool[i]]) > 0) i++; pick.push(pool.splice(i, 1)[0]); }
+  while (pick.length < 3 + upv('choice') && pool.length){ const tot = pool.reduce((a, k) => a + WEIGHT[k], 0); let x = offR() * tot, i = 0; while ((x -= WEIGHT[pool[i]]) > 0) i++; pick.push(pool.splice(i, 1)[0]); }
   return pick;
 }
 function offerCards(){ S.offer = rollCards(); S.phase = 'card'; sCard(); showOffer(S.offer); }
@@ -2366,16 +2398,17 @@ function gameOver(){
   const left = new Date(); left.setHours(24, 0, 0, 0); const ms = left - new Date(), hh = Math.floor(ms / 3.6e6), mm = Math.floor(ms / 6e4) % 60;
   const L = $('layer'); L.hidden = false; L.replaceChildren(); L.classList.remove('pick');
   const sh = document.createElement('div'); sh.className = 'sheet over';
-  const duelRes = S.mode === 'duel' && S.target ? (S.turn > S.target ? 'duel_win' : S.turn === S.target ? 'duel_tie' : 'duel_lose') : '';
+  if (S.mode === 'duel') duelPush(true);
+  const DO = S.mode === 'duel' ? duelOutcome() : null, duelRes = DO && DO.res || '';
   if (duelRes) noteDuel(duelRes);
   if (duelRes === 'duel_win') setTimeout(() => celebrate(T('duel_won')), 300);
   sh.innerHTML = `<p class="sub">${S.mode === 'time' ? T('mode_time') + ' · ' + T('ta_score_l') : S.mode === 'duel' ? T('mode_duel') : T('over_free')}</p><div class="big">${fmtN(scoreOf())}</div><h2>${rec ? T('record') : T('round_end')}</h2>
     <div class="rows"><div><small>${T('r_fish')}</small>${fmtN(S.broken)}</div><div><small>${T('r_bait')}</small>${fmtN(S.balls)}</div><div><small>${T('r_species')}</small>${seenCount()}</div></div>
-    ${S.mode === 'time' ? `<p class="daily">${T('ta_over', { t:fmtN(S.turn) })}</p>` : ''}${duelRes ? `<p class="daily duelres">${T(duelRes, { a:fmtN(S.target), b:fmtN(S.turn) })}</p><p class="daily">${T('duel_rec', duelRec())}</p>` : ''}<p class="daily" id="rankLine" hidden></p><p class="daily">${T('q_sum', { a:questsToday().q.filter(q => q.done).length, b:3 })}</p>${S.beat ? `<p class="daily">${T('passed_n', { n:fmtN(S.beat) })}</p>` : ''}<pre id="shareTxt"></pre><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
-    ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}${S.mode === 'free' && !S.continued ? `<button class="ctl contb" type="button" id="contBtn">▶ ${T('rw_cont')}<small>${T('rw_cont_d')}</small></button>` : ''}${S.mode !== 'time' ? `<button class="ctl duelb" type="button" id="duelBtn">${svg('blast')}${T('duel_btn')} · ${duelCode(S.seed, S.turn, S.world)}</button>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
+    ${S.mode === 'time' ? `<p class="daily">${T('ta_over', { t:fmtN(S.turn) })}</p>` : ''}${duelRes ? `<p class="daily duelres">${T(S.dm === 'far' || !S.dm ? duelRes : 'dr_' + duelRes.slice(5), { a:DO.a, b:DO.b })}</p><p class="daily">${T('duel_rec', duelRec())}</p>` : DO && DO.wait ? `<p class="daily duelres">${T('duel_wait', { a:DO.a })}</p>` : ''}<p class="daily" id="rankLine" hidden></p><p class="daily">${T('q_sum', { a:questsToday().q.filter(q => q.done).length, b:3 })}</p>${S.beat ? `<p class="daily">${T('passed_n', { n:fmtN(S.beat) })}</p>` : ''}<pre id="shareTxt"></pre><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
+    ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}${S.mode === 'free' && !S.continued ? `<button class="ctl contb" type="button" id="contBtn">▶ ${T('rw_cont')}<small>${T('rw_cont_d')}</small></button>` : ''}${S.mode !== 'time' ? `<button class="ctl duelb" type="button" id="duelBtn">${svg('blast')}${T('duel_btn')}</button>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
   L.appendChild(sh); sh.querySelector('#shareTxt').textContent = share;
   if (nextUp){ const f = sh.querySelector('#progFill'); f.style.width = Math.min(100, wallet / nextUp.cost * 100) + '%'; if (wallet >= nextUp.cost) sh.querySelector('#shopGo').classList.add('primary'); }
-  sh.querySelector('#againBtn').addEventListener('click', () => { if (heartsNow() < 1) openHearts(); else newGame(mode, true, S.mode === 'duel' ? { seed:S.seed, target:S.target } : null); });
+  sh.querySelector('#againBtn').addEventListener('click', () => { if (heartsNow() < 1) openHearts(); else newGame(mode, true, S.mode === 'duel' ? Object.assign({}, S.duelOpt) : null); });
   sh.querySelector('#duelBtn')?.addEventListener('click', e => duelShare(e.currentTarget));
   sh.querySelector('#contBtn')?.addEventListener('click', async e => { e.currentTarget.disabled = true; const ok = await rewardAd(); if (ok) continueRun(); else { toast(T('rw_fail')); e.currentTarget.disabled = false; } });
   sh.querySelector('#shopGo').addEventListener('click', openShop);
@@ -3110,7 +3143,7 @@ const Board = { kind:'local', db:null, user:null, me:null };
     if (!window.claude || !window.claude.use) return;
     const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
     if (!db || !user) return; const me = await user.id(); if (!me) return;
-    Object.assign(Board, { kind:'claude', db, user, me }); submitScore();
+    Object.assign(Board, { kind:'claude', db, user, me }); submitScore(); if (S && S.mode === 'duel'){ duelWatch(); duelPush(); }
   }catch(e){}
 })();
 const myBest = () => bestOf('all'), myDaily = () => dailyOf('all');
@@ -3303,7 +3336,8 @@ function celebrate(text){
   sCard(); setTimeout(() => blip(1047, .2, 'triangle', .07), 280); buzz([30, 40, 70]); Logo.play();
 }
 function chase(){
-  const best = S.mode === 'duel' ? S.target : ls.get(bestKey(), 0);
+  if (S.mode === 'duel'){ duelPush(); if (S.dm === 'goal' && S.duelOpt && S.broken >= S.duelOpt.goal && !S.reached){ S.reached = S.turn; toast(T('duel_goal_ok'), 2000); gameOver(); return; } }
+  const best = S.mode === 'duel' ? duelFar() : ls.get(bestKey(), 0);
   if (!S.recLive && best > 0 && S.turn > best){ S.recLive = true; celebrate(T(S.mode === 'duel' ? 'duel_won' : 'rec_live')); }
   qProg('turn', S.turn, true);
   const now = rivals.filter(x => x.v === S.turn - 1);
@@ -3327,31 +3361,75 @@ function badgeList(){
   return { box, n:vis.filter(B => badges.has(B.id)).length, of:vis.length };
 }
 /* ---------- Friend challenges: the same board, sent as a short code ---------- */
-const duelCode = (seed, turn, w) => 'HK' + MAPS.indexOf(w || WORLD) + (seed >>> 0).toString(36).toUpperCase() + 'T' + turn;
+const DM_C = { far:'F', goal:'G', time:'S' }, DM_OF = { F:'far', G:'goal', S:'time' };
+const dmParam = d => d.dm === 'goal' ? d.goal : d.dm === 'time' ? d.secs : '';
+const duelKey = d => 'HD' + MAPS.indexOf(d.w) + DM_C[d.dm || 'far'] + dmParam(d) + 'Z' + (d.seed >>> 0).toString(36).toUpperCase();
+const duelCode = d => 'HD' + MAPS.indexOf(d.w || WORLD) + DM_C[d.dm || 'far'] + dmParam(d) + 'Z' + (d.target || '') + 'Z' + (d.tc || '') + 'Z' + (d.seed >>> 0).toString(36).toUpperCase();
 function parseDuel(s){
-  const m = String(s || '').toUpperCase().replace(/[\s\-_.·]/g, '').match(/HK([0-9])([0-9A-Z]{1,7})T(\d{1,5})/);
+  const u = String(s || '').toUpperCase().replace(/[\s\-_.·]/g, '');
+  let m = u.match(/HD([0-9])([FGS])(\d{0,4})Z(\d{0,6})Z(\d{0,6})Z([0-9A-Z]{1,7})/);
+  if (m){ const seed = parseInt(m[6], 36), dm = DM_OF[m[2]], p = +m[3] || 0; if (!(seed >= 0) || seed > 2 ** 32 || !MAPS[+m[1]]) return null;
+    if (dm === 'goal' && !(p >= 5 && p <= 5000) || dm === 'time' && !(p >= 30 && p <= 900)) return null;
+    return { w:MAPS[+m[1]], seed, dm, goal:dm === 'goal' ? p : 0, secs:dm === 'time' ? p : 0, target:+m[4] || 0, tc:+m[5] || 0 }; }
+  m = u.match(/HK([0-9])([0-9A-Z]{1,7})T(\d{1,5})/);
   if (!m) return null; const seed = parseInt(m[2], 36); if (!(seed >= 0) || seed > 2 ** 32) return null;
-  return { w:MAPS[+m[1]], seed, target:+m[3] };
+  return { w:MAPS[+m[1]], seed, dm:'far', goal:0, secs:0, target:+m[3], tc:0 };
 }
+/* the run's own result, written into the link it sends back */
+function curDuel(){
+  const d = Object.assign({ w:S.world, seed:S.seed, dm:'far', goal:0, secs:0 }, S.duelOpt || {}, { target:0, tc:0 });
+  if (d.dm === 'far') d.target = S.turn; else if (d.dm === 'time') d.target = S.broken; else if (S.reached) d.target = S.reached; else d.tc = S.broken;
+  return d;
+}
+const dmDesc = d => d.dm === 'goal' ? T('dm_goal_d', { n:fmtN(d.goal) }) : d.dm === 'time' ? T('dm_time_d', { n:mmssT(d.secs) }) : T('dm_far_d');
 function startDuel(d){
   if (S && S.phase !== 'over' && S.phase !== 'nohearts' && S.phase !== 'fire' && S.phase !== 'settle') saveRun();
   if (d.w !== WORLD){ setWorld(d.w); wipe(); }
   closeShop(); shopBack = null; $('layer').hidden = true;
-  newGame('duel', true, { seed:d.seed, target:d.target });
-  toast(d.target ? T('duel_vs', { n:fmtN(d.target) }) : T('mode_duel'), 2400);
+  newGame('duel', true, Object.assign({}, d));
+  toast(d.target || d.tc ? T('duel_opp_l', { n:oppFmt(d.dm, linkOpp(d)) }) : dmDesc(d), 2600);
 }
 /* Duel by link: the web game on GitHub Pages opens straight into the same board; whoever finishes sends a rematch link back */
 const PLAY_URL = 'https://mrtunahan.github.io/fisherman/play/';
-const duelLink = (seed, turn, w) => PLAY_URL + '?d=' + duelCode(seed, turn, w);
-function duelShare(btn){ shareText(T('duel_share2', { t:fmtN(S.turn), m:T(MAPDEF[S.world].name) }) + '\n' + duelLink(S.seed, S.turn, S.world) + (isApp() ? '\n' + STORE_URL : ''), btn); }
+const duelLink = d => PLAY_URL + '?d=' + duelCode(d);
+function duelShare(btn){ const d = curDuel(); shareText(T('duel_share3', { m:T(MAPDEF[d.w].name), s:oppFmt(d.dm, myDuel()), d:dmDesc(d) }) + '\n' + duelLink(d) + (isApp() ? '\n' + STORE_URL : ''), btn); }
 const duelRec = () => ls.get('sekme-duelrec', { w:0, l:0, t:0 });
 function noteDuel(res){ const r = duelRec(); r[res === 'duel_win' ? 'w' : res === 'duel_tie' ? 't' : 'l']++; ls.set('sekme-duelrec', r); }
+/* rivals: the link's score, and in the shared viewer the friend's live score on the same board */
+const Duel = { opp:null, unsub:null, ver:0, sig:'', q:Promise.resolve() };
+const linkOpp = d => d && (d.target || d.tc) ? { turn:d.target, broken:d.dm === 'goal' ? d.tc : d.target, reached:d.dm === 'goal' ? d.target : 0, done:true, link:true } : null;
+const myDuel = () => ({ turn:S.turn, broken:S.broken, reached:S.reached || 0 });
+const oppNow = () => Duel.opp && Duel.opp.done ? Duel.opp : linkOpp(S.duelOpt) || Duel.opp;
+function oppFmt(dm, o){ if (!o) return '—'; if (dm === 'time') return T('ta_score', { n:fmtN(o.broken) }); if (dm === 'goal') return o.reached ? '✓ ' + T('lb_turn', { n:fmtN(o.reached) }) : T('ta_score', { n:fmtN(o.broken) }); return T('lb_turn', { n:fmtN(o.turn) }); }
+const duelRank = (dm, o) => dm === 'time' ? o.broken : dm === 'goal' ? (o.reached ? 1e6 - o.reached : o.broken) : o.turn;
+function duelOppShort(){ const o = oppNow(); if (!o) return '—'; return S.dm === 'time' ? fmtN(o.broken) : S.dm === 'goal' ? (o.reached ? '✓' + fmtN(o.reached) : fmtN(o.broken)) : fmtN(o.turn); }
+function duelLine(){ const o = oppNow(); if (S.dm === 'goal') return T('duel_goal_l', { a:fmtN(Math.min(S.broken, S.duelOpt.goal)), b:fmtN(S.duelOpt.goal) }) + (o ? ' · ' + duelOppShort() : ''); return o ? T('duel_opp_l', { n:oppFmt(S.dm, o) }) : T('duel_opp_wait'); }
+const duelFar = () => { if (S.dm && S.dm !== 'far') return 0; const o = oppNow(); return o ? o.turn : 0; };
+function duelOutcome(){
+  const o = oppNow(), me = myDuel(), dm = S.dm || 'far'; if (!o) return null;
+  const a = oppFmt(dm, o), b = oppFmt(dm, me); if (!o.done) return { wait:true, a };
+  const x = duelRank(dm, me), y = duelRank(dm, o); return { res:x > y ? 'duel_win' : x === y ? 'duel_tie' : 'duel_lose', a, b };
+}
+function duelPush(done){
+  if (Board.kind !== 'claude' || !S || S.mode !== 'duel' || !S.duelOpt) return;
+  const row = { k:duelKey(S.duelOpt), dm:S.dm, turn:S.turn, broken:S.broken, reached:S.reached || 0, done:!!done, at:Date.now() }, sig = row.k + JSON.stringify([row.turn, row.broken, row.reached, row.done]);
+  if (sig === Duel.sig) return; Duel.sig = sig; Duel.q = Duel.q.then(() => Board.db.doc('duels/' + Board.me).set(row)).catch(() => {});
+}
+function duelWatch(){
+  if (Duel.unsub){ try{ Duel.unsub(); }catch(e){} Duel.unsub = null; } Duel.opp = null; Duel.sig = ''; Duel.ver++;
+  if (Board.kind !== 'claude' || !S || S.mode !== 'duel' || !S.duelOpt) return;
+  const since = Date.now() - 14 * 864e5;
+  try{ Duel.unsub = Board.db.collection('duels').where('k', '==', duelKey(S.duelOpt)).onSnapshot(snap => {
+    const rows = snap.docs.filter(d => d.id !== Board.me).map(d => d.data() || {}).filter(r => r.at > since).sort((x, y) => (y.done - x.done) || y.at - x.at);
+    Duel.opp = rows[0] || null; Duel.ver++; hudKey = ''; if (S && S.mode === 'duel' && S.phase !== 'over') renderHud();
+  }, () => {}); }catch(e){}
+}
 function duelInvite(){
   let code = ''; try{ const q = new URLSearchParams(location.search); code = q.get('d') || ''; if (!code && /[#&]d=/.test(location.hash)) code = location.hash.split('d=')[1]; }catch(e){}
   const d = parseDuel(code); if (!d) return;
   try{ history.replaceState(null, '', location.pathname + (location.hash.startsWith('#debug') ? '#debug' : '')); }catch(e){}
   const L = openLayer('duelinv'); if (!L) return; const sh = document.createElement('div'); sh.dataset.nav = 'duelinv'; sh.className = 'sheet shop';
-  sh.innerHTML = `<div class="top"><div><p class="note">${T('mode_duel')}</p><h2>${T('duel_inv_h')}</h2></div></div><p class="dinv">${d.target ? T('duel_inv_p', { m:T(MAPDEF[d.w].name), n:fmtN(d.target) }) : T('duel_inv_p0', { m:T(MAPDEF[d.w].name) })}</p>
+  const lo = linkOpp(d); sh.innerHTML = `<div class="top"><div><p class="note">${T('mode_duel')}</p><h2>${T('duel_inv_h')}</h2></div></div><p class="dinv">${d.dm === 'far' ? (d.target ? T('duel_inv_p', { m:T(MAPDEF[d.w].name), n:fmtN(d.target) }) : T('duel_inv_p0', { m:T(MAPDEF[d.w].name) })) : T('duel_inv_m', { m:T(MAPDEF[d.w].name), d:dmDesc(d) }) + (lo ? ' ' + T('duel_opp_l', { n:oppFmt(d.dm, lo) }) : '')}</p>
     <div class="acts"><button class="ctl" type="button" id="dvNo">${svg('close')}${T('close')}</button><button class="ctl primary" type="button" id="dvGo">${T('duel_go')}</button></div>`;
   sh.querySelector('#dvNo').addEventListener('click', closeShop); sh.querySelector('#dvGo').addEventListener('click', () => { if (!isOpen(d.w)){ mapsOwned.add(d.w); ls.set('sekme-maps', [...mapsOwned]); } startDuel(d); });
   L.appendChild(sh);
@@ -3486,21 +3564,21 @@ function qSection(title, Q, rw, bonus, left){
 }
 /* weekly events: a colour and a drawn badge each */
 const EV_LOOK = {
-  gold:['#f7b500', '#ff8a00', '<ellipse cx="32" cy="46" rx="16" ry="6" fill="#ffd54a"/><path d="M16 40v6c0 3.3 7.2 6 16 6s16-2.7 16-6v-6" fill="#f0a400"/><ellipse cx="32" cy="40" rx="16" ry="6" fill="#ffe27a"/><path d="M16 32v8c0 3.3 7.2 6 16 6s16-2.7 16-6v-8" fill="#f0a400"/><ellipse cx="32" cy="32" rx="16" ry="6" fill="#ffe98f"/><circle cx="32" cy="22" r="12" fill="#fff3b0" stroke="#e08a00" stroke-width="3"/><path d="M32 15.5l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#f0a400"/>'],
-  swift:['#22c3ee', '#2563eb', '<path d="M8 24h14M5 32h13M8 40h12" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M37 8L22 35h11l-4 21 17-29H35z" fill="#fff59d" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'],
-  rich:['#a855f7', '#6d28d9', '<path d="M24 16h16l-3 6H27z" fill="#e9d5ff"/><path d="M27 22h10c9 4 14 12 14 20 0 8-8 12-19 12S13 50 13 42c0-8 5-16 14-20z" fill="#fff" opacity=".95"/><path d="M27 22h10" stroke="#7c3aed" stroke-width="3"/><text x="32" y="47" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="18" fill="#7c3aed">$</text>'],
-  crystal:['#ff5fa2', '#e11d74', '<path d="M18 12h10v20a4 4 0 0 0 8 0V12h10v20a14 14 0 0 1-28 0z" fill="#fff"/><path d="M18 12h10v7H18zM36 12h10v7H36z" fill="#bfe3ff"/><path d="M50 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2zM12 42l1.5 3 3 1.5-3 1.5L12 51l-1.5-3-3-1.5 3-1.5z" fill="#fff59d"/>'],
-  lucky:['#34d399', '#059669', '<g fill="#fff"><circle cx="24" cy="24" r="9"/><circle cx="40" cy="24" r="9"/><circle cx="24" cy="40" r="9"/><circle cx="40" cy="40" r="9"/></g><circle cx="32" cy="32" r="5" fill="#a7f3d0"/><path d="M36 38c6 6 8 12 8 18" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>'],
-  xp:['#fb923c', '#ea580c', '<path d="M32 8l6.5 13.2 14.5 2.1-10.5 10.2 2.5 14.5L32 41.2 19 48l2.5-14.5L11 23.3l14.5-2.1z" fill="#fff"/><path d="M32 22v14M26 28l6-6 6 6" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'],
-  helper:['#60a5fa', '#4f46e5', '<path d="M10 50C18 20 30 14 36 30s14 10 18-8" stroke="#fff" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/><circle cx="12" cy="48" r="7" fill="#fff"/><circle cx="35" cy="28" r="7" fill="#fde68a"/><circle cx="54" cy="20" r="7" fill="#fff"/>'],
-  boss:['#f43f5e', '#9f1239', '<path d="M10 22l11 10 11-18 11 18 11-10-5 26H15z" fill="#ffd54a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect x="15" y="48" width="34" height="6" rx="2" fill="#fff"/><circle cx="32" cy="36" r="4" fill="#f43f5e"/>']
+  gold:['#f7b500', '#ff8a00', '<circle cx="26" cy="36" r="18" fill="#ffd54a" stroke="#1f1d1a" stroke-width="3"/><circle cx="26" cy="36" r="12" fill="none" stroke="#e09a00" stroke-width="3"/><path d="M26 28v16M30 31.5c-1-1.6-7-2-7 1s7 2 7 5-6 2.8-7 1" stroke="#a86b00" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M44 10l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#fff6b0" stroke="#1f1d1a" stroke-width="2" stroke-linejoin="round"/>'],
+  swift:['#22c3ee', '#2563eb', '<path d="M5 24h13M3 34h11M6 44h12" stroke="#1f1d1a" stroke-width="3.5" stroke-linecap="round" opacity=".55"/><circle cx="40" cy="34" r="16" fill="#fff" stroke="#1f1d1a" stroke-width="3"/><path d="M24 34a16 16 0 0 1 32 0z" fill="#e8423f" stroke="#1f1d1a" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="34" r="4" fill="#fff" stroke="#1f1d1a" stroke-width="2.5"/>'],
+  rich:['#a855f7', '#6d28d9', '<g stroke="#1f1d1a" stroke-width="2.6" stroke-linejoin="round"><circle cx="16" cy="44" r="10" fill="#fff"/><path d="M6 44a10 10 0 0 1 20 0z" fill="#e8423f"/><circle cx="34" cy="44" r="10" fill="#fff"/><path d="M24 44a10 10 0 0 1 20 0z" fill="#e8423f"/><circle cx="25" cy="27" r="10" fill="#fff"/><path d="M15 27a10 10 0 0 1 20 0z" fill="#e8423f"/></g><circle cx="49" cy="17" r="11" fill="#22a344" stroke="#1f1d1a" stroke-width="2.6"/><path d="M49 11v12M43 17h12" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>'],
+  crystal:['#ff5fa2', '#e11d74', '<path d="M30 8l14 16-14 32-14-32z" fill="#9d4edd" stroke="#1f1d1a" stroke-width="3" stroke-linejoin="round"/><path d="M30 8l14 16H30z" fill="#c9a6ff"/><path d="M16 24h28M30 8v48" stroke="#1f1d1a" stroke-width="2"/><path d="M52 34l2.2 4.6 4.8 2.2-4.8 2.2L52 48l-2.2-4.8-4.8-2.2 4.8-2.2zM10 40l1.6 3.2 3.2 1.6-3.2 1.6L10 50l-1.6-3.2-3.2-1.6 3.2-1.6z" fill="#fff6b0" stroke="#1f1d1a" stroke-width="1.6" stroke-linejoin="round"/>'],
+  lucky:['#34d399', '#059669', '<path d="M8 36c9-13 27-15 37 0-10 15-28 13-37 0z" fill="#ffd54a" stroke="#1f1d1a" stroke-width="3" stroke-linejoin="round"/><path d="M45 36l12-11v22z" fill="#ffd54a" stroke="#1f1d1a" stroke-width="3" stroke-linejoin="round"/><path d="M28 27c-3 5-3 13 0 18" stroke="#e09a00" stroke-width="2.4" fill="none"/><circle cx="18" cy="33" r="3" fill="#1f1d1a"/><path d="M40 8l2 4.4 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2zM14 10l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z" fill="#fff6b0" stroke="#1f1d1a" stroke-width="1.6" stroke-linejoin="round"/>'],
+  xp:['#fb923c', '#ea580c', '<path d="M8 42c3-15 37-15 40 0z" fill="#1d2a44" stroke="#1f1d1a" stroke-width="3" stroke-linejoin="round"/><rect x="5" y="41" width="46" height="8" rx="4" fill="#33466b" stroke="#1f1d1a" stroke-width="3"/><circle cx="28" cy="34" r="5" fill="#ffd54a" stroke="#1f1d1a" stroke-width="2"/><circle cx="50" cy="17" r="11" fill="#22a344" stroke="#1f1d1a" stroke-width="2.6"/><path d="M50 23V11M44.5 16.5l5.5-5.5 5.5 5.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
+  helper:['#60a5fa', '#4f46e5', '<circle cx="18" cy="42" r="12" fill="none" stroke="#1f1d1a" stroke-width="8"/><circle cx="18" cy="42" r="12" fill="none" stroke="#ffe800" stroke-width="4.5"/><path d="M42 8l13 23H29z" fill="#bfe3ff" stroke="#1f1d1a" stroke-width="3" stroke-linejoin="round"/><path d="M38 20l6 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M36 58h20M36 40h20M38 58l16-4-16-4 16-4-16-4" stroke="#1f1d1a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
+  boss:['#f43f5e', '#9f1239', '<path d="M10 30c0-13 44-13 44 0z" fill="#c07a36" stroke="#1f1d1a" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="29" width="44" height="25" rx="3" fill="#a0632a" stroke="#1f1d1a" stroke-width="3"/><path d="M10 38h44" stroke="#1f1d1a" stroke-width="2.4"/><rect x="27" y="31" width="10" height="12" rx="2" fill="#ffd54a" stroke="#1f1d1a" stroke-width="2.4"/><circle cx="12" cy="14" r="6" fill="#ffd54a" stroke="#1f1d1a" stroke-width="2.4"/><path d="M50 6l2.4 5 5.4 1-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-1z" fill="#8fd3ff" stroke="#1f1d1a" stroke-width="2" stroke-linejoin="round"/>']
 };
 const evArt = id => { const L = EV_LOOK[id] || EV_LOOK.gold; return `<svg viewBox="0 0 64 64" aria-hidden="true">${L[2]}</svg>`; };
 function eventList(){
   if (EVG.id !== weekNo()) EVG = evGoals(); const box = document.createElement('div'); box.className = 'quests evlist';
   eventsNow().forEach(E => { const [k, n] = EV_GOAL[E.id], p = Math.min(n, EVG.p[E.id] || 0), done = EVG.done.includes(E.id), d = document.createElement('div'); d.className = 'evcard' + (done ? ' got' : '');
     const L = EV_LOOK[E.id] || EV_LOOK.gold; d.style.setProperty('--ea', L[0]); d.style.setProperty('--eb', L[1]);
-    d.innerHTML = `<i>${evArt(E.id)}</i><div><b>${T('ev_' + E.id)}</b><span>${T('ev_' + E.id + '_d')}</span><small>${T('ev_goal')}: ${T('q_' + k, { n:fmtN(n) })}</small><div class="evp"><div class="bar2"><i style="width:${p / n * 100}%"></i></div><em class="evr">${svg('gem')}${EV_REWARD}</em></div><em class="evn">${done ? '✓ ' + fmtN(n) + ' / ' + fmtN(n) : fmtN(p) + ' / ' + fmtN(n)}</em></div>`;
+    d.innerHTML = `<i>${evArt(E.id)}<u class="evtag">${T('ev_' + E.id + '_t')}</u></i><div><b>${T('ev_' + E.id)}</b><span>${T('ev_' + E.id + '_d')}</span><small>${T('ev_goal')}: ${T('q_' + k, { n:fmtN(n) })}</small><div class="evp"><div class="bar2"><i style="width:${p / n * 100}%"></i></div><em class="evr">${svg('gem')}${EV_REWARD}</em></div><em class="evn">${done ? '✓ ' + fmtN(n) + ' / ' + fmtN(n) : fmtN(p) + ' / ' + fmtN(n)}</em></div>`;
     box.appendChild(d); });
   const f = document.createElement('p'); f.className = 'note'; f.textContent = T('ev_free'); box.appendChild(f);
   return { box, n:EVG.done.length, of:3 };
@@ -3605,7 +3683,7 @@ function resultCard(){
   rows.forEach(([k, v], i) => { const y = 720 + i * 96; g.fillStyle = ink; g.fillRect(60, y - 58, 6, 70); g.font = `600 26px ${mono}`; g.fillStyle = '#5d5a53'; g.fillText(k.toUpperCase(), 84, y - 26); g.font = `900 52px ${disp}`; g.fillStyle = ink; g.fillText(v, 84, y + 18); });
   // a sticker with the challenge
   g.save(); g.translate(300, 1080); g.rotate(-.05); g.fillStyle = ink; g.fillRect(-236, -58, 480, 120); g.fillStyle = '#ffe800'; g.fillRect(-244, -66, 480, 120); g.strokeStyle = ink; g.lineWidth = 4; g.strokeRect(-244, -66, 480, 120);
-  g.fillStyle = ink; g.textAlign = 'center'; g.font = `900 40px ${disp}`; g.fillText(T('snap_beat'), -4, -10); g.font = `700 28px ${mono}`; g.fillText(duelCode(S.seed, S.turn, w), -4, 34); g.restore();
+  g.fillStyle = ink; g.textAlign = 'center'; g.font = `900 40px ${disp}`; g.fillText(T('snap_beat'), -4, -10); g.font = `700 28px ${mono}`; g.fillText(duelCode(curDuel()).slice(0, 18), -4, 34); g.restore();
   // footer with the store link
   g.fillStyle = ink; g.fillRect(0, CH - 150, CW, 150); g.fillStyle = '#f2f0ea'; g.textAlign = 'left'; g.font = `800 44px ${disp}`; g.fillText(T('snap_get'), 60, CH - 82);
   g.font = `600 26px ${mono}`; g.fillStyle = '#ffe800'; g.fillText('play.google.com/store/apps/details?id=com.mrtunahan.fisherman', 60, CH - 38);
@@ -4106,19 +4184,34 @@ async function shareText(text, btn){
   try{ await navigator.clipboard.writeText(text); toast(T('copied')); if (btn) btn.lastChild.textContent = T('copied'); }catch(e){ toast(T('copy_sel')); }
 }
 let lbTab = 'all', lbWorld = null;
+const DM_IC = { far:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>', goal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>', time:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>' };
+const DM_GOALS = [25, 50, 100, 200], DM_SECS = [60, 120, 180, 300];
 function duelBox(){
   const box = document.createElement('div'); box.className = 'duel dlink'; let dw = isOpen(WORLD) ? WORLD : 'sea';
-  const r = duelRec();
+  const cfg = Object.assign({ dm:'far', goal:50, secs:120 }, ls.get('sekme-duelcfg', {})), r = duelRec();
+  if (!DM_C[cfg.dm]) cfg.dm = 'far'; if (!DM_GOALS.includes(cfg.goal)) cfg.goal = 50; if (!DM_SECS.includes(cfg.secs)) cfg.secs = 120;
+  const mapBtn = m => { const play = MAPS.includes(m.id), open = play && isOpen(m.id); return `<button type="button" class="dmap${play ? '' : ' soon'}" data-w="${m.id}" aria-pressed="${m.id === dw}"${open ? '' : ' disabled'}><img alt="" src="${atPic(m.id)}" loading="lazy"><span>${atName(m)}</span>${play ? (open ? '' : '<em>🔒</em>') : `<small>${T('at_soon')}</small>`}</button>`; };
   box.innerHTML = `<ol class="dsteps"><li><i>1</i><span>${T('duel_s1')}</span></li><li><i>2</i><span>${T('duel_s2')}</span></li><li><i>3</i><span>${T('duel_s3')}</span></li></ol>
-    <div class="dmaps" role="group" aria-label="${T('lb_map')}">${MAPS.map(m => `<button type="button" class="dmap" data-w="${m}" aria-pressed="${m === dw}"${isOpen(m) ? '' : ' disabled'}><img alt="" src="${atPic(m)}" loading="lazy"><span>${T(MAPDEF[m].name)}</span>${isOpen(m) ? '' : '<em>🔒</em>'}</button>`).join('')}</div>
+    <p class="dlab">${T('dm_pick')}</p><div class="dmode" role="group" aria-label="${T('dm_pick')}">${['far', 'goal', 'time'].map(k => `<button type="button" class="dmb" data-m="${k}" aria-pressed="${cfg.dm === k}">${DM_IC[k]}<span>${T('dm_' + k)}</span></button>`).join('')}</div>
+    <div class="dopts" id="dOpts"></div><p class="dmd" id="dmD"></p>
+    <p class="dlab">${T('lb_map')}</p><div class="dmaps" role="group" aria-label="${T('lb_map')}">${ATLAS.map(mapBtn).join('')}</div>
     <button type="button" class="ctl primary dsend" id="duelNew">${svg('share')}<span>${T('duel_send')}</span></button>
     <div class="drec"><span><b>${fmtN(r.w)}</b>${T('duel_rw')}</span><span><b>${fmtN(r.t)}</b>${T('duel_rt')}</span><span><b>${fmtN(r.l)}</b>${T('duel_rl')}</span></div>`;
+  const draw = () => {
+    ls.set('sekme-duelcfg', cfg); box.querySelectorAll('.dmb').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === cfg.dm ? 'true' : 'false'));
+    const o = box.querySelector('#dOpts'), list = cfg.dm === 'goal' ? DM_GOALS : cfg.dm === 'time' ? DM_SECS : [];
+    o.hidden = !list.length; o.innerHTML = list.length ? `<b>${T(cfg.dm === 'goal' ? 'dm_goal_p' : 'dm_time_p')}</b>${list.map(v => `<button type="button" class="dopt" data-v="${v}" aria-pressed="${(cfg.dm === 'goal' ? cfg.goal : cfg.secs) === v}">${cfg.dm === 'goal' ? fmtN(v) : mmssT(v)}</button>`).join('')}` : '';
+    o.querySelectorAll('.dopt').forEach(b => b.addEventListener('click', () => { cfg[cfg.dm === 'goal' ? 'goal' : 'secs'] = +b.dataset.v; draw(); }));
+    box.querySelector('#dmD').textContent = dmDesc(cfg);
+  };
+  box.querySelectorAll('.dmb').forEach(b => b.addEventListener('click', () => { cfg.dm = b.dataset.m; draw(); }));
   box.querySelectorAll('.dmap').forEach(b => b.addEventListener('click', () => { if (b.disabled) return; dw = b.dataset.w; box.querySelectorAll('.dmap').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); }));
   box.querySelector('#duelNew').addEventListener('click', async e => {
-    const d = { w:dw, seed:(Math.random() * 2 ** 31) | 0, target:0 };
-    await shareText(T('duel_share0', { m:T(MAPDEF[dw].name) }) + '\n' + duelLink(d.seed, 0, dw) + (isApp() ? '\n' + STORE_URL : ''), e.currentTarget);
+    const d = { w:dw, seed:(Math.random() * 2 ** 31) | 0, dm:cfg.dm, goal:cfg.dm === 'goal' ? cfg.goal : 0, secs:cfg.dm === 'time' ? cfg.secs : 0, target:0, tc:0 };
+    await shareText(T('duel_share0', { m:T(MAPDEF[dw].name) }) + ' ' + dmDesc(d) + '\n' + duelLink(d) + (isApp() ? '\n' + STORE_URL : ''), e.currentTarget);
     setTimeout(() => startDuel(d), 900);
   });
+  draw();
   return { box, n:0, of:0 };
 }
 Object.assign(I18N.tr, { duel_s1:'Bir harita seç.', duel_s2:'Linki arkadaşına gönder, sen de aynı tahtada oyna.', duel_s3:'Arkadaşın linke dokununca aynı tahta açılır; kim daha ileri giderse kazanır.', duel_send:'Link gönder ve oyna', duel_rw:'Galibiyet', duel_rt:'Beraberlik', duel_rl:'Yenilgi', duel_share0:'Hooook düellosu! {m} haritasında aynı tahtada yarışalım:', duel_share2:'Hooook düellosu! {m} haritasında {t}. tura geldim. Aynı tahtada beni geç:' });
@@ -4127,6 +4220,13 @@ Object.assign(I18N.es, { duel_s1:'Elige un mapa.', duel_s2:'Envía el enlace a u
 Object.assign(I18N.pt, { duel_s1:'Escolha um mapa.', duel_s2:'Envie o link para um amigo e jogue você também o mesmo tabuleiro.', duel_s3:'Quando seu amigo tocar no link, o mesmo tabuleiro abre; vence quem for mais longe.', duel_send:'Enviar link e jogar', duel_rw:'Vitórias', duel_rt:'Empates', duel_rl:'Derrotas', duel_share0:'Duelo no Hooook! Vamos disputar no mesmo tabuleiro em {m}:', duel_share2:'Duelo no Hooook! Cheguei à rodada {t} em {m}. Me supere no mesmo tabuleiro:' });
 Object.assign(I18N.de, { duel_s1:'Wähle eine Karte.', duel_s2:'Schick den Link an einen Freund und spiel selbst dasselbe Brett.', duel_s3:'Tippt dein Freund auf den Link, öffnet sich dasselbe Brett; wer weiter kommt, gewinnt.', duel_send:'Link senden und spielen', duel_rw:'Siege', duel_rt:'Remis', duel_rl:'Niederlagen', duel_share0:'Hooook-Duell! Lass uns auf demselben Brett in {m} antreten:', duel_share2:'Hooook-Duell! Ich habe in {m} Runde {t} erreicht. Schlag mich auf demselben Brett:' });
 Object.assign(I18N.ar, { duel_s1:'اختر خريطة.', duel_s2:'أرسل الرابط إلى صديق والعب أنت أيضًا على اللوحة نفسها.', duel_s3:'عندما يفتح صديقك الرابط تظهر اللوحة نفسها؛ يفوز من يصل أبعد.', duel_send:'أرسل الرابط والعب', duel_rw:'فوز', duel_rt:'تعادل', duel_rl:'خسارة', duel_share0:'مبارزة Hooook! لنتنافس على اللوحة نفسها في {m}:', duel_share2:'مبارزة Hooook! وصلت إلى الجولة {t} في {m}. تغلّب عليّ على اللوحة نفسها:' });
+/* duel types, live rival and event tags */
+Object.assign(I18N.tr, {"dm_pick": "Düello türü", "dm_far": "Klasik", "dm_goal": "Hedef skor", "dm_time": "Süreli", "dm_far_d": "En ileri tura giden kazanır.", "dm_goal_d": "{n} avı en az turda yapan kazanır.", "dm_time_d": "{n} içinde en çok avı yapan kazanır.", "dm_goal_p": "Hedef av", "dm_time_p": "Süre", "duel_opp": "Rakip", "duel_opp_l": "Rakip: {n}", "duel_opp_wait": "Rakip bekleniyor", "duel_goal_l": "Hedef {a}/{b} av", "duel_goal_ok": "Hedefe ulaştın!", "duel_wait": "Rakibin hâlâ oynuyor: {a}", "dr_win": "Kazandın! Sen: {b} · Rakip: {a}", "dr_lose": "Kaybettin. Sen: {b} · Rakip: {a}", "dr_tie": "Berabere! Sen: {b} · Rakip: {a}", "duel_inv_m": "Arkadaşın seni {m} haritasında düelloya çağırıyor. {d}", "duel_share3": "Hooook düellosu! {m}: {s}. {d} Aynı tahtada beni geç:", "duel_s3": "Arkadaşın linke dokununca aynı tahta ve aynı hedefler açılır; rakibin skoru oyunda görünür.", "ev_gold_t": "2× altın", "ev_swift_t": "+%30 hız", "ev_rich_t": "+3 top", "ev_crystal_t": "+bonus", "ev_lucky_t": "2× altın canlı", "ev_xp_t": "2× XP", "ev_helper_t": "+yardımcı", "ev_boss_t": "2× sandık"});
+Object.assign(I18N.en, {"dm_pick": "Duel type", "dm_far": "Classic", "dm_goal": "Target score", "dm_time": "Timed", "dm_far_d": "Whoever reaches the furthest round wins.", "dm_goal_d": "Whoever gets {n} catches in the fewest rounds wins.", "dm_time_d": "Whoever catches the most in {n} wins.", "dm_goal_p": "Catches", "dm_time_p": "Time", "duel_opp": "Rival", "duel_opp_l": "Rival: {n}", "duel_opp_wait": "Waiting for a rival", "duel_goal_l": "Goal {a}/{b} catches", "duel_goal_ok": "Target reached!", "duel_wait": "Your rival is still playing: {a}", "dr_win": "You won! You: {b} · Rival: {a}", "dr_lose": "You lost. You: {b} · Rival: {a}", "dr_tie": "A tie! You: {b} · Rival: {a}", "duel_inv_m": "Your friend challenges you on {m}. {d}", "duel_share3": "Hooook duel! {m}: {s}. {d} Beat me on the same board:", "duel_s3": "When your friend taps the link the same board and the same targets open; your rival's score shows during play.", "ev_gold_t": "2× gold", "ev_swift_t": "+30% speed", "ev_rich_t": "+3 balls", "ev_crystal_t": "+bonus", "ev_lucky_t": "2× golden", "ev_xp_t": "2× XP", "ev_helper_t": "+helpers", "ev_boss_t": "2× chest"});
+Object.assign(I18N.es, {"dm_pick": "Tipo de duelo", "dm_far": "Clásico", "dm_goal": "Meta de puntos", "dm_time": "Con tiempo", "dm_far_d": "Gana quien llegue a la ronda más lejana.", "dm_goal_d": "Gana quien logre {n} capturas en menos rondas.", "dm_time_d": "Gana quien atrape más en {n}.", "dm_goal_p": "Capturas", "dm_time_p": "Tiempo", "duel_opp": "Rival", "duel_opp_l": "Rival: {n}", "duel_opp_wait": "Esperando rival", "duel_goal_l": "Meta {a}/{b} capturas", "duel_goal_ok": "¡Meta alcanzada!", "duel_wait": "Tu rival sigue jugando: {a}", "dr_win": "¡Ganaste! Tú: {b} · Rival: {a}", "dr_lose": "Perdiste. Tú: {b} · Rival: {a}", "dr_tie": "¡Empate! Tú: {b} · Rival: {a}", "duel_inv_m": "Tu amigo te reta en {m}. {d}", "duel_share3": "¡Duelo de Hooook! {m}: {s}. {d} Supérame en el mismo tablero:", "duel_s3": "Cuando tu amigo toque el enlace se abren el mismo tablero y los mismos objetivos; verás la puntuación de tu rival al jugar.", "ev_gold_t": "2× oro", "ev_swift_t": "+30% vel.", "ev_rich_t": "+3 bolas", "ev_crystal_t": "+bonus", "ev_lucky_t": "2× dorados", "ev_xp_t": "2× XP", "ev_helper_t": "+ayudas", "ev_boss_t": "2× cofre"});
+Object.assign(I18N.pt, {"dm_pick": "Tipo de duelo", "dm_far": "Clássico", "dm_goal": "Meta de pontos", "dm_time": "Cronometrado", "dm_far_d": "Vence quem chegar à rodada mais longe.", "dm_goal_d": "Vence quem fizer {n} capturas em menos rodadas.", "dm_time_d": "Vence quem pegar mais em {n}.", "dm_goal_p": "Capturas", "dm_time_p": "Tempo", "duel_opp": "Rival", "duel_opp_l": "Rival: {n}", "duel_opp_wait": "Aguardando rival", "duel_goal_l": "Meta {a}/{b} capturas", "duel_goal_ok": "Meta alcançada!", "duel_wait": "Seu rival ainda está jogando: {a}", "dr_win": "Você venceu! Você: {b} · Rival: {a}", "dr_lose": "Você perdeu. Você: {b} · Rival: {a}", "dr_tie": "Empate! Você: {b} · Rival: {a}", "duel_inv_m": "Seu amigo te desafia em {m}. {d}", "duel_share3": "Duelo no Hooook! {m}: {s}. {d} Me supere no mesmo tabuleiro:", "duel_s3": "Quando seu amigo tocar no link, abrem o mesmo tabuleiro e os mesmos alvos; a pontuação do rival aparece no jogo.", "ev_gold_t": "2× ouro", "ev_swift_t": "+30% vel.", "ev_rich_t": "+3 bolas", "ev_crystal_t": "+bônus", "ev_lucky_t": "2× dourados", "ev_xp_t": "2× XP", "ev_helper_t": "+ajudas", "ev_boss_t": "2× baú"});
+Object.assign(I18N.de, {"dm_pick": "Duellart", "dm_far": "Klassisch", "dm_goal": "Zielpunkte", "dm_time": "Auf Zeit", "dm_far_d": "Wer die weiteste Runde erreicht, gewinnt.", "dm_goal_d": "Wer {n} Fänge in den wenigsten Runden schafft, gewinnt.", "dm_time_d": "Wer in {n} am meisten fängt, gewinnt.", "dm_goal_p": "Fänge", "dm_time_p": "Zeit", "duel_opp": "Gegner", "duel_opp_l": "Gegner: {n}", "duel_opp_wait": "Warte auf Gegner", "duel_goal_l": "Ziel {a}/{b} Fänge", "duel_goal_ok": "Ziel erreicht!", "duel_wait": "Dein Gegner spielt noch: {a}", "dr_win": "Gewonnen! Du: {b} · Gegner: {a}", "dr_lose": "Verloren. Du: {b} · Gegner: {a}", "dr_tie": "Unentschieden! Du: {b} · Gegner: {a}", "duel_inv_m": "Dein Freund fordert dich auf {m} heraus. {d}", "duel_share3": "Hooook-Duell! {m}: {s}. {d} Schlag mich auf demselben Brett:", "duel_s3": "Tippt dein Freund auf den Link, öffnen sich dasselbe Brett und dieselben Ziele; der Punktestand deines Gegners erscheint im Spiel.", "ev_gold_t": "2× Gold", "ev_swift_t": "+30% Tempo", "ev_rich_t": "+3 Bälle", "ev_crystal_t": "+Bonus", "ev_lucky_t": "2× golden", "ev_xp_t": "2× XP", "ev_helper_t": "+Helfer", "ev_boss_t": "2× Truhe"});
+Object.assign(I18N.ar, {"dm_pick": "نوع المبارزة", "dm_far": "كلاسيكي", "dm_goal": "نقاط الهدف", "dm_time": "بالوقت", "dm_far_d": "يفوز من يصل إلى أبعد جولة.", "dm_goal_d": "يفوز من يحقق {n} صيدًا في أقل عدد من الجولات.", "dm_time_d": "يفوز من يصطاد أكثر خلال {n}.", "dm_goal_p": "الصيد", "dm_time_p": "المدة", "duel_opp": "المنافس", "duel_opp_l": "المنافس: {n}", "duel_opp_wait": "بانتظار المنافس", "duel_goal_l": "الهدف {a}/{b} صيد", "duel_goal_ok": "وصلت إلى الهدف!", "duel_wait": "منافسك ما زال يلعب: {a}", "dr_win": "فزت! أنت: {b} · المنافس: {a}", "dr_lose": "خسرت. أنت: {b} · المنافس: {a}", "dr_tie": "تعادل! أنت: {b} · المنافس: {a}", "duel_inv_m": "صديقك يتحداك في {m}. {d}", "duel_share3": "مبارزة Hooook! {m}: {s}. {d} تغلّب عليّ على اللوحة نفسها:", "duel_s3": "عندما يفتح صديقك الرابط تظهر اللوحة نفسها والأهداف نفسها؛ وتظهر نتيجة منافسك أثناء اللعب.", "ev_gold_t": "2× ذهب", "ev_swift_t": "+30% سرعة", "ev_rich_t": "+3 كرات", "ev_crystal_t": "+مكافآت", "ev_lucky_t": "2× ذهبية", "ev_xp_t": "2× خبرة", "ev_helper_t": "+مساعدون", "ev_boss_t": "2× صندوق"});
 let pfTab = 'dex';
 /* the player's own picture: one from the collection, or a photo from the device (kept on this device only) */
 Object.assign(I18N.tr, { nm_edit:'Adını değiştir', av_h:'Profil resmi', av_up:'Fotoğraf yükle', av_def:'Kaptanım', av_caps:'Kaptanlar', av_sp:'Koleksiyon', av_bad:'Bu resim yüklenemedi', av_full:'Resim çok büyük, başka bir resim dene', av_edit:'Profil resmini değiştir', pf_n_caps:'{a}/{b} kaptan', pf_sel:'Seçili' });
@@ -4246,11 +4346,11 @@ function openBoard(){
   if (S.phase === 'fire' || S.phase === 'settle') return;
   const L = openLayer('board'); if (!L) return;
   const sh = document.createElement('div'); sh.dataset.nav = 'board'; sh.className = 'sheet shop lbs';
-  if (['badges', 'quests', 'today'].includes(lbTab)) lbTab = 'all';
+  if (['badges', 'quests', 'today', 'events'].includes(lbTab)) lbTab = 'all';
   const w = lbWorld || WORLD, duelTab = lbTab === 'duel', evTab = lbTab === 'events' || duelTab, questTab = lbTab === 'quests', badgeTab = lbTab === 'badges' || questTab || evTab, timeTab = lbTab === 'time', mine = timeTab ? taOf('all') : bestOf(w);
   const tw = MAPS.includes(w) && !timeTab ? w : WORLD, tm = ATLAS.find(m => m.id === tw);
   sh.style.setProperty('--lbc', (tm && tm.color) || '#09baca'); if (!badgeTab || duelTab) sh.classList.add('main');
-  const tabs = [['all', T('lb_all')], ['time', T('mode_time')], ['events', T('lb_events')], ['duel', T('duel_tab')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${lbTab === k}">${n}</button>`).join('');
+  const tabs = [['all', T('lb_all')], ['time', T('mode_time')], ['duel', T('duel_tab')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${lbTab === k}">${n}</button>`).join('');
   const wName = w === 'all' ? T('lb_w_all') : T(MAPDEF[w].name), wPic = w === 'all' ? '' : atPic(w);
   const ddItem = m => { const play = MAPS.includes(m.id), on = w === m.id; return `<button type="button" role="option" class="lbopt${on ? ' on' : ''}" data-w="${m.id}" aria-selected="${on}"${play ? '' : ' disabled aria-disabled="true"'}><img alt="" src="${atPic(m.id)}" loading="lazy"><span>${atName(m)}</span>${play ? (bestOf(m.id) ? `<em>${fmtN(bestOf(m.id))}</em>` : '') : `<small>${T('at_soon')}</small>`}</button>`; };
   const pickW = badgeTab || timeTab ? '' : `<div class="lbpick"><span id="lbWl">${T('lb_map')}</span><div class="lbdd"><button type="button" class="lbsel" id="lbW" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbWl lbW">${wPic ? `<img alt="" src="${wPic}">` : `<i class="lball">${svg('trophy')}</i>`}<b>${wName}</b><i class="lbchev" aria-hidden="true"></i></button>
@@ -5986,7 +6086,7 @@ function heartClock(dt){
 }
 function tick(dt){
   heartClock(dt);
-  if (S.mode === 'time' && S.paid && $('layer').hidden && (S.phase === 'aim' || S.phase === 'fire' || S.phase === 'settle')){ S.timeLeft -= dt; if (S.timeLeft <= 0){ S.timeLeft = 0; S.flying = []; toast(T('ta_up')); gameOver(); return; } if (Math.ceil(S.timeLeft) !== S.shownT){ S.shownT = Math.ceil(S.timeLeft); renderHud(); } }
+  if ((S.mode === 'time' || S.mode === 'duel' && S.dm === 'time') && S.paid && $('layer').hidden && (S.phase === 'aim' || S.phase === 'fire' || S.phase === 'settle')){ S.timeLeft -= dt; if (S.timeLeft <= 0){ S.timeLeft = 0; S.flying = []; toast(T('ta_up')); gameOver(); return; } if (Math.ceil(S.timeLeft) !== S.shownT){ S.shownT = Math.ceil(S.timeLeft); renderHud(); } }
   if (S.phase === 'fire') stepFire(dt);
   for (const b of S.blocks){ b.flash = Math.max(0, b.flash - dt * 5); b.hit = Math.max(0, (b.hit || 0) - dt * 2.5); if (!SET.calm && !LITE && Math.random() < dt * .35) bubbles.push({ x:b.c * CELL + CELL / 2 + b.dir * 18, y:b.r * CELL + CELL / 2 - 4, r:1.5 + Math.random() * 2, life:1.4 }); b.yo *= Math.pow(.0005, dt); if (Math.abs(b.yo) < .3) b.yo = 0; }
   for (const g of S.rings){ g.yo *= Math.pow(.0005, dt); if (Math.abs(g.yo) < .3) g.yo = 0; }
@@ -6015,11 +6115,11 @@ function loop(now){
 /* ---------- HUD ---------- */
 let hudKey = '';
 function renderHud(){
-  const best = S.mode === 'duel' ? S.target : ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.broken, Math.ceil(S.timeLeft || 0), LANG, S.balls + S.pending, S.paid, S.hearts, best, S.mode, ch.t, ch.p, WORLD, T(MAPDEF[WORLD].name)].join('|');
+  const best = S.mode === 'duel' ? duelFar() : ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.broken, Math.ceil(S.timeLeft || 0), LANG, S.balls + S.pending, S.paid, S.hearts, best, S.mode, ch.t, ch.p, WORLD, T(MAPDEF[WORLD].name), Duel.ver].join('|');
   if (k === hudKey) return; hudKey = k;
-  { const mn = $('mapNm'), nm = T(MAPDEF[WORLD].name); mn.classList.toggle('two', S.mode !== 'free'); if (S.mode === 'time') mn.innerHTML = `<b dir="ltr">⏱ ${mmssT(S.timeLeft)}</b><small></small>`; else if (S.mode === 'duel') mn.innerHTML = `<b></b><small></small>`; else mn.textContent = nm; if (S.mode !== 'free'){ mn.querySelector('small').textContent = S.mode === 'duel' ? T('duel_tgt', { n:fmtN(S.target || 0) }) : nm; if (S.mode === 'duel') mn.querySelector('b').textContent = nm; } mn.classList.toggle('low', S.mode === 'time' && S.timeLeft <= 15); } $('turnN').textContent = fmtN(scoreOf()); renderBoss(); $('turnB').textContent = fmtN(scoreOf()); $('turnL').textContent = S.mode === 'time' ? T('ta_score_l') : T('l_turn'); { const n = S.balls + S.pending; $('ballN').textContent = fmtN(Math.min(n, BALL_CAP)); const sb = $('ballN').nextElementSibling; sb.textContent = n > BALL_CAP ? '⚡×' + Math.round(n / BALL_CAP * 10) / 10 : ''; sb.classList.toggle('pow', n > BALL_CAP); } renderHearts(); $('bestN').textContent = fmtN(S.mode === 'duel' ? best : Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
-  $('modeLbl').textContent = S.mode === 'time' ? T('ta_score_l') : T('l_turn') + (S.mode === 'duel' ? '\n' + T('mode_duel') : '');
-  $('bestLbl').textContent = S.mode === 'time' ? T('l_today') : S.mode === 'duel' ? T('mode_duel') : T('l_best');
+  { const mn = $('mapNm'), nm = T(MAPDEF[WORLD].name); mn.classList.toggle('two', S.mode !== 'free'); if (S.mode === 'time' || S.mode === 'duel' && S.dm === 'time') mn.innerHTML = `<b dir="ltr">⏱ ${mmssT(S.timeLeft)}</b><small></small>`; else if (S.mode === 'duel') mn.innerHTML = `<b></b><small></small>`; else mn.textContent = nm; if (S.mode !== 'free'){ mn.querySelector('small').textContent = S.mode === 'duel' ? duelLine() : nm; if (S.mode === 'duel' && S.dm !== 'time') mn.querySelector('b').textContent = nm; } mn.classList.toggle('low', (S.mode === 'time' || S.dm === 'time') && S.timeLeft <= 15); } $('turnN').textContent = fmtN(scoreOf()); renderBoss(); $('turnB').textContent = fmtN(scoreOf()); $('turnL').textContent = catchMode() ? T('ta_score_l') : T('l_turn'); { const n = S.balls + S.pending; $('ballN').textContent = fmtN(Math.min(n, BALL_CAP)); const sb = $('ballN').nextElementSibling; sb.textContent = n > BALL_CAP ? '⚡×' + Math.round(n / BALL_CAP * 10) / 10 : ''; sb.classList.toggle('pow', n > BALL_CAP); } renderHearts(); $('bestN').textContent = S.mode === 'duel' ? duelOppShort() : fmtN(Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
+  $('modeLbl').textContent = catchMode() ? T('ta_score_l') : T('l_turn') + (S.mode === 'duel' ? '\n' + T('mode_duel') : '');
+  $('bestLbl').textContent = S.mode === 'time' ? T('l_today') : S.mode === 'duel' ? T('duel_opp') : T('l_best');
 }
 function renderDeck(){
   const d = $('deck'); d.replaceChildren();
