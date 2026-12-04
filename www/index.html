@@ -1139,6 +1139,23 @@ html[data-world="samurai"] body:not(.atlas-open){background-color:#f7ece4;backgr
 html[data-world="samurai"] body:not(.atlas-open) canvas{border:3px solid #2b2420;box-shadow:2px 4px 0 1px #2b2420}
 html[data-world="samurai"] .mapnm{background-color:#fbf3ea;color:#2b2420;border-color:#2b2420}
 
+/* viking fjord in play: icy page with a faint aurora, braided wooden board frame */
+html[data-world="viking"] body:not(.atlas-open){background-color:#e3edf4;background-image:radial-gradient(ellipse at 30% 0,rgba(94,196,160,.35),transparent 45%),radial-gradient(ellipse at 75% 0,rgba(157,78,221,.25),transparent 45%)}
+html[data-world="viking"] body:not(.atlas-open) canvas{border:7px solid #a86a32;border-image:repeating-linear-gradient(45deg,#d39a58 0 4px,#7a4a22 4px 6px,#b77a3c 6px 10px) 7;box-shadow:0 0 0 2px #3a2412,3px 6px 0 2px #3a2412}
+html[data-world="viking"] .mapnm{background-color:#f5ecd8;color:#2a1a0e;border-color:#7a4a22;box-shadow:0 0 0 2px #d39a58,2px 4px 0 2px #3a2412}
+html[data-world="viking"] .mapnm.low{background-color:var(--pink);color:var(--ink)}
+/* pharaoh sands in play: sandstone page with blue-gold column edges, gold board frame with a lapis line */
+html[data-world="egypt"] body:not(.atlas-open){background-color:#f0dfb8;background-image:linear-gradient(90deg,#d9b25a 0,#2a4fa8 4px,#e8c870 4px,#e8c870 10px,#2a4fa8 10px,#2a4fa8 12px,transparent 12px,transparent calc(100% - 12px),#2a4fa8 calc(100% - 12px),#2a4fa8 calc(100% - 10px),#e8c870 calc(100% - 10px),#e8c870 calc(100% - 4px),#2a4fa8 calc(100% - 4px),#d9b25a 100%),radial-gradient(ellipse at 50% 0,#fbf1d9,transparent 60%)}
+html[data-world="egypt"] body:not(.atlas-open) canvas{border:5px solid #e0b448;box-shadow:0 0 0 2px #2a4fa8,0 0 0 4px #e0b448,3px 6px 0 4px #5a3a14}
+html[data-world="egypt"] .mapnm{background-color:#f8ecd0;color:#3a2414;border-color:#2a4fa8;box-shadow:0 0 0 2px #e0b448,2px 4px 0 2px #5a3a14}
+html[data-world="egypt"] .mapnm.low{background-color:var(--pink);color:var(--ink)}
+/* blue citadel in play: stone page, gold board frame, navy plaque */
+html[data-world="castle"] body:not(.atlas-open){background-color:#e2e6ef;background-image:linear-gradient(90deg,#a9b1c2 0,#c9cfdb 10px,transparent 10px,transparent calc(100% - 10px),#c9cfdb calc(100% - 10px),#a9b1c2 100%),radial-gradient(ellipse at 50% 0,#f3f5fa,transparent 60%)}
+html[data-world="castle"] body:not(.atlas-open) canvas{border:4px solid #d4a531;box-shadow:0 0 0 2px #1d2a5a,0 0 0 5px #8e98ad,3px 7px 0 5px #1d2a44}
+html[data-world="castle"] .mapnm{background-color:#22408a;background-image:linear-gradient(#2b4fa3,#1d3672);color:#fff;border-color:#d4a531;box-shadow:0 0 0 2px #1d2a5a,2px 4px 0 2px #1d2a44}
+html[data-world="castle"] .mapnm.two small{color:#e6ecff}
+html[data-world="castle"] .mapnm.low{background-color:var(--pink);background-image:none;color:var(--ink)}
+
 /* settings after the designer's page: parchment and rope, a wallet pill, language grid, drawn icons, green switches */
 .sets .top.sett{display:flex;align-items:center;justify-content:center;gap:10px;padding-bottom:0}
 .sets .top.sett h2{margin:0;font:900 clamp(1.8rem,9vw,2.6rem)/1 Georgia,"Times New Roman",serif!important;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)!important}
@@ -3159,9 +3176,9 @@ const MAPDEF = {
   candy:{ key:'-candy', day:'candy-', fld:'Candy', name:'w_candy', desc:'w_candy_d', list:CANDY, alt:CANDY_ALT, bomb:POP, chars:CHEFS, paper:'#fae6ea', thumb:'#fbe9ef', floor:'#6b3d1f', line:'#f6efdc', spark:'rgba(255,72,176,.5)' },
   arena:{ key:'-arena', day:'arena-', fld:'Arena', name:'w_arena', desc:'w_arena_d', list:ARENA, alt:ARENA_ALT, bomb:ARENA_BOMB, chars:ARENA_C, paper:'#f5eddc', thumb:'#f3e6cc', floor:'#c9a26a', line:'#e8423f', spark:'rgba(232,66,63,.5)', bump:'#e8423f', stone:'#d9c7a3' },
   samurai:{ key:'-samurai', day:'samurai-', fld:'Samurai', name:'w_samurai', desc:'w_samurai_d', list:SAMURAI, alt:SAMURAI_ALT, bomb:SAMURAI_BOMB, chars:SAMURAI_C, paper:'#f7e4e2', thumb:'#f8e8ec', floor:'#6e8a5e', line:'#ff8fc8', spark:'rgba(255,143,200,.55)', bump:'#e8423f', stone:'#ffb3d1' },
-  viking:{ key:'-viking', day:'viking-', fld:'Viking', name:'w_viking', desc:'w_viking_d', list:VIKING, alt:VIKING_ALT, bomb:VIKING_BOMB, chars:VIKING_C, paper:'#eef2f4', thumb:'#e4eef3', floor:'#3d5a73', line:'#c9f0ff', spark:'rgba(127,182,230,.6)', bump:'#7fb6e6', stone:'#c9f0ff' },
-  egypt:{ key:'-egypt', day:'egypt-', fld:'Egypt', name:'w_egypt', desc:'w_egypt_d', list:EGYPT, alt:EGYPT_ALT, bomb:EGYPT_BOMB, chars:EGYPT_C, paper:'#f8f0dc', thumb:'#f6e8c6', floor:'#d9b56a', line:'#4f7cff', spark:'rgba(255,181,17,.55)', bump:'#4f7cff', stone:'#e0c890' },
-  castle:{ key:'-castle', day:'castle-', fld:'Castle', name:'w_castle', desc:'w_castle_d', list:CASTLE, alt:CASTLE_ALT, bomb:CASTLE_BOMB, chars:CASTLE_C, paper:'#eeedf2', thumb:'#e6e6ee', floor:'#6f7380', line:'#ffd23f', spark:'rgba(255,108,47,.55)', bump:'#ff6c2f', stone:'#b8c4cf' },
+  viking:{ key:'-viking', day:'viking-', fld:'Viking', name:'w_viking', desc:'w_viking_d', list:VIKING, alt:VIKING_ALT, bomb:VIKING_BOMB, chars:VIKING_C, paper:'#dceaf5', thumb:'#e4eef3', floor:'#3d5a73', line:'#c9f0ff', spark:'rgba(127,182,230,.6)', bump:'#7fb6e6', stone:'#c9f0ff' },
+  egypt:{ key:'-egypt', day:'egypt-', fld:'Egypt', name:'w_egypt', desc:'w_egypt_d', list:EGYPT, alt:EGYPT_ALT, bomb:EGYPT_BOMB, chars:EGYPT_C, paper:'#f4e3c2', thumb:'#f6e8c6', floor:'#d9b56a', line:'#4f7cff', spark:'rgba(255,181,17,.55)', bump:'#4f7cff', stone:'#e0c890' },
+  castle:{ key:'-castle', day:'castle-', fld:'Castle', name:'w_castle', desc:'w_castle_d', list:CASTLE, alt:CASTLE_ALT, bomb:CASTLE_BOMB, chars:CASTLE_C, paper:'#dfe5f1', thumb:'#e6e6ee', floor:'#6f7380', line:'#ffd23f', spark:'rgba(255,108,47,.55)', bump:'#ff6c2f', stone:'#b8c4cf' },
 };
 /* the blue keep's board holds the dragons' treats */
 Object.assign(CASTLE_T.tr, {"r_fish": "Yem", "g_li4": "Süzülen <b>ejder yumurtaları</b> bir sonraki atış için +1 top verir. Parıldayan <b>altın yemler</b> fazladan 15 altın verir.", "g_li5": "Her turdan sonra ejderha yemleri bir sıra yaklaşır. <b>Surlara</b> ulaşırlarsa hendeğe düşerler ve bir kalbin gider. Kalplerin bitince oyun biter.", "g_sea_h": "Ejderha yemleri", "tut3a": "YEMLER SURLARA ULAŞIRSA", "escaped": "Yemler hendeğe düştü", "net": "Kalkan yemleri tuttu", "over_free": "Yemler hendeğe döküldü", "sh_line": "🐉 {t}. tur · {c} yem · {b} top", "combo": "{n} YEM!", "lb_anon": "Ejderha", "f_info": "Ejderhalar kalıcıdır; istediğin kadar toplayıp istediğini seçebilirsin. Bonus ve yem gücü serbest oyunda geçerli.", "new_sp": "Yeni yem: {s}", "unknown": "Bilinmeyen yem", "r_species": "Yem"});
@@ -5844,6 +5861,10 @@ const EPIC = (() => {
       { const sg = cx.createLinearGradient(0, top, 0, H); sg.addColorStop(0, '#e9b878'); sg.addColorStop(.35, '#f2cc96'); sg.addColorStop(1, '#ecc088'); cx.fillStyle = sg; cx.fillRect(0, top + 2, W, H - top); }
       cx.fillStyle = 'rgba(255,246,220,.28)'; for (let i = 0; i < 4; i++){ const x = W * (.55 + i * .13); cx.beginPath(); cx.moveTo(x, top + 8); cx.lineTo(x + 26, top + 8); cx.lineTo(x - 40, H); cx.lineTo(x - 80, H); cx.closePath(); cx.fill(); }
       for (let i = 0; i < 40; i++){ const x = (i * 47 + 11) % W, y = top + 22 + (i * 31) % Math.max(20, H - top - 26); cx.fillStyle = i % 3 ? 'rgba(122,84,40,.35)' : 'rgba(255,255,255,.55)'; cx.beginPath(); cx.ellipse(x, y, 2.2 - (i % 2) * .8, 1.3, 0, 0, 7); cx.fill(); }
+      { const room = H - top; if (room > 90){ const cy2 = top + Math.min(room * .5, 150), rad = Math.min(46, room * .22), cx0 = W / 2; cx.strokeStyle = 'rgba(150,96,40,.35)'; cx.lineWidth = 2;
+          cx.beginPath(); cx.arc(cx0, cy2, rad, 0, 7); cx.stroke(); cx.beginPath(); cx.arc(cx0, cy2, rad * .45, 0, 7); cx.stroke(); cx.beginPath(); for (let i = 0; i < 16; i++){ const a = i * Math.PI / 8; cx.moveTo(cx0 + Math.cos(a) * rad * .55, cy2 + Math.sin(a) * rad * .55); cx.lineTo(cx0 + Math.cos(a) * rad * (i % 2 ? .78 : .92), cy2 + Math.sin(a) * rad * (i % 2 ? .78 : .92)); } cx.stroke();
+          cx.fillStyle = 'rgba(150,96,40,.3)'; for (const sd of [-1, 1]){ cx.beginPath(); cx.moveTo(cx0 + sd * (rad + 10), cy2 + 18); cx.quadraticCurveTo(cx0 + sd * (rad + 60), cy2, cx0 + sd * (rad + 70), cy2 - 24); cx.stroke(); for (let k = 0; k < 6; k++){ const u = k / 6, lx2 = cx0 + sd * (rad + 12 + u * 56), ly2 = cy2 + 16 - u * 36; cx.beginPath(); cx.ellipse(lx2, ly2 - 5, 6, 2.4, sd * -.6, 0, 7); cx.fill(); cx.beginPath(); cx.ellipse(lx2 + sd * 3, ly2 + 5, 6, 2.4, sd * .5, 0, 7); cx.fill(); } }
+          const by2 = H - 22; if (by2 > cy2 + rad + 16){ cx.fillStyle = 'rgba(192,57,43,.55)'; cx.fillRect(0, by2 - 9, W, 18); cx.strokeStyle = 'rgba(255,214,120,.85)'; cx.lineWidth = 1.6; cx.beginPath(); for (let x = -6; x < W + 12; x += 16){ cx.moveTo(x, by2 + 5); cx.lineTo(x, by2 - 5); cx.lineTo(x + 10, by2 - 5); cx.lineTo(x + 10, by2 + 1); cx.lineTo(x + 5, by2 + 1); cx.lineTo(x + 5, by2 - 1); } cx.stroke(); cx.strokeStyle = 'rgba(31,29,26,.5)'; cx.lineWidth = 1; cx.strokeRect(-1, by2 - 9, W + 2, 18); } } }
       cx.fillStyle = '#c0392b'; cx.fillRect(0, top - 4, W, 6); cx.strokeStyle = ink; cx.lineWidth = 1.2; cx.strokeRect(-1, top - 4, W + 2, 6);
       for (let x = -10, i = 0; x < W + 30; x += 34, i++){ cx.fillStyle = i % 2 ? '#efe2c2' : '#e6d6b0'; cx.beginPath(); cx.rect(x, top - 18, 34, 14); cx.fill(); cx.stroke(); }
       for (let x = 26; x < W; x += 92){ cx.fillStyle = '#c0392b'; cx.beginPath(); cx.rect(x - 8, top - 17, 16, 12); cx.fill(); cx.stroke(); cx.fillStyle = '#ffc73a'; cx.beginPath(); cx.arc(x, top - 11, 3.6, 0, 7); cx.fill(); cx.stroke(); } },
@@ -5869,7 +5890,7 @@ const EPIC = (() => {
     tool(rod, tx, ty, ca, sa, boost){ rod(2.6, '#9fc35a'); cx.strokeStyle = ink; cx.lineWidth = 1; for (let k = .25; k < 1; k += .25){ const x = tx - ca * 52 * k, y = ty - sa * 52 * k; cx.beginPath(); cx.moveTo(x - sa * 2.4, y + ca * 2.4); cx.lineTo(x + sa * 2.4, y - ca * 2.4); cx.stroke(); } cx.strokeStyle = '#e8423f'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(tx + Math.sin(performance.now() / 300) * 2, ty + 8 + boost * 3); cx.stroke(); },
   },
   viking:{
-    ground(t, top, wave, band){ band('#3d5a73', '#c9f0ff', 'rgba(201,240,255,.25)'); cx.fillStyle = '#fff'; for (let i = 0; i < 22; i++){ const x = (i * 61 + (t * 8 * (i % 3 + 1))) % W, y = top + 16 + (i * 29) % Math.max(20, H - top - 20); cx.globalAlpha = .7; cx.beginPath(); cx.arc(x, y, 1.4, 0, 7); cx.fill(); } cx.globalAlpha = 1;
+    ground(t, top, wave, band){ band('#3f7aa3', '#c9f0ff', 'rgba(201,240,255,.25)'); floorPic('viking-floor', top, '#3f7aa3', 24); cx.fillStyle = '#fff'; for (let i = 0; i < 22; i++){ const x = (i * 61 + (t * 8 * (i % 3 + 1))) % W, y = top + 16 + (i * 29) % Math.max(20, H - top - 20); cx.globalAlpha = .7; cx.beginPath(); cx.arc(x, y, 1.4, 0, 7); cx.fill(); } cx.globalAlpha = 1;
       cx.fillStyle = '#8a5a36'; cx.fillRect(0, top - 5, W, 6); cx.strokeStyle = ink; cx.lineWidth = 1.2; cx.strokeRect(-1, top - 5, W + 2, 6); const sc = ['#e8423f', '#ffd23f', '#1f3f7a', '#f2f0ea'];
       for (let x = 10, i = 0; x < W + 10; x += 21, i++){ cx.fillStyle = sc[i % 4]; cx.beginPath(); cx.arc(x, top - 8, 9, 0, 7); cx.fill(); cx.stroke(); cx.strokeStyle = i % 4 === 3 ? '#e8423f' : '#f2f0ea'; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(x - 7, top - 8); cx.lineTo(x + 7, top - 8); cx.moveTo(x, top - 15); cx.lineTo(x, top - 1); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.2; cx.fillStyle = '#b8c4cf'; cx.beginPath(); cx.arc(x, top - 8, 2.6, 0, 7); cx.fill(); cx.stroke(); } },
     decor(g){ for (const [y, col] of [[70, 'rgba(94,196,196,.14)'], [100, 'rgba(157,78,221,.1)']]){ g.fillStyle = col; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= W; x += 20) g.lineTo(x, y + Math.sin(x * .02 + y) * 18); for (let x = W; x >= 0; x -= 20) g.lineTo(x, y + 30 + Math.sin(x * .025 + y) * 12); g.closePath(); g.fill(); }
@@ -5883,18 +5904,20 @@ const EPIC = (() => {
     tool(rod, tx, ty, ca, sa, boost){ rod(2.6, '#8a5a36'); const px = -sa, py = ca, L2 = 8 + boost * 3; cx.fillStyle = '#b8c4cf'; cx.strokeStyle = ink; cx.lineWidth = 1.3; cx.beginPath(); cx.moveTo(tx + ca * L2, ty + sa * L2); cx.lineTo(tx + px * 4, ty + py * 4); cx.lineTo(tx - px * 4, ty - py * 4); cx.closePath(); cx.fill(); cx.stroke(); },
   },
   egypt:{
-    ground(t, top, wave, band){ band('#d9b56a', '#4f7cff'); dots(top, ['rgba(160,112,60,.4)', 'rgba(255,255,255,.55)'], 36, 2);
+    ground(t, top, wave, band){ band('#9fcbe6', '#4f7cff'); if (!floorPic('egypt-floor', top, '#9fcbe6', 20)) dots(top, ['rgba(160,112,60,.4)', 'rgba(255,255,255,.55)'], 36, 2);
       cx.strokeStyle = ink; cx.lineWidth = 1.2; for (let x = -12, i = 0; x < W + 26; x += 26, i++){ cx.fillStyle = i % 2 ? '#e0c890' : '#e8d4a0'; cx.beginPath(); cx.rect(x, top - 16, 26, 13); cx.fill(); cx.stroke(); cx.fillStyle = 'rgba(79,124,255,.6)';
         if (i % 3 === 0){ cx.beginPath(); cx.arc(x + 13, top - 10, 2.6, 0, 7); cx.fill(); } else if (i % 3 === 1){ cx.fillRect(x + 8, top - 12, 10, 2); cx.fillRect(x + 12, top - 12, 2, 6); } else { cx.beginPath(); cx.moveTo(x + 9, top - 6); cx.lineTo(x + 13, top - 13); cx.lineTo(x + 17, top - 6); cx.fill(); } }
       cx.fillStyle = '#4f7cff'; cx.fillRect(0, top - 18, W, 3); cx.fillStyle = '#ffd23f'; for (let x = 4; x < W; x += 10) cx.fillRect(x, top - 18, 4, 3); },
     decor(g){ g.fillStyle = 'rgba(255,181,17,.16)'; g.beginPath(); g.arc(80, 80, 34, 0, 7); g.fill(); g.fillStyle = 'rgba(201,162,106,.2)'; g.strokeStyle = 'rgba(31,29,26,.1)'; g.lineWidth = 1.6; for (const [x, w2] of [[W * .3, 90], [W * .62, 130], [W * .88, 70]]){ g.beginPath(); g.moveTo(x - w2, FLOOR * .78); g.lineTo(x, FLOOR * .78 - w2 * .9); g.lineTo(x + w2, FLOOR * .78); g.closePath(); g.fill(); g.stroke(); } },
     pickup(t, seed){ cx.fillStyle = '#7bc950'; cx.beginPath(); cx.ellipse(0, 7, 11, 3.4, 0, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#ff8fc8'; for (const a of [-1, -.5, 0, .5, 1]){ cx.save(); cx.translate(0, 5); cx.rotate(a * .9); cx.beginPath(); cx.ellipse(0, -7, 3.2, 7, 0, 0, 7); cx.fill(); cx.stroke(); cx.restore(); } cx.fillStyle = '#ffd23f'; cx.beginPath(); cx.arc(0, 3, 2.2, 0, 7); cx.fill(); },
     shot(b){ ball(b, '#ffd23f', (x, y) => { cx.strokeStyle = '#4f7cff'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x - R + 1.5, y + 1); cx.lineTo(x + R - 1.5, y + 1); cx.stroke(); }); },
-    stand(t){ cx.fillStyle = '#e0c890'; cx.beginPath(); cx.moveTo(-30, -12); cx.lineTo(30, -12); cx.lineTo(26, 9); cx.lineTo(-26, 9); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#4f7cff'; cx.fillRect(-30, -12, 60, 5); cx.strokeRect(-30, -12, 60, 5); cx.fillStyle = '#ffd23f'; for (let x = -27; x < 28; x += 8) cx.fillRect(x, -12, 3, 5); cx.fillStyle = 'rgba(79,124,255,.6)'; cx.beginPath(); cx.ellipse(0, 1, 5, 2.6, 0, 0, 7); cx.fill(); cx.fillStyle = ink; cx.beginPath(); cx.arc(0, 1, 1.3, 0, 7); cx.fill(); },
+    stand(t){ cx.fillStyle = '#f2c23a'; cx.beginPath(); cx.moveTo(-40, -22); cx.quadraticCurveTo(-46, -30, -38, -32); cx.quadraticCurveTo(-32, -30, -36, -25); cx.quadraticCurveTo(-30, -10, -24, -10); cx.lineTo(24, -10); cx.quadraticCurveTo(30, -10, 36, -25); cx.quadraticCurveTo(32, -30, 38, -32); cx.quadraticCurveTo(46, -30, 40, -22); cx.quadraticCurveTo(34, 8, 16, 9); cx.lineTo(-16, 9); cx.quadraticCurveTo(-34, 8, -40, -22); cx.closePath(); cx.fill(); cx.stroke();
+      cx.fillStyle = '#2a4fa8'; cx.beginPath(); cx.moveTo(-26, -6); cx.lineTo(26, -6); cx.lineTo(22, 0); cx.lineTo(-22, 0); cx.closePath(); cx.fill(); cx.stroke(); cx.strokeStyle = '#ffd23f'; cx.lineWidth = 1; cx.beginPath(); for (let x = -20; x <= 20; x += 5){ cx.moveTo(x, -5); cx.lineTo(x + (x < 0 ? -2 : 2), -1); } cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.4;
+      cx.fillStyle = '#ffd23f'; cx.beginPath(); cx.arc(0, -3, 4.5, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = 'rgba(255,255,255,.45)'; cx.fillRect(-20, 3, 40, 1.6); },
     tool(rod, tx, ty, ca, sa, boost){ rod(2.4, '#ffd23f'); cx.fillStyle = `rgba(79,124,255,${.3 + boost * .4})`; cx.beginPath(); cx.arc(tx, ty, 7 + boost * 3, 0, 7); cx.fill(); cx.fillStyle = '#4f7cff'; cx.strokeStyle = ink; cx.lineWidth = 1.3; cx.beginPath(); cx.arc(tx, ty, 4, 0, 7); cx.fill(); cx.stroke(); cx.strokeStyle = '#ffd23f'; cx.beginPath(); cx.arc(tx, ty, 5.6, 0, 7); cx.stroke(); },
   },
   castle:{
-    ground(t, top, wave, band){ band('#6f7380', '#ffd23f'); cx.strokeStyle = 'rgba(31,29,26,.3)'; cx.lineWidth = 1; for (let r2 = 0; r2 < 6; r2++){ const y = top + 14 + r2 * 16; if (y > H) break; cx.beginPath(); for (let x = (r2 % 2) * 14; x < W; x += 28){ cx.moveTo(x, y); cx.lineTo(x, y + 16); } cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
+    ground(t, top, wave, band){ band('#7487bf', '#ffd23f'); const wallPic = floorPic('castle-floor', top, '#7487bf', 24); cx.strokeStyle = 'rgba(31,29,26,.3)'; cx.lineWidth = 1; for (let r2 = 0; r2 < (wallPic ? 0 : 6); r2++){ const y = top + 14 + r2 * 16; if (y > H) break; cx.beginPath(); for (let x = (r2 % 2) * 14; x < W; x += 28){ cx.moveTo(x, y); cx.lineTo(x, y + 16); } cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
       cx.strokeStyle = ink; cx.lineWidth = 1.2; cx.fillStyle = '#9aa0ab'; cx.fillRect(0, top - 9, W, 9); cx.strokeRect(-1, top - 9, W + 2, 9); for (let x = 2; x < W; x += 26){ cx.beginPath(); cx.rect(x, top - 19, 14, 10); cx.fill(); cx.stroke(); }
       for (let x = 60; x < W; x += 150){ const f = Math.sin(t * 12 + x) * 1.5; cx.fillStyle = '#6b3d1f'; cx.fillRect(x - 1.5, top - 30, 3, 10); cx.fillStyle = '#ff6c2f'; cx.beginPath(); cx.moveTo(x - 4, top - 30); cx.quadraticCurveTo(x + f, top - 42, x + 4, top - 30); cx.closePath(); cx.fill(); cx.fillStyle = '#ffe800'; cx.beginPath(); cx.arc(x, top - 32, 1.8, 0, 7); cx.fill(); } },
     decor(g){ g.fillStyle = 'rgba(31,29,26,.07)'; for (const [x, h2] of [[40, 220], [W - 50, 260], [W * .5, 150]]){ g.fillRect(x - 18, FLOOR * .82 - h2, 36, h2); for (let i = 0; i < 3; i++) g.fillRect(x - 18 + i * 14, FLOOR * .82 - h2 - 9, 8, 9); g.fillStyle = 'rgba(232,66,63,.18)'; g.beginPath(); g.moveTo(x, FLOOR * .82 - h2 - 9); g.lineTo(x, FLOOR * .82 - h2 - 34); g.lineTo(x + 16, FLOOR * .82 - h2 - 28); g.lineTo(x, FLOOR * .82 - h2 - 22); g.fill(); g.fillStyle = 'rgba(31,29,26,.07)'; }
@@ -6076,10 +6099,11 @@ function arenaDecor(g){
   g.fillStyle = 'rgba(255,255,255,.16)'; for (let i = 0; i < 4; i++){ const x = W * .52 + i * 16; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 12, 0); g.lineTo(x - 50 - i * 30, y0 * .7); g.lineTo(x - 80 - i * 30, y0 * .7); g.closePath(); g.fill(); }
   const cloud = (x, y, s2) => { g.fillStyle = 'rgba(255,255,255,.85)'; for (const [dx, dy, r] of [[0, 0, 14], [14, -6, 17], [30, 0, 13], [44, 3, 10], [-12, 4, 9]]){ g.beginPath(); g.arc(x + dx * s2, y + dy * s2, r * s2, 0, 7); g.fill(); } g.fillStyle = 'rgba(160,200,230,.35)'; g.fillRect(x - 20 * s2, y + 8 * s2, 72 * s2, 3 * s2); };
   cloud(W * .08, y0 * .42, 1.1); cloud(W * .7, y0 * .3, .9); cloud(W * .18, y0 * .7, .8); cloud(W * .8, y0 * .62, 1);
-  const st = fimg('arena-stands'); if (st){ const hh = W * st.naturalHeight / st.naturalWidth, yy = y0 - 10 - hh; const k = scale * dpr, oc = document.createElement('canvas'); oc.width = Math.ceil(W * k); oc.height = Math.ceil(hh * k); const og = oc.getContext('2d'); og.drawImage(st, 0, 0, oc.width, oc.height);
-    og.globalCompositeOperation = 'destination-in'; const mg = og.createLinearGradient(0, 0, 0, oc.height * .35); mg.addColorStop(0, 'rgba(0,0,0,0)'); mg.addColorStop(1, '#000'); og.fillStyle = mg; og.fillRect(0, 0, oc.width, oc.height); g.drawImage(oc, 0, yy, W, hh); }
-  const ar = fimg('arena-arch'); if (ar){ g.drawImage(ar, 0, 0, W, W * ar.naturalHeight / ar.naturalWidth); }
+  backPic(g, 'arena-stands', 10);
 }
+// a backdrop picture standing on the floor line, its top faded out into the board
+function backPic(g, n, lift){ const st = fimg(n); if (!st) return false; const y0 = (ROWS - 1) * CELL, hh = W * st.naturalHeight / st.naturalWidth, yy = y0 - lift - hh, k = scale * dpr, oc = document.createElement('canvas'); oc.width = Math.ceil(W * k); oc.height = Math.ceil(hh * k); const og = oc.getContext('2d'); og.drawImage(st, 0, 0, oc.width, oc.height);
+  og.globalCompositeOperation = 'destination-in'; const mg = og.createLinearGradient(0, 0, 0, oc.height * .4); mg.addColorStop(0, 'rgba(0,0,0,0)'); mg.addColorStop(1, '#000'); og.fillStyle = mg; og.fillRect(0, 0, oc.width, oc.height); g.drawImage(oc, 0, yy, W, hh); return true; }
 function arcaneDecor(g){
   const y0 = (ROWS - 1) * CELL;
   { const lg = g.createLinearGradient(0, 0, 0, y0); lg.addColorStop(0, 'rgba(255,255,255,.28)'); lg.addColorStop(.6, 'rgba(206,190,236,.0)'); lg.addColorStop(1, 'rgba(176,150,222,.28)'); g.fillStyle = lg; g.fillRect(0, 0, W, y0 + 8); }
@@ -6104,7 +6128,13 @@ function arcaneDecor(g){
     g.fillStyle = '#8b4fd6'; g.beginPath(); g.moveTo(x, y - s); g.lineTo(x + s, y); g.lineTo(x, y + s); g.lineTo(x - s, y); g.closePath(); g.fill(); g.fillStyle = '#d7b8ff'; g.beginPath(); g.moveTo(x, y - s); g.lineTo(x + s * .55, y - s * .1); g.lineTo(x, y); g.closePath(); g.fill(); };
   gem(W / 2, 7, 6); gem(12, 12, 4.5); gem(W - 12, 12, 4.5); gem(12, H - 12, 4.5); gem(W - 12, H - 12, 4.5); gem(W / 2, H - 7, 5);
 }
+const BACKS = { viking:'viking-back', egypt:'egypt-back', castle:'castle-back' };
 function decorBg(g, map){
+  if (BACKS[map] && fimg(BACKS[map])){
+    if (map === 'viking'){ for (const [y, col] of [[40, 'rgba(94,196,160,.16)'], [70, 'rgba(157,78,221,.11)']]){ g.fillStyle = col; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= W; x += 20) g.lineTo(x, y + Math.sin(x * .02 + y) * 18); for (let x = W; x >= 0; x -= 20) g.lineTo(x, y + 26 + Math.sin(x * .025 + y) * 14); g.closePath(); g.fill(); } }
+    if (map === 'egypt'){ g.fillStyle = 'rgba(255,200,60,.35)'; g.beginPath(); g.arc(W * .2, (ROWS - 1) * CELL * .28, 26, 0, 7); g.fill(); }
+    if (map === 'castle'){ g.fillStyle = 'rgba(255,255,255,.5)'; for (const [x, y] of [[W * .15, 120], [W * .75, 80]]){ for (const [dx, dy, r] of [[0, 0, 12], [13, -5, 15], [28, 0, 11]]){ g.beginPath(); g.arc(x + dx, y + dy, r, 0, 7); g.fill(); } } }
+    backPic(g, BACKS[map], map === 'egypt' ? 20 : 12); return; }
   if (EPIC[map]){ EPIC[map].decor(g); return; }
   if (map === 'sea'){
     // the sea floor under the boat: the water is drawn see-through, so this shows tinted and deep
@@ -6136,7 +6166,7 @@ function creatureSprite(b, sp, r, t){
   return o;
 }
 const DINO_TILE = ['#f8e4b4', '#d6eac6', '#f6d2d6', '#d5e9ea', '#efe0c2'];
-const TILE_PAL = { dino:DINO_TILE, arena:['#f2e7c9', '#d6e9e6', '#f6d3d0', '#d4e7c8', '#efe1bd'], candy:['#d6eacb', '#f7d6dc', '#f7e3b0', '#d8ecec', '#f3e7d0'], samurai:['#f6dcc4', '#d6e0ef', '#f4d4d8', '#dfe8cf', '#efe3c8'] };
+const TILE_PAL = { dino:DINO_TILE, arena:['#f2e7c9', '#d6e9e6', '#f6d3d0', '#d4e7c8', '#efe1bd'], candy:['#d6eacb', '#f7d6dc', '#f7e3b0', '#d8ecec', '#f3e7d0'], samurai:['#f6dcc4', '#d6e0ef', '#f4d4d8', '#dfe8cf', '#efe3c8'], viking:['#e9dcc9', '#dbe6ee', '#f3d6d6', '#d9e8d6', '#efe2c4'], egypt:['#f6d9d4', '#f2e4c4', '#dbe8f2', '#e2ecd0', '#f6e0b8'], castle:['#f4d6dc', '#d8e8cf', '#efe3c4', '#dbe2f2', '#f6e0c8'] };
 const ARC_PINK = '#f7d3dc', ARC_CREAM = '#f6e8c8', ARC_GREEN = '#d3e6cc', ARC_LILAC = '#e4d9f4';
 const ARC_TILE = { blob:ARC_GREEN, bat:ARC_PINK, wisp:ARC_LILAC, ghost:ARC_LILAC, spider:ARC_GREEN, book:ARC_CREAM, skull:ARC_PINK, imp:ARC_PINK, gargoyle:ARC_LILAC, armor:ARC_CREAM, eye:ARC_PINK, golem:ARC_GREEN, cauldron:ARC_CREAM, dragon:ARC_GREEN };
 function draw(){
