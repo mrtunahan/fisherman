@@ -72,7 +72,7 @@ Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 pat
 ## Ekranlar
 
 - **Açılış:** Hooook logosu, canlı bir deniz sahnesinde. Oyun yalnızca "Başlamak için dokun" düğmesiyle açılır. Ardından günde bir kez haftanın etkinlikleri, sonra günlük ödül gelir.
-- **Haritalar (ana ekran):** Açılıştan sonra gelen ekran; oyundan üstteki Haritalar düğmesiyle dönülür. Üstte solda oltalar, sağda altın; altta Atölye, Sıralama, Profil, Ayarlar sekmeleri durur ve hepsi ortadaki haritanın rengine bürünür. Yolda bir tekne oyuncunun bulunduğu haritaya ilerler; her durağın yanında yalnızca haritanın adı yazar.
+- **Haritalar (ana ekran):** Açılıştan sonra gelen ekran; oyundan üstteki Haritalar düğmesiyle dönülür. Üstte solda oltalar (yeşil, kırmızı, mavi), sağda altın perçinli açık renk levhalarda durur; altta Atölye, Sıralama, Profil, Ayarlar sekmeleri iskele korkuluğuna iple asılı yuvarlak madalyonlardır. Levhaların ve madalyonların çerçevesi ile korkuluk ortadaki haritanın rengine bürünür. Yolda bir tekne oyuncunun bulunduğu haritaya ilerler; her durağın yanında yalnızca haritanın adı yazar.
 - **Harita kartı:** Bir haritaya dokununca ortada açılır: haritanın kaptanlı resmi, numarası, sonraki haritanın nasıl açılacağı ve iki düğme (Serbest, Zamana Karşı). Kilitli haritada açılma koşulu ve elmasla açma görünür.
 - **Atölye:** Yükseltmeler, kaptanlar, görünümler ve elmas.
 - **Sıralama:** Serbest oyunun en iyi turu ve zamana karşı skoru dünya genelinde. Düello da bu ekrandadır.
