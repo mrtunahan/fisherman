@@ -1075,6 +1075,42 @@ html[data-world="space"] .mapnm.low{background-color:var(--pink);background-imag
 .profile .evlist .evcard{border-color:var(--brown)!important;background-color:#fdf6e3!important;box-shadow:0 3px 0 var(--brown)!important}
 .profile .evlist .evcard > i{border-color:var(--brown)!important;box-shadow:inset 0 0 0 4px var(--ea),0 3px 0 var(--brown)!important}
 .profile .evtag{border-color:var(--brown)}
+
+/* power picker: a page themed by the map, cards with the power drawn at work */
+.layer.pick .sheet.pk{position:relative;max-width:520px;width:100%;padding:14px 14px 0;border:5px solid var(--pk-frame);border-radius:22px;background-color:var(--pk-paper);background-image:radial-gradient(circle at 50% 0,rgba(255,255,255,.7),transparent 55%);box-shadow:0 0 0 2px var(--pk-ink),inset 0 0 0 2px rgba(255,255,255,.6),inset 0 0 40px rgba(120,80,30,.12),0 8px 0 rgba(0,0,0,.25);color:var(--pk-ink);overflow:hidden;gap:0}
+.pk .pkhead{display:flex;justify-content:center;align-items:center;margin-top:2px}
+.pk .pkmasc{width:46px;height:46px;margin-inline-end:-14px;z-index:1;flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.pk .pkmasc img{width:100%;height:100%;object-fit:contain}
+.pk .pkrib{margin:0!important;padding:5px 18px 5px 22px;border:2.5px solid var(--pk-frame);border-radius:12px;background-color:var(--pk-rib);color:var(--pk-ink)!important;font:800 .95rem/1.2 var(--display)!important;text-transform:none!important;letter-spacing:0!important;box-shadow:0 3px 0 var(--pk-frame)}
+.pk .pkttl{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
+.pk .pkttl h2{margin:0;font:900 clamp(1.7rem,8vw,2.4rem)/1.05 var(--display)!important;color:var(--pk-ink);text-align:center;text-transform:none;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.pk .pkleaf{flex:none;width:46px;color:var(--pk-leaf)}.pk .pkleaf.r{transform:scaleX(-1)}
+.pk .pkleaf svg,.pk .pkorn svg{display:block;width:100%}
+.pk .pkorn{width:150px;margin:4px auto 10px;color:var(--pk-frame)}
+.pk .cards{gap:12px;position:relative;z-index:1}
+.pk .card.pkc{grid-template-columns:40% minmax(0,1fr);border:3px solid var(--pk-frame);border-radius:18px;overflow:hidden;background-color:#fffaf0;background-image:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,0));box-shadow:0 0 0 1.5px var(--pk-ink),0 4px 0 var(--pk-frame);text-align:start;min-height:128px}
+.pk .card.pkc:hover,.pk .card.pkc:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 3px var(--pk-acc),0 6px 0 var(--pk-frame)}
+.pkart{position:relative;overflow:hidden;min-height:140px;border-inline-end:2.5px dashed var(--pk-frame);background-color:var(--a);background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.55),rgba(255,255,255,0) 62%),linear-gradient(160deg,rgba(255,255,255,.25),rgba(0,0,0,.12))}
+.pkburst{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.28) 0 8deg,transparent 8deg 22deg)}
+.pkfx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pko{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+.pkb{border-radius:50%}
+.pki{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;display:grid;place-items:center;border:3px solid var(--pk-ink);border-radius:50%;background:#fffaf0;color:var(--pk-ink);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pki svg{width:62%!important;height:62%!important;stroke-width:2.4;display:block}
+.pkx{position:absolute;inset-inline-end:6px;bottom:6px;padding:3px 8px;border:2px solid #fff;border-radius:10px;background-color:var(--pk-ink);font:900 1.1rem/1 var(--display);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.pk .pkbody{padding:10px 12px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.pk .pkt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;width:100%}
+.pk .pkt b{font:900 1.35rem/1.05 var(--display)!important;color:var(--pk-ink);text-transform:none;letter-spacing:0;overflow-wrap:anywhere;hyphens:auto;min-width:0}
+.pk .pkt em{flex:none;padding:2px 9px;border:2px solid var(--pk-frame);border-radius:999px;background:var(--pk-rib);font:800 .74rem/1.2 var(--display)!important;font-style:normal;color:var(--pk-ink)!important}
+.pk .pkd{margin:0!important;font:700 .84rem/1.3 var(--display)!important;color:var(--pk-ink)!important}
+.pk .pknew{display:inline-block;margin:0!important;padding:2px 10px;border-radius:6px;background-color:#b81d55;color:#fff!important;font:800 .74rem/1.3 var(--display)!important}
+.pk .pkold{display:inline-block;margin:0!important;padding:2px 8px;border-radius:6px;background-color:rgba(120,80,30,.14);color:var(--pk-ink)!important;font:700 .72rem/1.3 var(--display)!important}
+.pk .syn{margin:0!important;padding:3px 10px;border:2px solid #7a5200;border-radius:8px;background-color:#ffd23f;color:#3a2414!important;font:800 .74rem/1.25 var(--display)!important;box-shadow:0 2px 0 #7a5200}
+.pk .reroll{position:relative;z-index:1;margin:16px auto 0;padding:8px 18px;min-height:44px;border:3px solid var(--pk-frame);border-radius:999px;background-color:var(--pk-rib);color:var(--pk-ink);font:900 1.02rem var(--display);gap:8px;box-shadow:0 0 0 1.5px var(--pk-ink),0 4px 0 var(--pk-frame)}
+.pk .reroll svg.coin3{width:26px;height:26px;margin-block:-4px}
+.pk .reroll:disabled{opacity:1;background-color:#e2ddd2;color:#4f4a40}.pk .reroll:disabled svg.coin3{filter:grayscale(1)}
+.pk .pkland{height:120px;margin:-30px -14px 0;background-size:cover;background-position:center 70%;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+@media (max-width:360px){.pk .card.pkc{grid-template-columns:36% minmax(0,1fr)}.pk .pkt b{font-size:1.12rem!important}.pk .pkd{font-size:.78rem!important}.pk .pkleaf{width:30px}}
 </style>
 </head>
 <body>
@@ -2366,23 +2402,69 @@ function rollCards(){
   return pick;
 }
 function offerCards(){ S.offer = rollCards(); S.phase = 'card'; sCard(); showOffer(S.offer); }
+/* The power picker: a themed page per map; each card shows the power at work with the map's own creatures and your bait */
+const PK_THEME = {
+  sea:{ paper:'#f6ecd6', frame:'#8a5a33', ink:'#3a2414', acc:'#2a98a6', leaf:'#3f9a6a', rib:'#f3dfb3' },
+  arcane:{ paper:'#f1eaf9', frame:'#5b3a96', ink:'#2d1b4e', acc:'#d4a23a', leaf:'#8a63c9', rib:'#e6d8f7' },
+  space:{ paper:'#e9eff6', frame:'#4f5a68', ink:'#1d2430', acc:'#2bb8c0', leaf:'#5b8fb0', rib:'#d7e2ee' },
+  dino:{ paper:'#f3e6c6', frame:'#8a5a2b', ink:'#3a2414', acc:'#e0a52a', leaf:'#5aa04a', rib:'#efdcae' },
+  candy:{ paper:'#fff1f6', frame:'#d9488f', ink:'#4a1d33', acc:'#ffb627', leaf:'#ff7fb8', rib:'#ffd9e9' },
+  arena:{ paper:'#f6e7c8', frame:'#a0502a', ink:'#3a2414', acc:'#d9a93a', leaf:'#8f7a3a', rib:'#f0d9a8' },
+  samurai:{ paper:'#f9f0e7', frame:'#9c2f2f', ink:'#2a1a1a', acc:'#e07a9a', leaf:'#d9708f', rib:'#f6dcd8' },
+  viking:{ paper:'#eef1f2', frame:'#4d5d6c', ink:'#1f2a33', acc:'#c9a24a', leaf:'#5f7d8c', rib:'#dde4e8' },
+  egypt:{ paper:'#f6e6bf', frame:'#a8742a', ink:'#3a2414', acc:'#2a7fb8', leaf:'#c49a3a', rib:'#efd89e' },
+  castle:{ paper:'#ecf2fb', frame:'#2f5d9c', ink:'#1d2a44', acc:'#e0a52a', leaf:'#4f8fd6', rib:'#d9e5f6' }
+};
+const PK_LEAF = '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 15h56" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>' + [10, 20, 30, 40, 50].map(x => `<path d="M${x} 15q-4-9 4-12q2 8-4 12zM${x} 15q-4 9 4 12q2-8-4-12z" fill="currentColor"/>`).join('') + '</svg>';
+const PK_ORN = '<svg viewBox="0 0 160 24" aria-hidden="true"><path d="M4 12h58M98 12h58" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M62 12l-8-5M62 12l-8 5M98 12l8-5M98 12l8 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="80" cy="12" r="10" fill="currentColor" opacity=".25"/><path d="M80 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M80 5v14M73 12h14" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+/* the art: creatures (c), your bait (b), an icon (i), a big label (x) and effect lines (f, in a 100x100 box) */
+const PK_ART = {
+  blast:{ c:[[50, 17, 26], [85, 52, 26], [50, 86, 26], [15, 52, 26]], b:[[50, 52, 20]], f:'<g stroke="#ffe14a" stroke-width="7" stroke-linecap="round"><path d="M50 40V26M62 52h14M50 64v12M38 52H24"/></g><g fill="#ffe14a"><path d="M50 20l-6 8h12zM80 52l-8-6v12zM50 84l-6-8h12zM20 52l8-6v12z"/></g>', burst:true },
+  pierce:{ c:[[20, 56, 30, .35], [42, 56, 30, .55], [64, 56, 30, .8]], b:[[86, 48, 20]], f:'<g stroke="#fff6b0" stroke-linecap="round" opacity=".9"><path d="M0 42H78" stroke-width="3"/><path d="M4 50H76" stroke-width="5"/><path d="M0 58H78" stroke-width="3"/></g>' },
+  split:{ b:[[26, 52, 32], [78, 24, 20], [78, 80, 20]], f:'<g fill="none" stroke="#ffe14a" stroke-width="6" stroke-linecap="round"><path d="M42 44Q56 30 66 27"/><path d="M42 60Q56 74 66 77"/></g><g fill="#ffe14a"><path d="M70 22l-8 1 4 8z"/><path d="M70 82l-8-1 4-8z"/></g>', burst:true },
+  fire:{ c:[[66, 56, 46]], b:[[22, 34, 18]], f:'<path d="M28 40Q44 50 52 50" stroke="#ff9a2f" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/><g fill="#ff6c2f" stroke="#7a2a00" stroke-width="1.2"><path d="M48 96q-6-14 4-22q0 8 6 10q2-10 10-14q-2 10 6 14q4-6 2-12q10 8 6 24z"/></g><path d="M58 96q-2-8 4-12q2 6 6 6q4-4 4-8q6 6 2 14z" fill="#ffd23f"/>' },
+  bolt:{ c:[[18, 70, 26], [50, 28, 26], [82, 70, 26]], f:'<g fill="none" stroke="#fff6b0" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M22 60l10-8-4-4 14-10"/><path d="M58 38l6 10 4-2 8 14"/></g><g fill="none" stroke="#7b5cd6" stroke-width="2" stroke-linejoin="round"><path d="M22 60l10-8-4-4 14-10"/><path d="M58 38l6 10 4-2 8 14"/></g>', i:[['bolt', 18, 26, 22]] },
+  ricochet:{ c:[[72, 28, 34]], b:[[20, 82, 16]], f:'<path d="M3 4V96" stroke="#fff" stroke-width="4" opacity=".7"/><path d="M22 76L6 50L46 18L60 24" stroke="#fff6b0" stroke-width="4" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/>' },
+  power:{ c:[[68, 52, 46]], b:[[26, 58, 22]], f:'<path d="M46 52l6-14 3 10 10-8-4 12 12-2-10 8 10 6-13-1 2 12-8-9-6 10z" fill="#ffe14a" stroke="#c47800" stroke-width="1.4" stroke-linejoin="round"/>', x:'+' },
+  magnet:{ c:[[80, 78, 26]], i:[['magnet', 30, 50, 40]], f:'<g fill="#ffd23f" stroke="#a06a00" stroke-width="1.6"><circle cx="70" cy="22" r="7"/><circle cx="84" cy="44" r="6"/><circle cx="60" cy="44" r="5"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M58 22H50M74 44H64M52 40l-6 2"/></g>' },
+  speed:{ c:[[88, 50, 22]], b:[[62, 50, 28]], f:'<g stroke="#fff" stroke-linecap="round" opacity=".85"><path d="M4 36H40" stroke-width="4"/><path d="M0 50H42" stroke-width="6"/><path d="M6 64H40" stroke-width="4"/></g>' },
+  reinforce:{ b:[[30, 64, 22], [52, 64, 22], [74, 64, 22], [41, 40, 22], [63, 40, 22]], x:'+' },
+  double:{ b:[[34, 52, 30], [66, 52, 30]], x:'×2' },
+  life:{ i:[['life', 50, 46, 56]], x:'+1' },
+  shield:{ c:[[50, 24, 30]], i:[['shield', 50, 66, 44]], f:'<path d="M0 92H100" stroke="#fff" stroke-width="5" stroke-dasharray="6 5"/>' },
+  time:{ i:[['time', 50, 46, 56]], x:'+' + 20 + 's' }
+};
+function pkArt(k){
+  const A = PK_ART[k] || { i:[[k, 50, 50, 50]] }, D = MAPDEF[WORLD], list = D.list.filter(x => !x.big), orb = skinOrb(skinNow());
+  const sp = i => list[Math.min(list.length - 1, 2 + i * 2)] || list[0];
+  const pos = (x, y, w, o) => `left:${x}%;top:${y}%;width:${w}%${o != null ? ';opacity:' + o : ''}`;
+  return `<div class="pkart" aria-hidden="true" style="--a:${CARDS[k].color}">${A.burst ? '<i class="pkburst"></i>' : ''}${A.f ? `<svg class="pkfx" viewBox="0 0 100 100" preserveAspectRatio="none">${A.f}</svg>` : ''}`
+    + (A.c || []).map((c, i) => `<img class="pko" alt="" src="${spPic(sp(i))}" style="${pos(c[0], c[1], Math.min(60, c[2] * 1.45), c[3])}" draggable="false">`).join('')
+    + (A.i || []).map(c => `<span class="pki" style="${pos(c[1], c[2], c[3])}">${svg(c[0])}</span>`).join('')
+    + (A.b || []).map(c => `<img class="pko pkb" alt="" src="${orb}" style="${pos(c[0], c[1], c[2] * 1.15)}" draggable="false">`).join('')
+    + (A.x ? `<b class="pkx" dir="ltr">${k === 'reinforce' ? '+' + reinforceN() : k === 'time' ? '+' + TA_CARD + 's' : A.x}</b>` : '') + '</div>';
+}
 function showOffer(pick){
   S.phase = 'card';
   const L = $('layer'); L.hidden = false; L.replaceChildren(); L.classList.add('pick');
-  const sh = document.createElement('div'); sh.className = 'sheet';
+  const th = PK_THEME[WORLD] || PK_THEME.sea, boss = MAPDEF[WORLD].list[MAPDEF[WORLD].list.length - 1];
+  const sh = document.createElement('div'); sh.className = 'sheet pk';
+  Object.entries(th).forEach(([k, v]) => sh.style.setProperty('--pk-' + k, v));
   const cost = 40 * Math.pow(2, S.rerolls || 0);
-  sh.innerHTML = `<p class="sub">${T('pick_sub', { n:fmtN(S.turn - 1) })}</p><h2>${T('pick_h')}</h2><div class="cards"></div>
-    ${S.mode === 'free' ? `<button class="ctl reroll" type="button" id="reroll" ${wallet < cost ? 'disabled' : ''}>${T('reroll')} · ${svg('coin')} ${fmtN(cost)}</button>` : ''}`;
+  sh.innerHTML = `<div class="pkhead"><span class="pkmasc"><img alt="" src="${spPic(boss)}" draggable="false"></span><p class="sub pkrib">${T('pk_round', { n:fmtN(S.turn - 1) })}</p></div>
+    <div class="pkttl"><span class="pkleaf">${PK_LEAF}</span><h2>${T('pk_h')}</h2><span class="pkleaf r">${PK_LEAF}</span></div><div class="pkorn">${PK_ORN}</div>
+    <div class="cards"></div>
+    ${S.mode === 'free' ? `<button class="ctl reroll" type="button" id="reroll" ${wallet < cost ? 'disabled' : ''}><span>${T('reroll')}</span>${COIN}<b>${fmtN(cost)}</b></button>` : ''}
+    <div class="pkland" aria-hidden="true" style="background-image:url(${atPic(WORLD)})"></div>`;
   pick.forEach(k => {
-    const C = CARDS[k], cur = lv(k), l = cur + 1, b = document.createElement('button'); b.type = 'button'; b.className = 'card';
-    const lvl = C.max > 1 && C.max < 99 ? (cur ? T('level_change', { a:cur, b:l, d:C.desc(cur) }) : T('new_power')) : '';
-    const mate = (SYN[k] || []).find(o => lv(o) > 0);
-    b.innerHTML = `<div class="ic" data-ink="${k}">${svg(k)}</div><div><b>${C.name}${C.max > 1 && C.max < 99 ? `<em>${T('level', { n:l })}</em>` : ''}</b><span>${C.desc(l)}</span>${lvl ? `<span class="lv">${lvl}</span>` : ''}${mate ? `<span class="syn">${T('syn', { c:CARDS[mate].name })}</span>` : ''}</div>`;
-    b.addEventListener('click', () => take(k));
-    b.querySelector('.ic').style.background = C.color; sh.querySelector('.cards').appendChild(b);
+    const C = CARDS[k], cur = lv(k), l = cur + 1, b = document.createElement('button'); b.type = 'button'; b.className = 'card pkc';
+    const leveled = C.max > 1 && C.max < 99, mate = (SYN[k] || []).find(o => lv(o) > 0) || (SYN[k] || [])[0];
+    b.innerHTML = `${pkArt(k)}<div class="pkbody"><div class="pkt"><b>${C.name}</b>${leveled ? `<em>${T('level', { n:l })}</em>` : ''}</div><span class="pkd">${C.desc(l)}</span>${leveled ? (cur ? `<span class="pkold">${T('pk_before', { d:C.desc(cur) })}</span>` : `<span class="pknew">${T('new_power')}</span>`) : ''}${mate && CARDS[mate] ? `<span class="syn">${T('syn', { c:CARDS[mate].name })}</span>` : ''}</div>`;
+    b.setAttribute('aria-label', `${C.name}${leveled ? ' · ' + T('level', { n:l }) : ''}: ${C.desc(l)}`);
+    b.addEventListener('click', () => take(k)); sh.querySelector('.cards').appendChild(b);
   });
   sh.querySelector('#reroll')?.addEventListener('click', () => { if (wallet < cost) return; wallet -= cost; saveWallet(); renderPurse(); S.rerolls = (S.rerolls || 0) + 1; S.offer = rollCards(); sCard(); showOffer(S.offer); saveRun(); });
-  L.appendChild(sh); sh.querySelector('.card').focus();
+  L.appendChild(sh); sh.querySelector('.card').focus({ preventScroll:true });
 }
 function take(k){
   S.cards[k] = lv(k) + 1; S.order.push(k); if (k !== 'reinforce') qProg('card', lv(k), true);
@@ -4229,6 +4311,13 @@ Object.assign(I18N.es, { duel_s1:'Elige un mapa.', duel_s2:'Envía el enlace a u
 Object.assign(I18N.pt, { duel_s1:'Escolha um mapa.', duel_s2:'Envie o link para um amigo e jogue você também o mesmo tabuleiro.', duel_s3:'Quando seu amigo tocar no link, o mesmo tabuleiro abre; vence quem for mais longe.', duel_send:'Enviar link e jogar', duel_rw:'Vitórias', duel_rt:'Empates', duel_rl:'Derrotas', duel_share0:'Duelo no Hooook! Vamos disputar no mesmo tabuleiro em {m}:', duel_share2:'Duelo no Hooook! Cheguei à rodada {t} em {m}. Me supere no mesmo tabuleiro:' });
 Object.assign(I18N.de, { duel_s1:'Wähle eine Karte.', duel_s2:'Schick den Link an einen Freund und spiel selbst dasselbe Brett.', duel_s3:'Tippt dein Freund auf den Link, öffnet sich dasselbe Brett; wer weiter kommt, gewinnt.', duel_send:'Link senden und spielen', duel_rw:'Siege', duel_rt:'Remis', duel_rl:'Niederlagen', duel_share0:'Hooook-Duell! Lass uns auf demselben Brett in {m} antreten:', duel_share2:'Hooook-Duell! Ich habe in {m} Runde {t} erreicht. Schlag mich auf demselben Brett:' });
 Object.assign(I18N.ar, { duel_s1:'اختر خريطة.', duel_s2:'أرسل الرابط إلى صديق والعب أنت أيضًا على اللوحة نفسها.', duel_s3:'عندما يفتح صديقك الرابط تظهر اللوحة نفسها؛ يفوز من يصل أبعد.', duel_send:'أرسل الرابط والعب', duel_rw:'فوز', duel_rt:'تعادل', duel_rl:'خسارة', duel_share0:'مبارزة Hooook! لنتنافس على اللوحة نفسها في {m}:', duel_share2:'مبارزة Hooook! وصلت إلى الجولة {t} في {m}. تغلّب عليّ على اللوحة نفسها:' });
+/* power picker */
+Object.assign(I18N.tr, {"pk_round": "{n}. tur tamam", "pk_h": "Bir güç seç", "pk_before": "Önce: {d}"});
+Object.assign(I18N.en, {"pk_round": "Round {n} done", "pk_h": "Pick a power", "pk_before": "Before: {d}"});
+Object.assign(I18N.es, {"pk_round": "Ronda {n} completada", "pk_h": "Elige un poder", "pk_before": "Antes: {d}"});
+Object.assign(I18N.pt, {"pk_round": "Rodada {n} concluída", "pk_h": "Escolha um poder", "pk_before": "Antes: {d}"});
+Object.assign(I18N.de, {"pk_round": "Runde {n} geschafft", "pk_h": "Wähle eine Kraft", "pk_before": "Vorher: {d}"});
+Object.assign(I18N.ar, {"pk_round": "انتهت الجولة {n}", "pk_h": "اختر قوة", "pk_before": "قبل: {d}"});
 /* duel types, live rival and event tags */
 Object.assign(I18N.tr, {"dm_pick": "Düello türü", "dm_far": "Klasik", "dm_goal": "Hedef skor", "dm_time": "Süreli", "dm_far_d": "En ileri tura giden kazanır.", "dm_goal_d": "{n} avı en az turda yapan kazanır.", "dm_time_d": "{n} içinde en çok avı yapan kazanır.", "dm_goal_p": "Hedef av", "dm_time_p": "Süre", "duel_opp": "Rakip", "duel_opp_l": "Rakip: {n}", "duel_opp_wait": "Rakip bekleniyor", "duel_goal_l": "Hedef {a}/{b} av", "duel_goal_ok": "Hedefe ulaştın!", "duel_wait": "Rakibin hâlâ oynuyor: {a}", "dr_win": "Kazandın! Sen: {b} · Rakip: {a}", "dr_lose": "Kaybettin. Sen: {b} · Rakip: {a}", "dr_tie": "Berabere! Sen: {b} · Rakip: {a}", "duel_inv_m": "Arkadaşın seni {m} haritasında düelloya çağırıyor. {d}", "duel_share3": "Hooook düellosu! {m}: {s}. {d} Aynı tahtada beni geç:", "duel_s3": "Arkadaşın linke dokununca aynı tahta ve aynı hedefler açılır; rakibin skoru oyunda görünür.", "ev_gold_t": "2× altın", "ev_swift_t": "+%30 hız", "ev_rich_t": "+3 top", "ev_crystal_t": "+bonus", "ev_lucky_t": "2× altın canlı", "ev_xp_t": "2× XP", "ev_helper_t": "+yardımcı", "ev_boss_t": "2× sandık"});
 Object.assign(I18N.en, {"dm_pick": "Duel type", "dm_far": "Classic", "dm_goal": "Target score", "dm_time": "Timed", "dm_far_d": "Whoever reaches the furthest round wins.", "dm_goal_d": "Whoever gets {n} catches in the fewest rounds wins.", "dm_time_d": "Whoever catches the most in {n} wins.", "dm_goal_p": "Catches", "dm_time_p": "Time", "duel_opp": "Rival", "duel_opp_l": "Rival: {n}", "duel_opp_wait": "Waiting for a rival", "duel_goal_l": "Goal {a}/{b} catches", "duel_goal_ok": "Target reached!", "duel_wait": "Your rival is still playing: {a}", "dr_win": "You won! You: {b} · Rival: {a}", "dr_lose": "You lost. You: {b} · Rival: {a}", "dr_tie": "A tie! You: {b} · Rival: {a}", "duel_inv_m": "Your friend challenges you on {m}. {d}", "duel_share3": "Hooook duel! {m}: {s}. {d} Beat me on the same board:", "duel_s3": "When your friend taps the link the same board and the same targets open; your rival's score shows during play.", "ev_gold_t": "2× gold", "ev_swift_t": "+30% speed", "ev_rich_t": "+3 balls", "ev_crystal_t": "+bonus", "ev_lucky_t": "2× golden", "ev_xp_t": "2× XP", "ev_helper_t": "+helpers", "ev_boss_t": "2× chest"});
@@ -6186,7 +6275,7 @@ if (location.hash === '#debug') window.__sk = { i18nGaps: () => { const out = {}
     cx = keep; return c.toDataURL(); }, art: () => MAPS.map(m => { const D = MAPDEF[m], list = [...D.list.map(x => [x, 'list']), ...D.alt.map(x => [x, 'alt']), [D.bomb, 'bomb']];
     return { m, name:T(D.name), sp:list.map(([x, kind]) => { const c = document.createElement('canvas'); c.width = c.height = 240; const keep = cx; cx = c.getContext('2d'); cx.translate(120, 120); cx.scale(3.2, 3.2);
       try{ drawSpecies(x, 54, .35, { ph:0, dir:1, hit:0, max:x.from || 1, type:kind === 'bomb' ? 'bomb' : 'n', v:kind === 'alt' ? 1 : 0, c:0, r:0 }); } finally { cx = keep; } return { n:x.n, kind, from:x.from || 0, img:c.toDataURL('image/png') }; }),
-      caps:D.chars.map(f => ({ id:f.id, name:T('fn_' + f.id), role:T('fr_' + f.id), img:charThumb(f) })) }; }), lite: () => LITE, hearts: openHearts, closeAtlas, home: openAtlas, mode: setMode, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, profile: openProfile, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, i18n: () => ({ I18N, ARC, NEUTRAL, SPACE_T, SP_TXT, all:MAPS.flatMap(m => [...MAPDEF[m].list, ...MAPDEF[m].alt, MAPDEF[m].bomb]).map(x => x.n) }), audit: () => ({ isOpen, bossScene, bossesDone, bossesDown, nextTurn, mapK, scoreOf, aimTrace, rollCards, heartMax, hitBlock, eventNow, upv, levelBonus, dexDone, Qs:() => Qs, qProg,  T, setLang, setWorld, I18N, MAPS, BADGES, CARDS:Object.keys(CARDS), EVENTS, QUESTS, SKINS, SHOP:Object.keys(SHOP), chars:allChars().map(c => c.id), PW, pwOf, buyPower, charLevel, fisherOf, selId, wallet:() => wallet, lateMul, hpFor, eventsNow }), quests: () => Qs, aquarium: openAquarium, login: openLogin, xp: () => xpMap, skins: () => skins, spawnBoss, cellFree, rewardAd, isOpen, snapShare, resultCard, openLayer, state: () => S, draw, setWorld, parseDuel, duelCode, runKey, lv, speedNow, endVolley, nextTurn, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; if (!localStorage.getItem('sekme-paytest')) S.paid = true; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
+      caps:D.chars.map(f => ({ id:f.id, name:T('fn_' + f.id), role:T('fr_' + f.id), img:charThumb(f) })) }; }), lite: () => LITE, hearts: openHearts, closeAtlas, home: openAtlas, mode: setMode, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, pick: ks => showOffer(ks), profile: openProfile, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, i18n: () => ({ I18N, ARC, NEUTRAL, SPACE_T, SP_TXT, all:MAPS.flatMap(m => [...MAPDEF[m].list, ...MAPDEF[m].alt, MAPDEF[m].bomb]).map(x => x.n) }), audit: () => ({ isOpen, bossScene, bossesDone, bossesDown, nextTurn, mapK, scoreOf, aimTrace, rollCards, heartMax, hitBlock, eventNow, upv, levelBonus, dexDone, Qs:() => Qs, qProg,  T, setLang, setWorld, I18N, MAPS, BADGES, CARDS:Object.keys(CARDS), EVENTS, QUESTS, SKINS, SHOP:Object.keys(SHOP), chars:allChars().map(c => c.id), PW, pwOf, buyPower, charLevel, fisherOf, selId, wallet:() => wallet, lateMul, hpFor, eventsNow }), quests: () => Qs, aquarium: openAquarium, login: openLogin, xp: () => xpMap, skins: () => skins, spawnBoss, cellFree, rewardAd, isOpen, snapShare, resultCard, openLayer, state: () => S, draw, setWorld, parseDuel, duelCode, runKey, lv, speedNow, endVolley, nextTurn, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; if (!localStorage.getItem('sekme-paytest')) S.paid = true; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
 
 /* ---------- Closing sheets the expected ways: Android back, Esc, a tap outside; the open sheet's button is marked ---------- */
