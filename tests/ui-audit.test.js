@@ -52,6 +52,6 @@ const audit = () => {
   fs.writeFileSync('ux_report.json', JSON.stringify(report, null, 1));
   // tall display digits use a tight line-height on purpose; they are not cut off
   const real = []; for (const [k, v] of Object.entries(report)) for (const [kind, items] of Object.entries(v)){ if (kind === 'hscroll'){ real.push(k + ' hscroll'); continue; } items.forEach(it => { if (kind === 'clipped' && /#turnN|\.ch\.k|\.big /.test(it)) return; real.push(k + ' ' + kind + ': ' + it); }); }
-  console.log('real findings', real.length); real.slice(0, 20).forEach(x => console.log('  ' + x)); if (real.length) process.exitCode = 1;
+  console.log('real findings', real.length); real.slice(0, +process.env.AUDIT_N || 20).forEach(x => console.log('  ' + x)); if (real.length) process.exitCode = 1;
   console.log('errors', JSON.stringify(errs.slice(0, 5))); await b.close();
 })();

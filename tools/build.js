@@ -33,8 +33,9 @@ fs.mkdirSync(path.dirname(out), { recursive:true });
 fs.writeFileSync(out, page);
 console.log('wrote', path.relative(root, out), page.length, 'bytes');
 // the map screen's pictures (made by tools/atlas-art.py) sit next to the page in maps/
-const copyMaps = dir => { const src = path.join(root, 'assets/maps'), dst = path.join(dir, 'maps'); if (!fs.existsSync(src)) return; fs.mkdirSync(dst, { recursive:true });
-  for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(dst, f)); };
+// badge emblems (assets/badges) and workshop icon tiles (assets/ui) are copied the same way
+const copyMaps = dir => { for (const [from, to] of [['assets/maps', 'maps'], ['assets/badges', 'badges'], ['assets/ui', 'ui']]){ const src = path.join(root, from), dst = path.join(dir, to); if (!fs.existsSync(src)) continue; fs.mkdirSync(dst, { recursive:true });
+  for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(dst, f)); } };
 copyMaps(path.dirname(out));
 // the same page is the web version on GitHub Pages (mrtunahan.github.io/fisherman/play/): duel links open it
 if (!process.argv[2]){

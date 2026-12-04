@@ -1145,6 +1145,44 @@ html[data-world="dino"] .mapnm.low{background-color:var(--pink);background-image
 .sheet.shop.ws .tabs:not(.wtabs) button{overflow:hidden;padding-inline:3px;text-align:center;justify-content:center}
 .sheet.shop.ws .up > .buy:not(.pwb){width:80px;min-width:80px;justify-content:center}
 
+/* ---------- profile › badges: painted emblems on parchment, a ribbon for the name, a green check or a reward pill with a lock ---------- */
+.profile .badges.pfin{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px;padding:10px 4px 6px}
+.profile .badges.pfin .bhead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin-bottom:2px}
+.profile .badges.pfin .bhead h3{min-width:0;margin:0;display:flex;align-items:center;justify-content:center;gap:10px;font:900 1.5rem/1.1 Georgia,"Times New Roman",serif;color:#14243a;text-transform:uppercase;letter-spacing:.02em}
+.profile .badges.pfin .bhead h3 i{font-style:normal;color:#14243a;font-size:1.3rem}
+.profile .badges.pfin .bcount{padding:3px 12px;border:2px solid #8a6a2a;border-radius:999px;background:linear-gradient(#fff6dc,#f1d48c);color:#14243a;font:900 .9rem var(--display)}
+.profile .badges.pfin .bdg{display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:none;box-shadow:none;padding:0;opacity:1;filter:none;position:relative;cursor:pointer;min-width:0}
+.profile .badges.pfin .bdg i{width:100%;max-width:120px;height:78px;border:0;border-radius:0;background:none;box-shadow:none;display:grid;place-items:end center;color:inherit}
+.profile .badges.pfin .bdg i img,.profile .badges.pfin .bdg i svg{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 2px rgba(40,25,5,.35))}
+.profile .badges.pfin .bdg.sil.got i img{filter:sepia(.9) saturate(2.4) hue-rotate(-8deg) brightness(1.06) drop-shadow(0 3px 2px rgba(40,25,5,.35))}
+.profile .badges.pfin .bdg:not(.got) i{background:none;box-shadow:none;border:0}
+.profile .badges.pfin .bdg:not(.got) i img,.profile .badges.pfin .bdg:not(.got) i svg{filter:grayscale(1) contrast(.95) brightness(1.02) drop-shadow(0 3px 2px rgba(40,25,5,.3))}
+.profile .badges.pfin .bdg b{margin-top:-6px;position:relative;max-width:100%;box-sizing:border-box;padding:3px 10px;border:1.5px solid #8a6a2a;border-radius:999px;background-color:#f6e6bd;background-image:linear-gradient(#fff6dc,#ecd39a);color:#14243a;font:900 .68rem/1.15 var(--display);text-transform:uppercase;text-align:center;box-shadow:0 2px 0 #8a6a2a;overflow-wrap:anywhere}
+.profile .badges.pfin .bdg:not(.got) b{background-image:linear-gradient(#fbf6e8,#e9dfc6);color:#2a2a2a}
+.profile .badges.pfin .bdg span{display:none}
+.profile .badges.pfin .bdg em{position:absolute;top:-2px;inset-inline-end:2px;min-width:24px;height:24px;box-sizing:border-box;padding:0;border-radius:50%;display:grid;place-items:center;font:900 .8rem/1 var(--display);font-style:normal;background:#1f9a44;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1.5px #0f5c28,0 2px 0 #0f5c28}
+.profile .badges.pfin .bdg:not(.got) em{width:auto;height:22px;padding:0 7px;border-radius:999px;background:#2b2b2b;border:2px solid #e6b84a;box-shadow:0 2px 0 #5a4a20;font-size:.72rem}
+.profile .badges.pfin .bdg .blk{position:absolute;inset-inline-end:6px;top:52px;width:24px;height:24px;border-radius:50%;background:#2b2b2b;border:2px solid #d9d9d9;display:grid;place-items:center;text-decoration:none}
+.profile .badges.pfin .bdg .blk svg{width:13px;height:13px}
+@media (max-width:360px){.profile .badges.pfin .bhead h3{font-size:1.05rem;gap:4px}.profile .badges.pfin .bhead h3 i{font-size:1rem}.profile .badges.pfin .bdg b{font-size:.66rem;padding-inline:6px}.profile .badges.pfin .bdg i{height:64px}.profile .badges.pfin .bdg .blk{top:40px}}
+/* character rows: the level stands on its own with an experience bar, only for characters you have */
+.up.fisher .lvl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:3px 0 2px}
+.up.fisher .lvl b{font:800 .74rem/1 var(--display);padding:2px 7px;border-radius:999px;background:#1d2a44;color:#fff;text-transform:none}
+.up.fisher .lvl .xpb{position:relative;flex:0 0 60px;height:7px;border:1.5px solid #1d2a44;border-radius:4px;background:#fff;overflow:hidden;text-decoration:none}
+.up.fisher .lvl .xpb i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#2fa38f,#7fd36a)}
+.up.fisher .lvl small{font:700 .66rem/1 var(--display);color:#3b3934}
+/* workshop › upgrades: painted icon tiles, a thin divider, teal "Next:" */
+.sheet.shop.ws .up.upr > i.upic{width:58px;height:52px;border:0;border-radius:10px;box-shadow:none;background:none;padding:0;overflow:hidden;flex-shrink:0}
+.sheet.shop.ws .up.upr > i.upic img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet.shop.ws .up.upr > div{padding-inline-start:10px;border-inline-start:1.5px solid rgba(31,29,26,.3)}
+.sheet.shop.ws .up.upr b{font:800 1.05rem/1.15 var(--display)}
+.sheet.shop.ws .up.upr span .nx{color:#1f7a6c;font-weight:800}
+.sheet.shop.ws .up.upr > div,.sheet.shop.ws .up.upr span{min-width:0;overflow-wrap:anywhere}
+.sheet.shop.ws .up.upr .buy:disabled:not(.on){background:linear-gradient(#ececec,#c9c9c9)}
+.sheet.shop.ws .up.upr .buy.max{background:linear-gradient(#bff0c9,#8fdc9f);color:#14431f}
+.sheet.shop.ws #shopClose{background-color:#1c3256!important;background-image:linear-gradient(#25406e,#14243a)!important;color:#fff!important;border:2px solid #d9a93a!important;box-shadow:0 0 0 2px #14243a,0 4px 0 2px #0b1526!important}
+.sheet.shop.ws #shopClose svg *{stroke:#fff}
+
 /* sun arena in play: sandstone page with column edges, stone board frame, carved plaque */
 html[data-world="arena"] body:not(.atlas-open){background-color:#efe3c9;background-image:linear-gradient(90deg,#cdb68a 0,#e9dbbc 12px,#cdb68a 14px,transparent 14px,transparent calc(100% - 14px),#cdb68a calc(100% - 14px),#e9dbbc calc(100% - 12px),#cdb68a 100%),radial-gradient(ellipse at 50% 0,#fbf3df,transparent 60%)}
 html[data-world="arena"] body:not(.atlas-open) canvas{border:5px solid #d8c39a;box-shadow:0 0 0 2px #5a4326,0 0 0 4px #c0392b,3px 6px 0 4px #5a4326}
@@ -2638,9 +2676,9 @@ function openShop(tab){
       info.textContent = T('shop_info');
       Object.keys(SHOP).forEach(k => {
         const U = SHOP[k], l = ups[k] || 0, maxed = l >= U.cost.length, cost = U.cost[l], row = document.createElement('div'); row.className = 'up';
-        row.innerHTML = `<i>${svg(U.icon)}</i><div><b>${U.name}</b><div class="pips">${U.cost.map((_, i) => `<u class="${i < l ? 'on' : ''}"></u>`).join('')}</div><span>${maxed ? U.desc(U.val[l]) : T('next') + U.desc(U.val[l + 1])}</span></div>
-          <button class="buy" type="button" ${maxed || wallet < cost ? 'disabled' : ''}>${maxed ? T('maxed') : COIN + fmtN(cost)}</button>`;
-        row.querySelector('i').style.background = U.color;
+        row.innerHTML = `<i class="upic"><img alt="" src="ui/up-${k}.webp" decoding="async"></i><div><b>${U.name}</b><div class="pips">${U.cost.map((_, i) => `<u class="${i < l ? 'on' : ''}"></u>`).join('')}</div><span>${maxed ? U.desc(U.val[l]) : `<span class="nx">${T('next')}</span>` + U.desc(U.val[l + 1])}</span></div>
+          <button class="buy${maxed ? ' max' : ''}" type="button" ${maxed || wallet < cost ? 'disabled' : ''}>${maxed ? '✓ ' + T('maxed') : COIN + fmtN(cost)}</button>`;
+        row.classList.add('upr');
         row.querySelector('.buy').addEventListener('click', () => { if (maxed || wallet < cost) return; wallet -= cost; ups[k] = l + 1; saveWallet(); renderPurse(); sCard(); if (!restart()) draw(); });
         list.appendChild(row);
       });
@@ -2650,7 +2688,7 @@ function openShop(tab){
       info.textContent = T('f_info');
       charList().forEach(f => {
         const own = !f.cost || fishers.own.includes(f.id), on = selId() === f.id, row = document.createElement('div'); row.className = 'up fisher';
-        row.innerHTML = `<img alt="" src="${charThumb(f)}"><div><b>${T('fn_' + f.id)}</b><em class="role">${T('fr_' + f.id)} · ${T('lv', { n:charLevel(f.id) })}${charLevel(f.id) > 1 ? ' · ' + T('lv_d', { d:Math.round(levelBonus(f.id) * 100) }) : ''}</em><span>${T('fd_' + f.id)}</span><span class="pwl"><i style="background:${pwFx(pwSlot(f))}"></i><b>${T('pw_h')}: ${T('pw_' + PW[pwSlot(f)].id)}</b> · ${pwTxt(pwSlot(f), charLevel(f.id))}</span></div>
+        row.innerHTML = `<img alt="" src="${charThumb(f)}"><div><b>${T('fn_' + f.id)}</b><em class="role">${T('fr_' + f.id)}</em>${own ? (() => { const L = levelLine(f.id); return `<span class="lvl"><b>${T('lv', { n:L.l })}</b><u class="xpb" aria-hidden="true"><i style="width:${L.pct.toFixed(0)}%"></i></u><small dir="ltr">${L.next ? fmtN(Math.floor(L.xp)) + '/' + fmtN(L.next) + ' XP' : 'MAX'}</small>${L.l > 1 ? `<small>${T('lv_d', { d:Math.round(levelBonus(f.id) * 100) })}</small>` : ''}</span>`; })() : ''}<span>${T('fd_' + f.id)}</span><span class="pwl"><i style="background:${pwFx(pwSlot(f))}"></i><b>${T('pw_h')}: ${T('pw_' + PW[pwSlot(f)].id)}</b> · ${pwTxt(pwSlot(f), charLevel(f.id))}</span></div>
           <div class="buys">${own && charLevel(f.id) < LV_XP.length ? `<button class="buy pwb" type="button" ${wallet < PW_COST[charLevel(f.id) - 1] ? 'disabled' : ''}>${T('pw_up')} ${COIN}${fmtN(PW_COST[charLevel(f.id) - 1])}</button>` : ''}<button class="buy${on ? ' on' : ''}" type="button" ${on || (!own && wallet < f.cost) ? 'disabled' : ''}>${on ? T('f_on') : own ? T('f_sel') : COIN + fmtN(f.cost)}</button>${!own && f.gems ? `<button class="buy gemb" type="button" ${gems < f.gems ? 'disabled' : ''}>${svg('gem')}${f.gems}</button>` : ''}</div>`;
         row.querySelector('.pwb')?.addEventListener('click', () => { if (buyPower(f)) draw(); });
         row.querySelector('.gemb')?.addEventListener('click', () => { if (gems < f.gems) return; gems -= f.gems; saveGems(); fishers.own.push(f.id); setSel(f.id); saveFishers(); sCard(); if (S.mode === 'free' && S.phase !== 'over'){ S.fisher = f.id; if (S.turn <= 1){ restart(); return; } } draw(); });
@@ -3505,7 +3543,43 @@ const BADGES = [
   { id:'s3', ic:'life', g:150, ok:() => ls.get('sekme-streak', { n:0 }).n >= 3, d:['bd_streak', { n:3 }] },
   { id:'s7', ic:'life', g:500, ok:() => ls.get('sekme-streak', { n:0 }).n >= 7, d:['bd_streak', { n:7 }] },
   { id:'top', ic:'crown', g:300, ok:() => !!Board.wasTop, d:['bd_top'], online:true },
+  { id:'t300', ic:'crown', g:4000, ok:() => topTurn() >= 300, d:['bd_turn', { n:300 }] },
+  { id:'c5000', ic:'income', g:500, ok:() => stats.catch >= 5000, d:['bd_catch', { n:'5k' }] },
+  { id:'k50', ic:'blast', g:1000, ok:() => stats.combo >= 50, d:['bd_combo', { n:50 }] },
+  { id:'g100', ic:'coin', g:600, ok:() => stats.goldc >= 100, d:['bd_gold', { n:100 }] },
+  { id:'boss10', ic:'crown', g:800, ok:() => ls.get('sekme-bosses', 0) >= 10, d:['bd_bosses', { n:10 }] },
+  { id:'boss50', ic:'crown', g:3000, ok:() => ls.get('sekme-bosses', 0) >= 50, d:['bd_bosses', { n:50 }] },
+  { id:'s30', ic:'life', g:2000, ok:() => ls.get('sekme-streak', { n:0 }).n >= 30, d:['bd_streak', { n:30 }] },
+  { id:'lv5', ic:'crown', g:1500, ok:() => allChars().some(f => charLevel(f.id) >= 5), d:['bd_lv', { n:5 }] },
+  { id:'caps15', ic:'crown', g:700, ok:() => allChars().filter(f => !f.cost || fishers.own.includes(f.id)).length >= 15, d:['bd_caps', { n:15 }] },
+  { id:'maps5', ic:'map', g:400, ok:() => MAPS.filter(m => turnIn(m) >= 10).length >= 5, d:['bd_maps5', { n:5 }] },
+  { id:'ups20', ic:'power', g:800, ok:() => Object.values(ups).reduce((a, v) => a + (+v || 0), 0) >= 20, d:['bd_ups', { n:20 }] },
 ];
+/* badge art: the first set is painted (assets/badges), the newer ones are drawn here in the same enamel-and-gold style */
+const BADGE_PIC = new Set(['t10', 't25', 't50', 't100', 't200', 'c100', 'c1000', 'c10000', 'k10', 'k25', 'g10', 'dexs', 'dexa', 'both', 'boss', 'maps', 's3', 's7', 'top']);
+const BADGE_SILVER = new Set(['t200', 'c10000', 'k25', 'dexa', 'maps', 's3', 's7']);
+const BADGE_SYM = {
+  t300:'<path d="M70 14v58M52 22v16q0 10 18 10t18-10V22M52 22l-4 6M52 22l4 6M88 22l-4 6M88 22l4 6M70 14l-5 8M70 14l5 8"/><path d="M62 72h16"/>',
+  c5000:'<circle cx="70" cy="20" r="6"/><path d="M70 26v46M56 34h28M46 56q4 18 24 18t24-18M46 56l-6 4M94 56l6 4"/>',
+  k50:'<path d="M34 66q10-34 34-34q16 0 18 14q-12-6-18 4q8 0 10 8q-8-4-14 2q10 4 22 2q10 0 18-6"/><path d="M98 34l-8 14h10l-10 16" />',
+  g100:'<ellipse cx="58" cy="62" rx="18" ry="6"/><ellipse cx="58" cy="54" rx="18" ry="6"/><ellipse cx="58" cy="46" rx="18" ry="6"/><ellipse cx="84" cy="60" rx="16" ry="5.5"/><ellipse cx="84" cy="52" rx="16" ry="5.5"/><circle cx="72" cy="30" r="11"/><path d="M72 24v12M68 27h6"/>',
+  boss10:'<path d="M40 64l-4-34 18 14 16-22 16 22 18-14-4 34z"/><path d="M40 64h60v8H40z"/><circle cx="70" cy="50" r="4"/>',
+  boss50:'<path d="M50 20h40v14q0 20-20 22q-20-2-20-22zM50 26H38q0 14 14 16M90 26h12q0 14-14 16M64 56h12v8h8v8H56v-8h8z"/><path d="M70 28l3 6h6l-5 4 2 6-6-4-6 4 2-6-5-4h6z"/>',
+  s30:'<path d="M78 18a26 26 0 1 0 18 44a22 22 0 1 1-18-44z"/><path d="M92 22l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"/>',
+  lv5:'<path d="M70 14l8 16 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z"/><path d="M50 66l20 8 20-8M50 74l20 8 20-8"/>',
+  caps15:'<path d="M66 16v46M66 18q22 16 22 40H66zM62 24q-18 14-18 34h18z"/><path d="M36 64h68q-6 12-34 12t-34-12z"/>',
+  maps5:'<path d="M40 24l20-6 20 6 20-6v48l-20 6-20-6-20 6z"/><path d="M60 18v48M80 24v48"/><path d="M48 50q8-14 16-4t16-6 14 4" stroke-dasharray="3 3"/><path d="M86 40l6 6M92 40l-6 6"/>',
+  ups20:'<path d="M48 22l18 18M44 26l8-8 12 4-6 6zM62 38l26 34"/><path d="M90 20v30M82 26h16M76 44q2 18 14 20t14-20M76 44l-4 3M104 44l4 3"/>'
+};
+function badgeArt(id){
+  if (BADGE_PIC.has(id)) return `<img alt="" src="badges/${id}.webp" loading="lazy" decoding="async">`;
+  const g = 'bg' + id;
+  return `<svg viewBox="0 0 140 90" aria-hidden="true"><defs><radialGradient id="${g}" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#2fa38f"/><stop offset="1" stop-color="#0f5c52"/></radialGradient></defs>
+    <ellipse cx="70" cy="47" rx="64" ry="40" fill="#7a5410"/><ellipse cx="70" cy="45" rx="63" ry="39" fill="#e6b84a"/><ellipse cx="70" cy="45" rx="56" ry="33" fill="url(#${g})" stroke="#7a5410" stroke-width="1.5"/>
+    <path d="M20 62q10-6 20 0t20 0 20 0 20 0 20 0" fill="none" stroke="#7fd3c2" stroke-width="2" opacity=".55"/>
+    <g fill="#f2c23a" stroke="#6b4510" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${BADGE_SYM[id] || ''}</g>
+    <ellipse cx="52" cy="24" rx="16" ry="5" fill="#fff" opacity=".18"/></svg>`;
+}
 const turnIn = w => Math.max(bestOf(w), S && S.world === w ? S.turn : 0);
 const topTurn = () => Math.max(...MAPS.map(turnIn));
 const bq = []; let bqBusy = false;
@@ -3552,11 +3626,13 @@ function hudChase(best){
   if (best > S.turn) return { t:T('hud_left', { n:fmtN(best - S.turn) }), p:S.turn / best };
   const m = MILESTONES.find(v => v > S.turn), m0 = [...MILESTONES].reverse().find(v => v <= S.turn) || 0; return { t:m ? T('hud_goal', { n:fmtN(m) }) : '', p:m ? (S.turn - m0) / (m - m0) : null };
 }
+const LOCK_SVG = '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="5" y="11" width="14" height="10" rx="2" fill="#fff"/></svg>';
 function badgeList(){
   const box = document.createElement('div'); box.className = 'badges';
   const vis = BADGES.filter(B => !B.online || Board.kind !== 'local');
   vis.forEach(B => { const got = badges.has(B.id), d = document.createElement('div'); d.className = 'bdg' + (got ? ' got' : '');
-    d.innerHTML = `<i>${svg(B.ic)}</i><b></b><span></span><em>${got ? '✓' : '+' + fmtN(B.g)}</em>`; d.children[1].textContent = T('b_' + B.id); d.children[2].textContent = T(B.d[0], B.d[1]); box.appendChild(d); });
+    if (BADGE_SILVER.has(B.id)) d.classList.add('sil');
+    d.innerHTML = `<i>${badgeArt(B.id)}</i><b></b><span></span><em>${got ? '✓' : '+' + fmtN(B.g)}</em>${got ? '' : `<u class="blk" aria-hidden="true">${LOCK_SVG}</u>`}`; d.children[1].textContent = T('b_' + B.id); d.children[2].textContent = T(B.d[0], B.d[1]); box.appendChild(d); });
   return { box, n:vis.filter(B => badges.has(B.id)).length, of:vis.length };
 }
 /* ---------- Friend challenges: the same board, sent as a short code ---------- */
@@ -4092,6 +4168,12 @@ function openAquarium(w){
   requestAnimationFrame(frame);
 }
 
+Object.assign(I18N.tr, {"b_t300": "Okyanus efendisi", "b_c5000": "Beş bin", "b_k50": "Fırtına", "b_g100": "Altın avcısı", "b_boss10": "Boss ustası", "b_boss50": "Boss efsanesi", "b_s30": "Ayın yıldızı", "b_lv5": "Usta kaptan", "b_caps15": "Mürettebat", "b_maps5": "Kaşif", "b_ups20": "Atölye ustası", "bd_bosses": "{n} boss yen", "bd_lv": "Bir karakteri {n}. seviyeye çıkar", "bd_caps": "{n} karakter topla", "bd_maps5": "{n} haritada 10. tura ulaş", "bd_ups": "Atölyede {n} yükseltme al"});
+Object.assign(I18N.en, {"b_t300": "Lord of the ocean", "b_c5000": "Five thousand", "b_k50": "Storm", "b_g100": "Gold hunter", "b_boss10": "Boss master", "b_boss50": "Boss legend", "b_s30": "Star of the month", "b_lv5": "Master captain", "b_caps15": "Full crew", "b_maps5": "Explorer", "b_ups20": "Workshop master", "bd_bosses": "Defeat {n} bosses", "bd_lv": "Raise a character to level {n}", "bd_caps": "Collect {n} characters", "bd_maps5": "Reach round 10 on {n} maps", "bd_ups": "Buy {n} workshop upgrades"});
+Object.assign(I18N.es, {"b_t300": "Señor del océano", "b_c5000": "Cinco mil", "b_k50": "Tormenta", "b_g100": "Cazador de oro", "b_boss10": "Maestro de jefes", "b_boss50": "Leyenda de jefes", "b_s30": "Estrella del mes", "b_lv5": "Capitán maestro", "b_caps15": "Tripulación", "b_maps5": "Explorador", "b_ups20": "Maestro del taller", "bd_bosses": "Derrota a {n} jefes", "bd_lv": "Sube un personaje al nivel {n}", "bd_caps": "Reúne {n} personajes", "bd_maps5": "Llega a la ronda 10 en {n} mapas", "bd_ups": "Compra {n} mejoras del taller"});
+Object.assign(I18N.pt, {"b_t300": "Senhor do oceano", "b_c5000": "Cinco mil", "b_k50": "Tempestade", "b_g100": "Caçador de ouro", "b_boss10": "Mestre dos chefes", "b_boss50": "Lenda dos chefes", "b_s30": "Estrela do mês", "b_lv5": "Capitão mestre", "b_caps15": "Tripulação", "b_maps5": "Explorador", "b_ups20": "Mestre da oficina", "bd_bosses": "Derrote {n} chefes", "bd_lv": "Leve um personagem ao nível {n}", "bd_caps": "Reúna {n} personagens", "bd_maps5": "Chegue à rodada 10 em {n} mapas", "bd_ups": "Compre {n} melhorias da oficina"});
+Object.assign(I18N.de, {"b_t300": "Herr des Ozeans", "b_c5000": "Fünftausend", "b_k50": "Sturm", "b_g100": "Goldjäger", "b_boss10": "Bossmeister", "b_boss50": "Bosslegende", "b_s30": "Stern des Monats", "b_lv5": "Meisterkapitän", "b_caps15": "Mannschaft", "b_maps5": "Entdecker", "b_ups20": "Werkstattmeister", "bd_bosses": "Besiege {n} Bosse", "bd_lv": "Bring eine Figur auf Stufe {n}", "bd_caps": "Sammle {n} Figuren", "bd_maps5": "Erreiche Runde 10 auf {n} Karten", "bd_ups": "Kaufe {n} Werkstatt-Upgrades"});
+Object.assign(I18N.ar, {"b_t300": "سيد المحيط", "b_c5000": "خمسة آلاف", "b_k50": "العاصفة", "b_g100": "صائد الذهب", "b_boss10": "سيد الزعماء", "b_boss50": "أسطورة الزعماء", "b_s30": "نجم الشهر", "b_lv5": "القبطان الخبير", "b_caps15": "الطاقم", "b_maps5": "المستكشف", "b_ups20": "سيد الورشة", "bd_bosses": "اهزم {n} زعيمًا", "bd_lv": "ارفع شخصية إلى المستوى {n}", "bd_caps": "اجمع {n} شخصية", "bd_maps5": "بلغ الجولة 10 في {n} خرائط", "bd_ups": "اشترِ {n} ترقية من الورشة"});
 /* ---------- Character levels: experience from every catch, a small damage bonus per level ---------- */
 const LV_XP = [0, 150, 500, 1200, 3000, 7000, 15000];
 let xpMap = ls.get('sekme-xp', {}), xpDirty = false;
@@ -4523,7 +4605,7 @@ function openProfile(tab){
       body.appendChild(g); }
     else if (pfTab === 'skins'){ body.appendChild(baitPanel(sk, { buy:false, count:T('pf_skins_n', { a:sk.length, b:SKINS.length }), after:draw })); }
     else { const BL = pfTab === 'badges' ? badgeList() : pfTab === 'quests' ? questList() : eventList(); BL.box.classList.add('pfin');
-      if (pfTab === 'badges'){ sec(T('b_note', { a:BL.n, b:BL.of })); BL.box.querySelectorAll('.bdg').forEach(d => { d.tabIndex = 0; d.setAttribute('role', 'button'); const say = () => toast(d.children[1].textContent + ': ' + d.children[2].textContent, 2400); d.addEventListener('click', say); d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); say(); } }); }); }
+      if (pfTab === 'badges'){ BL.box.insertAdjacentHTML('afterbegin', `<div class="bhead"><h3><i aria-hidden="true">≈</i>${T('lb_badges')}<i aria-hidden="true">≈</i></h3><span class="bcount" aria-label="${qa(T('b_note', { a:BL.n, b:BL.of }))}">${BL.n}/${BL.of}</span></div>`); BL.box.querySelectorAll('.bdg').forEach(d => { d.tabIndex = 0; d.setAttribute('role', 'button'); const say = () => toast(d.children[1].textContent + ': ' + d.children[2].textContent, 2400); d.addEventListener('click', say); d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); say(); } }); }); }
       if (pfTab === 'events') sec(T('ev_note', { n:eventDaysLeft() }));
       body.appendChild(BL.box); }
     sh.querySelectorAll('.pftabs button').forEach(b => b.addEventListener('click', () => { pfTab = b.dataset.tab; draw(); sh.querySelector(`.pftabs button[data-tab="${pfTab}"]`).focus(); }));
