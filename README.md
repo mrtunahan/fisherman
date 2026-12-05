@@ -85,7 +85,8 @@ Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 pat
 ## Ekranlar
 
 - **Açılış:** Hooook logosu, canlı bir deniz sahnesinde. Oyun yalnızca "Başlamak için dokun" düğmesiyle açılır. Ardından günde bir kez haftanın etkinlikleri, sonra günlük ödül gelir.
-- **Haritalar (ana ekran):** Açılıştan sonra gelen ekran; oyundan üstteki Haritalar düğmesiyle dönülür. Üstte solda oltalar (yeşil, kırmızı, mavi), sağda altın perçinli açık renk levhalarda durur; altta Atölye, Sıralama, Profil, Ayarlar sekmeleri iskele korkuluğuna iple asılı yuvarlak madalyonlardır. Levhaların ve madalyonların çerçevesi ile korkuluk ortadaki haritanın rengine bürünür. Yolda bir tekne oyuncunun bulunduğu haritaya ilerler; her durağın yanında yalnızca haritanın adı yazar.
+- **Haritalar (ana ekran):** Açılıştan sonra gelen ekran; oyundan üstteki Haritalar düğmesiyle dönülür. Solda olta sayacı (🎣 3/3), sağda altın (🪙) koyu deniz yeşili haplardadır; altta Atölye, Sıralama, Profil, Ayarlar krem renkli yuvarlak bir şeritte durur (yeni bir şey varsa pembe nokta). Yolda bir tekne oyuncunun bulunduğu haritaya ilerler; her durağın yanında yalnızca haritanın adı yazar.
+- **Oyun ekranı:** Üstte durdurma tuşu ve olta hapı (koyu deniz yeşili), ortada haritanın adı, sağda canlı pembe kalpler. Yaratık kırılınca renkli parçalar ve beyaz damlacıklar saçılır (sıcak haritalarda kıvılcım); top çarptığı yerde kısa kıvılcım çizer, suya inerken küçük bir sıçrama yapar.
 - **Harita kartı:** Bir haritaya dokununca ortada açılır: haritanın kaptanlı resmi, numarası, sonraki haritanın nasıl açılacağı ve iki düğme (Serbest, Zamana Karşı). Kilitli haritada açılma koşulu ve elmasla açma görünür.
 - **Atölye:** Yükseltmeler, kaptanlar, görünümler ve elmas.
 - **Sıralama:** Serbest oyunun en iyi turu ve zamana karşı skoru dünya genelinde. Düello da bu ekrandadır.
@@ -100,7 +101,9 @@ Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 pat
 
 ## Diller ve erişilebilirlik
 
-Türkçe, English, Español, Português, Deutsch, العربية. Arapçada ekran sağdan sola döner. Dil telefonun dilinden seçilir, Ayarlar'dan değiştirilebilir. Ayarlar'da ses, titreşim, otomatik hızlanma ve "hareketi azalt" seçenekleri vardır. Büyük sayılar 1k, 1.5k, 2M biçiminde gösterilir. Telefon, tablet ve geniş ekran düzenleri vardır.
+Türkçe, English, Español, Português, Deutsch, العربية. 25 haritanın bütün yaratık adları, notları ve kaptan unvanları altı dilde çevrilidir. Arapçada ekran sağdan sola döner. Dil telefonun dilinden seçilir, Ayarlar'dan değiştirilebilir. Ayarlar'da ses, titreşim, otomatik hızlanma ve "hareketi azalt" seçenekleri vardır. Büyük sayılar 1k, 1.5k, 2M biçiminde gösterilir. Telefon, tablet ve geniş ekran düzenleri vardır.
+
+**Akıcılık:** Tahtadaki her yaratığın karo zemini, kırpılmış resmi ve can etiketi küçük önbellek resimlerinden çizilir; yakalamalarda altın ve sekme noktaları kare başına en çok bir kez güncellenir. Telefon yavaş kalırsa oyun kendiliğinden hafif moda geçer.
 
 ## Bilgisayarda denemek
 
