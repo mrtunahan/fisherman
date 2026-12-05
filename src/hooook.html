@@ -2300,7 +2300,7 @@ const selFor = w => w === 'sea' ? fishers.sel : w === 'arcane' ? fishers.msel : 
 const selId = () => selFor(WORLD);
 const setSel = id => { if (WORLD === 'sea') fishers.sel = id; else if (WORLD === 'arcane') fishers.msel = id; else (fishers.pick = fishers.pick || {})[WORLD] = id; };
 const mapOfChar = f => MAPS.find(m => MAPDEF[m].chars.includes(f)) || 'sea';
-const charThumb = f => { if (f.pic) return 'maps/' + f.pic + '-t.webp'; const m = mapOfChar(f); return m === 'sea' ? fisherThumb(f) : m === 'arcane' ? mageThumb(f) : heroThumb(f, m); };
+const charThumb = f => { if (f.pack) return f.thumbUrl || PX; if (f.pic) return 'maps/' + f.pic + '-t.webp'; const m = mapOfChar(f); return m === 'sea' ? fisherThumb(f) : m === 'arcane' ? mageThumb(f) : heroThumb(f, m); };
 // the figure on screen follows the world; the bonus stays the one the run started with
 const charNow = () => { const f = fisherOf(S.fisher); return charList().includes(f) ? f : fisherOf(selId()); };
 let fishers = Object.assign({ own:['ali'], sel:'ali' }, (() => { try{ return JSON.parse(localStorage.getItem('sekme-fishers')) || {}; }catch(e){ return {}; } })());
@@ -3332,14 +3332,26 @@ ar:{ r_fish:"مخلوقات", g_h:"كيف تلعب في الجزيرة", g_li4:"
 const NEWMAPS = PACK_MAPS.map(P => P.id);
 PACK_MAPS.forEach(P => {
   const m = P.id, bombOf = { CASTLE_BOMB, VIKING_BOMB, EGYPT_BOMB };
-  const sp = P.sp.map(([n, note, from, upto, img]) => ({ set:m, n, kind:'beast', from, upto, col:P.col, note, img, card:1 }));
+  const sp = P.sp.map(([n, note, from, upto]) => ({ set:m, n, kind:'beast', from, upto, col:P.col, note, card:1 }));
   const list = sp.slice(0, 15).concat([sp[21]]), alt = sp.slice(15, 21);
-  const chars = P.caps.map((id, i) => { const f = hero(id, [0, 5000, 9000, 15000, 22000][i], [0, 60, 100, 160, 240][i], { coat:P.col, trim:'#ffd23f', hat:'none', hc:P.col, skin:'#f2c79c', face:'cap-' + id }, [{}, { sight:2 }, { income:2 }, { gold:3 }, { dmg:.15 }][i]); f.pic = 'cap-' + id; return f; });
+  const chars = P.caps.map((id, i) => { const f = hero(id, [0, 5000, 9000, 15000, 22000][i], [0, 60, 100, 160, 240][i], { coat:P.col, trim:'#ffd23f', hat:'none', hc:P.col, skin:'#f2c79c', face:true }, [{}, { sight:2 }, { income:2 }, { gold:3 }, { dmg:.15 }][i]); f.pack = m; return f; });
   const rgb = [1, 3, 5].map(i => parseInt(P.col.slice(i, i + 2), 16)).join(',');
   MAPDEF[m] = { key:'-' + m, day:m + '-', fld:m[0].toUpperCase() + m.slice(1), name:'w_' + m, desc:'wt_' + m, list, alt, bomb:Object.assign({}, bombOf[P.bomb], { set:m }), chars, paper:P.paper, thumb:P.thumb, floor:P.floor, line:P.col, spark:`rgba(${rgb},.55)`, bump:P.col, stone:P.stone, board:m + '-board' };
-  MAPS.push(m); MAPTXT[m] = ISLE_T; PK_THEME[m] = P.pk;
+  MAPS.push(m); MAPTXT[m] = ISLE_T; PK_THEME[m] = P.pk; P.cards = sp; P.chars = chars;
   Object.keys(I18N).forEach(l => { const src = PACK_I18N[l === 'tr' ? 'tr' : 'en']; P.caps.forEach((id, i) => { I18N[l]['fn_' + id] = src['fn_' + id]; I18N[l]['fr_' + id] = src['fr_' + id]; I18N[l]['fd_' + id] = I18N[l]['fd_' + CASTLE_C[i].id]; }); });
 });
+/* one picture per island holds its 21 cards, the boss and the five captains (assets/maps/pack-<map>.webp: 6x4 cells of 192px,
+   then a row of 230x250 portraits); it is cut into small canvases (drawn on the board) and
+   blob URLs (for pages) once loaded; until then the cards stay blank */
+const PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', PACK_LOAD = {};
+function packLoad(m){ const P = PACK_MAPS.find(x => x.id === m); if (!P || PACK_LOAD[m]) return; PACK_LOAD[m] = 1;
+  const im = new Image(); im.decoding = 'async';
+  im.onload = () => { const cut = (x, y, w, h, ow, oh, done) => { const c = document.createElement('canvas'); c.width = ow; c.height = oh; c.getContext('2d').drawImage(im, x, y, w, h, 0, 0, ow, oh);
+      done(c, null); SVG_V++; try { c.toBlob(b => { if (b) done(c, URL.createObjectURL(b)); }, 'image/webp', .86); } catch (e) {} };
+    [...P.cards.slice(0, 21), P.cards[21]].forEach((sp, i) => { const j = i < 21 ? i : 21; cut((j % 6) * 192, (j / 6 | 0) * 192, 192, 192, 192, 192, (c, u) => { sp.cv = c; if (u) sp.img = u; }); });
+    P.chars.forEach((f, i) => { cut(i * 230, 768, 230, 250, 230, 250, (c, u) => { if (u) f.fullUrl = u; }); cut(i * 230, 768, 230, 177, 200, 154, (c, u) => { f.look.faceCv = c; if (u) f.thumbUrl = u; }); }); };
+  im.onerror = () => { PACK_LOAD[m] = 0; }; im.src = 'maps/pack-' + m + '.webp'; }
+function packWarm(first){ packLoad(first); (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => NEWMAPS.forEach(packLoad), { timeout:4000 }); }
 ['en', 'es', 'pt', 'de', 'ar'].forEach(l => { Object.keys(PACK_SP_EN).forEach(n => { if (!SP_TXT[l][n]) SP_TXT[l][n] = PACK_SP_EN[n]; }); });
 /* species names and notes for the three new maps: [en, es, pt, de, ar] each as [name, note] */
 {
@@ -3640,7 +3652,7 @@ function openAtlas(){
 function zoomCap(f, from){
   document.querySelector('.capzoom')?.remove();
   const z = document.createElement('div'); z.className = 'capzoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', T('fn_' + f.id));
-  z.innerHTML = `<figure class="cz-card${f.pic ? ' tall' : ''}"><img alt="" src="${f.pic ? 'maps/' + f.pic + '.webp' : charThumb(f)}"><figcaption><b>${T('fn_' + f.id)}</b><span>${T('fr_' + f.id)} · ${T('lv', { n:charLevel(f.id) })}</span></figcaption></figure>`;
+  z.innerHTML = `<figure class="cz-card${f.pic || f.pack ? ' tall' : ''}"><img alt="" src="${f.pack ? f.fullUrl || PX : f.pic ? 'maps/' + f.pic + '.webp' : charThumb(f)}"><figcaption><b>${T('fn_' + f.id)}</b><span>${T('fr_' + f.id)} · ${T('lv', { n:charLevel(f.id) })}</span></figcaption></figure>`;
   const card = z.querySelector('.cz-card');
   if (from){ const r = from.getBoundingClientRect(); z.style.setProperty('--fx', (r.left + r.width / 2 - innerWidth / 2) + 'px'); z.style.setProperty('--fy', (r.top + r.height / 2 - innerHeight / 2) + 'px'); }
   const close = () => { if (z.classList.contains('out')) return; z.classList.add('out'); setTimeout(() => z.remove(), SET.calm ? 0 : 220); document.removeEventListener('keydown', key); };
@@ -4193,6 +4205,7 @@ function bossTurn(){
 const spPicC = {};
 function spPic(sp){
   if (sp.img) return sp.img;
+  if (sp.card) return PX;
   if (sp.svg) return svgImg(sp).src;
   if (spPicC[sp.n]) return spPicC[sp.n];
   const c = document.createElement('canvas'); c.width = c.height = 160; const keep = cx; cx = c.getContext('2d'); cx.translate(80, 80); cx.scale(2.2, 2.2);
@@ -5085,7 +5098,7 @@ function setWorld(w){ WORLD = MAPS.includes(w) ? w : 'sea'; ls.set('sekme-world'
 /* character pictures are fetched ahead of time: the map in view first, the rest once the page is idle, so tabs open with their faces already there */
 const WARM = new Map();
 function warmPic(src){ if (!src || WARM.has(src) || src.startsWith('data:')) return; const im = new Image(); im.decoding = 'async'; im.src = src; WARM.set(src, im); }
-function warmChars(w){ const one = m => MAPDEF[m].chars.forEach(f => { if (f.pic) warmPic('maps/' + f.pic + '-t.webp'); });
+function warmChars(w){ packWarm(w); const one = m => MAPDEF[m].chars.forEach(f => { if (f.pic) warmPic('maps/' + f.pic + '-t.webp'); });
   try { one(w); } catch (e) {}
   const rest = () => { MAPS.forEach(m => { try { one(m); MAPDEF[m].chars.forEach(f => { if (f.pic && m === w) warmPic('maps/' + f.pic + '.webp'); }); } catch (e) {} }); };
   (window.requestIdleCallback || (f => setTimeout(f, 1200)))(rest, { timeout:3000 }); }
@@ -5558,14 +5571,15 @@ const SP_IMG = {};
 function spImg(sp){ let im = SP_IMG[sp.img]; if (!im){ im = SP_IMG[sp.img] = new Image(); im.onload = () => { SVG_V++; }; im.src = sp.img; } return im.complete && im.naturalWidth ? im : null; }
 // a picture creature breathes and bobs a little; false while the picture is still loading
 function drawImgSp(sp, w, t, b){
-  const im = spImg(sp); if (!im) return false;
+  const im = sp.card ? sp.cv : spImg(sp); if (!im) return false;
   if (sp.card){ const br = 1 + Math.sin(t * 2.4 + (b.ph || 0)) * .015, s = w * 1.02 * br; cx.drawImage(im, -s / 2, -s / 2, s, s); return true; }
   const ph = b.ph || 0, puff = sp === PUFFER || sp === SHROOM || sp.kind === 'coco' || sp.kind === 'popcorn' || sp.kind === 'pot' || sp.kind === 'nova', br = 1 + Math.sin(t * (puff ? 4 : 2.4) + ph) * (puff ? .06 : .03), k = w * 1.02 * (sp.big ? 1.08 : 1) * br / Math.max(im.naturalWidth, im.naturalHeight);
   const iw = im.naturalWidth * k, ih = im.naturalHeight * k, bob = Math.sin(t * 2.2 + ph) * w * .025, tilt = Math.sin(t * 1.8 + ph) * .04;
   cx.save(); cx.translate(0, bob); cx.rotate(tilt); cx.drawImage(im, -iw / 2, -ih / 2, iw, ih); cx.restore(); return true;
 }
 function drawSpecies(sp, w, t, b){
-  if (sp.img && drawImgSp(sp, w, t, b)) return;
+  if (sp.card && !sp.cv) return;
+  if ((sp.img || sp.cv) && drawImgSp(sp, w, t, b)) return;
   if (sp.svg){ drawSvgSp(sp, w, t, b); return; }
   if (sp.set) drawMore(sp, w, t, b); else if (sp.arc) drawMonster(sp, w, t, b); else if (sp === PUFFER) drawPuffer(w, t, b); else if (sp.kind) drawCreature(sp, w, t, b); else drawFish(sp, w, t, b);
 }
@@ -6462,13 +6476,11 @@ function drawTool(map, hx, hy, ang, len, t, ct){
     cx.fillStyle = '#ff48b0'; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.3; cx.beginPath(); cx.arc(tx, ty, 4 + boost * 1.5, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(tx - 1.2, ty - 1.4, 1.1, 0, 7); cx.fill(); }
 }
 /* extra headwear for the new heroes, drawn over drawMage's body and face */
-const FACES = {};
-function faceImg(n){ let o = FACES[n]; if (!o){ o = FACES[n] = new Image(); o.src = 'maps/' + n + '-t.webp'; } return o.complete && o.naturalWidth ? o : null; }
 // the pack's captains ride as a round portrait over a small coat
-function drawFace(L, t){ const sx = -6, ink = '#1f1d1a', bob = Math.sin((t || 0) * 2) * .6, im = faceImg(L.face);
+function drawFace(L, t){ const sx = -6, ink = '#1f1d1a', bob = Math.sin((t || 0) * 2) * .6, im = L.faceCv;
   cx.strokeStyle = ink; cx.lineWidth = 1.5; cx.fillStyle = L.coat; cx.beginPath(); cx.moveTo(sx - 11, -6); cx.lineTo(sx - 8, -20); cx.quadraticCurveTo(sx, -24, sx + 8, -20); cx.lineTo(sx + 11, -6); cx.closePath(); cx.fill(); cx.stroke();
   const cy = -33 + bob, r = 13; cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(sx, cy, r + 2.2, 0, 7); cx.fill(); cx.stroke();
-  cx.save(); cx.beginPath(); cx.arc(sx, cy, r, 0, 7); cx.clip(); if (im){ const sw = im.naturalHeight * .86, sx0 = (im.naturalWidth - sw) / 2; cx.drawImage(im, sx0, 0, sw, sw, sx - r, cy - r, r * 2, r * 2); } else { cx.fillStyle = L.skin; cx.fill(); } cx.restore();
+  cx.save(); cx.beginPath(); cx.arc(sx, cy, r, 0, 7); cx.clip(); if (im){ const sw = im.height * .86, sx0 = (im.width - sw) / 2; cx.drawImage(im, sx0, 0, sw, sw, sx - r, cy - r, r * 2, r * 2); } else { cx.fillStyle = L.skin; cx.fill(); } cx.restore();
   cx.strokeStyle = L.coat; cx.lineWidth = 2; cx.beginPath(); cx.arc(sx, cy, r + .8, 0, 7); cx.stroke(); cx.strokeStyle = ink; cx.lineWidth = 1.5; }
 function drawHero(L, t){
   if (L.face){ drawFace(L, t); return; }
