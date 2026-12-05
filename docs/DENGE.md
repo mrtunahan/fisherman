@@ -89,3 +89,10 @@ Oltalar geç oyunda sadece birkaç tur kazandırıyor, çünkü orada zorluk hı
 - **Zamana karşı** (günlük tahtanın yerine): 180 saniye, skor yakalanan canlı sayısıdır. Süre yalnızca tahta oynanırken akar (joker seçimi ve menüler süreyi durdurur). *Ek süre* jokeri +20 sn, tahtaya düşen saat +5 sn (2. turdan sonra her sırada %40 ihtimal). Yükseltmeler ve kaptan güçleri kapalıdır. En iyi skor `ta` alanıyla dünya sıralamasına gider.
 - **Harita yolu:** Haritalar sırayla açılır. Her haritada boss, bir sonraki haritanın eşiğine kadar her 10 turda bir gelir; eşiği geçince her 25 turda bir. Boss sayıları: Deniz 3, Akademi 3, Uzay 4, Dino 5, Şeker 6, Arena 7, Samuray 8, Viking 9, Mısır 10, Kale 10. Bir haritanın bütün bossları yenilince (oyunlar arasında birikir) sonraki harita açılır. Eski kuralla açılmış haritalar açık kalır.
 - **Harita zorluğu:** Yaratık ve boss canı ile altın ödülü haritaya göre çarpılır: Deniz/Akademi ×1, Uzay ×1.1, Dino ×1.2, Şeker ×1.3, Arena ×1.4, Samuray ×1.5, Viking ×1.6, Mısır ×1.8, Kale ×2.
+
+## Reklam ve ekonomi (5 Aralık 2026)
+
+- **Oyun ortasında reklam yok.** Her 10 turdaki reklam arası kaldırıldı. Ara reklam yalnızca iki oyun arasında gelir: ilk gün ve ilk 3 oyunda hiç, sonra en çok 3 dakikada bir. "Altınla geç" (50 altın) kaldırıldı; oyun başına binlerce altın kazanıldığı için reklamı fiilen hiç göstermiyordu.
+- **Ödüllü reklam günde 10** (önceden 5): devam (oyun başına bir), altını 2 katına çıkarma (oyun başına bir), günlük ödülü 2 katı alma, olta, seri kurtarma.
+- **Oltalar altınla alınmaz:** 1 olta 4 elmas, hepsi en çok 10 elmas, ya da ödüllü reklam, ya da 10 dakika beklemek. Önceden 120 altın olduğu için olta sınırı anlamsızdı.
+- **Altın kazancı ×0,7** (`GOLD_K`): yakalama geliri ve boss sandığı. Altın canlının +15'i, görev ve rozet ödülleri aynı kaldı. Yukarıdaki tablolardaki "oyun başı altın" değerleri bundan önceye aittir.

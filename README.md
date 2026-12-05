@@ -23,7 +23,7 @@ Yemi fırlatıp sektirdiğin, yaratıkları sınıra ulaşmadan yakaladığın b
 
 - **Oltalar** kalıcı hakkındır: en fazla 3 olta birikir, her 10 dakikada bir dolar. Can yükseltmesi en fazla 3 olta daha ekler. Oynamaya başlamak için en az 1 olta gerekir; olta, oyunun **3 kalbi bitince** (zamana karşı modda süre bitince ya da oyun yarıda bırakılıp yenisi başlatılınca) **1 adet** düşer ve 10 dakikalık sayaç o anda başlar. Menülerde gezinmek ve kayıtlı oyuna dönmek olta harcamaz.
 - **Kalpler** yalnızca oyunun içindedir: her oyunda **3 kalp** vardır, kalpler bitince oyun biter.
-- Olta beklemek istemezsen altınla (1 olta 120, hepsi en çok 300 altın) ya da ödüllü reklamla (günde 5 kez) doldurursun.
+- Olta beklemek istemezsen ödüllü reklamla ya da elmasla (1 olta 4, hepsi en çok 10 elmas) doldurursun. Oltalar altınla alınmaz.
 
 ## Haritalar ve bosslar
 
@@ -97,7 +97,8 @@ Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 pat
 ## Satın alma ve reklam
 
 - **Elmas:** Google Play üzerinden alınır: 100 elmas 4,99 $, 550 elmas 11,99 $, 1.200 elmas 19,99 $. Atölye'de altına çevrilir (20 → 1k, 100 → 6k, 250 → 16k). Reklamları kaldırma ve başlangıç paketi de satılır. Kurulumu [docs/ANDROID.md](docs/ANDROID.md) içinde.
-- **Reklam:** Her 10 turda bir reklam arası vardır. Ödüllü reklamla olta alınır ya da oyun sonunda bir kez devam edilir. Uygulamada Google AdMob kullanılır, tarayıcıda bir yer tutucu çıkar.
+- **Reklam:** Oyunun ortasında reklam yoktur. Tek ara reklam iki oyun arasında, "Yeniden"e basınca gelir: ilk gün ve ilk 3 oyunda hiç gelmez, en çok 3 dakikada bir gelir, altınla geçilemez (sadece "Reklamları kaldır" kapatır).
+- **Ödüllü reklam (isteğe bağlı, günde en çok 10):** oyun sonunda bir kez devam etmek, oyunda kazanılan altını 2 katına çıkarmak, günlük ödülü 2 katı almak, olta doldurmak, seriyi kurtarmak. Uygulamada Google AdMob kullanılır, tarayıcıda bir yer tutucu çıkar.
 
 ## Diller ve erişilebilirlik
 

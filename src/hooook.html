@@ -249,6 +249,7 @@ html{overflow-x:hidden}
 .qst b{grid-column:1/-1;font:800 .86rem var(--display)}.qst .bar2{height:10px;border:1.5px solid var(--ink);background:#fff}.qst .bar2 i{display:block;height:100%;background:var(--green)}
 .qst span{grid-column:1;font:600 .7rem var(--mono)}.qst em{grid-column:2;grid-row:2/4;display:flex;gap:3px;align-items:center;font:800 .8rem var(--display);font-style:normal}.qst em svg{width:14px;height:14px}
 .qst.got{background:#e5f5ea}.quests .note svg{width:13px;height:13px;vertical-align:-2px}
+.ctl.contb.x2b{background:var(--yellow)}
 .ctl.contb{width:100%;flex-direction:column;justify-content:center;gap:2px;background:var(--green);color:var(--ink);margin-bottom:8px;font-size:.86rem}.ctl.contb small{font:500 .7rem var(--display);text-transform:none}
 .radbox{position:absolute;inset:0;z-index:8;background:rgba(31,29,26,.92);color:#f2f0ea;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}.radbox b{font:900 1.6rem var(--display)}.radbox span{font:500 .8rem var(--display);opacity:.8}.radbox em{font:700 1.4rem var(--mono);font-style:normal;color:var(--yellow)}
 .online{display:grid;gap:8px}.online label{display:grid;gap:4px;font:600 .72rem var(--mono);text-transform:uppercase}.online input{border:2px solid var(--ink);border-radius:3px;padding:9px;font:600 .9rem var(--display);background:#fff;color:var(--ink);min-width:0}.online small{font:500 .72rem var(--display);color:var(--ink2)}.online .drow{display:flex;gap:8px}.online .drow input{flex:1}.online .ctl{justify-content:center}
@@ -1354,7 +1355,7 @@ tr:{
   g_gold_h:'Altın ve Atölye', g_gold_p:'Yakaladığın her canlı altın verir. Altın oyunlar arasında birikir; sağ üstteki altına dokunup Atölye\'den kalıcı yükseltme alırsın.',
   g_daily_h:'Günlük tahta', g_daily_p:'Herkes aynı gün aynı dizilişle oynar. Atölye yükseltmeleri burada geçmez; herkes eşit başlar.',
   g_rank_h:'Sıralama', g_rank_p:'En çok ilerlediğin tur sıralamaya yazılır. Sıralama ekranından ya da oyun sonunda sonucunu paylaşabilirsin.',
-  g_ads_h:'Reklam arası', g_ads_p:'Her 10 turda bir kısa reklam arası gelir. İstersen biraz altınla reklamı geçebilirsin.',
+  g_ads_h:'Reklam arası', g_ads_p:'Oyunun ortasında reklam yoktur. İlk gün ve ilk 3 oyundan sonra, iki oyun arasında en çok 3 dakikada bir kısa reklam gelebilir. Ödüllü reklamlar (devam, altını 2 katına çıkarma, kalp) isteğe bağlıdır.',
   g_btn_h:'Düğmeler', g_fast_d:'Uçuştaki yemleri üç kat hızlı oynatır. Uzun atışlarda oyun kendiliğinden de hızlanır.', g_recall:'Geri çek', g_recall_d:'Yemleri hemen kayığa döndürür, tur biter.', g_set_d:'Ses, titreşim, dil ve rehber.',
   unknown:'Bilinmeyen tür', not_met:'Henüz karşılaşmadın.', bomb:'bomba',
   tut1a:'PARMAĞINI EKRANDA AŞAĞI ÇEK', tut1b:'BIRAKINCA YEM YUKARI GİDER', tut2a:'PEMBE SOLUCANLAR', tut2b:'BİR SONRAKİ ATIŞA +1 YEM VERİR', tut3a:'CANLILAR DENİZE ULAŞIRSA', tut3b:'BİR KALBİN GİDER',
@@ -1389,7 +1390,7 @@ en:{
   g_gold_h:'Gold and the Workshop', g_gold_p:'Every catch gives gold. Gold carries over between runs; tap the gold at the top right to buy permanent upgrades in the Workshop.',
   g_daily_h:'Daily board', g_daily_p:'Everyone plays the same layout on the same day. Workshop upgrades do not apply here; everyone starts equal.',
   g_rank_h:'Leaderboard', g_rank_p:'Your furthest round goes on the leaderboard. Share your result from the leaderboard or at the end of a run.',
-  g_ads_h:'Ad break', g_ads_p:'Every 10 rounds there is a short ad break. You can skip it with a little gold.',
+  g_ads_h:'Ad break', g_ads_p:'There are no ads in the middle of a run. After your first day and first 3 runs, a short ad may come between runs, at most once every 3 minutes. Rewarded ads (continue, double gold, a heart) are optional.',
   g_btn_h:'Buttons', g_fast_d:'Plays the bait in flight three times faster. Long throws also speed up by themselves.', g_recall:'Reel in', g_recall_d:'Brings the bait straight back to the boat and ends the round.', g_set_d:'Sound, vibration, language and guide.',
   unknown:'Unknown species', not_met:'Not met yet.', bomb:'bomb',
   tut1a:'PULL YOUR FINGER DOWN', tut1b:'RELEASE AND THE BAIT FLIES UP', tut2a:'PINK WORMS', tut2b:'GIVE +1 BAIT FOR THE NEXT THROW', tut3a:'IF CREATURES REACH THE SEA', tut3b:'YOU LOSE A HEART',
@@ -1424,7 +1425,7 @@ es:{
   g_gold_h:'Oro y Taller', g_gold_p:'Cada captura da oro. El oro se guarda entre partidas; toca el oro arriba a la derecha para comprar mejoras permanentes en el Taller.',
   g_daily_h:'Tablero diario', g_daily_p:'Todos juegan la misma disposición el mismo día. Las mejoras del Taller no cuentan aquí; todos empiezan igual.',
   g_rank_h:'Clasificación', g_rank_p:'Tu ronda más lejana entra en la clasificación. Comparte tu resultado desde la clasificación o al final de la partida.',
-  g_ads_h:'Pausa publicitaria', g_ads_p:'Cada 10 rondas hay una breve pausa con anuncio. Puedes saltarla con un poco de oro.',
+  g_ads_h:'Pausa publicitaria', g_ads_p:'No hay anuncios en medio de una partida. Tras tu primer día y tus 3 primeras partidas, puede salir un anuncio breve entre partidas, como mucho cada 3 minutos. Los anuncios con premio (seguir, doble oro, un corazón) son opcionales.',
   g_btn_h:'Botones', g_fast_d:'Juega los cebos en vuelo tres veces más rápido. Los lanzamientos largos también se aceleran solos.', g_recall:'Recoger', g_recall_d:'Devuelve los cebos al bote y termina la ronda.', g_set_d:'Sonido, vibración, idioma y guía.',
   unknown:'Especie desconocida', not_met:'Aún no la has visto.', bomb:'bomba',
   tut1a:'DESLIZA EL DEDO HACIA ABAJO', tut1b:'AL SOLTAR, EL CEBO SUBE', tut2a:'GUSANOS ROSAS', tut2b:'DAN +1 CEBO PARA EL SIGUIENTE TIRO', tut3a:'SI LAS CRIATURAS LLEGAN AL MAR', tut3b:'PIERDES UN CORAZÓN',
@@ -1459,7 +1460,7 @@ pt:{
   g_gold_h:'Ouro e Oficina', g_gold_p:'Cada captura dá ouro. O ouro fica guardado entre partidas; toque no ouro no canto superior para comprar melhorias permanentes na Oficina.',
   g_daily_h:'Tabuleiro diário', g_daily_p:'Todos jogam o mesmo tabuleiro no mesmo dia. As melhorias da Oficina não valem aqui; todos começam iguais.',
   g_rank_h:'Ranking', g_rank_p:'Sua rodada mais distante entra no ranking. Compartilhe seu resultado pelo ranking ou no fim da partida.',
-  g_ads_h:'Intervalo de anúncio', g_ads_p:'A cada 10 rodadas há um intervalo curto com anúncio. Você pode pulá-lo com um pouco de ouro.',
+  g_ads_h:'Intervalo de anúncio', g_ads_p:'Não há anúncios no meio de uma partida. Depois do primeiro dia e das 3 primeiras partidas, pode aparecer um anúncio curto entre partidas, no máximo a cada 3 minutos. Os anúncios premiados (continuar, ouro em dobro, um coração) são opcionais.',
   g_btn_h:'Botões', g_fast_d:'Roda as iscas em voo três vezes mais rápido. Lançamentos longos também aceleram sozinhos.', g_recall:'Recolher', g_recall_d:'Traz as iscas de volta ao barco e encerra a rodada.', g_set_d:'Som, vibração, idioma e guia.',
   unknown:'Espécie desconhecida', not_met:'Ainda não encontrada.', bomb:'bomba',
   tut1a:'PUXE O DEDO PARA BAIXO', tut1b:'AO SOLTAR, A ISCA SOBE', tut2a:'MINHOCAS ROSA', tut2b:'DÃO +1 ISCA NO PRÓXIMO LANCE', tut3a:'SE AS CRIATURAS CHEGAREM AO MAR', tut3b:'VOCÊ PERDE UM CORAÇÃO',
@@ -1494,7 +1495,7 @@ de:{
   g_gold_h:'Gold und Werkstatt', g_gold_p:'Jeder Fang bringt Gold. Gold bleibt zwischen den Spielen erhalten; tippe oben rechts auf das Gold, um in der Werkstatt dauerhafte Verbesserungen zu kaufen.',
   g_daily_h:'Tagesbrett', g_daily_p:'Alle spielen am selben Tag dasselbe Brett. Werkstatt-Verbesserungen gelten hier nicht; alle starten gleich.',
   g_rank_h:'Bestenliste', g_rank_p:'Deine weiteste Runde kommt in die Bestenliste. Teile dein Ergebnis aus der Bestenliste oder am Spielende.',
-  g_ads_h:'Werbepause', g_ads_p:'Alle 10 Runden gibt es eine kurze Werbepause. Du kannst sie mit etwas Gold überspringen.',
+  g_ads_h:'Werbepause', g_ads_p:'Mitten im Spiel gibt es keine Werbung. Nach deinem ersten Tag und den ersten 3 Spielen kann zwischen zwei Spielen kurze Werbung kommen, höchstens alle 3 Minuten. Belohnte Werbung (weiterspielen, doppeltes Gold, ein Herz) ist freiwillig.',
   g_btn_h:'Tasten', g_fast_d:'Lässt fliegende Köder dreimal so schnell laufen. Lange Würfe werden auch von selbst schneller.', g_recall:'Einholen', g_recall_d:'Holt die Köder sofort zum Boot zurück und beendet die Runde.', g_set_d:'Ton, Vibration, Sprache und Anleitung.',
   unknown:'Unbekannte Art', not_met:'Noch nicht getroffen.', bomb:'Bombe',
   tut1a:'ZIEH DEN FINGER NACH UNTEN', tut1b:'LOSLASSEN: DER KÖDER FLIEGT HOCH', tut2a:'ROSA WÜRMER', tut2b:'GEBEN +1 KÖDER FÜR DEN NÄCHSTEN WURF', tut3a:'ERREICHEN TIERE DAS MEER', tut3b:'VERLIERST DU EIN HERZ',
@@ -1529,7 +1530,7 @@ ar:{
   g_gold_h:'الذهب والورشة', g_gold_p:'كل صيد يعطي ذهبًا. يبقى الذهب بين الألعاب؛ المس الذهب في الأعلى لشراء ترقيات دائمة من الورشة.',
   g_daily_h:'لوحة اليوم', g_daily_p:'يلعب الجميع اللوحة نفسها في اليوم نفسه. ترقيات الورشة لا تسري هنا؛ يبدأ الجميع متساوين.',
   g_rank_h:'الترتيب', g_rank_p:'تُسجَّل أبعد جولة وصلت إليها في الترتيب. شارك نتيجتك من شاشة الترتيب أو في نهاية اللعبة.',
-  g_ads_h:'فاصل إعلاني', g_ads_p:'كل 10 جولات يأتي فاصل إعلاني قصير. يمكنك تخطيه بقليل من الذهب.',
+  g_ads_h:'فاصل إعلاني', g_ads_p:'لا إعلانات في منتصف اللعب. بعد يومك الأول وأول 3 ألعاب قد يظهر إعلان قصير بين لعبتين، مرة كل 3 دقائق على الأكثر. الإعلانات بمكافأة (المتابعة، مضاعفة الذهب، قلب) اختيارية.',
   g_btn_h:'الأزرار', g_fast_d:'يشغّل الطُّعم الطائر بسرعة ثلاثة أضعاف. الرميات الطويلة تتسارع وحدها أيضًا.', g_recall:'سحب', g_recall_d:'يعيد الطُّعم إلى القارب فورًا وتنتهي الجولة.', g_set_d:'الصوت والاهتزاز واللغة والدليل.',
   unknown:'نوع غير معروف', not_met:'لم تقابله بعد.', bomb:'قنبلة',
   tut1a:'اسحب إصبعك للأسفل', tut1b:'عند الترك يصعد الطُّعم', tut2a:'الديدان الوردية', tut2b:'تعطي +1 طُعم للرمية التالية', tut3a:'إذا وصلت المخلوقات إلى البحر', tut3b:'تخسر قلبًا',
@@ -1600,7 +1601,7 @@ Object.assign(I18N.tr, {
   fn_kanca:'Kaptan Kanca', fr_kanca:'Kanca elli kaptan', fd_kanca:'Yemler %15 daha fazla hasar verir.',
   ud_life:'En çok {n} kalp birikir.',
   h_h:'Kalpler', h_note:'Her 10 dakikada bir kalp dolar', h_next:'Sonraki kalp {t} sonra', h_full:'Kalplerin dolu', h_buy1:'1 kalp', h_fill:'Hepsini doldur', h_play:'Ava çık', h_none:'Kalbin kalmadı', h_plus:'+1 kalp doldu', h_bought:'+{n} kalp',
-  g_li7:'Kalpler bir oyundan ötekine taşınır ve <b>her 10 dakikada bir</b> dolar. Beklemek istemezsen kalplere dokunup altınla kalp alabilirsin.',
+  g_li7:'Kalpler bir oyundan ötekine taşınır ve <b>her 10 dakikada bir</b> dolar. Beklemek istemezsen kalplere dokunup reklam izleyerek ya da elmasla kalp alabilirsin.',
 });
 Object.assign(I18N.en, {
   tab_fish:'Captains', f_info:'Captains are yours for good; collect as many as you like and pick any one. The bonus applies in free play.',
@@ -1611,7 +1612,7 @@ Object.assign(I18N.en, {
   fn_kanca:'Captain Hook', fr_kanca:'The hook-handed captain', fd_kanca:'Bait deals 15% more damage.',
   ud_life:'Up to {n} hearts can build up.',
   h_h:'Hearts', h_note:'A heart refills every 10 minutes', h_next:'Next heart in {t}', h_full:'Your hearts are full', h_buy1:'1 heart', h_fill:'Refill all', h_play:'Go fishing', h_none:'You are out of hearts', h_plus:'+1 heart refilled', h_bought:'+{n} hearts',
-  g_li7:'Hearts carry over from one run to the next and refill <b>every 10 minutes</b>. If you do not want to wait, tap the hearts to buy more with gold.',
+  g_li7:'Hearts carry over from one run to the next and refill <b>every 10 minutes</b>. If you do not want to wait, tap the hearts and watch an ad or use gems.',
 });
 Object.assign(I18N.es, {
   tab_fish:'Capitanes', f_info:'Los capitanes son tuyos para siempre; reúne todos los que quieras y elige cualquiera. El bonus vale en el juego libre.',
@@ -1622,7 +1623,7 @@ Object.assign(I18N.es, {
   fn_kanca:'Capitán Garfio', fr_kanca:'El capitán del garfio', fd_kanca:'Los cebos hacen un 15 % más de daño.',
   ud_life:'Puedes acumular hasta {n} corazones.',
   h_h:'Corazones', h_note:'Se recupera un corazón cada 10 minutos', h_next:'Próximo corazón en {t}', h_full:'Tienes todos los corazones', h_buy1:'1 corazón', h_fill:'Llenar todo', h_play:'A pescar', h_none:'Te quedaste sin corazones', h_plus:'+1 corazón recuperado', h_bought:'+{n} corazones',
-  g_li7:'Los corazones pasan de una partida a otra y se recuperan <b>cada 10 minutos</b>. Si no quieres esperar, toca los corazones y compra más con oro.',
+  g_li7:'Los corazones pasan de una partida a otra y se recuperan <b>cada 10 minutos</b>. Si no quieres esperar, toca los corazones y mira un anuncio o usa gemas.',
 });
 Object.assign(I18N.pt, {
   tab_fish:'Capitães', f_info:'Os capitães são seus para sempre; junte quantos quiser e escolha qualquer um. O bônus vale no jogo livre.',
@@ -1633,7 +1634,7 @@ Object.assign(I18N.pt, {
   fn_kanca:'Capitão Gancho', fr_kanca:'O capitão de gancho', fd_kanca:'As iscas causam 15% mais dano.',
   ud_life:'Você acumula até {n} corações.',
   h_h:'Corações', h_note:'Um coração volta a cada 10 minutos', h_next:'Próximo coração em {t}', h_full:'Seus corações estão cheios', h_buy1:'1 coração', h_fill:'Encher tudo', h_play:'Pescar', h_none:'Seus corações acabaram', h_plus:'+1 coração recuperado', h_bought:'+{n} corações',
-  g_li7:'Os corações passam de uma partida para outra e voltam <b>a cada 10 minutos</b>. Se não quiser esperar, toque nos corações e compre mais com ouro.',
+  g_li7:'Os corações passam de uma partida para outra e voltam <b>a cada 10 minutos</b>. Se não quiser esperar, toque nos corações e veja um anúncio ou use gemas.',
 });
 Object.assign(I18N.de, {
   tab_fish:'Kapitäne', f_info:'Kapitäne gehören dir für immer; sammle so viele du willst und wähle einen davon. Der Bonus gilt im freien Spiel.',
@@ -1644,7 +1645,7 @@ Object.assign(I18N.de, {
   fn_kanca:'Kapitän Haken', fr_kanca:'Der Kapitän mit der Hakenhand', fd_kanca:'Köder machen 15 % mehr Schaden.',
   ud_life:'Bis zu {n} Herzen sammeln sich an.',
   h_h:'Herzen', h_note:'Alle 10 Minuten füllt sich ein Herz', h_next:'Nächstes Herz in {t}', h_full:'Deine Herzen sind voll', h_buy1:'1 Herz', h_fill:'Alle auffüllen', h_play:'Angeln gehen', h_none:'Keine Herzen mehr', h_plus:'+1 Herz aufgefüllt', h_bought:'+{n} Herzen',
-  g_li7:'Herzen bleiben von Spiel zu Spiel erhalten und füllen sich <b>alle 10 Minuten</b> auf. Wenn du nicht warten willst, tippe auf die Herzen und kaufe welche mit Gold.',
+  g_li7:'Herzen bleiben von Spiel zu Spiel erhalten und füllen sich <b>alle 10 Minuten</b> auf. Wenn du nicht warten willst, tippe auf die Herzen und sieh dir Werbung an oder nutze Diamanten.',
 });
 Object.assign(I18N.ar, {
   tab_fish:'القباطنة', f_info:'القباطنة ملكك للأبد؛ اجمع منهم ما تشاء واختر أيهم. المكافأة تسري في اللعب الحر.',
@@ -1655,7 +1656,7 @@ Object.assign(I18N.ar, {
   fn_kanca:'القبطان هوك', fr_kanca:'القبطان ذو الخطّاف', fd_kanca:'يحدث الطُّعم ضررًا أكبر بنسبة 15%.',
   ud_life:'يمكن أن تتجمع حتى {n} قلوب.',
   h_h:'القلوب', h_note:'يمتلئ قلب كل 10 دقائق', h_next:'القلب التالي بعد {t}', h_full:'قلوبك ممتلئة', h_buy1:'قلب واحد', h_fill:'املأ الكل', h_play:'إلى الصيد', h_none:'نفدت قلوبك', h_plus:'+1 قلب امتلأ', h_bought:'+{n} قلوب',
-  g_li7:'تنتقل القلوب من لعبة إلى أخرى وتمتلئ <b>كل 10 دقائق</b>. إن لم ترد الانتظار، المس القلوب واشترِ المزيد بالذهب.',
+  g_li7:'تنتقل القلوب من لعبة إلى أخرى وتمتلئ <b>كل 10 دقائق</b>. إن لم ترد الانتظار، المس القلوب وشاهد إعلانًا أو استخدم الجواهر.',
 });
 [['tr','Tur'],['en','Round'],['es','Ronda'],['pt','Rodada'],['de','Runde'],['ar','الجولة']].forEach(([l, w]) => { I18N[l].l_turn = w; });
 /* Species names and notes; Turkish names are the stable ids */
@@ -2193,12 +2194,12 @@ Object.assign(I18N.ar, { gd_note:'دليل اللعبة', g_set_d:'الصوت و
   g_m7:'<b>إعلانات بمكافأة:</b> شاهد إعلانًا في شاشة القلوب لتحصل على قلب (5 يوميًا)، أو مرة واحدة في نهاية اللعبة لتتابع.' });
 Object.assign(I18N.tr, { hud_left:'Rekora {n}' }); Object.assign(I18N.en, { hud_left:'{n} to best' }); Object.assign(I18N.es, { hud_left:'Faltan {n}' }); Object.assign(I18N.pt, { hud_left:'Faltam {n}' }); Object.assign(I18N.de, { hud_left:'Noch {n}' }); Object.assign(I18N.ar, { hud_left:'باقٍ {n}' });
 /* Offers (no ads, starter pack) */
-Object.assign(I18N.tr, { of_h:'Özel teklifler', of_noads:'Reklamları kaldır', of_noads_d:'Her 10 turdaki reklam arası bir daha gelmez. Ödüllü reklamlar isteğe bağlı kalır.', of_start:'Başlangıç paketi', of_start_d:'150 elmas + 5.000 altın + Kristof Kolomb', of_left:'Bitmesine {h} sa {m} dk', of_owned:'Alındı', of_restore:'Satın alımları geri yükle', of_restored:'Satın alımlar geri yüklendi', of_thanks:'Teşekkürler! Paket hesabına eklendi.' });
-Object.assign(I18N.en, { of_h:'Special offers', of_noads:'Remove ads', of_noads_d:'The ad break every 10 rounds never comes back. Rewarded ads stay optional.', of_start:'Starter pack', of_start_d:'150 diamonds + 5,000 gold + Christopher Columbus', of_left:'Ends in {h}h {m}m', of_owned:'Owned', of_restore:'Restore purchases', of_restored:'Purchases restored', of_thanks:'Thank you! The pack has been added.' });
-Object.assign(I18N.es, { of_h:'Ofertas especiales', of_noads:'Quitar anuncios', of_noads_d:'La pausa publicitaria cada 10 rondas no vuelve. Los anuncios con premio siguen siendo opcionales.', of_start:'Pack de inicio', of_start_d:'150 diamantes + 5.000 de oro + Cristóbal Colón', of_left:'Termina en {h} h {m} min', of_owned:'Comprado', of_restore:'Restaurar compras', of_restored:'Compras restauradas', of_thanks:'¡Gracias! El pack se ha añadido.' });
-Object.assign(I18N.pt, { of_h:'Ofertas especiais', of_noads:'Remover anúncios', of_noads_d:'A pausa para anúncio a cada 10 rodadas não volta mais. Os anúncios premiados continuam opcionais.', of_start:'Pacote inicial', of_start_d:'150 diamantes + 5.000 de ouro + Cristóvão Colombo', of_left:'Termina em {h}h {m}min', of_owned:'Comprado', of_restore:'Restaurar compras', of_restored:'Compras restauradas', of_thanks:'Obrigado! O pacote foi adicionado.' });
-Object.assign(I18N.de, { of_h:'Sonderangebote', of_noads:'Werbung entfernen', of_noads_d:'Die Werbepause alle 10 Runden kommt nie wieder. Belohnte Werbung bleibt freiwillig.', of_start:'Startpaket', of_start_d:'150 Diamanten + 5.000 Gold + Christoph Kolumbus', of_left:'Endet in {h} Std {m} Min', of_owned:'Gekauft', of_restore:'Käufe wiederherstellen', of_restored:'Käufe wiederhergestellt', of_thanks:'Danke! Das Paket wurde hinzugefügt.' });
-Object.assign(I18N.ar, { of_h:'عروض خاصة', of_noads:'إزالة الإعلانات', of_noads_d:'لن تعود استراحة الإعلانات كل 10 جولات. تبقى الإعلانات بمكافأة اختيارية.', of_start:'حزمة البداية', of_start_d:'150 ألماسة + 5,000 ذهب + كريستوفر كولومبوس', of_left:'ينتهي خلال {h} س {m} د', of_owned:'تم الشراء', of_restore:'استعادة المشتريات', of_restored:'تمت استعادة المشتريات', of_thanks:'شكرًا! أُضيفت الحزمة.' });
+Object.assign(I18N.tr, { of_h:'Özel teklifler', of_noads:'Reklamları kaldır', of_noads_d:'Oyunlar arasındaki reklamlar bir daha gelmez. Ödüllü reklamlar isteğe bağlı kalır.', of_start:'Başlangıç paketi', of_start_d:'150 elmas + 5.000 altın + Kristof Kolomb', of_left:'Bitmesine {h} sa {m} dk', of_owned:'Alındı', of_restore:'Satın alımları geri yükle', of_restored:'Satın alımlar geri yüklendi', of_thanks:'Teşekkürler! Paket hesabına eklendi.' });
+Object.assign(I18N.en, { of_h:'Special offers', of_noads:'Remove ads', of_noads_d:'The ads between runs never come back. Rewarded ads stay optional.', of_start:'Starter pack', of_start_d:'150 diamonds + 5,000 gold + Christopher Columbus', of_left:'Ends in {h}h {m}m', of_owned:'Owned', of_restore:'Restore purchases', of_restored:'Purchases restored', of_thanks:'Thank you! The pack has been added.' });
+Object.assign(I18N.es, { of_h:'Ofertas especiales', of_noads:'Quitar anuncios', of_noads_d:'Los anuncios entre partidas no vuelven. Los anuncios con premio siguen siendo opcionales.', of_start:'Pack de inicio', of_start_d:'150 diamantes + 5.000 de oro + Cristóbal Colón', of_left:'Termina en {h} h {m} min', of_owned:'Comprado', of_restore:'Restaurar compras', of_restored:'Compras restauradas', of_thanks:'¡Gracias! El pack se ha añadido.' });
+Object.assign(I18N.pt, { of_h:'Ofertas especiais', of_noads:'Remover anúncios', of_noads_d:'Os anúncios entre partidas não voltam mais. Os anúncios premiados continuam opcionais.', of_start:'Pacote inicial', of_start_d:'150 diamantes + 5.000 de ouro + Cristóvão Colombo', of_left:'Termina em {h}h {m}min', of_owned:'Comprado', of_restore:'Restaurar compras', of_restored:'Compras restauradas', of_thanks:'Obrigado! O pacote foi adicionado.' });
+Object.assign(I18N.de, { of_h:'Sonderangebote', of_noads:'Werbung entfernen', of_noads_d:'Die Werbung zwischen den Spielen kommt nie wieder. Belohnte Werbung bleibt freiwillig.', of_start:'Startpaket', of_start_d:'150 Diamanten + 5.000 Gold + Christoph Kolumbus', of_left:'Endet in {h} Std {m} Min', of_owned:'Gekauft', of_restore:'Käufe wiederherstellen', of_restored:'Käufe wiederhergestellt', of_thanks:'Danke! Das Paket wurde hinzugefügt.' });
+Object.assign(I18N.ar, { of_h:'عروض خاصة', of_noads:'إزالة الإعلانات', of_noads_d:'لن تعود الإعلانات بين الألعاب. تبقى الإعلانات بمكافأة اختيارية.', of_start:'حزمة البداية', of_start_d:'150 ألماسة + 5,000 ذهب + كريستوفر كولومبوس', of_left:'ينتهي خلال {h} س {m} د', of_owned:'تم الشراء', of_restore:'استعادة المشتريات', of_restored:'تمت استعادة المشتريات', of_thanks:'شكرًا! أُضيفت الحزمة.' });
 let MAPTXT_ = null;
 let WORLD = (() => { try{ const v = JSON.parse(localStorage.getItem('sekme-world')); return ['sea', 'arcane', 'space', 'dino', 'candy', 'arena', 'samurai', 'viking', 'egypt', 'castle', 'volcano', 'ice', 'jungle', 'fungi', 'rail', 'beacon', 'ghost', 'sky', 'gears', 'mine', 'hive', 'atlantis', 'aurora', 'phoenix', 'portal'].includes(v) ? v : 'sea'; }catch(e){ return 'sea'; } })();
 function mapTxt(k){ if (WORLD === 'sea' || !MAPTXT_) return undefined; const D = MAPTXT_[WORLD]; let v = D ? ((D[LANG] || {})[k] ?? D.tr[k]) : undefined; if (v === undefined && WORLD !== 'arcane') v = (NEUTRAL[LANG] || {})[k] ?? NEUTRAL.tr[k]; return v; }
@@ -2284,7 +2285,7 @@ const FISHERS = [
   { id:'karasakal', pic:'cap-karasakal', cost:15000, gems:160, look:{ cap:'karasakal',  coat:'#2f5d45', hat:'tricorn', hc:'#1f1d1a', skin:'#e0a985', beard:'#1f1d1a', big:true, boat:'#8a5a33' }, fb:{ gold:3 } },
   { id:'kanca', pic:'cap-kanca', cost:22000, gems:240, look:{ cap:'kanca',  coat:'#c0392b', hat:'plume', hc:'#2a1a3a', skin:'#f2c79c', hair:'#1f1d1a', beard:'#1f1d1a', mus:true, hook:true, boat:'#8e4fb0' }, fb:{ dmg:.15 } },
 ];
-const HEART_MS = 10 * 60 * 1000, HEART_COST = 120, REFILL_COST = 300;
+const HEART_MS = 10 * 60 * 1000, HEART_GEMS = 4, REFILL_GEMS = 10;
 let hp = Object.assign({ n:3, t:Date.now() }, (() => { try{ return JSON.parse(localStorage.getItem('sekme-hearts')) || {}; }catch(e){ return {}; } })());
 const saveHp = () => { try{ localStorage.setItem('sekme-hearts', JSON.stringify(hp)); }catch(e){} };
 const heartMax = () => 3 + SHOP.life.val[ups.life || 0];
@@ -2438,8 +2439,7 @@ function nextTurn(first){
   spawnRow(); if (!first) bossTurn();
   S.phase = 'aim'; if (!first) chase(); renderHud();
   const cardDue = !first && (S.turn - 1) % 5 === 0;
-  if (!first && S.turn > 1 && (S.turn - 1) % AD_EVERY === 0 && !noAds()) adBreak(() => { if (cardDue) offerCards(); saveRun(); });
-  else if (cardDue) offerCards();
+  if (cardDue) offerCards();
   saveRun();
 }
 
@@ -2493,7 +2493,7 @@ function damage(b, d){
   if (b.hp <= 0) destroy(b);
 }
 function destroy(b){
-  b.dead = true; gainXp(b.boss ? 50 : 1); if (b.boss) bossDown(b); if (b.mod === 'split' && !b.boss){ splitFx(b); splitKids(b); } if (b.gold) goldFx(b); S.broken++; S.vc = (S.vc || 0) + 1; stats.catch++; if (b.gold) stats.goldc++; if (S.vc > stats.combo) stats.combo = S.vc; if (S.vc >= 3) S.combo = { n:S.vc, life:1.4 }; if (b.max >= 11 || b.type === 'bomb') floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + CELL / 2, t:spName(speciesOf(b)), life:.9, c:'#1f1d1a' }); S.cf = (S.cf || 0) + ((upv('income') + (S.fb.income || 0)) / 10 + (b.gold ? 15 : 0)) * (evOn('gold') ? 2 : 1) * mapK(); qProg('catch', 1); if (b.gold) qProg('gold', 1); if (b.type === 'bomb') qProg('bomb', 1); qProg('combo', S.vc, true); const gain = Math.floor(S.cf); S.cf -= gain; S.coins += gain; wallet += gain; if (gain){ coinFly(b); qProg('coins', gain); } if (b.gold){ toast(T('gold_catch', { s:spName(speciesOf(b)), n:evOn('gold') ? 30 : 15 }), 1800); sCard(); } purseBump(); burst(b, b.type === 'bomb' ? 26 : 12); sBreak();
+  b.dead = true; gainXp(b.boss ? 50 : 1); if (b.boss) bossDown(b); if (b.mod === 'split' && !b.boss){ splitFx(b); splitKids(b); } if (b.gold) goldFx(b); S.broken++; S.vc = (S.vc || 0) + 1; stats.catch++; if (b.gold) stats.goldc++; if (S.vc > stats.combo) stats.combo = S.vc; if (S.vc >= 3) S.combo = { n:S.vc, life:1.4 }; if (b.max >= 11 || b.type === 'bomb') floats.push({ x:b.c * CELL + CELL / 2, y:b.r * CELL + CELL / 2, t:spName(speciesOf(b)), life:.9, c:'#1f1d1a' }); S.cf = Math.round(((S.cf || 0) + ((upv('income') + (S.fb.income || 0)) / 10 * GOLD_K + (b.gold ? 15 : 0)) * (evOn('gold') ? 2 : 1) * mapK()) * 1e6) / 1e6; qProg('catch', 1); if (b.gold) qProg('gold', 1); if (b.type === 'bomb') qProg('bomb', 1); qProg('combo', S.vc, true); const gain = Math.floor(S.cf); S.cf -= gain; S.coins += gain; wallet += gain; if (gain){ coinFly(b); qProg('coins', gain); } if (b.gold){ toast(T('gold_catch', { s:spName(speciesOf(b)), n:evOn('gold') ? 30 : 15 }), 1800); sCard(); } purseBump(); burst(b, b.type === 'bomb' ? 26 : 12); sBreak();
   const near = (dc, dr) => S.blocks.find(o => o !== b && covers(o, b.c + dc, b.r + dr));
   if (b.type === 'bomb'){ shake = 12; sBoom(); boomFx(b); for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++){ const o = near(dc, dr); if (o) damage(o, Math.ceil(b.max * .5)); } }
   if (lv('blast')) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dc, dr]) => { const o = near(dc, dr); if (o) damage(o, Math.ceil(2 * lv('blast') * lateMul())); });
@@ -2700,12 +2700,13 @@ function gameOver(){
   sh.innerHTML = `<p class="sub">${S.mode === 'time' ? T('mode_time') + ' · ' + T('ta_score_l') : S.mode === 'duel' ? T('mode_duel') : T('over_free')}</p><div class="big">${fmtN(scoreOf())}</div><h2>${rec ? T('record') : T('round_end')}</h2>
     <div class="rows"><div><small>${T('r_fish')}</small>${fmtN(S.broken)}</div><div><small>${T('r_bait')}</small>${fmtN(S.balls)}</div><div><small>${T('r_species')}</small>${seenCount()}</div></div>
     ${S.mode === 'time' ? `<p class="daily">${T('ta_over', { t:fmtN(S.turn) })}</p>` : ''}${duelRes ? `<p class="daily duelres">${T(S.dm === 'far' || !S.dm ? duelRes : 'dr_' + duelRes.slice(5), { a:DO.a, b:DO.b })}</p><p class="daily">${T('duel_rec', duelRec())}</p>` : DO && DO.wait ? `<p class="daily duelres">${T('duel_wait', { a:DO.a })}</p>` : ''}<p class="daily" id="rankLine" hidden></p><p class="daily">${T('q_sum', { a:questsToday().q.filter(q => q.done).length, b:3 })}</p>${S.beat ? `<p class="daily">${T('passed_n', { n:fmtN(S.beat) })}</p>` : ''}<pre id="shareTxt"></pre><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
-    ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}${S.mode === 'free' && !S.continued ? `<button class="ctl contb" type="button" id="contBtn">▶ ${T('rw_cont')}<small>${T('rw_cont_d')}</small></button>` : ''}${S.mode !== 'time' ? `<button class="ctl duelb" type="button" id="duelBtn">${svg('blast')}${T('duel_btn')}</button>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
+    ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}${S.mode === 'free' && !S.continued && rwLeft() > 0 ? `<button class="ctl contb" type="button" id="contBtn">▶ ${T('rw_cont')}<small>${T('rw_cont_d')}</small></button>` : ''}${S.mode !== 'duel' && !S.doubled && S.coins >= 20 && rwLeft() > 0 ? `<button class="ctl contb x2b" type="button" id="x2Btn">▶ ${T('rw_x2')}<small>${COIN} +${fmtN(S.coins)} · ${T('rw_left', { n:rwLeft() })}</small></button>` : ''}${S.mode !== 'time' ? `<button class="ctl duelb" type="button" id="duelBtn">${svg('blast')}${T('duel_btn')}</button>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
   L.appendChild(sh); sh.querySelector('#shareTxt').textContent = share;
   if (nextUp){ const f = sh.querySelector('#progFill'); f.style.width = Math.min(100, wallet / nextUp.cost * 100) + '%'; if (wallet >= nextUp.cost) sh.querySelector('#shopGo').classList.add('primary'); }
-  sh.querySelector('#againBtn').addEventListener('click', () => { if (heartsNow() < 1) openHearts(); else newGame(mode, true, S.mode === 'duel' ? Object.assign({}, S.duelOpt) : null); });
+  sh.querySelector('#againBtn').addEventListener('click', () => { if (heartsNow() < 1) openHearts(); else { const dopt = S.mode === 'duel' ? Object.assign({}, S.duelOpt) : null; betweenRuns(() => newGame(mode, true, dopt)); } });
   sh.querySelector('#duelBtn')?.addEventListener('click', e => duelShare(e.currentTarget));
-  sh.querySelector('#contBtn')?.addEventListener('click', async e => { e.currentTarget.disabled = true; const ok = await rewardAd(); if (ok) continueRun(); else { toast(T('rw_fail')); e.currentTarget.disabled = false; } });
+  sh.querySelector('#x2Btn')?.addEventListener('click', async e => { const btn = e.currentTarget; btn.disabled = true; const ok = await rewardAd(); if (!ok){ toast(T('rw_fail')); btn.disabled = false; return; } rwUse(); S.doubled = true; const g = S.coins; wallet += g; S.coins += g; saveWallet(); renderPurse(); purseBump(); celebrate('+' + fmtN(g)); sCard(); btn.remove(); });
+  sh.querySelector('#contBtn')?.addEventListener('click', async e => { e.currentTarget.disabled = true; const ok = await rewardAd(); if (ok){ rwUse(); continueRun(); } else { toast(T('rw_fail')); e.currentTarget.disabled = false; } });
   sh.querySelector('#shopGo').addEventListener('click', openShop);
   sh.querySelector('#copyBtn').addEventListener('click', () => snapShare(share));
   saveStats(); saveQuests(); saveXp(); checkBadges(); submitScore(); setTimeout(askNotes, 1500);
@@ -2833,18 +2834,18 @@ function openHearts(){
   const sh = document.createElement('div'); sh.dataset.nav = 'hearts'; sh.className = 'sheet shop hsheet parch';
   let iv = 0;
   const draw = () => {
-    const n = heartsNow(), max = heartMax(), miss = Math.max(0, max - n), fill = Math.min(REFILL_COST, miss * HEART_COST);
-    sh.innerHTML = `<div class="top"><div class="ttl"><h2>${n ? T('rf_h') : T('h_none')}</h2></div><div class="wallet"><span class="wv">${COIN}<span>${fmtN(wallet)}</span></span></div></div>
+    const n = heartsNow(), max = heartMax(), miss = Math.max(0, max - n), fill = Math.min(REFILL_GEMS, miss * HEART_GEMS);
+    sh.innerHTML = `<div class="top"><div class="ttl"><h2>${n ? T('rf_h') : T('h_none')}</h2></div><div class="wallet"><span class="wv">${svg('gem')}<span>${fmtN(gems)}</span></span></div></div>
       <div class="rfhero"><span class="rfart" aria-hidden="true">${RACK_ART(n, max)}</span><div class="rfst"><b class="rfn">${T('pf_rods', { n, m:max })}</b><span class="rft${n >= max ? ' full' : ''}" id="hTime">${n >= max ? '✓ ' + T('h_full') : T('h_next', { t:mmss(nextHeartIn()) })}</span></div></div>
       <p class="rfnote"><span aria-hidden="true">❤</span>${T('h_note')}</p>
       <div class="ups rfl">
-        <div class="up"><i class="rfi">${COIN}</i><div><b>${T('h_buy1')}</b></div><button class="buy" type="button" id="hOne" ${miss < 1 || wallet < HEART_COST ? 'disabled' : ''}>${COIN}${HEART_COST}</button></div>
+        <div class="up"><i class="rfi">${svg('gem')}</i><div><b>${T('h_buy1')}</b></div><button class="buy" type="button" id="hOne" ${miss < 1 || gems < HEART_GEMS ? 'disabled' : ''}>${svg('gem')}${HEART_GEMS}</button></div>
         <div class="up"><i class="rfi">${CLAP_ART}</i><div><b>${T('rw_heart')}</b><span>${T('rw_left', { n:rwLeft() })}</span></div><button class="buy" type="button" id="hAd" aria-label="${T('rw_heart')}" ${miss < 1 || rwLeft() < 1 ? 'disabled' : ''}>▶</button></div>
-        <div class="up"><i class="rfi rods3">${rodSVG('')}${rodSVG('')}${rodSVG('')}</i><div><b>${T('h_fill')}</b><span>+${miss}</span></div><button class="buy" type="button" id="hAll" ${miss < 2 || wallet < fill ? 'disabled' : ''}>${COIN}${fill}</button></div>
+        <div class="up"><i class="rfi rods3">${rodSVG('')}${rodSVG('')}${rodSVG('')}</i><div><b>${T('h_fill')}</b><span>+${miss}</span></div><button class="buy" type="button" id="hAll" ${miss < 2 || gems < fill ? 'disabled' : ''}>${svg('gem')}${fill}</button></div>
       </div>
       <div class="acts"><button class="ctl" type="button" id="hClose">${svg('close')}${T('close')}</button>${S.phase === 'nohearts' || S.phase === 'over' || (S.phase === 'aim' && !S.paid) ? `<button class="ctl primary" type="button" id="hPlay" ${n < 1 ? 'disabled' : ''}>${T('h_play')}</button>` : ''}</div>`;
-    const buy = (k, cost) => { wallet -= cost; saveWallet(); renderPurse(); setHearts(Math.min(heartMax(), hp.n + k)); hudKey = ''; renderHud(); toast(T('h_bought', { n:k })); sCard(); draw(); };
-    sh.querySelector('#hOne').addEventListener('click', () => buy(1, HEART_COST));
+    const buy = (k, cost) => { if (gems < cost) return; gems -= cost; saveGems(); setHearts(Math.min(heartMax(), hp.n + k)); hudKey = ''; renderHud(); toast(T('h_bought', { n:k })); sCard(); draw(); };
+    sh.querySelector('#hOne').addEventListener('click', () => buy(1, HEART_GEMS));
     sh.querySelector('#hAll').addEventListener('click', () => buy(miss, fill));
     sh.querySelector('#hAd').addEventListener('click', async e => { e.currentTarget.disabled = true; const ok = await rewardAd(); if (ok){ rwUse(); buy(1, 0); } else { toast(T('rw_fail')); draw(); } });
     sh.querySelector('#hClose').addEventListener('click', () => { clearInterval(iv); closeShop(); });
@@ -4058,7 +4059,15 @@ function questList(){
 }
 
 /* ---------- Rewarded ads: a heart, or one more chance at the end of a run ---------- */
-const RW_DAILY = 5;
+Object.assign(I18N.tr, { rw_x2:'Reklam izle: altınını 2 katına çıkar', lg_x2:'Reklam izle: 2 katını al' });
+Object.assign(I18N.en, { rw_x2:'Watch an ad: double your gold', lg_x2:'Watch an ad: take it twice' });
+Object.assign(I18N.es, { rw_x2:'Mira un anuncio: duplica tu oro', lg_x2:'Mira un anuncio: llévate el doble' });
+Object.assign(I18N.pt, { rw_x2:'Veja um anúncio: dobre seu ouro', lg_x2:'Veja um anúncio: leve o dobro' });
+Object.assign(I18N.de, { rw_x2:'Werbung ansehen: Gold verdoppeln', lg_x2:'Werbung ansehen: doppelt nehmen' });
+Object.assign(I18N.ar, { rw_x2:'شاهد إعلانًا: ضاعف ذهبك', lg_x2:'شاهد إعلانًا: خذها مضاعفة' });
+/* gold from catches and bosses; 0.7 since the ad/heart rework so upgrades stay goals */
+const GOLD_K = .7;
+const RW_DAILY = 10;
 const rwLeft = () => { const r = ls.get('sekme-rw', { day:0, n:0 }); return r.day === today() ? Math.max(0, RW_DAILY - r.n) : RW_DAILY; };
 const rwUse = () => { const r = ls.get('sekme-rw', { day:0, n:0 }); ls.set('sekme-rw', { day:today(), n:(r.day === today() ? r.n : 0) + 1 }); };
 function rewardAd(){
@@ -4228,7 +4237,7 @@ function bossScene(w, k, opened){
   if (opened && nextMap(w)) setTimeout(() => { celebrate(T('map_open', { s:T(MAPDEF[nextMap(w)].name) })); checkUnlocks(); }, 1500);
 }
 function bossDown(b){
-  const bx = evOn('boss') ? 2 : 1, g = Math.round((150 + 10 * S.turn) * bx * mapK()), gm = 3 * bx; qProg('boss', 1); qProg('coins', g); wallet += g; S.coins += g; gems += gm; saveGems(); saveWallet(); S.bosses = (S.bosses || 0) + 1;
+  const bx = evOn('boss') ? 2 : 1, g = Math.round((150 + 10 * S.turn) * bx * mapK() * GOLD_K), gm = 3 * bx; qProg('boss', 1); qProg('coins', g); wallet += g; S.coins += g; gems += gm; saveGems(); saveWallet(); S.bosses = (S.bosses || 0) + 1;
   ls.set('sekme-bosses', ls.get('sekme-bosses', 0) + 1);
   if (b.k && S.mode === 'free'){ const w = S.world || WORLD, mb = mbGet(), had = mb[w] || [], wasDone = bossesDone(w); if (!had.includes(b.k)){ mb[w] = [...had, b.k].sort((x, y) => x - y); ls.set('sekme-mb', mb); }
     setTimeout(() => bossScene(w, b.k, !wasDone && bossesDone(w)), 2700); }
@@ -4742,11 +4751,13 @@ function openLogin(force){
   const sh = document.createElement('div'); sh.dataset.nav = 'login'; sh.className = 'sheet shop login';
   const cells = LOGIN.map((r, i) => `<div class="day${i < Ls.n || (!Ls.due && i === Ls.n) ? ' done' : ''}${Ls.due && i === Ls.n ? ' now' : ''}"><small>${T('lg_day', { n:i + 1 })}</small><b>${r.gems ? svg('gem') + r.gems : svg('coin') + r.g}</b></div>`).join('');
   sh.innerHTML = `<div class="top"><div><p class="note">${T('lg_note')}</p><h2>${T('lg_h')}</h2></div></div><div class="days">${cells}</div>
-    ${Ls.due ? `<button class="ctl primary" type="button" id="lgClaim">${T('lg_claim')}</button>` : `<p class="note">${T('lg_back')}</p>`}
+    ${Ls.due ? `<button class="ctl primary" type="button" id="lgClaim">${T('lg_claim')}</button>${rwLeft() > 0 ? `<button class="ctl contb x2b" type="button" id="lgX2">▶ ${T('lg_x2')}</button>` : ''}` : `<p class="note">${T('lg_back')}</p>`}
     ${risk ? `<div class="rescue"><b>${T('st_h', { n:risk.n })}</b><span>${T('st_p')}</span><div class="acts"><button class="ctl" type="button" id="stGem" ${gems < 15 ? 'disabled' : ''}>${svg('gem')}15</button><button class="ctl" type="button" id="stAd">▶ ${T('st_ad')}</button></div></div>` : ''}
     <div class="acts"><button class="ctl" type="button" id="lgClose">${svg('close')}${T('close')}</button></div>`;
   sh.querySelector('#lgClose').addEventListener('click', closeShop);
-  sh.querySelector('#lgClaim')?.addEventListener('click', () => { const r = LOGIN[Ls.n]; if (r.gems){ gems += r.gems; saveGems(); } else { wallet += r.g; saveWallet(); renderPurse(); } ls.set('sekme-login', { last:dayNum(), n:Ls.n }); celebrate(r.gems ? '+' + r.gems + ' 💎' : '+' + r.g); closeShop(); openLogin(true); });
+  const claim = (k) => { const r = LOGIN[Ls.n]; if (r.gems){ gems += r.gems * k; saveGems(); } else { wallet += r.g * k; saveWallet(); renderPurse(); } ls.set('sekme-login', { last:dayNum(), n:Ls.n }); celebrate(r.gems ? '+' + r.gems * k + ' 💎' : '+' + r.g * k); closeShop(); openLogin(true); };
+  sh.querySelector('#lgClaim')?.addEventListener('click', () => claim(1));
+  sh.querySelector('#lgX2')?.addEventListener('click', async e => { e.currentTarget.disabled = true; if (await rewardAd()){ rwUse(); claim(2); } else { toast(T('rw_fail')); e.currentTarget.disabled = false; } });
   const rescue = () => { const st = ls.get('sekme-streak', { last:0, n:0 }); st.last = ymd(dayNum() - 1); ls.set('sekme-streak', st); ls.set('sekme-saved', st.last); toast(T('st_ok', { n:st.n })); sCard(); closeShop(); openLogin(true); };
   sh.querySelector('#stGem')?.addEventListener('click', () => { if (gems < 15) return; gems -= 15; saveGems(); rescue(); });
   sh.querySelector('#stAd')?.addEventListener('click', async e => { e.currentTarget.disabled = true; if (await rewardAd()) rescue(); else toast(T('rw_fail')); });
@@ -5030,9 +5041,13 @@ async function buyPack(pk){
   catch(e){ if (!(e && (e.userCancelled || e.code === '1'))) toast(T('g_fail')); return false; }
 }
 
-/* ---------- Ad breaks: every 10 rounds; real ads in the Android app, a placeholder elsewhere ---------- */
+/* ---------- Ad breaks: only between runs (see adDue); real ads in the Android app, a placeholder elsewhere ---------- */
 const ADMOB = { interstitial:'ca-app-pub-3940256099942544/1033173712', reward:'ca-app-pub-3940256099942544/5224354917', testing:true };   // Google's test unit; replace before release
-const AD_SKIP = 50, AD_EVERY = 10;
+/* the only interstitial comes between runs: never in a player's first day or first 3 runs, at most once every 3 minutes, never with "remove ads" */
+const AD_GAP = 3 * 60 * 1000, AD_FREE_RUNS = 3, AD_FREE_MS = 24 * 3600 * 1000;
+if (!ls.get('sekme-born', 0)) ls.set('sekme-born', Date.now());
+const adDue = () => !noAds() && ls.get('sekme-runs', 0) > AD_FREE_RUNS && Date.now() - ls.get('sekme-born', Date.now()) > AD_FREE_MS && Date.now() - ls.get('sekme-adt', 0) > AD_GAP;
+function betweenRuns(next){ if (!adDue()) return next(); ls.set('sekme-adt', Date.now()); adBreak(next); }
 const Ads = { P:null, ready:false };
 async function adsInit(){
   const P = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob; if (!P) return; Ads.P = P;
@@ -5042,16 +5057,15 @@ async function adsInit(){
 }
 function adsPrepare(){ if (!Ads.P) return; Ads.P.prepareInterstitial({ adId:ADMOB.interstitial, isTesting:ADMOB.testing }).then(() => { Ads.ready = true; }).catch(() => { Ads.ready = false; }); }
 function adBreak(done){
-  S.phase = 'ad';
+  const prev = S.phase === 'ad' ? 'aim' : S.phase; S.phase = 'ad';
   const L = $('layer'); L.hidden = false; L.replaceChildren(); L.classList.remove('pick');
   const sh = document.createElement('div'); sh.className = 'sheet shop';
   sh.innerHTML = `<div class="top"><div><p class="note">${T('ad_sub', { n:fmtN(S.turn - 1) })}</p><h2>${T('ad_h')}</h2></div></div>
     <div class="adbox" id="adBox"><b>${T('ad_ph')}</b><span>${T('ad_ph2')}</span></div>
-    <div class="acts"><button class="ctl" type="button" id="adSkip" ${wallet < AD_SKIP ? 'disabled' : ''}>${T('ad_skip')} · ${svg('coin')} ${AD_SKIP}</button><button class="ctl primary" type="button" id="adWatch">${T('ad_watch')}</button></div>`;
-  const finish = () => { L.hidden = true; L.replaceChildren(); S.phase = 'aim'; done(); };
-  sh.querySelector('#adSkip').addEventListener('click', () => { if (wallet < AD_SKIP) return; wallet -= AD_SKIP; saveWallet(); renderPurse(); blip(660, .12, 'triangle', .08); finish(); });
+    <div class="acts"><button class="ctl primary" type="button" id="adWatch">${T('ad_watch')}</button></div>`;
+  const finish = () => { L.hidden = true; L.replaceChildren(); if (S.phase === 'ad') S.phase = prev; done(); };
   sh.querySelector('#adWatch').addEventListener('click', async e => {
-    const btn = e.currentTarget; btn.disabled = true; sh.querySelector('#adSkip').disabled = true;
+    const btn = e.currentTarget; btn.disabled = true;
     if (Ads.P){ try{ if (!Ads.ready) await Ads.P.prepareInterstitial({ adId:ADMOB.interstitial, isTesting:ADMOB.testing }); await Ads.P.showInterstitial(); }catch(err){} Ads.ready = false; adsPrepare(); finish(); return; }
     let n = 5; btn.textContent = T('ad_wait', { n }); const iv = setInterval(() => { n--; if (n > 0){ btn.textContent = T('ad_wait', { n }); return; } clearInterval(iv); btn.disabled = false; btn.textContent = T('ad_cont'); btn.onclick = finish; }, 1000);
   });
