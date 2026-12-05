@@ -37,7 +37,7 @@ const { chromium } = require('playwright');
     return o; });
   const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg + ' ' + JSON.stringify(r)); process.exitCode = 1; } else console.log('ok   ' + msg); };
   check(r.slots === '012340123404', 'Kaptan sırası güç sırasıdır (her haritada)');
-  check(r.maps === 10, '10 harita');
+  check(r.maps === 25, '25 harita');
   check(r.freePw, 'Serbest oyunda kaptanın yem gücü açık');
   check(r.critAvg > 1.03 && r.critAvg < 1.07, 'Kritik vuruş Sv.1 ≈ %5 (ortalama ' + r.critAvg.toFixed(3) + ')');
   check(r.critHit === 2, 'Kritik vuruş çift hasar');

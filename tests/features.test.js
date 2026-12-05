@@ -49,7 +49,7 @@ const { chromium } = require('playwright');
 const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg); process.exitCode = 1; } else console.log('ok   ' + msg); };
   ['mapBtn', 'shopBtn', 'lbBtn', 'setBtn'].forEach(id => check(out['dbl_' + id][0] === 1, 'Çift dokunuşta tek pencere: ' + id));
   check(out.swap, 'Menüler arası geçişte pencere birikmez');
-  check(out.locked.join() === 'space,dino,candy,arena,samurai,viking,egypt,castle' && out.afterBuy[0].join() === 'dino,candy,arena,samurai,viking,egypt,castle', 'Harita kilitleri ve elmasla açma');
+  check(out.locked.join() === 'space,dino,candy,arena,samurai,viking,egypt,castle,' + 'volcano,ice,jungle,fungi,rail,beacon,ghost,sky,gears,mine,hive,atlantis,aurora,phoenix,portal' && out.afterBuy[0].join() === 'dino,candy,arena,samurai,viking,egypt,castle,' + 'volcano,ice,jungle,fungi,rail,beacon,ghost,sky,gears,mine,hive,atlantis,aurora,phoenix,portal', 'Harita kilitleri ve elmasla açma');
   check(out.heartAfterAd === 2, 'Reklamla +1 kalp');
   check(out.continued[0] === 'aim' && out.continued[1] === 1 && !out.contAgain, 'Reklamla devam (oyun başına bir kez)');
   check(out.backToOver, 'Paylaşım önizlemesinden oyun sonuna dönülür'); console.log('errors', JSON.stringify(errs)); await b.close(); })();

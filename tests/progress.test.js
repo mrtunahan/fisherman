@@ -31,7 +31,7 @@ const { chromium } = require('playwright');
   // map screen, map card and profile
   await p.evaluate(() => { document.getElementById('layer').hidden = true; window.__sk.state().phase = 'aim'; }); await p.click('#mapBtn'); await p.waitForTimeout(1600);
   const road = await p.evaluate(() => ({ tiles:document.querySelectorAll('#atlas .rn').length, locked:document.querySelectorAll('#atlas .rn.lock').length, soonN:document.querySelectorAll('#atlas .rn.soon').length, theme:getComputedStyle(document.getElementById('atlas')).getPropertyValue('--c').trim(), name:document.body.style.getPropertyValue('--mc'), path:!!document.querySelector('.rp1').getAttribute('d') }));
-  await p.click('.rb[data-w="volcano"]'); await p.waitForTimeout(300); road.soon = await p.evaluate(() => !document.querySelector('.mcard') && document.body.style.getPropertyValue('--mc') === '#ff734e');
+  await p.click('.rb[data-w="volcano"]'); await p.waitForTimeout(300); road.soon = await p.evaluate(() => !!document.querySelector('.mcard') && /11 \/ 25/.test(document.querySelector('.mc-tag').textContent)); await p.evaluate(() => document.querySelector('.mcard')?.remove());
   await p.click('.rb[data-w="arcane"]'); await p.waitForTimeout(400);
   road.card = await p.evaluate(() => ({ tag:document.querySelector('.mc-tag').textContent, name:document.querySelector('.mc-body h2').textContent, next:document.querySelector('.mc-body p')?.textContent }));
   await p.click('.mc-go'); await p.waitForTimeout(500); road.after = await p.evaluate(() => ({ atlas:!!document.getElementById('atlas'), world:window.__sk.state().world }));
@@ -48,7 +48,7 @@ const { chromium } = require('playwright');
   check(!r.spaceBefore && r.spaceAfter && r.arcaneDown === 3, 'Arcane’in 3 bossu yenilince Uzay açılır');
   check(r.mapK[0] === 1 && r.mapK[1] === 2, 'Harita zorluğu: Arcane ×1, Kale ×2');
   check(r.words[0] === 'Savaşçı' && r.words[1] === 'Savaşçı Defteri' && r.wordsSea === 'Tür', 'Arena Havuzu savaşçı diliyle konuşur');
-  check(road.tiles === 25 && road.locked >= 22 && road.soonN === 15 && road.soon && road.name && road.path, 'Harita yolu: 25 durak, açılmayanlar kilitli, yeni 15 harita yakında, yol çizili');
+  check(road.tiles === 25 && road.locked >= 22 && road.soonN === 0 && road.soon && road.name && road.path, 'Harita yolu: 25 durak, açılmayanlar kilitli, 25 harita oynanır, Lav Gölü kartı açılır, yol çizili');
   check(road.card.tag === 'HARİTA 02 / 25' && road.card.name === 'Büyülü Göl' && /Yıldız Denizi/.test(road.card.next || '') && !road.after.atlas && road.after.world === 'arcane', 'Harita kartı: numara, ad, sonraki harita; Oyuna gir haritayı başlatır');
-  check(prof.tabs === 'dex,caps,skins,badges,quests,events' && prof.rods === 3 && prof.dex === 10, 'Profil: 6 alt sekme, 3 olta, 10 koleksiyon');
+  check(prof.tabs === 'dex,caps,skins,badges,quests,events' && prof.rods === 3 && prof.dex === 25, 'Profil: 6 alt sekme, 3 olta, 25 koleksiyon');
   console.log('errors', JSON.stringify(errs)); await b.close(); })();
