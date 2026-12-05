@@ -1111,41 +1111,41 @@ html[data-world="space"] .mapnm.low{background-color:var(--pink);background-imag
 .profile .evlist .evcard > i{border-color:var(--brown)!important;box-shadow:inset 0 0 0 4px var(--ea),0 3px 0 var(--brown)!important}
 .profile .evtag{border-color:var(--brown)}
 
-/* power picker: a page themed by the map, cards with the power drawn at work */
-.layer.pick .sheet.pk{position:relative;max-width:520px;width:100%;padding:14px 14px 0;border:5px solid var(--pk-frame);border-radius:22px;background-color:var(--pk-paper);background-image:radial-gradient(circle at 50% 0,rgba(255,255,255,.7),transparent 55%);box-shadow:0 0 0 2px var(--pk-ink),inset 0 0 0 2px rgba(255,255,255,.6),inset 0 0 40px rgba(120,80,30,.12),0 8px 0 rgba(0,0,0,.25);color:var(--pk-ink);overflow:hidden;gap:0}
-.pk .pkhead{display:flex;justify-content:center;align-items:center;margin-top:2px}
-.pk .pkmasc{width:46px;height:46px;margin-inline-end:-14px;z-index:1;flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+/* power picker: clean sheet, three tall cards: the power drawn over the map's own scene, the name under it */
+.layer.pick .sheet.pk{position:relative;max-width:560px;width:100%;padding:16px 12px 14px;border:3px solid var(--pk-frame);border-radius:24px;background-color:var(--pk-paper);background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0) 40%);box-shadow:0 6px 0 var(--pk-frame),0 14px 30px rgba(0,0,0,.28);color:var(--pk-ink);overflow:hidden;gap:0}
+.pk .pkhead{display:flex;justify-content:center;align-items:center;gap:8px}
+.pk .pkmasc{width:34px;height:34px;flex:none;border-radius:50%;background:var(--pk-rib);padding:3px;box-shadow:inset 0 0 0 2px var(--pk-frame)}
 .pk .pkmasc img{width:100%;height:100%;object-fit:contain}
-.pk .pkrib{margin:0!important;padding:5px 18px 5px 22px;border:2.5px solid var(--pk-frame);border-radius:12px;background-color:var(--pk-rib);color:var(--pk-ink)!important;font:800 .95rem/1.2 var(--display)!important;text-transform:none!important;letter-spacing:0!important;box-shadow:0 3px 0 var(--pk-frame)}
-.pk .pkttl{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
-.pk .pkttl h2{margin:0;font:900 clamp(1.7rem,8vw,2.4rem)/1.05 var(--display)!important;color:var(--pk-ink);text-align:center;text-transform:none;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(255,255,255,.7)}
-.pk .pkleaf{flex:none;width:46px;color:var(--pk-leaf)}.pk .pkleaf.r{transform:scaleX(-1)}
-.pk .pkleaf svg,.pk .pkorn svg{display:block;width:100%}
-.pk .pkorn{width:150px;margin:4px auto 10px;color:var(--pk-frame)}
-.pk .cards{gap:12px;position:relative;z-index:1}
-.pk .card.pkc{grid-template-columns:40% minmax(0,1fr);border:3px solid var(--pk-frame);border-radius:18px;overflow:hidden;background-color:#fffaf0;background-image:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,0));box-shadow:0 0 0 1.5px var(--pk-ink),0 4px 0 var(--pk-frame);text-align:start;min-height:128px}
-.pk .card.pkc:hover,.pk .card.pkc:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 3px var(--pk-acc),0 6px 0 var(--pk-frame)}
-.pkart{position:relative;overflow:hidden;min-height:140px;border-inline-end:2.5px dashed var(--pk-frame);background-color:var(--a);background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.55),rgba(255,255,255,0) 62%),linear-gradient(160deg,rgba(255,255,255,.25),rgba(0,0,0,.12))}
-.pkburst{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.28) 0 8deg,transparent 8deg 22deg)}
+.pk .pkrib{margin:0!important;padding:4px 12px;border-radius:999px;background-color:var(--pk-rib);color:var(--pk-ink)!important;font:800 .86rem/1.2 var(--display)!important;text-transform:none!important;letter-spacing:0!important}
+.pk .pkttl{margin:8px 0 14px;text-align:center}
+.pk .pkttl h2{margin:0;font:900 clamp(1.6rem,7vw,2.1rem)/1.05 var(--display)!important;color:var(--pk-ink);text-transform:none;letter-spacing:-.01em}
+.pk .cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;position:relative;z-index:1}
+.pk .card.pkc{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:6px;border:2px solid color-mix(in srgb,var(--pk-frame) 55%,transparent);border-radius:20px;background:#fffdf8;box-shadow:0 4px 0 color-mix(in srgb,var(--pk-frame) 70%,transparent),0 8px 16px rgba(0,0,0,.12);text-align:center;transition:transform .12s,box-shadow .12s}
+.pk .card.pkc:hover,.pk .card.pkc:focus-visible{transform:translateY(-3px);outline:none;border-color:var(--pk-acc);box-shadow:0 0 0 3px var(--pk-acc),0 7px 0 color-mix(in srgb,var(--pk-frame) 70%,transparent),0 12px 20px rgba(0,0,0,.16)}
+.pk .card.pkc:active{transform:translateY(1px);box-shadow:0 2px 0 color-mix(in srgb,var(--pk-frame) 70%,transparent)}
+.pkart{position:relative;overflow:hidden;aspect-ratio:1;width:100%;flex:none;border-radius:14px;background-color:var(--a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.pkscn{position:absolute;inset:-6px;background:var(--scn,none) center 65%/cover;filter:blur(1.5px) saturate(.85);opacity:.5}
+.pkart::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.38),rgba(255,255,255,0) 55%),linear-gradient(rgba(255,255,255,.12),rgba(0,0,0,.14));mix-blend-mode:soft-light}
+.pkburst{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.16) 0 8deg,transparent 8deg 22deg)}
 .pkfx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pko{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+.pko{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 .pkb{border-radius:50%}
-.pki{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;display:grid;place-items:center;border:3px solid var(--pk-ink);border-radius:50%;background:#fffaf0;color:var(--pk-ink);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pki{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;display:grid;place-items:center;border:2.5px solid var(--pk-ink);border-radius:50%;background:#fffdf8;color:var(--pk-ink);box-shadow:0 3px 6px rgba(0,0,0,.25)}
 .pki svg{width:62%!important;height:62%!important;stroke-width:2.4;display:block}
-.pkx{position:absolute;inset-inline-end:6px;bottom:6px;padding:3px 8px;border:2px solid #fff;border-radius:10px;background-color:var(--pk-ink);font:900 1.1rem/1 var(--display);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.3)}
-.pk .pkbody{padding:10px 12px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
-.pk .pkt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;width:100%}
-.pk .pkt b{font:900 1.35rem/1.05 var(--display)!important;color:var(--pk-ink);text-transform:none;letter-spacing:0;overflow-wrap:anywhere;hyphens:auto;min-width:0}
-.pk .pkt em{flex:none;padding:2px 9px;border:2px solid var(--pk-frame);border-radius:999px;background:var(--pk-rib);font:800 .74rem/1.2 var(--display)!important;font-style:normal;color:var(--pk-ink)!important}
-.pk .pkd{margin:0!important;font:700 .84rem/1.3 var(--display)!important;color:var(--pk-ink)!important}
-.pk .pknew{display:inline-block;margin:0!important;padding:2px 10px;border-radius:6px;background-color:#b81d55;color:#fff!important;font:800 .74rem/1.3 var(--display)!important}
-.pk .pkold{display:inline-block;margin:0!important;padding:2px 8px;border-radius:6px;background-color:rgba(120,80,30,.14);color:var(--pk-ink)!important;font:700 .72rem/1.3 var(--display)!important}
-.pk .syn{margin:0!important;padding:3px 10px;border:2px solid #7a5200;border-radius:8px;background-color:#ffd23f;color:#3a2414!important;font:800 .74rem/1.25 var(--display)!important;box-shadow:0 2px 0 #7a5200}
-.pk .reroll{position:relative;z-index:1;margin:16px auto 0;padding:8px 18px;min-height:44px;border:3px solid var(--pk-frame);border-radius:999px;background-color:var(--pk-rib);color:var(--pk-ink);font:900 1.02rem var(--display);gap:8px;box-shadow:0 0 0 1.5px var(--pk-ink),0 4px 0 var(--pk-frame)}
-.pk .reroll svg.coin3{width:26px;height:26px;margin-block:-4px}
-.pk .reroll:disabled{opacity:1;background-color:#e2ddd2;color:#4f4a40}.pk .reroll:disabled svg.coin3{filter:grayscale(1)}
-.pk .pkland{height:120px;margin:-30px -14px 0;background-size:cover;background-position:center 70%;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
-@media (max-width:360px){.pk .card.pkc{grid-template-columns:36% minmax(0,1fr)}.pk .pkt b{font-size:1.12rem!important}.pk .pkd{font-size:.78rem!important}.pk .pkleaf{width:30px}}
+.pkx{position:absolute;inset-inline-end:6px;bottom:6px;padding:2px 7px;border-radius:9px;background-color:var(--pk-ink);font:900 1rem/1 var(--display);color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.pk .pklv{position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);color:var(--pk-ink);font:800 .68rem/1.25 var(--display);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.pk .pklv.new{background:#b81d55;color:#fff}
+.pk .pkbody{padding:8px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;flex:1}
+.pk .pkt{display:block;width:100%}
+.pk .pkt b{display:block;font:900 clamp(.9rem,4vw,1.15rem)/1.1 var(--display)!important;color:var(--pk-ink);text-transform:none;letter-spacing:0;overflow-wrap:break-word;hyphens:auto}
+.pk .pkd{display:block;margin:0!important;font:600 .74rem/1.28 var(--display)!important;color:color-mix(in srgb,var(--pk-ink) 82%,transparent)!important;overflow-wrap:break-word;hyphens:auto}
+.pk .pkold{display:block;margin:0!important;font:600 .66rem/1.25 var(--display)!important;color:color-mix(in srgb,var(--pk-ink) 58%,transparent)!important;overflow-wrap:break-word;hyphens:auto}
+.pk .syn{margin:auto 0 0!important;padding:2px 8px;border-radius:999px;background-color:#ffe48a;color:#3a2414!important;font:800 .66rem/1.25 var(--display)!important;box-shadow:none;border:0}
+.pk .reroll{position:relative;z-index:1;margin:14px auto 0;padding:8px 18px;min-height:44px;border:2px solid color-mix(in srgb,var(--pk-frame) 55%,transparent);border-radius:999px;background-color:#fffdf8;color:var(--pk-ink);font:900 1rem var(--display);gap:8px;box-shadow:0 3px 0 color-mix(in srgb,var(--pk-frame) 70%,transparent)}
+.pk .reroll svg.coin3{width:24px;height:24px;margin-block:-4px}
+.pk .reroll:disabled{opacity:1;background-color:#e8e4dc;color:#4f4a40}.pk .reroll:disabled svg.coin3{filter:grayscale(1)}
+@media (max-width:520px){.layer.pick{padding-inline:10px}.layer.pick .sheet.pk{padding:14px 8px 12px}.pk .cards{gap:7px}.pk .card.pkc{padding:5px;border-radius:18px}.pkart{border-radius:13px}}
+@media (max-width:359px){.pk .cards{grid-auto-flow:row;grid-auto-columns:auto;gap:8px}.pk .card.pkc{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;text-align:start}.pk .pkbody{align-items:flex-start;padding:2px 6px 2px 10px}.pk .syn{margin:0!important}}
 
 /* dino valley in play: parchment page, wooden board frame with amber corners, wooden plaque for the map name */
 html[data-world="dino"] body:not(.atlas-open){background-color:#efe0bd;background-image:linear-gradient(90deg,#b98a4e 0,#d9b77c 10px,transparent 10px,transparent calc(100% - 10px),#d9b77c calc(100% - 10px),#b98a4e 100%),radial-gradient(ellipse at 50% 0,#fbf1d9,transparent 60%)}
@@ -2601,8 +2601,6 @@ const PK_THEME = {
   egypt:{ paper:'#f6e6bf', frame:'#a8742a', ink:'#3a2414', acc:'#2a7fb8', leaf:'#c49a3a', rib:'#efd89e' },
   castle:{ paper:'#ecf2fb', frame:'#2f5d9c', ink:'#1d2a44', acc:'#e0a52a', leaf:'#4f8fd6', rib:'#d9e5f6' }
 };
-const PK_LEAF = '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 15h56" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>' + [10, 20, 30, 40, 50].map(x => `<path d="M${x} 15q-4-9 4-12q2 8-4 12zM${x} 15q-4 9 4 12q2-8-4-12z" fill="currentColor"/>`).join('') + '</svg>';
-const PK_ORN = '<svg viewBox="0 0 160 24" aria-hidden="true"><path d="M4 12h58M98 12h58" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M62 12l-8-5M62 12l-8 5M98 12l8-5M98 12l8 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="80" cy="12" r="10" fill="currentColor" opacity=".25"/><path d="M80 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M80 5v14M73 12h14" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
 /* the art: creatures (c), your bait (b), an icon (i), a big label (x) and effect lines (f, in a 100x100 box) */
 const PK_ART = {
   blast:{ c:[[50, 17, 26], [85, 52, 26], [50, 86, 26], [15, 52, 26]], b:[[50, 52, 20]], f:'<g stroke="#ffe14a" stroke-width="7" stroke-linecap="round"><path d="M50 40V26M62 52h14M50 64v12M38 52H24"/></g><g fill="#ffe14a"><path d="M50 20l-6 8h12zM80 52l-8-6v12zM50 84l-6-8h12zM20 52l8-6v12z"/></g>', burst:true },
@@ -2620,11 +2618,11 @@ const PK_ART = {
   shield:{ c:[[50, 24, 30]], i:[['shield', 50, 66, 44]], f:'<path d="M0 92H100" stroke="#fff" stroke-width="5" stroke-dasharray="6 5"/>' },
   time:{ i:[['time', 50, 46, 56]], x:'+' + 20 + 's' }
 };
-function pkArt(k){
+function pkArt(k, badge = ''){
   const A = PK_ART[k] || { i:[[k, 50, 50, 50]] }, D = MAPDEF[WORLD], list = D.list.filter(x => !x.big), orb = skinOrb(skinNow());
   const sp = i => list[Math.min(list.length - 1, 2 + i * 2)] || list[0];
   const pos = (x, y, w, o) => `left:${x}%;top:${y}%;width:${w}%${o != null ? ';opacity:' + o : ''}`;
-  return `<div class="pkart" aria-hidden="true" style="--a:${CARDS[k].color}">${A.burst ? '<i class="pkburst"></i>' : ''}${A.f ? `<svg class="pkfx" viewBox="0 0 100 100" preserveAspectRatio="none">${A.f}</svg>` : ''}`
+  return `<div class="pkart" aria-hidden="true" style="--a:${CARDS[k].color};--scn:url(${atPic(WORLD)})"><i class="pkscn"></i>${badge}${A.burst ? '<i class="pkburst"></i>' : ''}${A.f ? `<svg class="pkfx" viewBox="0 0 100 100" preserveAspectRatio="none">${A.f}</svg>` : ''}`
     + (A.c || []).map((c, i) => `<img class="pko" alt="" src="${spPic(sp(i))}" style="${pos(c[0], c[1], Math.min(60, c[2] * 1.45), c[3])}" draggable="false">`).join('')
     + (A.i || []).map(c => `<span class="pki" style="${pos(c[1], c[2], c[3])}">${svg(c[0])}</span>`).join('')
     + (A.b || []).map(c => `<img class="pko pkb" alt="" src="${orb}" style="${pos(c[0], c[1], c[2] * 1.15)}" draggable="false">`).join('')
@@ -2638,14 +2636,14 @@ function showOffer(pick){
   Object.entries(th).forEach(([k, v]) => sh.style.setProperty('--pk-' + k, v));
   const cost = 40 * Math.pow(2, S.rerolls || 0);
   sh.innerHTML = `<div class="pkhead"><span class="pkmasc"><img alt="" src="${spPic(boss)}" draggable="false"></span><p class="sub pkrib">${T('pk_round', { n:fmtN(S.turn - 1) })}</p></div>
-    <div class="pkttl"><span class="pkleaf">${PK_LEAF}</span><h2>${T('pk_h')}</h2><span class="pkleaf r">${PK_LEAF}</span></div><div class="pkorn">${PK_ORN}</div>
+    <div class="pkttl"><h2>${T('pk_h')}</h2></div>
     <div class="cards"></div>
-    ${S.mode === 'free' ? `<button class="ctl reroll" type="button" id="reroll" ${wallet < cost ? 'disabled' : ''}><span>${T('reroll')}</span>${COIN}<b>${fmtN(cost)}</b></button>` : ''}
-    <div class="pkland" aria-hidden="true" style="background-image:url(${atPic(WORLD)})"></div>`;
+    ${S.mode === 'free' ? `<button class="ctl reroll" type="button" id="reroll" ${wallet < cost ? 'disabled' : ''}><span>${T('reroll')}</span>${COIN}<b>${fmtN(cost)}</b></button>` : ''}`;
   pick.forEach(k => {
     const C = CARDS[k], cur = lv(k), l = cur + 1, b = document.createElement('button'); b.type = 'button'; b.className = 'card pkc';
     const leveled = C.max > 1 && C.max < 99, mate = (SYN[k] || []).find(o => lv(o) > 0) || (SYN[k] || [])[0];
-    b.innerHTML = `${pkArt(k)}<div class="pkbody"><div class="pkt"><b>${C.name}</b>${leveled ? `<em>${T('level', { n:l })}</em>` : ''}</div><span class="pkd">${C.desc(l)}</span>${leveled ? (cur ? `<span class="pkold">${T('pk_before', { d:C.desc(cur) })}</span>` : `<span class="pknew">${T('new_power')}</span>`) : ''}${mate && CARDS[mate] ? `<span class="syn">${T('syn', { c:CARDS[mate].name })}</span>` : ''}</div>`;
+    const badge = leveled ? (cur ? `<em class="pklv">${T('level', { n:l })}</em>` : `<em class="pklv new">${T('new_power')}</em>`) : '';
+    b.innerHTML = `${pkArt(k, badge)}<div class="pkbody"><div class="pkt"><b>${C.name}</b></div><span class="pkd">${C.desc(l)}</span>${leveled && cur ? `<span class="pkold">${T('pk_before', { d:C.desc(cur) })}</span>` : ''}${mate && CARDS[mate] ? `<span class="syn">${T('syn', { c:CARDS[mate].name })}</span>` : ''}</div>`;
     b.setAttribute('aria-label', `${C.name}${leveled ? ' · ' + T('level', { n:l }) : ''}: ${C.desc(l)}`);
     b.addEventListener('click', () => take(k)); sh.querySelector('.cards').appendChild(b);
   });
