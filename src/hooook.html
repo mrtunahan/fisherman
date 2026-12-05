@@ -1111,11 +1111,14 @@ html[data-world="space"] .mapnm.low{background-color:var(--pink);background-imag
 .pk .pkrib{margin:0!important;padding:4px 12px;border-radius:999px;background-color:var(--pk-rib);color:var(--pk-ink)!important;font:800 .86rem/1.2 var(--display)!important;text-transform:none!important;letter-spacing:0!important}
 .pk .pkttl{margin:8px 0 14px;text-align:center}
 .pk .pkttl h2{margin:0;font:900 clamp(1.6rem,7vw,2.1rem)/1.05 var(--display)!important;color:var(--pk-ink);text-transform:none;letter-spacing:-.01em}
-.pk .cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;position:relative;z-index:1}
-.pk .card.pkc{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:6px;border:2px solid color-mix(in srgb,var(--pk-frame) 55%,transparent);border-radius:20px;background:#fffdf8;box-shadow:0 4px 0 color-mix(in srgb,var(--pk-frame) 70%,transparent),0 8px 16px rgba(0,0,0,.12);text-align:center;transition:transform .12s,box-shadow .12s}
+.pk .cards{display:grid;gap:10px;position:relative;z-index:1}
+.pk .card.pkc{display:grid;grid-template-columns:minmax(0,min(46%,230px)) minmax(0,1fr);align-items:center;gap:0;padding:6px;border:2px solid color-mix(in srgb,var(--pk-frame) 55%,transparent);border-radius:20px;background:#fffdf8;box-shadow:0 4px 0 color-mix(in srgb,var(--pk-frame) 70%,transparent),0 8px 16px rgba(0,0,0,.12);text-align:start;transition:transform .12s,box-shadow .12s}
 .pk .card.pkc:hover,.pk .card.pkc:focus-visible{transform:translateY(-3px);outline:none;border-color:var(--pk-acc);box-shadow:0 0 0 3px var(--pk-acc),0 7px 0 color-mix(in srgb,var(--pk-frame) 70%,transparent),0 12px 20px rgba(0,0,0,.16)}
 .pk .card.pkc:active{transform:translateY(1px);box-shadow:0 2px 0 color-mix(in srgb,var(--pk-frame) 70%,transparent)}
-.pkart{position:relative;overflow:hidden;aspect-ratio:1;width:100%;flex:none;border-radius:14px;background-color:var(--a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.pkart{position:relative;overflow:hidden;aspect-ratio:1;width:100%;align-self:stretch;border-radius:14px;background-color:var(--a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.pkart.pkpic{aspect-ratio:16/10;align-self:center;background-color:#2a8fb0}
+.pkpic > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pkart.pkpic::after{background:linear-gradient(rgba(255,255,255,.08),rgba(0,0,0,.1));mix-blend-mode:normal}
 .pkscn{position:absolute;inset:-6px;background:var(--scn,none) center 65%/cover;filter:blur(1.5px) saturate(.85);opacity:.5}
 .pkart::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.38),rgba(255,255,255,0) 55%),linear-gradient(rgba(255,255,255,.12),rgba(0,0,0,.14));mix-blend-mode:soft-light}
 .pkburst{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.16) 0 8deg,transparent 8deg 22deg)}
@@ -1124,20 +1127,20 @@ html[data-world="space"] .mapnm.low{background-color:var(--pink);background-imag
 .pkb{border-radius:50%}
 .pki{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;display:grid;place-items:center;border:2.5px solid var(--pk-ink);border-radius:50%;background:#fffdf8;color:var(--pk-ink);box-shadow:0 3px 6px rgba(0,0,0,.25)}
 .pki svg{width:62%!important;height:62%!important;stroke-width:2.4;display:block}
-.pkx{position:absolute;inset-inline-end:6px;bottom:6px;padding:2px 7px;border-radius:9px;background-color:var(--pk-ink);font:900 1rem/1 var(--display);color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.pkx{text-transform:none;position:absolute;inset-inline-end:6px;bottom:6px;padding:2px 7px;border-radius:9px;background-color:var(--pk-ink);font:900 1rem/1 var(--display);color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3)}
 .pk .pklv{position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);color:var(--pk-ink);font:800 .68rem/1.25 var(--display);box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .pk .pklv.new{background:#b81d55;color:#fff}
-.pk .pkbody{padding:8px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;flex:1}
+.pk .pkbody{padding:4px 6px 4px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .pk .pkt{display:block;width:100%}
-.pk .pkt b{display:block;font:900 clamp(.9rem,4vw,1.15rem)/1.1 var(--display)!important;color:var(--pk-ink);text-transform:none;letter-spacing:0;overflow-wrap:break-word;hyphens:auto}
+.pk .pkt b{display:block;font:900 1.2rem/1.1 var(--display)!important;color:var(--pk-ink);text-transform:none;letter-spacing:0;overflow-wrap:break-word;hyphens:auto}
 .pk .pkd{display:block;margin:0!important;font:600 .74rem/1.28 var(--display)!important;color:color-mix(in srgb,var(--pk-ink) 82%,transparent)!important;overflow-wrap:break-word;hyphens:auto}
 .pk .pkold{display:block;margin:0!important;font:600 .66rem/1.25 var(--display)!important;color:color-mix(in srgb,var(--pk-ink) 58%,transparent)!important;overflow-wrap:break-word;hyphens:auto}
-.pk .syn{margin:auto 0 0!important;padding:2px 8px;border-radius:999px;background-color:#ffe48a;color:#3a2414!important;font:800 .66rem/1.25 var(--display)!important;box-shadow:none;border:0}
+.pk .syn{margin:2px 0 0!important;padding:2px 8px;border-radius:999px;background-color:#ffe48a;color:#3a2414!important;font:800 .66rem/1.25 var(--display)!important;box-shadow:none;border:0}
 .pk .reroll{position:relative;z-index:1;margin:14px auto 0;padding:8px 18px;min-height:44px;border:2px solid color-mix(in srgb,var(--pk-frame) 55%,transparent);border-radius:999px;background-color:#fffdf8;color:var(--pk-ink);font:900 1rem var(--display);gap:8px;box-shadow:0 3px 0 color-mix(in srgb,var(--pk-frame) 70%,transparent)}
 .pk .reroll svg.coin3{width:24px;height:24px;margin-block:-4px}
 .pk .reroll:disabled{opacity:1;background-color:#e8e4dc;color:#4f4a40}.pk .reroll:disabled svg.coin3{filter:grayscale(1)}
-@media (max-width:520px){.layer.pick{padding-inline:10px}.layer.pick .sheet.pk{padding:14px 8px 12px}.pk .cards{gap:7px}.pk .card.pkc{padding:5px;border-radius:18px}.pkart{border-radius:13px}}
-@media (max-width:359px){.pk .cards{grid-auto-flow:row;grid-auto-columns:auto;gap:8px}.pk .card.pkc{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;text-align:start}.pk .pkbody{align-items:flex-start;padding:2px 6px 2px 10px}.pk .syn{margin:0!important}}
+@media (max-width:520px){.layer.pick{padding-inline:10px}.layer.pick .sheet.pk{padding:14px 8px 12px}.pk .card.pkc{border-radius:18px}.pkart{border-radius:13px}}
+@media (max-width:380px){.pk .card.pkc{grid-template-columns:minmax(0,44%) minmax(0,1fr)}.pk .pkbody{padding-inline-start:9px}.pk .pkt b{font-size:1.05rem!important}.pk .pkd{font-size:.72rem!important}}
 
 /* dino valley in play: parchment page, wooden board frame with amber corners, wooden plaque for the map name */
 html[data-world="dino"] body:not(.atlas-open){background-color:#efe0bd;background-image:linear-gradient(90deg,#b98a4e 0,#d9b77c 10px,transparent 10px,transparent calc(100% - 10px),#d9b77c calc(100% - 10px),#b98a4e 100%),radial-gradient(ellipse at 50% 0,#fbf1d9,transparent 60%)}
@@ -2609,7 +2612,11 @@ const PK_ART = {
   shield:{ c:[[50, 24, 30]], i:[['shield', 50, 66, 44]], f:'<path d="M0 92H100" stroke="#fff" stroke-width="5" stroke-dasharray="6 5"/>' },
   time:{ i:[['time', 50, 46, 56]], x:'+' + 20 + 's' }
 };
+/* painted art for every power (assets/ui/pw-<key>.webp); the hand-drawn scene below is the fallback */
+const PK_IMG = new Set(['fire', 'split', 'pierce', 'blast', 'bolt', 'ricochet', 'power', 'magnet', 'speed', 'reinforce', 'double', 'life', 'shield', 'time']);
 function pkArt(k, badge = ''){
+  if (PK_IMG.has(k)) return `<div class="pkart pkpic" aria-hidden="true" style="--a:${CARDS[k].color}"><img alt="" src="ui/pw-${k}.webp" decoding="async" draggable="false">${badge}`
+    + (k === 'reinforce' ? `<b class="pkx" dir="ltr">+${reinforceN()}</b>` : k === 'time' ? `<b class="pkx" dir="ltr">+${TA_CARD}s</b>` : '') + '</div>';
   const A = PK_ART[k] || { i:[[k, 50, 50, 50]] }, D = MAPDEF[WORLD], list = D.list.filter(x => !x.big), orb = skinOrb(skinNow());
   const sp = i => list[Math.min(list.length - 1, 2 + i * 2)] || list[0];
   const pos = (x, y, w, o) => `left:${x}%;top:${y}%;width:${w}%${o != null ? ';opacity:' + o : ''}`;
