@@ -4,10 +4,9 @@ const { chromium } = require('playwright');
   await p.goto(PAGE + '#debug');
   await p.evaluate(() => { localStorage.clear(); localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-wseen', 'true'); }); await p.reload(); await p.waitForTimeout(600);
   const r = await p.evaluate(async () => { const K = window.__sk, out = {};
-    // 1. duel determinism and code round trip
+    // 1. duel determinism: the same seed gives both players the same board
     const rows = () => K.state().blocks.map(x => x.c + ':' + x.hp + ':' + x.type).join(',');
-    K.setWorld('dino'); K.newGame('duel', true, { seed:987654, target:30 }); const a = rows(); K.newGame('duel', true, { seed:987654, target:30 }); const b2 = rows(); out.duelSame = a === b2;
-    const code = K.duelCode(987654, 30, 'dino'); out.code = code; out.parsed = K.parseDuel(' ' + code.toLowerCase().replace('t', '-t') + ' '); out.bad = K.parseDuel('hello');
+    K.setWorld('dino'); K.newGame('duel', true, { seed:987654, dm:'rounds', n:30 }); const a = rows(); K.newGame('duel', true, { seed:987654, dm:'rounds', n:30 }); const b2 = rows(); out.duelSame = a === b2;
     // 2. late game: round 150, 200 balls, every card at max level
     K.setWorld('candy'); K.newGame('free', true); let S = K.state(); S.turn = 150; S.balls = 200; ['power', 'power', 'power', 'split', 'split', 'split', 'ricochet', 'ricochet', 'ricochet', 'bolt', 'bolt', 'bolt', 'blast', 'blast', 'blast', 'fire', 'fire', 'fire', 'pierce', 'pierce', 'pierce', 'speed', 'speed', 'magnet', 'magnet', 'double'].forEach(k => K.take(k));
     S.blocks = []; for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) S.blocks.push({ c, r, hp:5000 + r * 900, max:5000 + r * 900, type:(r + c) % 9 ? 'n' : 'bomb', burn:0, flash:0, yo:0, dead:false, dir:1, ph:c, v:c % 2 });

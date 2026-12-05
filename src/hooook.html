@@ -1085,6 +1085,96 @@ html[data-world="space"] .mapnm.low{background-color:var(--pink);background-imag
 .dopts[hidden]{display:none}
 .dopts b{font:800 .76rem var(--display);color:var(--ink);margin-inline-end:2px}
 .dopt{min-width:56px;min-height:40px;padding:0 10px;border:2px solid var(--ink);border-radius:999px;background:#fffaf0;color:var(--ink);font:800 .8rem var(--display);cursor:pointer}
+/* live duel: tab, lobby, countdown, in-game bar, waiting and result show */
+.duel .doff{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 10px;border:2px dashed var(--ink);border-radius:14px;background:#fffaf0}
+.duel .doff svg{width:44px;height:44px;color:#8a93a6}.duel .doff b{font:900 1rem var(--display);color:var(--ink)}
+.djoin .drow{margin-top:6px}.djoin input{letter-spacing:.3em;text-align:center;font-size:1.05rem!important}
+.dor{display:flex;align-items:center;gap:8px;margin:2px 0!important;font:800 .7rem var(--display)!important;text-transform:uppercase;color:var(--ink2)!important}.dor::before,.dor::after{content:"";flex:1;border-top:2px dashed rgba(0,0,0,.25)}
+.dopts label{font:800 .78rem var(--display);color:var(--ink)}
+.dstep{display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff;box-shadow:0 2px 0 var(--ink)}
+.dstep button{width:40px;border:0;background:#ffd84a;color:var(--ink);font:900 1.2rem var(--display);cursor:pointer}.dstep button:active{background:#ffc400}
+.duel .dstep input{flex:none;width:64px;border:0;border-radius:0;padding:8px 4px;text-align:center;font:900 1.05rem var(--display);-moz-appearance:textfield}
+.dstep input::-webkit-outer-spin-button,.dstep input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.dunit{font:700 .78rem var(--display);color:var(--ink2)}
+.vslobby,.vswait{max-width:420px}
+.vscode{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:2px solid var(--ink);border-radius:16px;background:linear-gradient(180deg,#1d2a44,#2b3d63);color:#fff;box-shadow:0 3px 0 var(--ink)}
+.vscode small{font:800 .7rem var(--display);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.vscd{display:flex;gap:5px}.vscd i{width:34px;height:44px;display:grid;place-items:center;border-radius:8px;background:#fff;color:#1d2a44;font:900 1.5rem var(--display);font-style:normal;box-shadow:0 3px 0 #ffc400}
+.vsshare{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.vsshare .ctl{gap:6px}
+.vsrule{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:8px;border:2px solid var(--ink);border-radius:12px;background:#fffaf0}
+.vsrule img{width:64px;height:40px;object-fit:cover;border-radius:8px;border:2px solid var(--ink);flex:none}.vsrule span{display:flex;flex-direction:column;min-width:0}.vsrule b{font:900 .86rem var(--display);color:var(--ink)}.vsrule small{font:600 .76rem/1.3 var(--display);color:var(--ink2)}
+.vsppl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-top:12px}
+.vsslot{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;border:2px solid var(--ink);border-radius:14px;background:#fffaf0;min-width:0;text-align:center}
+.vsslot i,.vsc>i,.vsp i,.vscv i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:900 1.2rem var(--display);font-style:normal;background:#2fb3ff;color:#fff;border:2px solid var(--ink)}
+.vsslot b{font:900 .86rem var(--display);color:var(--ink);overflow-wrap:anywhere}.vsslot small{font:700 .66rem var(--display);text-transform:uppercase;color:var(--ink2)}
+.vsslot.wait{border-style:dashed;background:transparent}.vsslot.wait i{background:#d7d2c6;color:#fff;animation:vsPulse 1.2s ease-in-out infinite}
+.vsslot.on:last-child i{background:#ff48b0}
+.vsvs,.vsx{font:900 1.1rem var(--display);color:#ff48b0;text-shadow:1px 1px 0 var(--ink)}
+.vshint{margin:10px 0 0;text-align:center;font:600 .8rem/1.35 var(--display);color:var(--ink2)}
+#lvStart.ready{animation:vsGlow 1.2s ease-in-out infinite}
+@keyframes vsPulse{50%{transform:scale(.88);opacity:.6}}
+@keyframes vsGlow{50%{box-shadow:0 0 0 4px #ffc400,0 3px 0 var(--ink)}}
+.vscount{display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff;text-align:center;padding:24px;border-radius:20px;background:rgba(18,26,44,.88);border:3px solid var(--ink);box-shadow:0 8px 0 var(--ink);min-width:min(320px,90%)}
+.vscv{display:flex;align-items:center;gap:14px}.vscv span{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:110px}.vscv b{font:800 .82rem var(--display);overflow-wrap:anywhere}.vscv span:last-child i{background:#ff48b0}
+.vscv em{font:900 1.4rem var(--display);font-style:normal;color:#ffd23f}
+.vscn{font:900 6rem/1 var(--display);color:#ffd23f;text-shadow:0 5px 0 #ff48b0;min-height:6rem}
+.vscn.pop{animation:vsPop .9s cubic-bezier(.2,1.4,.4,1)}
+.vscount p{margin:0;font:600 .82rem/1.35 var(--display);opacity:.85}
+@keyframes vsPop{0%{transform:scale(2.2);opacity:0}35%{transform:scale(.92);opacity:1}100%{transform:scale(1)}}
+.vsbar{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:6px;padding:4px;border-radius:999px;background:rgba(18,26,44,.82);border:2px solid var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.35);pointer-events:none;max-width:calc(100% - 16px)}
+.vsbar[hidden]{display:none}
+.vsp{display:flex;align-items:center;gap:6px;padding:2px 8px 2px 2px;border-radius:999px;background:rgba(255,255,255,.12);min-width:0;transition:background .3s,box-shadow .3s}
+.vsp.op{padding:2px 2px 2px 8px}
+.vsp i{width:26px;height:26px;font-size:.8rem;border-width:2px;flex:none}.vsp.op i{background:#ff48b0}
+.vsp b{display:flex;flex-direction:column;font:800 .7rem/1.1 var(--display);color:#fff;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vsp b small{font:700 .58rem var(--display);opacity:.75}
+.vsp em{font:900 1.05rem var(--display);font-style:normal;color:#fff;min-width:1.4em;text-align:center}
+.vsp.lead{background:#ffc400;box-shadow:0 0 12px rgba(255,196,0,.7)}.vsp.lead b,.vsp.lead em{color:#1d2a44}
+.vsp.s-done i{background:#8a93a6}.vsp.s-left{opacity:.6}.vsp.s-left i{background:#c0392b}
+.vsbar .vsx{font-size:.8rem;color:#ffd23f;text-shadow:none}
+.vscmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:12px 0 4px}
+.vsc{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:2px solid var(--ink);border-radius:14px;background:#fffaf0;text-align:center;min-width:0}
+.vsc>i{background:#ff48b0}.vsc.me>i{background:#2fb3ff}
+.vsc b{font:800 .8rem var(--display);color:var(--ink);overflow-wrap:anywhere}.vsc strong{font:900 1.9rem/1 var(--display);color:var(--ink)}
+.vsc small{font:800 .62rem var(--display);text-transform:uppercase;color:var(--ink2)}.vsc span{font:600 .7rem var(--display);color:var(--ink2)}
+.vsc em{position:absolute;top:-9px;inset-inline-end:-4px;padding:1px 7px;border-radius:999px;border:2px solid var(--ink);font:800 .6rem var(--display);font-style:normal;background:#00c27a;color:#fff}
+.vsc em.st-done{background:#8a93a6}.vsc em.st-left{background:#c0392b}.vsc em.st-wait{background:#d7d2c6}
+.vsc em.st-play{animation:vsPulse 1.4s ease-in-out infinite}
+.vsdots{display:flex;justify-content:center;gap:6px;margin:8px 0}.vsdots i{width:9px;height:9px;border-radius:50%;background:#1d2a44;animation:vsDot 1s ease-in-out infinite}.vsdots i:nth-child(2){animation-delay:.15s}.vsdots i:nth-child(3){animation-delay:.3s}
+@keyframes vsDot{50%{transform:translateY(-6px);opacity:.4}}
+.vsres{max-width:420px;padding:0!important;overflow:hidden}
+.vsres>:not(.vshero){margin-inline:14px}.vsres .daily{text-align:center}.vsres .acts{display:flex;gap:8px}.vsres .acts .ctl{flex:1;justify-content:center}.vsres .earn{display:flex;align-items:center;justify-content:center;gap:6px;font:900 1rem var(--display)}.vsres .earn svg{width:18px;height:18px}.vsres .acts{margin-bottom:14px}
+.vshero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 14px 18px;text-align:center;border-bottom:3px solid var(--ink)}
+.vshero h2{position:relative;margin:0;font:900 2.3rem/1 var(--display);letter-spacing:.02em;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink);animation:vsTitle .7s .35s cubic-bezier(.2,1.5,.4,1) both}
+.vshero p{position:relative;margin:0;font:700 .86rem/1.3 var(--display);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.5);animation:vsUp .5s .7s both}
+.vsicon{position:relative;width:96px;height:96px;animation:vsIcon .8s cubic-bezier(.2,1.5,.4,1) both}.vsicon svg{width:100%;height:100%;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3))}
+.vsrays{position:absolute;left:50%;top:62px;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;opacity:.35}
+.vsfx{position:absolute;inset:0;pointer-events:none}.vsfx i{position:absolute;top:-14px;left:var(--x)}
+.res-win .vshero{background:radial-gradient(circle at 50% 30%,#ffe27a,#ff9f1c 60%,#e2640e)}
+.res-win .vsrays{background:repeating-conic-gradient(#fff 0 10deg,transparent 10deg 20deg);animation:vsSpin 9s linear infinite}
+.res-win .vsfx i{width:8px;height:13px;border-radius:2px;background:var(--c);animation:vsConf 2.4s var(--d) ease-in infinite;transform:rotate(var(--r))}
+.res-win .vsicon{animation:vsIcon .8s cubic-bezier(.2,1.5,.4,1) both,vsBob 1.6s 1s ease-in-out infinite}
+.res-lose .vshero{background:linear-gradient(180deg,#4b5872,#6f7c96 70%,#8792a8)}
+.res-lose .vsrays{display:none}
+.res-lose .vsfx i{width:2px;height:16px;border-radius:2px;background:linear-gradient(transparent,#bcd7ff);animation:vsRain 1s var(--d) linear infinite}
+.res-lose .vsicon{animation:vsIcon .8s cubic-bezier(.2,1.5,.4,1) both,vsSad 2.4s 1s ease-in-out infinite}
+.res-lose .vshero h2{color:#dfe6f3}
+.res-draw .vshero{background:linear-gradient(135deg,#2fb3ff,#a68bff 55%,#ff48b0)}
+.res-draw .vsrays{background:repeating-conic-gradient(#fff 0 6deg,transparent 6deg 30deg);animation:vsSpin 16s linear infinite reverse}
+.res-draw .vsfx i{top:auto;bottom:-10px;width:10px;height:10px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:vsSpark 2.2s var(--d) ease-out infinite}
+.res-draw .vsicon{animation:vsIcon .8s cubic-bezier(.2,1.5,.4,1) both,vsShake 1.4s 1s ease-in-out infinite}
+@keyframes vsSpin{to{transform:rotate(360deg)}}
+@keyframes vsConf{0%{transform:translateY(0) rotate(var(--r))}100%{transform:translateY(260px) rotate(calc(var(--r) + 540deg));opacity:.2}}
+@keyframes vsRain{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(240px) translateX(-24px);opacity:.3}}
+@keyframes vsSpark{0%{transform:translateY(0) scale(.3);opacity:0}30%{opacity:1}100%{transform:translateY(-200px) scale(1.2) rotate(180deg);opacity:0}}
+@keyframes vsIcon{0%{transform:scale(0) rotate(-25deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes vsTitle{0%{transform:scale(2.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes vsUp{0%{transform:translateY(10px);opacity:0}}
+@keyframes vsBob{50%{transform:translateY(-6px) rotate(-4deg)}}
+@keyframes vsSad{50%{transform:translateY(5px) rotate(3deg)}}
+@keyframes vsShake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.calm .vsrays,.calm .vsfx{display:none}
+@media (prefers-reduced-motion:reduce){.vsrays,.vsfx{display:none}.vsicon,.vshero h2,.vshero p{animation:none!important}}
 .dopt[aria-pressed="true"]{background-color:#ffd84a}
 .dmd{margin:0!important;font:700 .78rem/1.35 var(--display)!important;color:var(--ink)!important;background:#eef6ff;border:1.5px dashed #1d2a44;border-radius:10px;padding:6px 8px}
 .dmap[aria-pressed="true"]{border-color:#1d2a44;box-shadow:0 0 0 3px #ffc400,0 2px 0 var(--ink)}
@@ -1311,6 +1401,7 @@ html[data-world="castle"] .mapnm.low{background-color:var(--pink);background-ima
   </div>
   <div class="stage" id="stage">
     <canvas id="cv" dir="ltr" aria-label="Oyun alanı" data-ta="canvas"></canvas>
+    <div class="vsbar" id="vsBar" aria-live="polite" hidden></div>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
     <div class="layer" id="layer" hidden></div>
   </div>
@@ -2344,7 +2435,7 @@ const ls = { get(k, d){ try{ const v = localStorage.getItem(k); return v == null
 
 /* ---------- Seeded random for the daily board ---------- */
 function attachRng(o){ o.rng = () => { let a = o.rs = (o.rs + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; return o; }
-function saveRun(){ if (!S || S.phase === 'over') return; const o = Object.assign({}, S, { flying:[], aim:null, pull:null, combo:null, phase:S.offer ? 'card' : 'aim' }); delete o.rng; ls.set(runKey(S.mode, S.world), o); }
+function saveRun(){ if (!S || S.phase === 'over' || S.mode === 'duel') return; const o = Object.assign({}, S, { flying:[], aim:null, pull:null, combo:null, phase:S.offer ? 'card' : 'aim' }); delete o.rng; ls.set(runKey(S.mode, S.world), o); }
 /* a rod is used up when a run ends (its 3 hearts are gone, time runs out, or the run is left for a new one); starting only needs one */
 function chargeRod(o){ if (!o || !o.paid || o.charged) return; o.charged = true; setHearts(heartsNow() - 1); hudKey = ''; }
 const dropRun = (m, keep) => { if (!keep) try{ const o = JSON.parse(localStorage.getItem(runKey(m)) || 'null'); if (o && !(S && S.mode === m && S.charged)) chargeRod(o); }catch(e){} try{ localStorage.removeItem(runKey(m)); }catch(e){} };
@@ -2378,6 +2469,7 @@ const mmssT = v => { v = Math.max(0, Math.ceil(v)); return Math.floor(v / 60) + 
 let S = null, mode = 'free';
 const lv = k => S.cards[k] || 0;
 function newGame(m, fresh, opt){
+  if (Live.room && !(m === 'duel' && Live.stage === 'count')) liveQuit();
   if (m === 'daily') m = 'time';
   mode = m;
   if (!fresh){
@@ -2386,19 +2478,19 @@ function newGame(m, fresh, opt){
       S = attachRng(o); S.world = WORLD; S.lives = 1; if (!(S.hearts > 0)) S.hearts = HEARTS_PER_ROD; if (S.paid === undefined) S.paid = true; S.fb = S.fb || {}; S.fisher = fisherOf(S.fisher).id; S.blocks.forEach(b => { b.yo = 0; b.xo = 0; }); S.rings.forEach(g => { g.yo = 0; }); S.obs = S.obs || [];
       parts.length = 0; floats.length = 0; fx.length = 0; $('layer').hidden = true; shownLives = -1; hudKey = '';
       renderHud(); renderDeck(); renderControls(); toast(T('resume', { n:fmtN(S.turn) }), 2000);
-      refreshRivals(); duelWatch(); if (S.offer) showOffer(S.offer); return;
+      refreshRivals(); if (S.offer) showOffer(S.offer); return;
     }
   }
   dropRun(m);
   const seed = m === 'duel' && opt ? opt.seed : (Math.random() * 2 ** 31) | 0, fair = m !== 'free';
   const up = fair ? {} : Object.assign({}, ups), fsh = fisherOf(selId()), fb = fair ? {} : Object.assign({}, fsh.fb, { dmg:(fsh.fb.dmg || 0) + levelBonus(fsh.id), pw:pwOf(fsh.id) });
   S = { mode:m, world:WORLD, seed, rs:seed, target:opt && opt.target || 0, ev:m === 'free' ? eventsNow().map(e => e.id) : [], up, fisher:fsh.id, fb, lives:0, coins:0, turn:0, balls:1 + SHOP.balls.val[up.balls || 0] + (m === 'free' && eventsNow().some(e => e.id === 'rich') ? 3 : 0) + (m === 'free' && dexDone(WORLD) ? 1 : 0), launchX:W / 2, blocks:[], rings:[], obs:[], cards:{}, order:[], shield:0,
-    dm:m === 'duel' ? (opt && opt.dm) || 'far' : '', duelOpt:m === 'duel' ? Object.assign({ w:WORLD, dm:'far', goal:0, secs:0, target:0, tc:0 }, opt || {}, { seed }) : null,
+    dm:m === 'duel' ? (opt && opt.dm) || 'far' : '', duelOpt:m === 'duel' ? Object.assign({ w:WORLD, dm:'far', n:0, secs:0 }, opt || {}, { seed }) : null,
     phase:'aim', timeLeft:m === 'time' ? TA_START : m === 'duel' && opt && opt.dm === 'time' ? opt.secs || 120 : 0, flying:[], toFire:0, fireT:0, nextX:null, volleyT:0, fast:false, idx:0, hits:0, broken:0, collected:0, pending:0, aim:null };
   attachRng(S); parts.length = 0; floats.length = 0; fx.length = 0; $('layer').hidden = true; shownLives = -1;
   S.lives = 1; S.hearts = HEARTS_PER_ROD; S.paid = false;
   { const sh = upv('shield'); if (sh){ S.shield = sh; S.cards.shield = sh; } }
-  nextTurn(true); refreshRivals(); duelWatch(); duelPush(); renderHud(); renderDeck(); renderControls();
+  nextTurn(true); refreshRivals(); renderHud(); renderDeck(); renderControls();
 }
 function hpFor(t){ return Math.round(t * Math.pow(1.03, t) * (t > 40 ? Math.pow(1.045, t - 40) : 1)); }
 /* After round 40 creature health gets an extra growth on top of the early curve, and that used to be a wall.
@@ -2688,6 +2780,7 @@ function pauseSync(){ const b = $('pauseBtn'); if (!b || !S) return; const busy 
 function bestKey(){ const D = MAPDEF[S.world || WORLD]; return S.mode === 'time' ? 'sekme-ta' + D.key : S.mode === 'duel' ? 'sekme-duel-' + S.seed : 'sekme-best' + D.key; }
 function gameOver(){
   S.phase = 'over'; chargeRod(S); saveWallet(); dropRun(S.mode, true); ls.set('sekme-runs', ls.get('sekme-runs', 0) + 1);
+  if (S.mode === 'duel'){ lvEnd(); return; }
   const prev = ls.get(bestKey(), 0), rec = S.mode !== 'duel' && scoreOf() > prev; if (rec){ ls.set(bestKey(), scoreOf()); setTimeout(() => Logo.play(), 400); }
   const order = S.order.filter(k => k !== 'reinforce');
   let streak = ls.get('sekme-streak', { last:0, n:0 });
@@ -2698,18 +2791,14 @@ function gameOver(){
   const left = new Date(); left.setHours(24, 0, 0, 0); const ms = left - new Date(), hh = Math.floor(ms / 3.6e6), mm = Math.floor(ms / 6e4) % 60;
   const L = $('layer'); L.hidden = false; L.replaceChildren(); L.classList.remove('pick');
   const sh = document.createElement('div'); sh.className = 'sheet over';
-  if (S.mode === 'duel') duelPush(true);
-  const DO = S.mode === 'duel' ? duelOutcome() : null, duelRes = DO && DO.res || '';
-  if (duelRes) noteDuel(duelRes);
-  if (duelRes === 'duel_win') setTimeout(() => celebrate(T('duel_won')), 300);
   sh.innerHTML = `<p class="sub">${S.mode === 'time' ? T('mode_time') + ' · ' + T('ta_score_l') : S.mode === 'duel' ? T('mode_duel') : T('over_free')}</p><div class="big">${fmtN(scoreOf())}</div><h2>${rec ? T('record') : T('round_end')}</h2>
     <div class="rows"><div><small>${T('r_fish')}</small>${fmtN(S.broken)}</div><div><small>${T('r_bait')}</small>${fmtN(S.balls)}</div><div><small>${T('r_species')}</small>${seenCount()}</div></div>
-    ${S.mode === 'time' ? `<p class="daily">${T('ta_over', { t:fmtN(S.turn) })}</p>` : ''}${duelRes ? `<p class="daily duelres">${T(S.dm === 'far' || !S.dm ? duelRes : 'dr_' + duelRes.slice(5), { a:DO.a, b:DO.b })}</p><p class="daily">${T('duel_rec', duelRec())}</p>` : DO && DO.wait ? `<p class="daily duelres">${T('duel_wait', { a:DO.a })}</p>` : ''}<p class="daily" id="rankLine" hidden></p><p class="daily">${T('q_sum', { a:questsToday().q.filter(q => q.done).length, b:3 })}</p>${S.beat ? `<p class="daily">${T('passed_n', { n:fmtN(S.beat) })}</p>` : ''}<pre id="shareTxt"></pre><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
-    ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}${S.mode === 'free' && !S.continued && rwLeft() > 0 ? `<button class="ctl contb" type="button" id="contBtn">▶ ${T('rw_cont')}<small>${T('rw_cont_d')}</small></button>` : ''}${S.mode !== 'duel' && !S.doubled && S.coins >= 20 && rwLeft() > 0 ? `<button class="ctl contb x2b" type="button" id="x2Btn">▶ ${T('rw_x2')}<small>${COIN} +${fmtN(S.coins)} · ${T('rw_left', { n:rwLeft() })}</small></button>` : ''}${S.mode !== 'time' ? `<button class="ctl duelb" type="button" id="duelBtn">${svg('blast')}${T('duel_btn')}</button>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
+    ${S.mode === 'time' ? `<p class="daily">${T('ta_over', { t:fmtN(S.turn) })}</p>` : ''}<p class="daily" id="rankLine" hidden></p><p class="daily">${T('q_sum', { a:questsToday().q.filter(q => q.done).length, b:3 })}</p>${S.beat ? `<p class="daily">${T('passed_n', { n:fmtN(S.beat) })}</p>` : ''}<pre id="shareTxt"></pre><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
+    ${nextUp ? `<div class="prog"><p>${wallet >= nextUp.cost ? T('up_ready', { u:SHOP[nextUp.k].name, l:nextUp.l + 1 }) : T('up_left', { u:SHOP[nextUp.k].name, l:nextUp.l + 1, n:fmtN(nextUp.cost - wallet) })}</p><div class="bar2"><i id="progFill"></i></div></div>` : ''}${S.mode === 'free' && !S.continued && rwLeft() > 0 ? `<button class="ctl contb" type="button" id="contBtn">▶ ${T('rw_cont')}<small>${T('rw_cont_d')}</small></button>` : ''}${S.mode !== 'duel' && !S.doubled && S.coins >= 20 && rwLeft() > 0 ? `<button class="ctl contb x2b" type="button" id="x2Btn">▶ ${T('rw_x2')}<small>${COIN} +${fmtN(S.coins)} · ${T('rw_left', { n:rwLeft() })}</small></button>` : ''}${S.mode === 'free' ? `<button class="ctl duelb" type="button" id="duelBtn">${svg('blast')}${T('duel_btn')}</button>` : ''}<div class="acts"><button class="ctl" type="button" id="copyBtn">${svg('share')}<span>${T('share')}</span></button><button class="ctl" type="button" id="shopGo">${T('shop_btn')}</button><button class="ctl primary" type="button" id="againBtn">${T('again')}</button></div>`;
   L.appendChild(sh); sh.querySelector('#shareTxt').textContent = share;
   if (nextUp){ const f = sh.querySelector('#progFill'); f.style.width = Math.min(100, wallet / nextUp.cost * 100) + '%'; if (wallet >= nextUp.cost) sh.querySelector('#shopGo').classList.add('primary'); }
   sh.querySelector('#againBtn').addEventListener('click', () => { if (heartsNow() < 1) openHearts(); else { const dopt = S.mode === 'duel' ? Object.assign({}, S.duelOpt) : null; betweenRuns(() => newGame(mode, true, dopt)); } });
-  sh.querySelector('#duelBtn')?.addEventListener('click', e => duelShare(e.currentTarget));
+  sh.querySelector('#duelBtn')?.addEventListener('click', () => { lbTab = 'duel'; openBoard(); });
   sh.querySelector('#x2Btn')?.addEventListener('click', async e => { const btn = e.currentTarget; btn.disabled = true; const ok = await rewardAd(); if (!ok){ toast(T('rw_fail')); btn.disabled = false; return; } rwUse(); S.doubled = true; const g = S.coins; wallet += g; S.coins += g; saveWallet(); renderPurse(); purseBump(); celebrate('+' + fmtN(g)); sCard(); btn.remove(); });
   sh.querySelector('#contBtn')?.addEventListener('click', async e => { e.currentTarget.disabled = true; const ok = await rewardAd(); if (ok){ rwUse(); continueRun(); } else { toast(T('rw_fail')); e.currentTarget.disabled = false; } });
   sh.querySelector('#shopGo').addEventListener('click', openShop);
@@ -3487,7 +3576,7 @@ const Board = { kind:'local', db:null, user:null, me:null };
     if (!window.claude || !window.claude.use) return;
     const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
     if (!db || !user) return; const me = await user.id(); if (!me) return;
-    Object.assign(Board, { kind:'claude', db, user, me }); submitScore(); if (S && S.mode === 'duel'){ duelWatch(); duelPush(); }
+    Object.assign(Board, { kind:'claude', db, user, me }); submitScore(); if (Live.room) lvWatch();
   }catch(e){}
 })();
 const myBest = () => bestOf('all'), myDaily = () => dailyOf('all');
@@ -3798,8 +3887,8 @@ function celebrate(text){
   sCard(); setTimeout(() => blip(1047, .2, 'triangle', .07), 280); buzz([30, 40, 70]); Logo.play();
 }
 function chase(){
-  if (S.mode === 'duel'){ duelPush(); if (S.dm === 'goal' && S.duelOpt && S.broken >= S.duelOpt.goal && !S.reached){ S.reached = S.turn; toast(T('duel_goal_ok'), 2000); gameOver(); return; } }
-  const best = S.mode === 'duel' ? duelFar() : ls.get(bestKey(), 0);
+  if (S.mode === 'duel'){ lvSync(); lvKick(); if (S.dm === 'rounds' && S.duelOpt && S.turn > S.duelOpt.n){ toast(T('lv_rdone'), 2000); gameOver(); return; } }
+  const best = S.mode === 'duel' ? 0 : ls.get(bestKey(), 0);
   if (!S.recLive && best > 0 && S.turn > best){ S.recLive = true; celebrate(T(S.mode === 'duel' ? 'duel_won' : 'rec_live')); }
   qProg('turn', S.turn, true);
   const now = rivals.filter(x => x.v === S.turn - 1);
@@ -3824,80 +3913,241 @@ function badgeList(){
     d.innerHTML = `<i>${badgeArt(B.id)}</i><b></b><span></span><em>${got ? '✓' : '+' + fmtN(B.g)}</em>${got ? '' : `<u class="blk" aria-hidden="true">${LOCK_SVG}</u>`}`; d.children[1].textContent = T('b_' + B.id); d.children[2].textContent = T(B.d[0], B.d[1]); box.appendChild(d); });
   return { box, n:vis.filter(B => badges.has(B.id)).length, of:vis.length };
 }
-/* ---------- Friend challenges: the same board, sent as a short code ---------- */
-const DM_C = { far:'F', goal:'G', time:'S' }, DM_OF = { F:'far', G:'goal', S:'time' };
-const dmParam = d => d.dm === 'goal' ? d.goal : d.dm === 'time' ? d.secs : '';
-const duelKey = d => 'HD' + MAPS.indexOf(d.w) + DM_C[d.dm || 'far'] + dmParam(d) + 'Z' + (d.seed >>> 0).toString(36).toUpperCase();
-const duelCode = d => 'HD' + MAPS.indexOf(d.w || WORLD) + DM_C[d.dm || 'far'] + dmParam(d) + 'Z' + (d.target || '') + 'Z' + (d.tc || '') + 'Z' + (d.seed >>> 0).toString(36).toUpperCase();
-function parseDuel(s){
-  const u = String(s || '').toUpperCase().replace(/[\s\-_.·]/g, '');
-  let m = u.match(/HD([0-9])([FGS])(\d{0,4})Z(\d{0,6})Z(\d{0,6})Z([0-9A-Z]{1,7})/);
-  if (m){ const seed = parseInt(m[6], 36), dm = DM_OF[m[2]], p = +m[3] || 0; if (!(seed >= 0) || seed > 2 ** 32 || !MAPS[+m[1]]) return null;
-    if (dm === 'goal' && !(p >= 5 && p <= 5000) || dm === 'time' && !(p >= 30 && p <= 900)) return null;
-    return { w:MAPS[+m[1]], seed, dm, goal:dm === 'goal' ? p : 0, secs:dm === 'time' ? p : 0, target:+m[4] || 0, tc:+m[5] || 0 }; }
-  m = u.match(/HK([0-9])([0-9A-Z]{1,7})T(\d{1,5})/);
-  if (!m) return null; const seed = parseInt(m[2], 36); if (!(seed >= 0) || seed > 2 ** 32) return null;
-  return { w:MAPS[+m[1]], seed, dm:'far', goal:0, secs:0, target:+m[3], tc:0 };
-}
-/* the run's own result, written into the link it sends back */
-function curDuel(){
-  const d = Object.assign({ w:S.world, seed:S.seed, dm:'far', goal:0, secs:0 }, S.duelOpt || {}, { target:0, tc:0 });
-  if (d.dm === 'far') d.target = S.turn; else if (d.dm === 'time') d.target = S.broken; else if (S.reached) d.target = S.reached; else d.tc = S.broken;
-  return d;
-}
-const dmDesc = d => d.dm === 'goal' ? T('dm_goal_d', { n:fmtN(d.goal) }) : d.dm === 'time' ? T('dm_time_d', { n:mmssT(d.secs) }) : T('dm_far_d');
-function startDuel(d){
-  if (S && S.phase !== 'over' && S.phase !== 'nohearts' && S.phase !== 'fire' && S.phase !== 'settle') saveRun();
-  if (d.w !== WORLD){ setWorld(d.w); wipe(); }
-  closeShop(); shopBack = null; $('layer').hidden = true;
-  newGame('duel', true, Object.assign({}, d));
-  toast(d.target || d.tc ? T('duel_opp_l', { n:oppFmt(d.dm, linkOpp(d)) }) : dmDesc(d), 2600);
-}
-/* Duel by link: the web game on GitHub Pages opens straight into the same board; whoever finishes sends a rematch link back */
+/* ---------- Live duel: two players in one room play the same board at the same time and see each other live ----------
+   Each player writes only their own row and reads both. The rows travel through the game's own server when API_URL is set,
+   or through the shared database inside the Claude viewer. With neither, the duel is off and says why. */
 const PLAY_URL = 'https://mrtunahan.github.io/fisherman/play/';
-const duelLink = d => PLAY_URL + '?d=' + duelCode(d);
-function duelShare(btn){ const d = curDuel(); shareText(T('duel_share3', { m:T(MAPDEF[d.w].name), s:oppFmt(d.dm, myDuel()), d:dmDesc(d) }) + '\n' + duelLink(d) + (isApp() ? '\n' + STORE_URL : ''), btn); }
+const DM_LIST = ['far', 'rounds', 'time'], DR_N = { lo:3, hi:100, def:15 }, DR_M = { lo:.5, hi:15, def:3 };
+const duelNet = () => API_URL ? 'api' : Board.kind === 'claude' ? 'claude' : '';
+const ROOM_AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', STALE = 25000;
+const newRoom = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), x => ROOM_AB[x & 31]).join('');
+const roomOk = s => /^[A-Z2-9]{6}$/.test(s);
+const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+const ini = s => escH((String(s || '?').trim()[0] || '?').toLocaleUpperCase());
 const duelRec = () => ls.get('sekme-duelrec', { w:0, l:0, t:0 });
-function noteDuel(res){ const r = duelRec(); r[res === 'duel_win' ? 'w' : res === 'duel_tie' ? 't' : 'l']++; ls.set('sekme-duelrec', r); }
-/* rivals: the link's score, and in the shared viewer the friend's live score on the same board */
-const Duel = { opp:null, unsub:null, ver:0, sig:'', q:Promise.resolve() };
-const linkOpp = d => d && (d.target || d.tc) ? { turn:d.target, broken:d.dm === 'goal' ? d.tc : d.target, reached:d.dm === 'goal' ? d.target : 0, done:true, link:true } : null;
-const myDuel = () => ({ turn:S.turn, broken:S.broken, reached:S.reached || 0 });
-const oppNow = () => Duel.opp && Duel.opp.done ? Duel.opp : linkOpp(S.duelOpt) || Duel.opp;
-function oppFmt(dm, o){ if (!o) return '—'; if (dm === 'time') return T('ta_score', { n:fmtN(o.broken) }); if (dm === 'goal') return o.reached ? '✓ ' + T('lb_turn', { n:fmtN(o.reached) }) : T('ta_score', { n:fmtN(o.broken) }); return T('lb_turn', { n:fmtN(o.turn) }); }
-const duelRank = (dm, o) => dm === 'time' ? o.broken : dm === 'goal' ? (o.reached ? 1e6 - o.reached : o.broken) : o.turn;
-function duelOppShort(){ const o = oppNow(); if (!o) return '—'; return S.dm === 'time' ? fmtN(o.broken) : S.dm === 'goal' ? (o.reached ? '✓' + fmtN(o.reached) : fmtN(o.broken)) : fmtN(o.turn); }
-function duelLine(){ const o = oppNow(); if (S.dm === 'goal') return T('duel_goal_l', { a:fmtN(Math.min(S.broken, S.duelOpt.goal)), b:fmtN(S.duelOpt.goal) }) + (o ? ' · ' + duelOppShort() : ''); return o ? T('duel_opp_l', { n:oppFmt(S.dm, o) }) : T('duel_opp_wait'); }
-const duelFar = () => { if (S.dm && S.dm !== 'far') return 0; const o = oppNow(); return o ? o.turn : 0; };
-function duelOutcome(){
-  const o = oppNow(), me = myDuel(), dm = S.dm || 'far'; if (!o) return null;
-  const a = oppFmt(dm, o), b = oppFmt(dm, me); if (!o.done) return { wait:true, a };
-  const x = duelRank(dm, me), y = duelRank(dm, o); return { res:x > y ? 'duel_win' : x === y ? 'duel_tie' : 'duel_lose', a, b };
+function noteDuel(res){ const r = duelRec(); r[res === 'win' ? 'w' : res === 'draw' ? 't' : 'l']++; ls.set('sekme-duelrec', r); }
+const dmDesc = c => c.dm === 'rounds' ? T('dm_rounds_d', { n:fmtN(c.n) }) : c.dm === 'time' ? T('dm_time_d', { n:mmssT(c.secs) }) : T('dm_far_d');
+const Live = { room:'', role:'', cfg:null, me:{}, opp:null, oppAt:0, oppSeen:0, off:0, rtt:0, go:0, stage:'', res:'', why:'', iv:0, cdIv:0, unsub:null, ver:0, sent:'', sentAt:0, busy:false, again:false, joinT:0, fails:0 };
+const lvScore = r => !r ? 0 : Live.cfg && Live.cfg.dm === 'far' ? r.turn || 0 : r.broken || 0;
+const lvOppState = () => { const o = Live.opp; return !o ? 'wait' : o.st === 'left' || Date.now() - Live.oppSeen > STALE ? 'left' : o.st === 'done' ? 'done' : 'play'; };
+function lvSync(){ if (S && S.mode === 'duel' && Live.stage === 'play') Object.assign(Live.me, { turn:S.turn, broken:S.broken }); }
+
+/* transport */
+async function lvApi(body, room){
+  const t0 = Date.now(), r = await fetch(API_URL + '/api/duel' + (body ? '' : '?room=' + room + '&id=' + pid), body ? { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body), keepalive:true } : { cache:'no-store' });
+  const o = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error('duel'), { code:o.error || 'net' });
+  if (o.now){ const rtt = Date.now() - t0; if (!Live.rtt || rtt <= Live.rtt + 60){ Live.rtt = rtt; Live.off = o.now - (t0 + rtt / 2); } }
+  return o;
 }
-function duelPush(done){
-  if (Board.kind !== 'claude' || !S || S.mode !== 'duel' || !S.duelOpt) return;
-  const row = { k:duelKey(S.duelOpt), dm:S.dm, turn:S.turn, broken:S.broken, reached:S.reached || 0, done:!!done, at:Date.now() }, sig = row.k + JSON.stringify([row.turn, row.broken, row.reached, row.done]);
-  if (sig === Duel.sig) return; Duel.sig = sig; Duel.q = Duel.q.then(() => Board.db.doc('duels/' + Board.me).set(row)).catch(() => {});
+function lvKick(){ if (!Live.room) return; if (Live.busy){ Live.again = true; return; } lvPump(); }
+async function lvPump(){
+  const room = Live.room, net = duelNet(); if (!room || !net) return;
+  const row = Object.assign({ name:pname(), cap:selId() }, Live.me), sig = JSON.stringify(row), due = sig !== Live.sent || Date.now() - Live.sentAt > 5000;
+  if (Live.role === 'host') row.cfg = Live.cfg;
+  if (net === 'claude'){
+    if (!due) return; Live.sent = sig; Live.sentAt = Date.now();
+    Object.assign(row, { k:'L' + room, role:Live.role, at:Date.now() }); if (Live.role === 'host' && Live.go) row.go = Live.go;
+    try{ await Board.db.doc('duels/' + Board.me).set(row); }catch(e){} return;
+  }
+  Live.busy = true;
+  try{ let o; if (due){ Live.sent = sig; Live.sentAt = Date.now(); o = await lvApi({ id:pid, room, role:Live.role, row }); } else o = await lvApi(null, room);
+    if (Live.room === room){ Live.fails = 0; const rows = o.rows || []; lvApply(rows.find(x => x.me), rows.find(x => !x.me) || null); } }
+  catch(e){ if (Live.room === room){ Live.sent = ''; lvErr(e.code || 'net'); } }
+  Live.busy = false; if (Live.again){ Live.again = false; lvPump(); }
 }
-function duelWatch(){
-  if (Duel.unsub){ try{ Duel.unsub(); }catch(e){} Duel.unsub = null; } Duel.opp = null; Duel.sig = ''; Duel.ver++;
-  if (Board.kind !== 'claude' || !S || S.mode !== 'duel' || !S.duelOpt) return;
-  const since = Date.now() - 14 * 864e5;
-  try{ Duel.unsub = Board.db.collection('duels').where('k', '==', duelKey(S.duelOpt)).onSnapshot(snap => {
-    const rows = snap.docs.filter(d => d.id !== Board.me).map(d => d.data() || {}).filter(r => r.at > since).sort((x, y) => (y.done - x.done) || y.at - x.at);
-    Duel.opp = rows[0] || null; Duel.ver++; hudKey = ''; if (S && S.mode === 'duel' && S.phase !== 'over') renderHud();
+function lvWatch(){
+  lvUnwatch(); if (duelNet() !== 'claude') return; const room = Live.room;
+  try{ Live.unsub = Board.db.collection('duels').where('k', '==', 'L' + room).onSnapshot(snap => {
+    if (Live.room !== room) return;
+    const rows = snap.docs.map(d => Object.assign({}, d.data() || {}, { me:d.id === Board.me })), me = rows.find(r => r.me), oth = rows.filter(r => !r.me);
+    let opp;
+    if (Live.role === 'host') opp = oth.filter(r => r.role === 'guest').sort((a, b) => (a.joined || a.at) - (b.joined || b.at))[0];
+    else { opp = oth.find(r => r.role === 'host'); const first = oth.filter(r => r.role === 'guest').sort((a, b) => (a.joined || a.at) - (b.joined || b.at))[0];
+      if (first && first.joined < Live.me.joined && Live.stage === 'lobby') return lvErr('full'); }
+    lvApply(me, opp || null);
   }, () => {}); }catch(e){}
 }
-function duelInvite(){
-  let code = ''; try{ const q = new URLSearchParams(location.search); code = q.get('d') || ''; if (!code && /[#&]d=/.test(location.hash)) code = location.hash.split('d=')[1]; }catch(e){}
-  const d = parseDuel(code); if (!d) return;
-  try{ history.replaceState(null, '', location.pathname + (location.hash.startsWith('#debug') ? '#debug' : '')); }catch(e){}
-  const L = openLayer('duelinv'); if (!L) return; const sh = document.createElement('div'); sh.dataset.nav = 'duelinv'; sh.className = 'sheet shop';
-  const lo = linkOpp(d); sh.innerHTML = `<div class="top"><div><p class="note">${T('mode_duel')}</p><h2>${T('duel_inv_h')}</h2></div></div><p class="dinv">${d.dm === 'far' ? (d.target ? T('duel_inv_p', { m:T(MAPDEF[d.w].name), n:fmtN(d.target) }) : T('duel_inv_p0', { m:T(MAPDEF[d.w].name) })) : T('duel_inv_m', { m:T(MAPDEF[d.w].name), d:dmDesc(d) }) + (lo ? ' ' + T('duel_opp_l', { n:oppFmt(d.dm, lo) }) : '')}</p>
-    <div class="acts"><button class="ctl" type="button" id="dvNo">${svg('close')}${T('close')}</button><button class="ctl primary" type="button" id="dvGo">${T('duel_go')}</button></div>`;
-  sh.querySelector('#dvNo').addEventListener('click', closeShop); sh.querySelector('#dvGo').addEventListener('click', () => { if (!isOpen(d.w)){ mapsOwned.add(d.w); ls.set('sekme-maps', [...mapsOwned]); } startDuel(d); });
-  L.appendChild(sh);
+function lvUnwatch(){ if (Live.unsub){ try{ Live.unsub(); }catch(e){} Live.unsub = null; } }
+function lvErr(code){
+  if (code === 'taken' && Live.role === 'host' && Live.stage === 'lobby'){ Live.room = newRoom(); Live.sent = ''; lobbyDraw(true); lvWatch(); lvKick(); return; }
+  if ((code === 'none' || code === 'full') && Live.stage === 'lobby'){ toast(T('lv_e_' + code), 2600); liveQuit(); closeShop(); return; }
+  if (code === 'alone'){ Live.me.st = 'wait'; toast(T('lv_e_alone')); lobbyDraw(true); return; }
+  if (++Live.fails === 5) toast(T('lv_e_net'), 2600);
 }
+
+/* the room's state machine: lobby → count → play → wait (I am done) → over */
+function lvApply(me, opp){
+  if (opp && opp.cfg && Live.role === 'guest' && !Live.cfg) Live.cfg = opp.cfg;
+  if (!Live.go){ const src = Live.role === 'host' ? me : opp;
+    if (src && src.go) Live.go = duelNet() === 'api' ? src.go - Live.off : Live.role === 'host' ? src.go : Date.now() + 3200; }
+  if (opp){ const at = opp.at || 0; if (at !== Live.oppAt || !Live.oppSeen){ Live.oppAt = at; Live.oppSeen = Date.now(); } }
+  Live.opp = opp; Live.ver++;
+  if (S && S.mode === 'duel' && S.phase !== 'over'){ hudKey = ''; renderHud(); }
+  lvCheck();
+}
+function lvCheck(){
+  const now = Date.now(), o = Live.opp, c = Live.cfg;
+  if (Live.stage === 'lobby'){
+    if (Live.role === 'guest' && !o && now - Live.joinT > 8000) return lvErr('none');
+    if (Live.role === 'guest' && o && o.st === 'left'){ toast(T('lv_hostleft'), 2600); liveQuit(); closeShop(); return; }
+    if (Live.go && c) return lvCount();
+    return lobbyDraw();
+  }
+  if (Live.stage === 'wait') lvWaitDraw();
+  if (Live.stage !== 'play' && Live.stage !== 'wait') return;
+  const gone = o ? lvOppState() === 'left' : now - Live.go > STALE;
+  if (Live.stage === 'play'){
+    let why = '';
+    if (gone) why = 'left';
+    else if (c.dm === 'rounds' && o && o.fin) why = 'rfin';
+    else if (c.dm === 'far' && o && o.st === 'done' && o.alive === false && S.turn > o.turn) why = 'pass';
+    if (why){ Live.why = why; toast(T('lv_end_' + why), 2600); S.flying = []; gameOver(); }
+    return;
+  }
+  if (gone || o && o.st === 'done') lvResult(gone);
+}
+function liveReset(){ clearInterval(Live.iv); clearInterval(Live.cdIv); lvUnwatch(); Object.assign(Live, { room:'', role:'', cfg:null, me:{}, opp:null, oppAt:0, oppSeen:0, go:0, stage:'', res:'', why:'', sent:'', sentAt:0, busy:false, again:false, fails:0 }); Live.ver++; const b = $('vsBar'); if (b) b.hidden = true; }
+function lvOpen(room, role, cfg){
+  liveReset(); Object.assign(Live, { room, role, cfg, stage:'lobby', joinT:Date.now(), me:{ st:'wait', turn:0, broken:0, alive:true, fin:false, joined:Date.now() } });
+  Live.iv = setInterval(() => { lvSync(); lvKick(); lvCheck(); }, 1000);
+  lvWatch(); lvKick(); lvLobby();
+}
+function liveHost(cfg){
+  if (!duelNet()) return toast(T('lv_off'), 2600);
+  if (heartsNow() < 1) return openHearts();
+  lvOpen(newRoom(), 'host', Object.assign({ seed:(Math.random() * 2 ** 31) | 0 }, cfg));
+}
+function liveJoin(code){
+  code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!roomOk(code)) return toast(T('lv_e_code'));
+  if (!duelNet()) return toast(T('lv_off'), 2600);
+  if (heartsNow() < 1) return openHearts();
+  lvOpen(code, 'guest', null);
+}
+function liveQuit(){
+  if (!Live.room) return;
+  if (Live.stage !== 'over'){ Live.me.st = 'left'; Live.busy = false; Live.sentAt = 0; lvPump(); }
+  liveReset();
+}
+function lvStart(){
+  if (!Live.opp || lvOppState() === 'left'){ toast(T('lv_e_alone')); return; }
+  Live.me.st = 'go'; if (duelNet() === 'claude') Live.go = Date.now() + 4000;
+  lvKick(); lobbyDraw(true);
+}
+function lvCount(){
+  const c = Live.cfg; Live.stage = 'count';
+  try{ closeAtlas(); }catch(e){}
+  if (c.w !== WORLD && MAPDEF[c.w]){ if (!isOpen(c.w)){ mapsOwned.add(c.w); ls.set('sekme-maps', [...mapsOwned]); } setWorld(c.w); wipe(); }
+  closeShop(); shopBack = null;
+  newGame('duel', true, { seed:c.seed, dm:c.dm, n:c.n, secs:c.secs });
+  const L = openLayer('lvcount'); if (!L) return; const d = document.createElement('div'); d.dataset.nav = 'lvcount'; d.className = 'vscount';
+  const o = Live.opp || {};
+  d.innerHTML = `<div class="vscv"><span><i>${ini(pname())}</i><b>${T('lv_you')}</b></span><em>VS</em><span><i>${ini(o.name)}</i><b>${escH(o.name || '')}</b></span></div><div class="vscn" id="vscN" aria-live="assertive"></div><p>${T('dm_' + c.dm)} · ${dmDesc(c)}</p>`;
+  L.appendChild(d);
+  let shown = -1; const step = () => {
+    const left = Math.ceil((Live.go - Date.now()) / 1000), n = $('vscN');
+    if (left <= 0){ clearInterval(Live.cdIv); lvBegin(); return; }
+    if (n && left !== shown){ shown = left; n.textContent = Math.min(left, 3); n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); if (left <= 3) blip(left === 1 ? 660 : 523, .12, 'triangle', .07); }
+  };
+  clearInterval(Live.cdIv); Live.cdIv = setInterval(step, 100); step();
+}
+function lvBegin(){
+  if (Live.stage !== 'count') return;
+  Live.stage = 'play'; Live.me.st = 'play'; closeShop(); shopBack = null; $('layer').hidden = true;
+  toast(T('lv_go'), 1200); blip(1047, .2, 'triangle', .08); buzz(40); hudKey = ''; renderHud(); lvKick();
+}
+/* my own game ended (lost every rod, time up, last round, or the rival's end pulled me out) */
+function lvEnd(){
+  if (!Live.room || Live.stage !== 'play'){ $('layer').hidden = true; ls.set('sekme-mode', 'free'); newGame('free'); return; }
+  const c = Live.cfg;
+  Object.assign(Live.me, { st:'done', turn:S.turn, broken:S.broken, alive:S.hearts > 0, fin:c.dm === 'rounds' && S.turn > c.n });
+  Live.stage = 'wait'; Live.sentAt = 0; lvKick(); const b = $('vsBar'); if (b) b.hidden = true;
+  lvCheck(); if (Live.stage === 'wait') lvWaitSheet();
+}
+function lvResult(forfeit){
+  if (Live.stage === 'over') return; Live.stage = 'over';
+  const me = Live.me, o = Live.opp || {}, a = lvScore(me), b = lvScore(o);
+  let res = forfeit ? 'win' : a > b ? 'win' : a < b ? 'lose' : 'draw';
+  if (!forfeit && res === 'draw' && Live.cfg.dm === 'far') res = (me.broken || 0) > (o.broken || 0) ? 'win' : (me.broken || 0) < (o.broken || 0) ? 'lose' : 'draw';
+  Live.res = res; noteDuel(res); lvShow(res, forfeit);
+  setTimeout(() => { if (Live.stage === 'over'){ clearInterval(Live.iv); lvUnwatch(); } }, 12000);
+}
+
+/* screens */
+function lvCard(r, mine){
+  const c = Live.cfg || {}, st = mine ? '' : lvOppState(), sc = lvScore(r);
+  const sub = c.dm === 'far' ? T('ta_score', { n:fmtN(r && r.broken || 0) }) : c.dm === 'rounds' ? T('lv_round', { a:fmtN(Math.min(c.n, Math.max(1, (r && r.turn) || 1))), b:fmtN(c.n) }) : T('lb_turn', { n:fmtN(r && r.turn || 0) });
+  return `<div class="vsc${mine ? ' me' : ''}"><i>${ini(mine ? pname() : r && r.name)}</i><b>${mine ? T('lv_you') : escH(r && r.name || '—')}</b><strong>${r ? fmtN(sc) : '—'}</strong><small>${c.dm === 'far' ? T('lv_u_far') : T('ta_score_l')}</small><span>${sub}</span>${st && st !== 'play' ? `<em class="st-${st}">${T('lv_st_' + st)}</em>` : st ? `<em class="st-play">${T('lv_st_play')}</em>` : ''}</div>`;
+}
+function lvLobby(){
+  const L = openLayer('lvlobby'); if (!L) return; const sh = document.createElement('div'); sh.dataset.nav = 'lvlobby'; sh.className = 'sheet shop vslobby';
+  sh.innerHTML = `<div class="top"><div><p class="note">${T('mode_duel')}</p><h2>${T('lv_room')}</h2></div></div><div id="lvBody"></div>
+    <div class="acts"><button class="ctl" type="button" id="lvLeave">${svg('close')}${T('lv_leave')}</button>${Live.role === 'host' ? `<button class="ctl primary" type="button" id="lvStart" disabled>${T('lv_start')}</button>` : ''}</div>`;
+  L.appendChild(sh);
+  sh.querySelector('#lvLeave').addEventListener('click', () => { liveQuit(); closeShop(); });
+  sh.querySelector('#lvStart')?.addEventListener('click', lvStart);
+  lobbyDraw(true);
+}
+function lobbyDraw(force){
+  const b = $('lvBody'); if (!b) return; const c = Live.cfg, st = lvOppState(), o = st === 'play' || st === 'done' ? Live.opp : null, host = Live.role === 'host';
+  const sig = [Live.room, c && c.dm, o && o.name, st, Live.me.st].join('|'); if (!force && b.dataset.sig === sig) return; b.dataset.sig = sig;
+  b.innerHTML = `<div class="vscode"><small>${T('lv_code')}</small><div class="vscd" dir="ltr">${Live.room.split('').map(ch => `<i>${ch}</i>`).join('')}</div>${host ? `<div class="vsshare"><button type="button" class="ctl primary" id="lvShare">${svg('share')}<span>${T('lv_share')}</span></button><button type="button" class="ctl" id="lvCopy"><span>${T('lv_copy')}</span></button></div>` : ''}</div>
+    ${c && MAPDEF[c.w] ? `<div class="vsrule"><img alt="" src="${atPic(c.w)}"><span><b>${T(MAPDEF[c.w].name)} · ${T('dm_' + c.dm)}</b><small>${dmDesc(c)}</small></span></div>` : ''}
+    <div class="vsppl"><div class="vsslot on"><i>${ini(pname())}</i><b>${escH(pname())}</b><small>${T(host ? 'lv_host' : 'lv_guest')}</small></div><div class="vsvs">VS</div><div class="vsslot ${o ? 'on' : 'wait'}"><i>${o ? ini(o.name) : '?'}</i><b>${o ? escH(o.name) : st === 'left' ? T('lv_st_left') : T('lv_waiting')}</b><small>${T(host ? 'lv_guest' : 'lv_host')}</small></div></div>
+    <p class="vshint">${host ? (Live.me.st === 'go' ? T('lv_count') : o ? T('lv_ready') : T('lv_wait_guest')) : T('lv_wait_host')}</p>`;
+  b.querySelector('#lvShare')?.addEventListener('click', e => shareText(T('lv_share_t', { m:T(MAPDEF[c.w].name), c:Live.room }) + '\n' + PLAY_URL + '?r=' + Live.room + (isApp() ? '\n' + STORE_URL : ''), e.currentTarget));
+  b.querySelector('#lvCopy')?.addEventListener('click', async e => { try{ await navigator.clipboard.writeText(Live.room); toast(T('copied')); }catch(err){ toast(Live.room); } });
+  const sb = $('lvStart'); if (sb){ sb.disabled = !o || Live.me.st === 'go'; sb.classList.toggle('ready', !!o && Live.me.st !== 'go'); }
+}
+function lvWaitSheet(){
+  const L = openLayer('lvwait'); if (!L) return; const sh = document.createElement('div'); sh.dataset.nav = 'lvwait'; sh.className = 'sheet shop vswait';
+  sh.innerHTML = `<div class="top"><div><p class="note">${T('mode_duel')}</p><h2>${T('lv_wait_h')}</h2></div></div><p class="vshint">${T('lv_wait_p')}</p><div class="vscmp" id="lvCmp"></div><div class="vsdots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="acts"><button class="ctl" type="button" id="lvLeave">${svg('close')}${T('lv_leave')}</button></div>`;
+  L.appendChild(sh); sh.querySelector('#lvLeave').addEventListener('click', () => { liveQuit(); closeShop(); ls.set('sekme-mode', 'free'); newGame('free'); openAtlas(); });
+  lvWaitDraw();
+}
+function lvWaitDraw(){ const b = $('lvCmp'); if (!b) return; const h = lvCard(Live.me, true) + '<b class="vsx">VS</b>' + lvCard(Live.opp, false); if (b.dataset.h !== h){ b.dataset.h = h; b.innerHTML = h; } }
+const LV_ICON = {
+  win:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v12a14 14 0 0 1-28 0z" fill="#ffd23f" stroke="#1d2a44" stroke-width="3"/><path d="M18 13H9a9 9 0 0 0 10 11M46 13h9a9 9 0 0 1-10 11" fill="none" stroke="#1d2a44" stroke-width="3"/><path d="M28 34h8v10h-8z" fill="#f5b800" stroke="#1d2a44" stroke-width="3"/><path d="M20 46h24l3 9H17z" fill="#ffd23f" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><path d="M32 12l2.4 5 5.4.6-4 3.7 1.1 5.3L32 24l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="#fff6c2"/></svg>',
+  lose:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 38a11 11 0 0 1 2-21.8A14 14 0 0 1 45 15a10 10 0 0 1 3 20z" fill="#cfd6e4" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><path d="M25 27q2-2 4 0M36 27q2-2 4 0" fill="none" stroke="#1d2a44" stroke-width="2.6" stroke-linecap="round"/><path d="M28 34q4-3 8 0" fill="none" stroke="#1d2a44" stroke-width="2.6" stroke-linecap="round"/><path d="M22 44l-3 7M32 44l-3 9M42 44l-3 7" stroke="#4a8fe0" stroke-width="3.2" stroke-linecap="round"/></svg>',
+  draw:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 24l12-6 10 4-10 18-12-4z" fill="#ffb36b" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><path d="M60 24l-12-6-12 5 2 4 8-2 8 15 6-2z" fill="#7cc6ff" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><path d="M16 40l6 6c2 2 5 0 4-2 2 2 5 0 4-2 2 2 5 0 4-2 2 2 5 0 3-3l-9-11-8 3c-2 1-4-1-3-3l5-6" fill="#ffd9b0" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/></svg>' };
+function lvShow(res, forfeit){
+  const L = openLayer('lvres'); if (!L) return; const sh = document.createElement('div'); sh.dataset.nav = 'lvres'; sh.className = 'sheet vsres res-' + res + (SET.calm ? ' calm' : '');
+  const bits = res === 'win' ? Array.from({ length:28 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * .18}s;--c:${['#ff48b0', '#ffd23f', '#2fb3ff', '#00c27a', '#ff7a2f', '#a68bff'][i % 6]};--r:${(i * 53) % 360}deg"></i>`).join('')
+    : res === 'lose' ? Array.from({ length:22 }, (_, i) => `<i style="--x:${(i * 41) % 100}%;--d:${(i % 11) * .13}s"></i>`).join('')
+    : Array.from({ length:14 }, (_, i) => `<i style="--x:${(i * 29 + 7) % 100}%;--d:${(i % 7) * .25}s"></i>`).join('');
+  sh.innerHTML = `<div class="vshero"><div class="vsrays" aria-hidden="true"></div><div class="vsfx" aria-hidden="true">${bits}</div><div class="vsicon">${LV_ICON[res]}</div><h2>${T('lv_' + res)}</h2><p>${forfeit ? T('lv_forfeit') : T('lv_' + res + '_s')}</p></div>
+    <div class="vscmp">${lvCard(Live.me, true)}<b class="vsx">VS</b>${lvCard(Live.opp, false)}</div>
+    <p class="daily">${T('duel_rec', duelRec())}</p><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
+    <div class="acts"><button class="ctl" type="button" id="lvHome">${T('lv_home')}</button><button class="ctl primary" type="button" id="lvAgain">${T('lv_new')}</button></div>`;
+  L.appendChild(sh);
+  sh.querySelector('#lvHome').addEventListener('click', () => { liveQuit(); closeShop(); ls.set('sekme-mode', 'free'); newGame('free'); openAtlas(); });
+  sh.querySelector('#lvAgain').addEventListener('click', () => { liveQuit(); closeShop(); ls.set('sekme-mode', 'free'); newGame('free'); lbTab = 'duel'; openBoard(); });
+  if (res === 'win'){ sCard(); [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => blip(f, .22, 'triangle', .08), 120 + i * 110)); buzz([30, 40, 70]); try{ Logo.play(); }catch(e){} }
+  else if (res === 'lose'){ [392, 349, 311, 262].forEach((f, i) => setTimeout(() => blip(f, .28, 'sine', .07), 150 + i * 180)); buzz([120]); shake = 8; }
+  else { [523, 659, 523, 659].forEach((f, i) => setTimeout(() => blip(f, .16, 'triangle', .07), 120 + i * 140)); buzz([30, 30, 30]); }
+}
+/* the in-game bar: you and your rival side by side */
+function lvVsBar(){
+  const el = $('vsBar'); if (!el) return; const on = !!(S && S.mode === 'duel' && Live.room && Live.stage === 'play');
+  el.hidden = !on; if (!on) return;
+  const o = Live.opp, st = lvOppState(), me = lvScore({ turn:S.turn, broken:S.broken }), op = lvScore(o), c = Live.cfg;
+  const sub = !o ? '' : st !== 'play' ? T('lv_st_' + st) : c.dm === 'rounds' ? T('lv_round', { a:fmtN(Math.min(c.n, o.turn || 1)), b:fmtN(c.n) }) : c.dm === 'far' ? T('ta_score', { n:fmtN(o.broken || 0) }) : T('lb_turn', { n:fmtN(o.turn || 0) });
+  const h = `<span class="vsp me${me > op ? ' lead' : ''}"><i>${ini(pname())}</i><b>${T('lv_you')}</b><em>${fmtN(me)}</em></span><span class="vsx">VS</span><span class="vsp op s-${st}${op > me ? ' lead' : ''}"><em>${o ? fmtN(op) : '–'}</em><b>${o ? escH(o.name) : T('lv_waiting')}<small>${sub}</small></b><i>${o ? ini(o.name) : '?'}</i></span>`;
+  if (el.dataset.h !== h){ el.dataset.h = h; el.innerHTML = h; }
+}
+function lvLine(){ const o = Live.opp; return o ? T('duel_opp_l', { n:escH(o.name) + ' · ' + fmtN(lvScore(o)) }) : T('duel_opp_wait'); }
+/* a room link (?r=CODE) joins straight away; the Claude viewer's database can take a moment to connect */
+function lvInvite(tries){
+  let code = ''; try{ code = new URLSearchParams(location.search).get('r') || ''; if (!code && /[#&]r=/.test(location.hash)) code = location.hash.split('r=')[1].slice(0, 6); }catch(e){}
+  if (!code) return;
+  if (!duelNet() && (tries || 0) < 4) return setTimeout(() => lvInvite((tries || 0) + 1), 700);
+  try{ history.replaceState(null, '', location.pathname + (location.hash.startsWith('#debug') ? '#debug' : '')); }catch(e){}
+  if (!duelNet()){ lbTab = 'duel'; openBoard(); return; }
+  liveJoin(code);
+}
+addEventListener('pagehide', () => { if (Live.room && Live.stage !== 'over') liveQuit(); });
 function wipe(){ const st = $('stage'), el = document.createElement('div'); el.className = 'wipe'; el.style.setProperty('--wc', MAPDEF[WORLD].floor); st.appendChild(el); setTimeout(() => el.remove(), 700); }
 /* ---------- Map unlocks: new maps open as you go further (or with diamonds) ---------- */
 const UNLOCK = { space:{ turn:15, gems:30 }, dino:{ turn:25, gems:50 }, candy:{ turn:35, gems:70 }, arena:{ turn:40, gems:80 }, samurai:{ turn:50, gems:90 }, viking:{ turn:60, gems:100 }, egypt:{ turn:70, gems:110 }, castle:{ turn:80, gems:120 } };
@@ -4113,7 +4363,7 @@ function musicSync(){
 }
 
 /* ---------- Online leaderboard and cloud backup on your own server (off until API_URL is set) ---------- */
-const API_URL = '';   // e.g. 'https://oyun.alanadin.com' ; see docs/SKOR-SUNUCUSU.md
+const API_URL = '' || (location.hash.startsWith('#debug') && ls.get('sekme-apiurl', '')) || '';   // set the first '' to e.g. 'https://oyun.alanadin.com' ; see docs/SKOR-SUNUCUSU.md (tests point #debug builds at a local server)
 const pid = (() => { let v = ls.get('sekme-pid', ''); if (!v){ v = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, '0')).join(''); ls.set('sekme-pid', v); } return v; })();
 const pname = () => ls.get('sekme-pname', '') || T('lb_anon') + ' ' + pid.slice(0, 4).toUpperCase();
 async function api(path, body){
@@ -4157,7 +4407,7 @@ function resultCard(){
   rows.forEach(([k, v], i) => { const y = 720 + i * 96; g.fillStyle = ink; g.fillRect(60, y - 58, 6, 70); g.font = `600 26px ${mono}`; g.fillStyle = '#5d5a53'; g.fillText(k.toUpperCase(), 84, y - 26); g.font = `900 52px ${disp}`; g.fillStyle = ink; g.fillText(v, 84, y + 18); });
   // a sticker with the challenge
   g.save(); g.translate(300, 1080); g.rotate(-.05); g.fillStyle = ink; g.fillRect(-236, -58, 480, 120); g.fillStyle = '#ffe800'; g.fillRect(-244, -66, 480, 120); g.strokeStyle = ink; g.lineWidth = 4; g.strokeRect(-244, -66, 480, 120);
-  g.fillStyle = ink; g.textAlign = 'center'; g.font = `900 40px ${disp}`; g.fillText(T('snap_beat'), -4, -10); g.font = `700 28px ${mono}`; g.fillText(duelCode(curDuel()).slice(0, 18), -4, 34); g.restore();
+  g.fillStyle = ink; g.textAlign = 'center'; g.font = `900 40px ${disp}`; g.fillText(T('snap_beat'), -4, -10); g.font = `700 28px ${mono}`; g.fillText(T('lb_turn', { n:fmtN(S.turn) }), -4, 34); g.restore();
   // footer with the store link
   g.fillStyle = ink; g.fillRect(0, CH - 150, CW, 150); g.fillStyle = '#f2f0ea'; g.textAlign = 'left'; g.font = `800 44px ${disp}`; g.fillText(T('snap_get'), 60, CH - 82);
   g.font = `600 26px ${mono}`; g.fillStyle = '#ffe800'; g.fillText('play.google.com/store/apps/details?id=com.mrtunahan.fisherman', 60, CH - 38);
@@ -4855,33 +5105,40 @@ async function shareText(text, btn){
   try{ await navigator.clipboard.writeText(text); toast(T('copied')); if (btn) btn.lastChild.textContent = T('copied'); }catch(e){ toast(T('copy_sel')); }
 }
 let lbTab = 'all', lbWorld = null;
-const DM_IC = { far:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>', goal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>', time:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>' };
-const DM_GOALS = [25, 50, 100, 200], DM_SECS = [60, 120, 180, 300];
+const DM_IC = { far:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>', rounds:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8v4l2.5 1.5"/></svg>', time:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>' };
 function duelBox(){
   const box = document.createElement('div'); box.className = 'duel dlink'; let dw = isOpen(WORLD) ? WORLD : 'sea';
-  const cfg = Object.assign({ dm:'far', goal:50, secs:120 }, ls.get('sekme-duelcfg', {})), r = duelRec();
-  if (!DM_C[cfg.dm]) cfg.dm = 'far'; if (!DM_GOALS.includes(cfg.goal)) cfg.goal = 50; if (!DM_SECS.includes(cfg.secs)) cfg.secs = 120;
+  const cfg = Object.assign({ dm:'rounds', n:DR_N.def, min:DR_M.def }, ls.get('sekme-duelcfg2', {})), r = duelRec(), net = duelNet();
+  if (!DM_LIST.includes(cfg.dm)) cfg.dm = 'rounds';
+  const clampN = v => Math.max(DR_N.lo, Math.min(DR_N.hi, Math.round(+v) || DR_N.def)), clampM = v => Math.max(DR_M.lo, Math.min(DR_M.hi, Math.round((+String(v).replace(',', '.') || DR_M.def) * 2) / 2));
+  cfg.n = clampN(cfg.n); cfg.min = clampM(cfg.min);
+  const recH = `<div class="drec"><span><b>${fmtN(r.w)}</b>${T('duel_rw')}</span><span><b>${fmtN(r.t)}</b>${T('duel_rt')}</span><span><b>${fmtN(r.l)}</b>${T('duel_rl')}</span></div>`;
+  if (!net){ box.innerHTML = `<div class="doff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/><path d="M3 3l18 18"/></svg><b>${T('lv_off_h')}</b><p>${T('lv_off')}</p></div>${recH}`; return { box, n:0, of:0 }; }
   const mapBtn = m => { const play = MAPS.includes(m.id), open = play && isOpen(m.id); return `<button type="button" class="dmap${play ? '' : ' soon'}" data-w="${m.id}" aria-pressed="${m.id === dw}"${open ? '' : ' disabled'}><img alt="" src="${atPic(m.id)}" loading="lazy"><span>${atName(m)}</span>${play ? (open ? '' : '<em>🔒</em>') : `<small>${T('at_soon')}</small>`}</button>`; };
-  box.innerHTML = `<ol class="dsteps"><li><i>1</i><span>${T('duel_s1')}</span></li><li><i>2</i><span>${T('duel_s2')}</span></li><li><i>3</i><span>${T('duel_s3')}</span></li></ol>
-    <p class="dlab">${T('dm_pick')}</p><div class="dmode" role="group" aria-label="${T('dm_pick')}">${['far', 'goal', 'time'].map(k => `<button type="button" class="dmb" data-m="${k}" aria-pressed="${cfg.dm === k}">${DM_IC[k]}<span>${T('dm_' + k)}</span></button>`).join('')}</div>
+  box.innerHTML = `<div class="djoin"><p class="dlab">${T('lv_join_h')}</p><div class="drow"><input id="dCode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234" aria-label="${T('lv_code')}" dir="ltr"><button type="button" class="ctl primary" id="dJoin">${T('lv_join')}</button></div></div>
+    <p class="dor"><span>${T('lv_or')}</span></p>
+    <p class="dlab">${T('dm_pick')}</p><div class="dmode" role="group" aria-label="${T('dm_pick')}">${DM_LIST.map(k => `<button type="button" class="dmb" data-m="${k}" aria-pressed="${cfg.dm === k}">${DM_IC[k]}<span>${T('dm_' + k)}</span></button>`).join('')}</div>
     <div class="dopts" id="dOpts"></div><p class="dmd" id="dmD"></p>
     <p class="dlab">${T('lb_map')}</p><div class="dmaps" role="group" aria-label="${T('lb_map')}">${ATLAS.map(mapBtn).join('')}</div>
-    <button type="button" class="ctl primary dsend" id="duelNew">${svg('share')}<span>${T('duel_send')}</span></button>
-    <div class="drec"><span><b>${fmtN(r.w)}</b>${T('duel_rw')}</span><span><b>${fmtN(r.t)}</b>${T('duel_rt')}</span><span><b>${fmtN(r.l)}</b>${T('duel_rl')}</span></div>`;
+    <button type="button" class="ctl primary dsend" id="duelNew">${DM_IC.far}<span>${T('lv_create')}</span></button>${recH}`;
+  const live = () => ({ w:dw, dm:cfg.dm, n:cfg.dm === 'rounds' ? cfg.n : 0, secs:cfg.dm === 'time' ? Math.round(cfg.min * 60) : 0 });
+  const desc = () => { box.querySelector('#dmD').textContent = dmDesc(live()); ls.set('sekme-duelcfg2', cfg); };
   const draw = () => {
-    ls.set('sekme-duelcfg', cfg); box.querySelectorAll('.dmb').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === cfg.dm ? 'true' : 'false'));
-    const o = box.querySelector('#dOpts'), list = cfg.dm === 'goal' ? DM_GOALS : cfg.dm === 'time' ? DM_SECS : [];
-    o.hidden = !list.length; o.innerHTML = list.length ? `<b>${T(cfg.dm === 'goal' ? 'dm_goal_p' : 'dm_time_p')}</b>${list.map(v => `<button type="button" class="dopt" data-v="${v}" aria-pressed="${(cfg.dm === 'goal' ? cfg.goal : cfg.secs) === v}">${cfg.dm === 'goal' ? fmtN(v) : mmssT(v)}</button>`).join('')}` : '';
-    o.querySelectorAll('.dopt').forEach(b => b.addEventListener('click', () => { cfg[cfg.dm === 'goal' ? 'goal' : 'secs'] = +b.dataset.v; draw(); }));
-    box.querySelector('#dmD').textContent = dmDesc(cfg);
+    box.querySelectorAll('.dmb').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === cfg.dm ? 'true' : 'false'));
+    const o = box.querySelector('#dOpts'), rounds = cfg.dm === 'rounds', has = cfg.dm !== 'far';
+    o.hidden = !has; o.innerHTML = has ? `<label for="dVal">${T(rounds ? 'dm_rounds_p' : 'dm_time_p')}</label><div class="dstep"><button type="button" data-d="-1" aria-label="−">−</button><input id="dVal" type="number" inputmode="decimal" min="${rounds ? DR_N.lo : DR_M.lo}" max="${rounds ? DR_N.hi : DR_M.hi}" step="${rounds ? 1 : .5}" value="${rounds ? cfg.n : cfg.min}" dir="ltr"><button type="button" data-d="1" aria-label="+">+</button></div><span class="dunit">${T(rounds ? 'lv_u_rounds' : 'lv_u_min')}</span>` : '';
+    const inp = o.querySelector('#dVal');
+    const set = v => { if (rounds) cfg.n = clampN(v); else cfg.min = clampM(v); inp.value = rounds ? cfg.n : cfg.min; desc(); };
+    o.querySelectorAll('.dstep button').forEach(b => b.addEventListener('click', () => set((rounds ? cfg.n : cfg.min) + +b.dataset.d * (rounds ? 1 : .5))));
+    inp?.addEventListener('change', () => set(inp.value)); inp?.addEventListener('input', () => { const v = +String(inp.value).replace(',', '.'); if (v >= (rounds ? DR_N.lo : DR_M.lo) && v <= (rounds ? DR_N.hi : DR_M.hi)){ if (rounds) cfg.n = Math.round(v); else cfg.min = Math.round(v * 2) / 2; desc(); } });
+    desc();
   };
   box.querySelectorAll('.dmb').forEach(b => b.addEventListener('click', () => { cfg.dm = b.dataset.m; draw(); }));
   box.querySelectorAll('.dmap').forEach(b => b.addEventListener('click', () => { if (b.disabled) return; dw = b.dataset.w; box.querySelectorAll('.dmap').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); }));
-  box.querySelector('#duelNew').addEventListener('click', async e => {
-    const d = { w:dw, seed:(Math.random() * 2 ** 31) | 0, dm:cfg.dm, goal:cfg.dm === 'goal' ? cfg.goal : 0, secs:cfg.dm === 'time' ? cfg.secs : 0, target:0, tc:0 };
-    await shareText(T('duel_share0', { m:T(MAPDEF[dw].name) }) + ' ' + dmDesc(d) + '\n' + duelLink(d) + (isApp() ? '\n' + STORE_URL : ''), e.currentTarget);
-    setTimeout(() => startDuel(d), 900);
-  });
+  const code = box.querySelector('#dCode'); code.addEventListener('input', () => { code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); });
+  code.addEventListener('keydown', e => { if (e.key === 'Enter') liveJoin(code.value); });
+  box.querySelector('#dJoin').addEventListener('click', () => liveJoin(code.value));
+  box.querySelector('#duelNew').addEventListener('click', () => { const v = box.querySelector('#dVal'); if (v){ if (cfg.dm === 'rounds') cfg.n = clampN(v.value); else cfg.min = clampM(v.value); } liveHost(live()); });
   draw();
   return { box, n:0, of:0 };
 }
@@ -4905,6 +5162,13 @@ Object.assign(I18N.es, {"dm_pick": "Tipo de duelo", "dm_far": "Clásico", "dm_go
 Object.assign(I18N.pt, {"dm_pick": "Tipo de duelo", "dm_far": "Clássico", "dm_goal": "Meta de pontos", "dm_time": "Cronometrado", "dm_far_d": "Vence quem chegar à rodada mais longe.", "dm_goal_d": "Vence quem fizer {n} capturas em menos rodadas.", "dm_time_d": "Vence quem pegar mais em {n}.", "dm_goal_p": "Capturas", "dm_time_p": "Tempo", "duel_opp": "Rival", "duel_opp_l": "Rival: {n}", "duel_opp_wait": "Aguardando rival", "duel_goal_l": "Meta {a}/{b} capturas", "duel_goal_ok": "Meta alcançada!", "duel_wait": "Seu rival ainda está jogando: {a}", "dr_win": "Você venceu! Você: {b} · Rival: {a}", "dr_lose": "Você perdeu. Você: {b} · Rival: {a}", "dr_tie": "Empate! Você: {b} · Rival: {a}", "duel_inv_m": "Seu amigo te desafia em {m}. {d}", "duel_share3": "Duelo no Hooook! {m}: {s}. {d} Me supere no mesmo tabuleiro:", "duel_s3": "Quando seu amigo tocar no link, abrem o mesmo tabuleiro e os mesmos alvos; a pontuação do rival aparece no jogo.", "ev_gold_t": "2× ouro", "ev_swift_t": "+30% vel.", "ev_rich_t": "+3 bolas", "ev_crystal_t": "+bônus", "ev_lucky_t": "2× dourados", "ev_xp_t": "2× XP", "ev_helper_t": "+ajudas", "ev_boss_t": "2× baú"});
 Object.assign(I18N.de, {"dm_pick": "Duellart", "dm_far": "Klassisch", "dm_goal": "Zielpunkte", "dm_time": "Auf Zeit", "dm_far_d": "Wer die weiteste Runde erreicht, gewinnt.", "dm_goal_d": "Wer {n} Fänge in den wenigsten Runden schafft, gewinnt.", "dm_time_d": "Wer in {n} am meisten fängt, gewinnt.", "dm_goal_p": "Fänge", "dm_time_p": "Zeit", "duel_opp": "Gegner", "duel_opp_l": "Gegner: {n}", "duel_opp_wait": "Warte auf Gegner", "duel_goal_l": "Ziel {a}/{b} Fänge", "duel_goal_ok": "Ziel erreicht!", "duel_wait": "Dein Gegner spielt noch: {a}", "dr_win": "Gewonnen! Du: {b} · Gegner: {a}", "dr_lose": "Verloren. Du: {b} · Gegner: {a}", "dr_tie": "Unentschieden! Du: {b} · Gegner: {a}", "duel_inv_m": "Dein Freund fordert dich auf {m} heraus. {d}", "duel_share3": "Hooook-Duell! {m}: {s}. {d} Schlag mich auf demselben Brett:", "duel_s3": "Tippt dein Freund auf den Link, öffnen sich dasselbe Brett und dieselben Ziele; der Punktestand deines Gegners erscheint im Spiel.", "ev_gold_t": "2× Gold", "ev_swift_t": "+30% Tempo", "ev_rich_t": "+3 Bälle", "ev_crystal_t": "+Bonus", "ev_lucky_t": "2× golden", "ev_xp_t": "2× XP", "ev_helper_t": "+Helfer", "ev_boss_t": "2× Truhe"});
 Object.assign(I18N.ar, {"dm_pick": "نوع المبارزة", "dm_far": "كلاسيكي", "dm_goal": "نقاط الهدف", "dm_time": "بالوقت", "dm_far_d": "يفوز من يصل إلى أبعد جولة.", "dm_goal_d": "يفوز من يحقق {n} صيدًا في أقل عدد من الجولات.", "dm_time_d": "يفوز من يصطاد أكثر خلال {n}.", "dm_goal_p": "الصيد", "dm_time_p": "المدة", "duel_opp": "المنافس", "duel_opp_l": "المنافس: {n}", "duel_opp_wait": "بانتظار المنافس", "duel_goal_l": "الهدف {a}/{b} صيد", "duel_goal_ok": "وصلت إلى الهدف!", "duel_wait": "منافسك ما زال يلعب: {a}", "dr_win": "فزت! أنت: {b} · المنافس: {a}", "dr_lose": "خسرت. أنت: {b} · المنافس: {a}", "dr_tie": "تعادل! أنت: {b} · المنافس: {a}", "duel_inv_m": "صديقك يتحداك في {m}. {d}", "duel_share3": "مبارزة Hooook! {m}: {s}. {d} تغلّب عليّ على اللوحة نفسها:", "duel_s3": "عندما يفتح صديقك الرابط تظهر اللوحة نفسها والأهداف نفسها؛ وتظهر نتيجة منافسك أثناء اللعب.", "ev_gold_t": "2× ذهب", "ev_swift_t": "+30% سرعة", "ev_rich_t": "+3 كرات", "ev_crystal_t": "+مكافآت", "ev_lucky_t": "2× ذهبية", "ev_xp_t": "2× خبرة", "ev_helper_t": "+مساعدون", "ev_boss_t": "2× صندوق"});
+/* live duel */
+Object.assign(I18N.tr, {"dm_rounds": "Hedef tur", "dm_rounds_d": "{n} tur sonunda en çok avı yapan kazanır.", "dm_rounds_p": "Tur sayısı", "dm_time_p": "Süre", "dm_far_d": "En ileri tura giden kazanır; eşitlikte av sayısına bakılır.", "dm_time_d": "{n} içinde en çok avı yapan kazanır.", "duel_p": "Bir oda kur, arkadaşın kodla katılsın; aynı tahtada aynı anda yarışın.", "duel_h": "Canlı düello", "lv_room": "Düello odası", "lv_code": "Oda kodu", "lv_share": "Davet et", "lv_copy": "Kodu kopyala", "lv_host": "Kurucu", "lv_guest": "Rakip", "lv_waiting": "Bekleniyor…", "lv_wait_guest": "Arkadaşın davet linkine dokunduğunda ya da kodu girdiğinde burada görünecek.", "lv_ready": "Rakibin hazır! Başlatınca oyun ikiniz için aynı anda açılır.", "lv_wait_host": "Kurucunun başlatması bekleniyor. Oyun ikiniz için aynı anda açılacak.", "lv_count": "Başlıyor…", "lv_start": "Düelloyu başlat", "lv_leave": "Odadan çık", "lv_join_h": "Davet kodun var mı?", "lv_join": "Katıl", "lv_or": "ya da yeni oda kur", "lv_create": "Oda kur", "lv_u_rounds": "tur", "lv_u_min": "dakika", "lv_u_far": "Tur", "lv_off_h": "Düello için internet gerekli", "lv_off": "Canlı düello yalnızca çevrimiçi sunucuya bağlıyken oynanır. Sunucu bağlanınca bu sekme açılır.", "lv_e_code": "Oda kodu 6 karakter olmalı.", "lv_e_none": "Bu kodla açık bir oda bulunamadı.", "lv_e_full": "Bu oda dolu.", "lv_e_alone": "Önce rakibin odaya katılmalı.", "lv_e_net": "Bağlantı sorunu, yeniden deneniyor…", "lv_hostleft": "Kurucu odadan ayrıldı.", "lv_go": "Başla!", "lv_round": "Tur {a}/{b}", "lv_rdone": "Son tur bitti!", "lv_end_left": "Rakibin oyundan ayrıldı.", "lv_end_rfin": "Rakibin son turu bitirdi, düello sona erdi.", "lv_end_pass": "Rakibini geçtin!", "lv_wait_h": "Rakibin hâlâ oynuyor", "lv_wait_p": "Senin oyunun bitti. Rakibin de bitirince sonuç açıklanacak.", "lv_win": "KAZANDIN!", "lv_lose": "KAYBETTİN", "lv_draw": "BERABERE", "lv_win_s": "Harika avcılık, düello senin!", "lv_lose_s": "Bu sefer olmadı. Rövanşa ne dersin?", "lv_draw_s": "Kıl payı! İkiniz de aynı skoru yaptınız.", "lv_forfeit": "Rakibin ayrıldığı için düello senin.", "lv_new": "Yeni düello", "lv_home": "Ana sayfa", "lv_you": "Sen", "lv_st_play": "oynuyor", "lv_st_done": "bitirdi", "lv_st_left": "ayrıldı", "lv_st_wait": "bekleniyor", "lv_share_t": "Hooook düellosu! {m} haritasında canlı yarışalım. Oda kodu: {c}"});
+Object.assign(I18N.en, {"dm_rounds": "Set rounds", "dm_rounds_d": "Whoever has the most catches after {n} rounds wins.", "dm_rounds_p": "Rounds", "dm_time_p": "Time", "dm_far_d": "Whoever reaches the furthest round wins; catches break a tie.", "dm_time_d": "Whoever catches the most in {n} wins.", "duel_p": "Make a room and let your friend join with the code; race on the same board at the same time.", "duel_h": "Live duel", "lv_room": "Duel room", "lv_code": "Room code", "lv_share": "Invite", "lv_copy": "Copy code", "lv_host": "Host", "lv_guest": "Rival", "lv_waiting": "Waiting…", "lv_wait_guest": "Your friend shows up here when they tap the invite link or enter the code.", "lv_ready": "Your rival is ready! When you start, the game opens for both of you at once.", "lv_wait_host": "Waiting for the host to start. The game opens for both of you at once.", "lv_count": "Starting…", "lv_start": "Start the duel", "lv_leave": "Leave room", "lv_join_h": "Got an invite code?", "lv_join": "Join", "lv_or": "or make a new room", "lv_create": "Make a room", "lv_u_rounds": "rounds", "lv_u_min": "minutes", "lv_u_far": "Round", "lv_off_h": "The duel needs the internet", "lv_off": "Live duels are played only while connected to the online server. This tab opens once the server is connected.", "lv_e_code": "The room code has 6 characters.", "lv_e_none": "No open room with this code.", "lv_e_full": "This room is full.", "lv_e_alone": "Your rival has to join the room first.", "lv_e_net": "Connection problem, retrying…", "lv_hostleft": "The host left the room.", "lv_go": "Go!", "lv_round": "Round {a}/{b}", "lv_rdone": "Last round done!", "lv_end_left": "Your rival left the game.", "lv_end_rfin": "Your rival finished the last round; the duel is over.", "lv_end_pass": "You passed your rival!", "lv_wait_h": "Your rival is still playing", "lv_wait_p": "Your game is over. The result comes when your rival finishes too.", "lv_win": "YOU WON!", "lv_lose": "YOU LOST", "lv_draw": "DRAW", "lv_win_s": "Great fishing, the duel is yours!", "lv_lose_s": "Not this time. Fancy a rematch?", "lv_draw_s": "So close! You both made the same score.", "lv_forfeit": "Your rival left, so the duel is yours.", "lv_new": "New duel", "lv_home": "Home", "lv_you": "You", "lv_st_play": "playing", "lv_st_done": "finished", "lv_st_left": "left", "lv_st_wait": "waiting", "lv_share_t": "Hooook duel! Let us race live on {m}. Room code: {c}"});
+Object.assign(I18N.es, {"dm_rounds": "Rondas fijas", "dm_rounds_d": "Gana quien tenga más capturas tras {n} rondas.", "dm_rounds_p": "Rondas", "dm_time_p": "Tiempo", "dm_far_d": "Gana quien llegue a la ronda más lejana; las capturas desempatan.", "dm_time_d": "Gana quien atrape más en {n}.", "duel_p": "Crea una sala y que tu amigo entre con el código; competid en el mismo tablero a la vez.", "duel_h": "Duelo en vivo", "lv_room": "Sala de duelo", "lv_code": "Código de sala", "lv_share": "Invitar", "lv_copy": "Copiar código", "lv_host": "Anfitrión", "lv_guest": "Rival", "lv_waiting": "Esperando…", "lv_wait_guest": "Tu amigo aparecerá aquí al tocar el enlace o escribir el código.", "lv_ready": "¡Tu rival está listo! Al empezar, el juego se abre para los dos a la vez.", "lv_wait_host": "Esperando a que el anfitrión empiece. El juego se abrirá para los dos a la vez.", "lv_count": "Empezando…", "lv_start": "Empezar el duelo", "lv_leave": "Salir de la sala", "lv_join_h": "¿Tienes un código?", "lv_join": "Unirse", "lv_or": "o crea una sala nueva", "lv_create": "Crear sala", "lv_u_rounds": "rondas", "lv_u_min": "minutos", "lv_u_far": "Ronda", "lv_off_h": "El duelo necesita internet", "lv_off": "Los duelos en vivo solo se juegan con conexión al servidor. Esta pestaña se abre cuando el servidor esté conectado.", "lv_e_code": "El código tiene 6 caracteres.", "lv_e_none": "No hay ninguna sala abierta con este código.", "lv_e_full": "Esta sala está llena.", "lv_e_alone": "Primero tu rival debe entrar en la sala.", "lv_e_net": "Problema de conexión, reintentando…", "lv_hostleft": "El anfitrión salió de la sala.", "lv_go": "¡Ya!", "lv_round": "Ronda {a}/{b}", "lv_rdone": "¡Última ronda terminada!", "lv_end_left": "Tu rival salió del juego.", "lv_end_rfin": "Tu rival terminó la última ronda; el duelo ha acabado.", "lv_end_pass": "¡Superaste a tu rival!", "lv_wait_h": "Tu rival sigue jugando", "lv_wait_p": "Tu partida terminó. El resultado llega cuando tu rival también termine.", "lv_win": "¡GANASTE!", "lv_lose": "PERDISTE", "lv_draw": "EMPATE", "lv_win_s": "¡Gran pesca, el duelo es tuyo!", "lv_lose_s": "Esta vez no. ¿Revancha?", "lv_draw_s": "¡Por poco! Los dos hicisteis la misma puntuación.", "lv_forfeit": "Tu rival se fue, así que el duelo es tuyo.", "lv_new": "Nuevo duelo", "lv_home": "Inicio", "lv_you": "Tú", "lv_st_play": "jugando", "lv_st_done": "terminó", "lv_st_left": "salió", "lv_st_wait": "esperando", "lv_share_t": "¡Duelo de Hooook! Compitamos en vivo en {m}. Código de sala: {c}"});
+Object.assign(I18N.pt, {"dm_rounds": "Rodadas fixas", "dm_rounds_d": "Vence quem tiver mais capturas após {n} rodadas.", "dm_rounds_p": "Rodadas", "dm_time_p": "Tempo", "dm_far_d": "Vence quem chegar à rodada mais longe; as capturas desempatam.", "dm_time_d": "Vence quem pegar mais em {n}.", "duel_p": "Crie uma sala e deixe seu amigo entrar com o código; disputem no mesmo tabuleiro ao mesmo tempo.", "duel_h": "Duelo ao vivo", "lv_room": "Sala de duelo", "lv_code": "Código da sala", "lv_share": "Convidar", "lv_copy": "Copiar código", "lv_host": "Anfitrião", "lv_guest": "Rival", "lv_waiting": "Aguardando…", "lv_wait_guest": "Seu amigo aparece aqui ao tocar no link ou digitar o código.", "lv_ready": "Seu rival está pronto! Ao começar, o jogo abre para os dois ao mesmo tempo.", "lv_wait_host": "Aguardando o anfitrião começar. O jogo abre para os dois ao mesmo tempo.", "lv_count": "Começando…", "lv_start": "Começar o duelo", "lv_leave": "Sair da sala", "lv_join_h": "Tem um código de convite?", "lv_join": "Entrar", "lv_or": "ou crie uma sala nova", "lv_create": "Criar sala", "lv_u_rounds": "rodadas", "lv_u_min": "minutos", "lv_u_far": "Rodada", "lv_off_h": "O duelo precisa de internet", "lv_off": "Duelos ao vivo só funcionam conectados ao servidor online. Esta aba abre quando o servidor estiver conectado.", "lv_e_code": "O código tem 6 caracteres.", "lv_e_none": "Nenhuma sala aberta com este código.", "lv_e_full": "Esta sala está cheia.", "lv_e_alone": "Seu rival precisa entrar na sala primeiro.", "lv_e_net": "Problema de conexão, tentando de novo…", "lv_hostleft": "O anfitrião saiu da sala.", "lv_go": "Já!", "lv_round": "Rodada {a}/{b}", "lv_rdone": "Última rodada concluída!", "lv_end_left": "Seu rival saiu do jogo.", "lv_end_rfin": "Seu rival terminou a última rodada; o duelo acabou.", "lv_end_pass": "Você passou seu rival!", "lv_wait_h": "Seu rival ainda está jogando", "lv_wait_p": "Seu jogo acabou. O resultado sai quando seu rival também terminar.", "lv_win": "VOCÊ VENCEU!", "lv_lose": "VOCÊ PERDEU", "lv_draw": "EMPATE", "lv_win_s": "Ótima pescaria, o duelo é seu!", "lv_lose_s": "Não foi desta vez. Que tal uma revanche?", "lv_draw_s": "Por pouco! Vocês fizeram a mesma pontuação.", "lv_forfeit": "Seu rival saiu, então o duelo é seu.", "lv_new": "Novo duelo", "lv_home": "Início", "lv_you": "Você", "lv_st_play": "jogando", "lv_st_done": "terminou", "lv_st_left": "saiu", "lv_st_wait": "aguardando", "lv_share_t": "Duelo no Hooook! Vamos disputar ao vivo em {m}. Código da sala: {c}"});
+Object.assign(I18N.de, {"dm_rounds": "Feste Runden", "dm_rounds_d": "Wer nach {n} Runden die meisten Fänge hat, gewinnt.", "dm_rounds_p": "Runden", "dm_time_p": "Zeit", "dm_far_d": "Wer die weiteste Runde erreicht, gewinnt; bei Gleichstand zählen die Fänge.", "dm_time_d": "Wer in {n} am meisten fängt, gewinnt.", "duel_p": "Erstelle einen Raum, dein Freund tritt mit dem Code bei; ihr spielt gleichzeitig auf demselben Brett.", "duel_h": "Live-Duell", "lv_room": "Duellraum", "lv_code": "Raumcode", "lv_share": "Einladen", "lv_copy": "Code kopieren", "lv_host": "Gastgeber", "lv_guest": "Gegner", "lv_waiting": "Warte…", "lv_wait_guest": "Dein Freund erscheint hier, sobald er den Link antippt oder den Code eingibt.", "lv_ready": "Dein Gegner ist bereit! Beim Start öffnet sich das Spiel für euch beide gleichzeitig.", "lv_wait_host": "Warte auf den Start des Gastgebers. Das Spiel öffnet sich für euch beide gleichzeitig.", "lv_count": "Gleich geht es los…", "lv_start": "Duell starten", "lv_leave": "Raum verlassen", "lv_join_h": "Hast du einen Einladungscode?", "lv_join": "Beitreten", "lv_or": "oder erstelle einen neuen Raum", "lv_create": "Raum erstellen", "lv_u_rounds": "Runden", "lv_u_min": "Minuten", "lv_u_far": "Runde", "lv_off_h": "Das Duell braucht Internet", "lv_off": "Live-Duelle gehen nur mit Verbindung zum Online-Server. Dieser Tab öffnet sich, sobald der Server verbunden ist.", "lv_e_code": "Der Raumcode hat 6 Zeichen.", "lv_e_none": "Kein offener Raum mit diesem Code.", "lv_e_full": "Dieser Raum ist voll.", "lv_e_alone": "Dein Gegner muss zuerst beitreten.", "lv_e_net": "Verbindungsproblem, neuer Versuch…", "lv_hostleft": "Der Gastgeber hat den Raum verlassen.", "lv_go": "Los!", "lv_round": "Runde {a}/{b}", "lv_rdone": "Letzte Runde geschafft!", "lv_end_left": "Dein Gegner hat das Spiel verlassen.", "lv_end_rfin": "Dein Gegner hat die letzte Runde beendet; das Duell ist vorbei.", "lv_end_pass": "Du hast deinen Gegner überholt!", "lv_wait_h": "Dein Gegner spielt noch", "lv_wait_p": "Dein Spiel ist vorbei. Das Ergebnis kommt, wenn dein Gegner auch fertig ist.", "lv_win": "GEWONNEN!", "lv_lose": "VERLOREN", "lv_draw": "UNENTSCHIEDEN", "lv_win_s": "Toller Fang, das Duell gehört dir!", "lv_lose_s": "Diesmal nicht. Revanche?", "lv_draw_s": "Knapp! Ihr habt beide gleich viele Punkte.", "lv_forfeit": "Dein Gegner ist gegangen, das Duell gehört dir.", "lv_new": "Neues Duell", "lv_home": "Start", "lv_you": "Du", "lv_st_play": "spielt", "lv_st_done": "fertig", "lv_st_left": "gegangen", "lv_st_wait": "wartet", "lv_share_t": "Hooook-Duell! Lass uns live auf {m} antreten. Raumcode: {c}"});
+Object.assign(I18N.ar, {"dm_rounds": "جولات محددة", "dm_rounds_d": "يفوز صاحب أكبر صيد بعد {n} جولة.", "dm_rounds_p": "عدد الجولات", "dm_time_p": "المدة", "dm_far_d": "يفوز من يصل إلى أبعد جولة؛ وعند التعادل يُحتسب الصيد.", "dm_time_d": "يفوز من يصطاد أكثر خلال {n}.", "duel_p": "أنشئ غرفة ودع صديقك ينضم بالرمز؛ تنافسا على اللوحة نفسها في الوقت نفسه.", "duel_h": "مبارزة مباشرة", "lv_room": "غرفة المبارزة", "lv_code": "رمز الغرفة", "lv_share": "ادعُ", "lv_copy": "انسخ الرمز", "lv_host": "المضيف", "lv_guest": "المنافس", "lv_waiting": "بانتظار…", "lv_wait_guest": "سيظهر صديقك هنا عندما يفتح رابط الدعوة أو يكتب الرمز.", "lv_ready": "منافسك جاهز! عند البدء تفتح اللعبة لكما معًا في اللحظة نفسها.", "lv_wait_host": "بانتظار أن يبدأ المضيف. ستفتح اللعبة لكما معًا.", "lv_count": "تبدأ الآن…", "lv_start": "ابدأ المبارزة", "lv_leave": "غادر الغرفة", "lv_join_h": "هل لديك رمز دعوة؟", "lv_join": "انضم", "lv_or": "أو أنشئ غرفة جديدة", "lv_create": "أنشئ غرفة", "lv_u_rounds": "جولة", "lv_u_min": "دقيقة", "lv_u_far": "الجولة", "lv_off_h": "المبارزة تحتاج إلى الإنترنت", "lv_off": "تُلعب المبارزة المباشرة فقط عند الاتصال بالخادم. يُفتح هذا القسم عند اتصال الخادم.", "lv_e_code": "رمز الغرفة من 6 خانات.", "lv_e_none": "لا توجد غرفة مفتوحة بهذا الرمز.", "lv_e_full": "هذه الغرفة ممتلئة.", "lv_e_alone": "يجب أن ينضم منافسك إلى الغرفة أولًا.", "lv_e_net": "مشكلة في الاتصال، نعيد المحاولة…", "lv_hostleft": "غادر المضيف الغرفة.", "lv_go": "انطلق!", "lv_round": "الجولة {a}/{b}", "lv_rdone": "انتهت الجولة الأخيرة!", "lv_end_left": "غادر منافسك اللعبة.", "lv_end_rfin": "أنهى منافسك الجولة الأخيرة؛ انتهت المبارزة.", "lv_end_pass": "تجاوزت منافسك!", "lv_wait_h": "منافسك ما زال يلعب", "lv_wait_p": "انتهت لعبتك. تظهر النتيجة عندما ينهي منافسك أيضًا.", "lv_win": "فزت!", "lv_lose": "خسرت", "lv_draw": "تعادل", "lv_win_s": "صيد رائع، المبارزة لك!", "lv_lose_s": "ليس هذه المرة. ما رأيك في مباراة ثأر؟", "lv_draw_s": "بفارق ضئيل! حققتما النتيجة نفسها.", "lv_forfeit": "غادر منافسك، فالمبارزة لك.", "lv_new": "مبارزة جديدة", "lv_home": "الرئيسية", "lv_you": "أنت", "lv_st_play": "يلعب", "lv_st_done": "أنهى", "lv_st_left": "غادر", "lv_st_wait": "بانتظار", "lv_share_t": "مبارزة Hooook! لنتنافس مباشرة في {m}. رمز الغرفة: {c}"});
 let pfTab = 'dex';
 /* the player's own picture: one from the collection, or a photo from the device (kept on this device only) */
 Object.assign(I18N.tr, { nm_edit:'Adını değiştir', av_h:'Profil resmi', av_up:'Fotoğraf yükle', av_def:'Kaptanım', av_caps:'Kaptanlar', av_sp:'Koleksiyon', av_bad:'Bu resim yüklenemedi', av_full:'Resim çok büyük, başka bir resim dene', av_edit:'Profil resmini değiştir', pf_n_caps:'{a}/{b} kaptan', pf_sel:'Seçili' });
@@ -6917,7 +7181,8 @@ function heartClock(dt){
 }
 function tick(dt){
   heartClock(dt); pauseSync();
-  if ((S.mode === 'time' || S.mode === 'duel' && S.dm === 'time') && S.paid && $('layer').hidden && (S.phase === 'aim' || S.phase === 'fire' || S.phase === 'settle')){ S.timeLeft -= dt; if (S.timeLeft <= 0){ S.timeLeft = 0; S.flying = []; toast(T('ta_up')); gameOver(); return; } if (Math.ceil(S.timeLeft) !== S.shownT){ S.shownT = Math.ceil(S.timeLeft); renderHud(); } }
+  if (S.mode === 'duel' && Live.stage === 'play' && S.dm === 'time'){ S.timeLeft = Math.max(0, Live.cfg.secs - (Date.now() - Live.go) / 1000); if (S.timeLeft <= 0){ S.flying = []; toast(T('ta_up')); gameOver(); return; } if (Math.ceil(S.timeLeft) !== S.shownT){ S.shownT = Math.ceil(S.timeLeft); renderHud(); } }
+  else if (S.mode === 'time' && S.paid && $('layer').hidden && (S.phase === 'aim' || S.phase === 'fire' || S.phase === 'settle')){ S.timeLeft -= dt; if (S.timeLeft <= 0){ S.timeLeft = 0; S.flying = []; toast(T('ta_up')); gameOver(); return; } if (Math.ceil(S.timeLeft) !== S.shownT){ S.shownT = Math.ceil(S.timeLeft); renderHud(); } }
   if (S.phase === 'fire') stepFire(dt);
   for (const b of S.blocks){ b.flash = Math.max(0, b.flash - dt * 5); b.hit = Math.max(0, (b.hit || 0) - dt * 2.5); if (!SET.calm && !LITE && Math.random() < dt * .35) bubbles.push({ x:b.c * CELL + CELL / 2 + b.dir * 18, y:b.r * CELL + CELL / 2 - 4, r:1.5 + Math.random() * 2, life:1.4 }); b.yo *= Math.pow(.0005, dt); if (Math.abs(b.yo) < .3) b.yo = 0; }
   for (const g of S.rings){ g.yo *= Math.pow(.0005, dt); if (Math.abs(g.yo) < .3) g.yo = 0; }
@@ -6947,11 +7212,12 @@ function loop(now){
 /* ---------- HUD ---------- */
 let hudKey = '';
 function renderHud(){
-  const best = S.mode === 'duel' ? duelFar() : ls.get(bestKey(), 0), ch = hudChase(best), k = [S.turn, S.broken, Math.ceil(S.timeLeft || 0), LANG, S.balls + S.pending, S.paid, S.hearts, best, S.mode, ch.t, ch.p, WORLD, T(MAPDEF[WORLD].name), Duel.ver].join('|');
+  const best = S.mode === 'duel' ? 0 : ls.get(bestKey(), 0), ch = S.mode === 'duel' ? { t:Live.opp ? T('lv_st_' + lvOppState()) : '' } : hudChase(best), k = [S.turn, S.broken, Math.ceil(S.timeLeft || 0), LANG, S.balls + S.pending, S.paid, S.hearts, best, S.mode, ch.t, ch.p, WORLD, T(MAPDEF[WORLD].name), Live.ver].join('|');
   if (k === hudKey) return; hudKey = k;
-  { const mn = $('mapNm'), nm = T(MAPDEF[WORLD].name); mn.classList.toggle('two', S.mode !== 'free'); if (S.mode === 'time' || S.mode === 'duel' && S.dm === 'time') mn.innerHTML = `<b dir="ltr">⏱ ${mmssT(S.timeLeft)}</b><small></small>`; else if (S.mode === 'duel') mn.innerHTML = `<b></b><small></small>`; else mn.textContent = nm; if (S.mode !== 'free'){ mn.querySelector('small').textContent = S.mode === 'duel' ? duelLine() : nm; if (S.mode === 'duel' && S.dm !== 'time') mn.querySelector('b').textContent = nm; } mn.classList.toggle('low', (S.mode === 'time' || S.dm === 'time') && S.timeLeft <= 15); } $('turnN').textContent = fmtN(scoreOf()); renderBoss(); $('turnB').textContent = fmtN(scoreOf()); $('turnL').textContent = catchMode() ? T('ta_score_l') : T('l_turn'); { const n = S.balls + S.pending; $('ballN').textContent = fmtN(Math.min(n, BALL_CAP)); const sb = $('ballN').nextElementSibling; sb.textContent = n > BALL_CAP ? '⚡×' + Math.round(n / BALL_CAP * 10) / 10 : ''; sb.classList.toggle('pow', n > BALL_CAP); } renderHearts(); $('bestN').textContent = S.mode === 'duel' ? duelOppShort() : fmtN(Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
+  { const mn = $('mapNm'), nm = T(MAPDEF[WORLD].name); mn.classList.toggle('two', S.mode !== 'free'); if (S.mode === 'time' || S.mode === 'duel' && S.dm === 'time') mn.innerHTML = `<b dir="ltr">⏱ ${mmssT(S.timeLeft)}</b><small></small>`; else if (S.mode === 'duel') mn.innerHTML = `<b></b><small></small>`; else mn.textContent = nm; if (S.mode !== 'free'){ mn.querySelector('small').textContent = S.mode === 'duel' ? lvLine() : nm; if (S.mode === 'duel' && S.dm !== 'time') mn.querySelector('b').textContent = S.dm === 'rounds' && S.duelOpt ? T('lv_round', { a:fmtN(Math.min(S.turn, S.duelOpt.n)), b:fmtN(S.duelOpt.n) }) : nm; } mn.classList.toggle('low', (S.mode === 'time' || S.dm === 'time') && S.timeLeft <= 15); } $('turnN').textContent = fmtN(scoreOf()); renderBoss(); $('turnB').textContent = fmtN(scoreOf()); $('turnL').textContent = catchMode() ? T('ta_score_l') : T('l_turn'); { const n = S.balls + S.pending; $('ballN').textContent = fmtN(Math.min(n, BALL_CAP)); const sb = $('ballN').nextElementSibling; sb.textContent = n > BALL_CAP ? '⚡×' + Math.round(n / BALL_CAP * 10) / 10 : ''; sb.classList.toggle('pow', n > BALL_CAP); } renderHearts(); $('bestN').textContent = S.mode === 'duel' ? (Live.opp ? fmtN(lvScore(Live.opp)) : '—') : fmtN(Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
   $('modeLbl').textContent = catchMode() ? T('ta_score_l') : T('l_turn') + (S.mode === 'duel' ? '\n' + T('mode_duel') : '');
   $('bestLbl').textContent = S.mode === 'time' ? T('l_today') : S.mode === 'duel' ? T('duel_opp') : T('l_best');
+  lvVsBar();
 }
 function renderDeck(){
   const d = $('deck'); d.replaceChildren();
@@ -7018,7 +7284,7 @@ if (location.hash === '#debug') window.__sk = { showOffer: (p) => showOffer(p), 
     cx = keep; return c.toDataURL(); }, art: () => MAPS.map(m => { const D = MAPDEF[m], list = [...D.list.map(x => [x, 'list']), ...D.alt.map(x => [x, 'alt']), [D.bomb, 'bomb']];
     return { m, name:T(D.name), sp:list.map(([x, kind]) => { const c = document.createElement('canvas'); c.width = c.height = 240; const keep = cx; cx = c.getContext('2d'); cx.translate(120, 120); cx.scale(3.2, 3.2);
       try{ drawSpecies(x, 54, .35, { ph:0, dir:1, hit:0, max:x.from || 1, type:kind === 'bomb' ? 'bomb' : 'n', v:kind === 'alt' ? 1 : 0, c:0, r:0 }); } finally { cx = keep; } return { n:x.n, kind, from:x.from || 0, img:c.toDataURL('image/png') }; }),
-      caps:D.chars.map(f => ({ id:f.id, name:T('fn_' + f.id), role:T('fr_' + f.id), img:charThumb(f) })) }; }), lite: () => LITE, hearts: openHearts, closeAtlas, home: openAtlas, mode: setMode, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, pick: ks => showOffer(ks), profile: openProfile, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, i18n: () => ({ I18N, ARC, NEUTRAL, SPACE_T, SP_TXT, all:MAPS.flatMap(m => [...MAPDEF[m].list, ...MAPDEF[m].alt, MAPDEF[m].bomb]).map(x => x.n) }), audit: () => ({ isOpen, bossScene, bossesDone, bossesDown, nextTurn, mapK, scoreOf, aimTrace, rollCards, heartMax, hitBlock, eventNow, upv, levelBonus, dexDone, Qs:() => Qs, qProg,  T, setLang, setWorld, I18N, MAPS, BADGES, CARDS:Object.keys(CARDS), EVENTS, QUESTS, SKINS, SHOP:Object.keys(SHOP), chars:allChars().map(c => c.id), PW, pwOf, buyPower, charLevel, fisherOf, selId, wallet:() => wallet, lateMul, hpFor, eventsNow }), quests: () => Qs, aquarium: openAquarium, login: openLogin, xp: () => xpMap, skins: () => skins, spawnBoss, cellFree, rewardAd, isOpen, snapShare, resultCard, openLayer, state: () => S, fxTest: k => { if (k === 'boom') boomFx(S.blocks.find(b => b.type === 'bomb') || S.blocks[0]); else if (k === 'chest') fx.push({ k:'chest', x:W / 2, y:FLOOR * .5, life:2.8, max:2.8, title:T('boss_down'), sub:T('boss_chest', { g:fmtN(1240), d:3 }) }); else if (k === 'powers'){ renderDeck(); openPowers(); } }, draw, setWorld, parseDuel, duelCode, runKey, lv, speedNow, endVolley, nextTurn, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; if (!localStorage.getItem('sekme-paytest')) S.paid = true; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
+      caps:D.chars.map(f => ({ id:f.id, name:T('fn_' + f.id), role:T('fr_' + f.id), img:charThumb(f) })) }; }), lite: () => LITE, hearts: openHearts, closeAtlas, home: openAtlas, mode: setMode, hp: () => hp, setHp: (n, t) => { hp.n = n; if (t) hp.t = t; saveHp(); }, gems: v => { gems = v; saveGems(); }, shopTab: t => openShop(t), board: openBoard, pick: ks => showOffer(ks), profile: openProfile, ad: () => adBreak(() => {}), lang: setLang, fmtN, settings: openSettings, newGame, guide: openGuide, shop: openShop, coins: v => { wallet = v; saveWallet(); renderPurse(); }, i18n: () => ({ I18N, ARC, NEUTRAL, SPACE_T, SP_TXT, all:MAPS.flatMap(m => [...MAPDEF[m].list, ...MAPDEF[m].alt, MAPDEF[m].bomb]).map(x => x.n) }), audit: () => ({ isOpen, bossScene, bossesDone, bossesDown, nextTurn, mapK, scoreOf, aimTrace, rollCards, heartMax, hitBlock, eventNow, upv, levelBonus, dexDone, Qs:() => Qs, qProg,  T, setLang, setWorld, I18N, MAPS, BADGES, CARDS:Object.keys(CARDS), EVENTS, QUESTS, SKINS, SHOP:Object.keys(SHOP), chars:allChars().map(c => c.id), PW, pwOf, buyPower, charLevel, fisherOf, selId, wallet:() => wallet, lateMul, hpFor, eventsNow }), quests: () => Qs, aquarium: openAquarium, login: openLogin, xp: () => xpMap, skins: () => skins, spawnBoss, cellFree, rewardAd, isOpen, snapShare, resultCard, openLayer, state: () => S, fxTest: k => { if (k === 'boom') boomFx(S.blocks.find(b => b.type === 'bomb') || S.blocks[0]); else if (k === 'chest') fx.push({ k:'chest', x:W / 2, y:FLOOR * .5, life:2.8, max:2.8, title:T('boss_down'), sub:T('boss_chest', { g:fmtN(1240), d:3 }) }); else if (k === 'powers'){ renderDeck(); openPowers(); } }, draw, setWorld, live: () => Live, liveHost, liveJoin, liveQuit, lvShow, lvApply, lvCheck, duelNet, runKey, lv, speedNow, endVolley, nextTurn, worlds: openWorlds, celebrate, badges: () => [...badges], shoot: deg => { const a = deg * Math.PI / 180; if (!localStorage.getItem('sekme-paytest')) S.paid = true; shoot({ x:Math.cos(a), y:-Math.sin(a) }); }, tick, offer: offerCards, take, over: gameOver };
 
 
 /* ---------- Closing sheets the expected ways: Android back, Esc, a tap outside; the open sheet's button is marked ---------- */
@@ -7078,18 +7344,18 @@ function openEvents(done){
   L.classList.add('pick'); L.scrollTop = 0; L.appendChild(sh); sh.querySelector('#evGo').focus({ preventScroll:true });
 }
 function launchFlow(){
-  const fresh = ls.get('sekme-runs', 0) < 1 || ls.get('sekme-tut', 0) < 3, duel = /[?&#]d=/.test(location.search + location.hash);
+  const fresh = ls.get('sekme-runs', 0) < 1 || ls.get('sekme-tut', 0) < 3, duel = /[?&#]r=/.test(location.search + location.hash);
   // the home screen is built under the splash, so the game never shows between the two
   const home = !duel && !fresh && S && S.phase === 'aim'; if (home) openAtlas();
   showSplash(() => {
-    if (duel){ duelInvite(); return; }
+    if (duel){ lvInvite(); return; }
     if (!home) return;
     const reward = () => { if (loginState().due || streakAtRisk()) openLogin(); };
     if (ls.get('sekme-evday', 0) !== today()){ ls.set('sekme-evday', today()); openEvents(reward); } else reward();
   });
 }
 // tests run in #debug without the splash unless they ask for it
-if (location.hash !== '#debug' || ls.get('sekme-splashtest', false)) launchFlow(); else setTimeout(duelInvite, 500);
+if (location.hash !== '#debug' || ls.get('sekme-splashtest', false)) launchFlow(); else setTimeout(lvInvite, 500);
 if (ls.get('sekme-tut', 0) < 3) ls.set('sekme-wseen', true);
 if (!ls.get('sekme-wseen', false) && ls.get('sekme-tut', 0) >= 3){ ls.set('sekme-wseen', true); setTimeout(() => toast(T('w_new'), 3200), 2500); }
 })();

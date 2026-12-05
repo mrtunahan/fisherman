@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
     const dmgOf = () => { const S = K.state(); const B = { c:3, r:3, hp:1e6, max:1e6, type:'n', burn:0, flash:0, yo:0, dead:false, dir:1, ph:0, v:0 }; S.blocks = [B]; let t = 0; for (let i = 0; i < 400; i++){ const before = B.hp; A.hitBlock(B, { n:0, walls:0 }); t += before - B.hp; } return +(t / 400).toFixed(2); };
     K.newGame('free', true); let S = K.state(); S.fb.pw = null; o.free = { balls:S.balls, cards:A.rollCards().length, heartMax:A.heartMax(), dmg:dmgOf(), ev:S.ev };
     K.newGame('daily', true); S = K.state(); o.daily = { balls:S.balls, cards:A.rollCards().length, dmg:dmgOf(), ev:S.ev, livesCap:S.lives <= 3 };
-    K.newGame('duel', true, { seed:5, target:3 }); S = K.state(); o.duel = { balls:S.balls, dmg:dmgOf(), ev:S.ev };
+    K.newGame('duel', true, { seed:5, dm:'rounds', n:3 }); S = K.state(); o.duel = { balls:S.balls, dmg:dmgOf(), ev:S.ev };
     return o; });
   // captains and levels: Kanca (+15% dmg) at level 3, Kara Sakal gold rate
   const r3 = await p.evaluate(() => { const K = window.__sk, A = K.audit(), o = {};

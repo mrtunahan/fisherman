@@ -1,5 +1,7 @@
-// Hooook leaderboard and cloud backup server. Plain Node.js (18+), no dependencies.
-// Data lives in one JSON file. Run: PORT=8787 DATA=/var/lib/hooook/data.json node hooook-server.js
+// Hooook leaderboard, cloud backup and live duel server. Node.js 18+.
+// Scores and backups live in one JSON file. Live duel rooms live in PostgreSQL when DATABASE_URL is set
+// (npm install in this folder for the pg package, then load schema.sql), otherwise in memory.
+// Run: PORT=8787 DATA=/var/lib/hooook/data.json DATABASE_URL=postgres://hooook:...@127.0.0.1/hooook node hooook-server.js
 'use strict';
 const http = require('http');
 const fs = require('fs');
@@ -19,10 +21,77 @@ setInterval(() => {
   fs.writeFileSync(tmp, JSON.stringify(db)); fs.renameSync(tmp, DATA);
 }, 2000).unref();
 
-// at most 60 requests a minute from one address
+// at most 60 requests a minute from one address; a live duel polls about once a second, so it has its own, larger budget
 const hits = new Map();
 setInterval(() => hits.clear(), 60000).unref();
-const limited = ip => { const n = (hits.get(ip) || 0) + 1; hits.set(ip, n); return n > 60; };
+const limited = (ip, duel) => { const k = (duel ? 'd:' : '') + ip, n = (hits.get(k) || 0) + 1; hits.set(k, n); return n > (duel ? 400 : 60); };
+
+/* ---------- Live duel rooms ----------
+   A room is a 6-character code with at most two players: the host who made it and one guest.
+   Each player writes only their own row; everybody in the room reads both rows.
+   The host can start only once a guest is in; the server then sets the shared start time. */
+const ROOM = /^[A-Z2-9]{6}$/, ST = ['wait', 'go', 'play', 'done', 'left'], DMS = ['far', 'rounds', 'time'];
+const GO_DELAY = 4000, ROOM_TTL_H = 24;
+const num = (v, lo, hi) => (Number.isFinite(v) && v >= lo && v <= hi) ? Math.floor(v) : lo;
+function cleanCfg(c){
+  if (!c || typeof c !== 'object') return null;
+  const dm = DMS.includes(c.dm) ? c.dm : 'far';
+  return { w:/^[a-z]{2,12}$/.test(c.w || '') ? c.w : 'sea', seed:num(c.seed, 0, 2 ** 32), dm, n:dm === 'rounds' ? num(c.n, 3, 500) : 0, secs:dm === 'time' ? num(c.secs, 30, 3600) : 0 };
+}
+function cleanRow(b, old){
+  const r = { st:ST.includes(b.st) ? b.st : 'wait', name:clean(b.name) || 'Player', cap:typeof b.cap === 'string' && /^[a-z0-9_-]{1,16}$/.test(b.cap) ? b.cap : '',
+    turn:int(b.turn), broken:int(b.broken), alive:b.alive !== false, fin:!!b.fin, go:old && old.go || 0 };
+  return r;
+}
+// storage: PostgreSQL when DATABASE_URL is set, otherwise a map in memory (fine for one process and for tests)
+const Rooms = (() => {
+  if (process.env.DATABASE_URL){
+    const { Pool } = require('pg'); const pool = new Pool({ connectionString:process.env.DATABASE_URL, max:8 });
+    pool.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8')).catch(e => console.error('schema', e.message));
+    setInterval(() => pool.query(`DELETE FROM duel_rows WHERE updated_at < now() - interval '${ROOM_TTL_H} hours'`).catch(() => {}), 600000).unref();
+    return {
+      kind:'postgres',
+      async list(room){ const r = await pool.query('SELECT pid, role, row FROM duel_rows WHERE room = $1 ORDER BY role DESC', [room]); return r.rows; },
+      async put(room, pid, role, row){ await pool.query('INSERT INTO duel_rows (room, pid, role, row, updated_at) VALUES ($1, $2, $3, $4, now()) ON CONFLICT (room, pid) DO UPDATE SET row = EXCLUDED.row, updated_at = now()', [room, pid, role, row]); },
+      async ping(){ await pool.query('SELECT 1'); }
+    };
+  }
+  const mem = new Map();
+  setInterval(() => { const old = Date.now() - ROOM_TTL_H * 3.6e6; for (const [k, v] of mem) if (v.at < old) mem.delete(k); }, 600000).unref();
+  return {
+    kind:'memory',
+    async list(room){ return [...mem.values()].filter(v => v.room === room).sort((a, b) => a.role === 'host' ? -1 : 1); },
+    async put(room, pid, role, row){ mem.set(room + '/' + pid, { room, pid, role, row, at:Date.now() }); },
+    async ping(){}
+  };
+})();
+const roomOut = (rows, me) => ({ now:Date.now(), rows:rows.map(r => Object.assign({ role:r.role, me:r.pid === me }, r.row)) });
+async function duelPut(b){
+  const room = String(b.room || '').toUpperCase(), pid = b.id;
+  if (!ROOM.test(room) || !ID.test(pid || '') || !b.row || typeof b.row !== 'object') return [400, { error:'bad' }];
+  const rows = await Rooms.list(room), mine = rows.find(r => r.pid === pid), host = rows.find(r => r.role === 'host'), guest = rows.find(r => r.role === 'guest');
+  let role = mine && mine.role;
+  if (!role){
+    if (b.role === 'host'){ if (rows.length) return [409, { error:'taken' }]; role = 'host'; }
+    else { if (!host) return [404, { error:'none' }]; if (guest) return [409, { error:'full' }]; role = 'guest'; }
+  }
+  const row = cleanRow(b.row, mine && mine.row);
+  if (role === 'host') row.cfg = (mine && mine.row.cfg) || cleanCfg(b.row.cfg) || cleanCfg({});
+  // only the host starts, and only with a guest in the room who is still there; the server picks the start time for both
+  if (row.st === 'go' && !row.go){
+    const g = rows.find(r => r.role === 'guest');
+    if (role !== 'host' || !g || g.row.st === 'left') return [409, { error:'alone' }];
+    row.go = Date.now() + GO_DELAY;
+  }
+  row.at = Date.now();
+  await Rooms.put(room, pid, role, row);
+  return [200, roomOut(await Rooms.list(room), pid)];
+}
+async function duelGet(room, pid){
+  room = String(room || '').toUpperCase(); if (!ROOM.test(room)) return [400, { error:'bad' }];
+  const rows = await Rooms.list(room); if (!rows.length) return [404, { error:'none' }];
+  return [200, roomOut(rows, pid)];
+}
 
 const send = (res, code, obj) => {
   res.writeHead(code, { 'Content-Type':'application/json', 'Access-Control-Allow-Origin':'*', 'Access-Control-Allow-Headers':'Content-Type', 'Access-Control-Allow-Methods':'GET, POST, OPTIONS', 'Cache-Control':'no-store' });
@@ -44,10 +113,12 @@ const newCode = () => { let c; do { c = Array.from(crypto.randomBytes(8), b => C
 http.createServer(async (req, res) => {
   const ip = req.headers['x-forwarded-for'] ? String(req.headers['x-forwarded-for']).split(',')[0].trim() : req.socket.remoteAddress;
   if (req.method === 'OPTIONS') return send(res, 204, {});
-  if (limited(ip)) return send(res, 429, { error:'slow down' });
   const url = new URL(req.url, 'http://x');
+  if (limited(ip, url.pathname.startsWith('/api/duel'))) return send(res, 429, { error:'slow down' });
   try {
-    if (req.method === 'GET' && url.pathname === '/api/health') return send(res, 200, { ok:true, players:Object.keys(db.scores).length });
+    if (req.method === 'GET' && url.pathname === '/api/health'){ let duels = Rooms.kind; try{ await Rooms.ping(); }catch(e){ duels += ':down'; } return send(res, 200, { ok:true, players:Object.keys(db.scores).length, duels }); }
+    if (req.method === 'POST' && url.pathname === '/api/duel'){ const [c, o] = await duelPut(await body(req)); return send(res, c, o); }
+    if (req.method === 'GET' && url.pathname === '/api/duel'){ const [c, o] = await duelGet(url.searchParams.get('room'), url.searchParams.get('id')); return send(res, c, o); }
     if (req.method === 'POST' && url.pathname === '/api/score'){
       const b = await body(req); if (!ID.test(b.id || '')) return send(res, 400, { error:'id' });
       const row = { name:clean(b.name) || 'Player', at:Date.now() };
@@ -73,4 +144,4 @@ http.createServer(async (req, res) => {
     if (req.method === 'GET' && m){ const s = db.saves[m[1]]; return s ? send(res, 200, { data:s.data }) : send(res, 404, { error:'none' }); }
     return send(res, 404, { error:'not found' });
   } catch (e) { return send(res, 400, { error:'bad request' }); }
-}).listen(PORT, '127.0.0.1', () => console.log('hooook server on 127.0.0.1:' + PORT + ', data ' + DATA));
+}).listen(PORT, '127.0.0.1', () => console.log('hooook server on 127.0.0.1:' + PORT + ', data ' + DATA + ', duels in ' + Rooms.kind));

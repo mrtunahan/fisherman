@@ -18,7 +18,7 @@ const { chromium } = require('playwright');
     };
     for (const world of ['sea', 'arcane', 'space', 'dino', 'candy', 'arena', 'samurai', 'viking', 'egypt', 'castle']) for (const mode of ['free', 'daily', 'duel']){
       K.setWorld(world); K.setHp(5, Date.now());
-      if (mode === 'duel') K.newGame('duel', true, { seed:12345, target:20 }); else K.newGame(mode, true);
+      if (mode === 'duel') K.newGame('duel', true, { seed:12345, dm:'far' }); else K.newGame(mode, true);
       const tag = world + '/' + mode; let rounds = 0, maxFly = 0, stuck = 0;
       while (K.state().phase !== 'over' && rounds < 80){ if (rounds === 0 && mode === 'free') { K.state().turn = 22; }
         const S = K.state();

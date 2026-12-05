@@ -1,8 +1,19 @@
-# Çevrimiçi sıralama ve bulut yedeği
+# Çevrimiçi sıralama, bulut yedeği ve canlı düello
 
-Hooook, Android uygulamasında çevrimiçi sıralama ve "ilerlemeni yedekle" özelliği için kendi sunucunda çalışan küçük bir servis kullanır: `server/hooook-server.js`. Ek paket gerekmez, yalnızca Node.js 18 veya üstü yeterlidir. Veriler tek bir JSON dosyasında tutulur.
+Hooook; çevrimiçi sıralama, "ilerlemeni yedekle" ve **canlı düello** için kendi sunucunda çalışan küçük bir servis kullanır: `server/hooook-server.js` (Node.js 18 veya üstü). Skorlar ve yedekler tek bir JSON dosyasında, düello odaları **PostgreSQL**'de tutulur.
 
-Bu özellik, oyundaki `API_URL` boş olduğu sürece kapalıdır. Kapalıyken oyun eskisi gibi yalnızca cihazdaki rekorları gösterir.
+Bu özellikler oyundaki `API_URL` boş olduğu sürece kapalıdır. Kapalıyken oyun yalnızca cihazdaki rekorları gösterir ve Düello sekmesi "Düello için internet gerekli" uyarısı verir.
+
+## Canlı düello nasıl çalışır?
+
+- Kurucu Düello sekmesinde türü (Klasik / Hedef tur / Süreli), tur sayısını ya da süreyi ve haritayı seçip **Oda kur**'a basar. 6 karakterlik bir oda kodu ve davet linki (`.../play/?r=KOD`) çıkar.
+- Rakip linke dokunur ya da kodu girer. Kurucu, rakip odaya girmeden **Başlat**'a basamaz (sunucu da reddeder).
+- Başlatınca sunucu ortak bir başlangıç anı belirler; iki oyuncu 3-2-1 sayar ve aynı tahtada aynı anda başlar.
+- Oyun sırasında iki taraf da saniyede bir kendi skorunu yazar ve rakibinkini okur; ekranın üstünde canlı "Sen – Rakip" çubuğu görünür.
+- Hedef turda biri son turu bitirince, süreli oyunda süre dolunca iki oyunda birden biter. Klasikte elenen oyuncu bekler, rakibi onu geçince ya da o da elenince biter. Oyundan çıkan ya da 25 saniye ses vermeyen oyuncu hükmen kaybeder.
+- Sonunda kazanana kupa ve konfeti, kaybedene yağmur bulutu, berabere kalınca el sıkışma şovu çıkar.
+
+Odalar 24 saat sonra veritabanından kendiliğinden silinir.
 
 ## Neden bir alan adı gerekiyor?
 
@@ -13,7 +24,45 @@ Android uygulamaları yalnızca **HTTPS** adreslerine bağlanır. HTTPS sertifik
 
 Aşağıda `oyun.alanadin.com` yerine kendi adresini yaz.
 
-## 1. Servisi kur
+## 1. PostgreSQL veritabanını hazırla
+
+Sunucunda PostgreSQL zaten kurulu (çevrimdışı asistanın kullandığı). Düello için ona ayrı bir kullanıcı ve veritabanı açıyoruz; asistanın verisine dokunulmaz.
+
+Güçlü bir şifre üret ve not al:
+
+```bash
+openssl rand -hex 16
+```
+
+Kullanıcıyı ve veritabanını oluştur (`SIFRE` yerine az önceki çıktıyı yaz):
+
+```bash
+sudo -u postgres psql -c "CREATE ROLE hooook LOGIN PASSWORD 'SIFRE';"
+```
+
+```bash
+sudo -u postgres psql -c "CREATE DATABASE hooook OWNER hooook;"
+```
+
+Tabloyu kur (servis açılışta bunu kendisi de yapar; elle kurmak bağlantıyı da test eder):
+
+```bash
+cd ~/fisherman && git pull
+```
+
+```bash
+PGPASSWORD='SIFRE' psql -h 127.0.0.1 -U hooook -d hooook -f server/schema.sql
+```
+
+`CREATE TABLE` ve `CREATE INDEX` görmelisin. Bağlantı reddedilirse `pg_hba.conf` içinde `127.0.0.1/32` için `scram-sha-256` (ya da `md5`) satırı olduğundan emin ol, sonra `sudo systemctl reload postgresql`.
+
+Servisin PostgreSQL sürücüsünü kur:
+
+```bash
+cd ~/fisherman/server && npm install --omit=dev
+```
+
+## 2. Servisi kur
 
 Sunucuda:
 
@@ -32,12 +81,13 @@ sudo nano /etc/systemd/system/hooook.service
 
 ```
 [Unit]
-Description=Hooook skor sunucusu
-After=network.target
+Description=Hooook skor ve düello sunucusu
+After=network.target postgresql.service
 
 [Service]
 Environment=PORT=8787
 Environment=DATA=/var/lib/hooook/data.json
+Environment=DATABASE_URL=postgres://hooook:SIFRE@127.0.0.1:5432/hooook
 ExecStart=/usr/bin/node /root/fisherman/server/hooook-server.js
 Restart=always
 
@@ -55,9 +105,19 @@ sudo systemctl daemon-reload && sudo systemctl enable --now hooook
 curl http://127.0.0.1:8787/api/health
 ```
 
-`{"ok":true,...}` görmelisin.
+`{"ok":true,...,"duels":"postgres"}` görmelisin. `"duels":"memory"` yazıyorsa `DATABASE_URL` okunmamıştır; `"postgres:down"` yazıyorsa şifreyi ya da veritabanı adını kontrol et. Kayıtlar için:
 
-## 2. HTTPS ile dışarı aç (nginx + Let's Encrypt)
+```bash
+sudo journalctl -u hooook -n 30 --no-pager
+```
+
+Servis dosyasını değiştirdikten sonra:
+
+```bash
+sudo systemctl daemon-reload && sudo systemctl restart hooook
+```
+
+## 3. HTTPS ile dışarı aç (nginx + Let's Encrypt)
 
 ```bash
 sudo apt install -y nginx certbot python3-certbot-nginx
@@ -85,24 +145,27 @@ sudo certbot --nginx -d oyun.alanadin.com
 
 Kontrol: tarayıcıda `https://oyun.alanadin.com/api/health` açılmalı.
 
-## 3. Oyunda aç
+## 4. Oyunda aç
 
-Oyunun kaynağında `const API_URL = '';` satırını bul ve adresini yaz:
+Oyunun kaynağında (`src/hooook.html`) `const API_URL = '' || ...` satırını bul ve baştaki `''` yerine adresini yaz:
 
 ```
-const API_URL = 'https://oyun.alanadin.com';
+const API_URL = 'https://oyun.alanadin.com' || ...
 ```
+
+(Satırın geri kalanı yalnızca testlerin yerel sunucu kullanması içindir, dokunma.)
 
 Sonra yeni sürüm derle. Oyunda:
 
 - **Sıralama** ekranı dünya sıralamasını gösterir (Genel / harita bazında, Tüm zamanlar / Bugün).
+- **Sıralama → Düello** sekmesinde canlı düello açılır: oda kur, kodla katıl.
 - **Ayarlar**'da "Oyuncu adın", "İlerlemeni yedekle" ve "Kodla geri yükle" çıkar. Yedek kodu ile ilerleme başka telefona taşınır.
 
-## 4. Gizlilik ve Play Console
+## 5. Gizlilik ve Play Console
 
-Bu özellik açıldığında oyun şu verileri senin sunucuna gönderir: rastgele bir oyuncu kimliği, oyuncunun yazdığı takma ad, rekorlar ve (yedek alındığında) oyun ilerlemesi. Yayına almadan önce:
+Bu özellik açıldığında oyun şu verileri senin sunucuna gönderir: rastgele bir oyuncu kimliği, oyuncunun yazdığı takma ad, rekorlar, düello sırasında anlık skor ve (yedek alındığında) oyun ilerlemesi. Yayına almadan önce:
 
 - Gizlilik politikasına (`privacy/index.html`) bu bölümü ekle.
 - Play Console → **Veri güvenliği** formunda "Uygulama etkinliği / oyun ilerlemesi" ve "Kullanıcı kimlikleri (takma ad)" verilerinin toplandığını, şifreli aktarıldığını ve silme isteği yapılabileceğini işaretle.
 
-Veriler `/var/lib/hooook/data.json` dosyasındadır; bir oyuncunun verisini silmek için o dosyadan kaydını çıkarıp servisi yeniden başlatman yeterli.
+Skorlar ve yedekler `/var/lib/hooook/data.json` dosyasındadır, düello odaları 24 saat sonra kendiliğinden silinir; bir oyuncunun verisini silmek için o dosyadan kaydını çıkarıp servisi yeniden başlatman yeterli.

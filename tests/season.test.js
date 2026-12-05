@@ -31,11 +31,10 @@ const { chromium } = require('playwright');
   await p.reload(); await p.waitForTimeout(700);
   const r2 = await p.evaluate(() => { const K = window.__sk, A = K.audit(); K.newGame('free', true); const S = K.state(); const o = { shield:S.shield, cards:S.cards.shield };
     K.newGame('daily', true); o.dailyShield = K.state().shield || 0; return o; });
-  // duel link
-  await p.goto(PAGE.replace('index.html', 'index.html?d=HK3ZZ9T17') + '#debug'); await p.waitForTimeout(1200);
-  const inv = await p.evaluate(() => !!document.getElementById('dvGo'));
-  if (inv) await p.click('#dvGo'); await p.waitForTimeout(400);
-  const duel = await p.evaluate(() => { const S = window.__sk.state(); return [S.mode, S.world, S.target]; });
+  // a room link without the online server opens the duel tab, which explains the duel needs the internet
+  await p.goto(PAGE.replace('index.html', 'index.html?r=ABC234') + '#debug'); await p.waitForTimeout(4200);
+  const inv = await p.evaluate(() => !!document.querySelector('.doff'));
+  const duel = await p.evaluate(() => window.__sk.live().stage);
   const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg + ' ' + JSON.stringify({ r, r2, inv, duel })); process.exitCode = 1; } else console.log('ok   ' + msg); };
   check(r.rods === '1/2 1/1 1/0' && r.overAfter === 3 && r.poolAfter === 2, 'Oyunda 3 kalp: üçüncü kaçışta oyun biter ve 1 olta düşer (' + r.rods + ', ' + r.poolAfter + ')');
   check(Array.isArray(r.events) && r.events.length === 3 && new Set(r.events).size === 3, 'Bu hafta 3 farklı etkinlik: ' + r.events);
@@ -43,5 +42,5 @@ const { chromium } = require('playwright');
   check(r.ampAvg > 1.9 && r.ampAvg < 2.1, 'Güç halkası 2 kat hasar');
   check(r.qw && r.qm && r.qwCatch !== null && (r.qwCatch === 'n/a' || r.qwCatch >= 30), 'Haftalık ve aylık görevler sayaçlarla ilerler');
   check(r2.shield === 2 && r2.cards === 2 && r2.dailyShield === 0, 'Başlangıç kalkanı serbest oyunda, günlükte değil');
-  check(inv && duel[0] === 'duel' && duel[1] === 'dino' && duel[2] === 17, 'Düello bağlantısı daveti açar ve aynı tahtayı başlatır');
+  check(inv && !duel, 'Sunucu yokken oda bağlantısı düello sekmesini ve çevrimiçi uyarısını açar');
   console.log('errors', JSON.stringify(errs)); await b.close(); })();
