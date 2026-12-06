@@ -27,16 +27,16 @@ setInterval(() => hits.clear(), 60000).unref();
 const limited = (ip, duel) => { const k = (duel ? 'd:' : '') + ip, n = (hits.get(k) || 0) + 1; hits.set(k, n); return n > (duel ? 400 : 60); };
 
 /* ---------- Live duel rooms ----------
-   A room is a 6-character code with at most two players: the host who made it and one guest.
+   A room is a 6-character code with 2 to 5 players (the host picks the size): the host who made it and up to four guests.
    Each player writes only their own row; everybody in the room reads both rows.
    The host can start only once a guest is in; the server then sets the shared start time. */
 const ROOM = /^[A-Z2-9]{6}$/, ST = ['wait', 'go', 'play', 'done', 'left'], DMS = ['far', 'rounds', 'time'];
-const GO_DELAY = 4000, ROOM_TTL_H = 24;
+const GO_DELAY = 4000, ROOM_TTL_H = 24, MAX_PLAYERS = 5;
 const num = (v, lo, hi) => (Number.isFinite(v) && v >= lo && v <= hi) ? Math.floor(v) : lo;
 function cleanCfg(c){
   if (!c || typeof c !== 'object') return null;
   const dm = DMS.includes(c.dm) ? c.dm : 'far';
-  return { w:/^[a-z]{2,12}$/.test(c.w || '') ? c.w : 'sea', seed:num(c.seed, 0, 2 ** 32), dm, n:dm === 'rounds' ? num(c.n, 3, 500) : 0, secs:dm === 'time' ? num(c.secs, 30, 3600) : 0 };
+  return { w:/^[a-z]{2,12}$/.test(c.w || '') ? c.w : 'sea', seed:num(c.seed, 0, 2 ** 32), dm, n:dm === 'rounds' ? num(c.n, 3, 500) : 0, secs:dm === 'time' ? num(c.secs, 30, 3600) : 0, max:Number.isFinite(c.max) ? num(c.max, 2, MAX_PLAYERS) : 2 };
 }
 function cleanRow(b, old){
   const r = { st:ST.includes(b.st) ? b.st : 'wait', name:clean(b.name) || 'Player', cap:typeof b.cap === 'string' && /^[a-z0-9_-]{1,16}$/.test(b.cap) ? b.cap : '',
@@ -65,22 +65,29 @@ const Rooms = (() => {
     async ping(){}
   };
 })();
-const roomOut = (rows, me) => ({ now:Date.now(), rows:rows.map(r => Object.assign({ role:r.role, me:r.pid === me }, r.row)) });
+// key: a short stable tag per player so clients can tell rows apart without seeing anyone's id
+const pkey = id => crypto.createHash('sha256').update(String(id)).digest('hex').slice(0, 10);
+const roomOut = (rows, me) => ({ now:Date.now(), rows:rows.map(r => Object.assign({ role:r.role, me:r.pid === me, key:pkey(r.pid) }, r.row)) });
 async function duelPut(b){
   const room = String(b.room || '').toUpperCase(), pid = b.id;
   if (!ROOM.test(room) || !ID.test(pid || '') || !b.row || typeof b.row !== 'object') return [400, { error:'bad' }];
-  const rows = await Rooms.list(room), mine = rows.find(r => r.pid === pid), host = rows.find(r => r.role === 'host'), guest = rows.find(r => r.role === 'guest');
+  const rows = await Rooms.list(room), mine = rows.find(r => r.pid === pid), host = rows.find(r => r.role === 'host');
   let role = mine && mine.role;
   if (!role){
     if (b.role === 'host'){ if (rows.length) return [409, { error:'taken' }]; role = 'host'; }
-    else { if (!host) return [404, { error:'none' }]; if (guest) return [409, { error:'full' }]; role = 'guest'; }
+    else {
+      if (!host) return [404, { error:'none' }];
+      if (host.row.go) return [409, { error:'started' }];
+      const max = (host.row.cfg && host.row.cfg.max) || 2;
+      if (rows.filter(r => r.role === 'guest' && r.row.st !== 'left').length >= max - 1) return [409, { error:'full' }];
+      role = 'guest';
+    }
   }
   const row = cleanRow(b.row, mine && mine.row);
   if (role === 'host') row.cfg = (mine && mine.row.cfg) || cleanCfg(b.row.cfg) || cleanCfg({});
-  // only the host starts, and only with a guest in the room who is still there; the server picks the start time for both
+  // only the host starts, and only with at least one guest still in the room; the server picks one start time for everybody
   if (row.st === 'go' && !row.go){
-    const g = rows.find(r => r.role === 'guest');
-    if (role !== 'host' || !g || g.row.st === 'left') return [409, { error:'alone' }];
+    if (role !== 'host' || !rows.some(r => r.role === 'guest' && r.row.st !== 'left')) return [409, { error:'alone' }];
     row.go = Date.now() + GO_DELAY;
   }
   row.at = Date.now();

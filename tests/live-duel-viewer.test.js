@@ -26,7 +26,7 @@ const FAKE = uid => `(() => {
     await p.evaluate(n => { localStorage.clear(); localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-wseen', 'true'); localStorage.setItem('sekme-lang', '"tr"'); localStorage.setItem('sekme-pname', JSON.stringify(n)); }, name);
     await p.reload(); await p.waitForTimeout(900); pages.push(p); return p;
   };
-  const st = p => p.evaluate(() => { const L = window.__sk.live(), S = window.__sk.state(); return { net:window.__sk.duelNet(), stage:L.stage, room:L.room, res:L.res, opp:L.opp && L.opp.name, dm:S.dm, seed:S.seed, go:L.go }; });
+  const st = p => p.evaluate(() => { const L = window.__sk.live(), S = window.__sk.state(); return { net:window.__sk.duelNet(), stage:L.stage, room:L.room, res:L.res, opp:L.opps[0] && L.opps[0].name, n:L.opps.length, dm:S.dm, seed:S.seed, go:L.go }; });
   const until = async (p, f, ms = 9000) => { const t0 = Date.now(); while (Date.now() - t0 < ms){ const s = await st(p); if (f(s)) return s; await new Promise(r => setTimeout(r, 200)); } return st(p); };
   const H = await player('Deniz', 'u-host'), G = await player('Ali', 'u-guest');
   let h = await st(H); console.log('transport', h.net); if (h.net !== 'claude') fail('not using the viewer database');

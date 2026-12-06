@@ -39,7 +39,7 @@ async function duelFlow(U, post, tag){
   check((await put(H, 'host', { st:'go' })).status === 409, tag + ': rakip gelmeden oyun başlamaz');
   check((await post('/api/duel', { id:G, room:'ZZZZZ2', role:'guest', row:{ st:'wait' } })).status === 404, tag + ': olmayan odaya katılınmaz');
   check((await put(G, 'guest', { st:'wait', name:'Misafir' })).status === 200, tag + ': misafir katılır');
-  check((await put(X, 'guest', { st:'wait' })).status === 409, tag + ': üçüncü oyuncu alınmaz');
+  check((await put(X, 'guest', { st:'wait' })).status === 409, tag + ': iki kişilik odaya üçüncü oyuncu alınmaz');
   check((await put(G, 'guest', { st:'go' })).status === 409, tag + ': misafir başlatamaz');
   r = await (await put(H, 'host', { st:'go' })).json(); const h = r.rows.find(x => x.me);
   check(h.go > r.now && h.go - r.now <= 4500, tag + ': başlama zamanını sunucu verir');
@@ -47,4 +47,15 @@ async function duelFlow(U, post, tag){
   r = await (await fetch(U + '/api/duel?room=' + room + '&id=' + H)).json();
   const g = r.rows.find(x => x.role === 'guest');
   check(g && !g.me && g.broken === 9 && g.turn === 5 && r.rows.find(x => x.role === 'host').go === h.go, tag + ': iki oyuncu birbirinin skorunu görür');
+  // a 5-player room: four guests get in, the sixth player and late comers do not
+  const room5 = room.slice(0, 5) + (room[5] === 'Z' ? 'Y' : 'Z'), put5 = (id, role, row) => post('/api/duel', { id, room:room5, role, row });
+  r = await put5(H, 'host', { st:'wait', name:'Ev', cfg:{ w:'sea', seed:5, dm:'time', secs:60, max:5 } });
+  check(r.status === 200 && (await r.json()).rows[0].cfg.max === 5, tag + ': 5 kişilik oda kurulur');
+  const ids = ['d4', 'e5', 'f6', '17', '28'].map(x => x.repeat(12));
+  for (let i = 0; i < 4; i++) check((await put5(ids[i], 'guest', { st:'wait', name:'O' + i })).status === 200, tag + ': ' + (i + 2) + '. oyuncu katılır');
+  check((await put5(ids[4], 'guest', { st:'wait' })).status === 409, tag + ': 6. oyuncu alınmaz');
+  r = await (await put5(H, 'host', { st:'go' })).json();
+  check(r.rows.length === 5 && r.rows.filter(x => x.role === 'guest').length === 4, tag + ': herkes odadaki 5 oyuncuyu görür');
+  await put5(ids[0], 'guest', { st:'left' });
+  check((await put5(ids[4], 'guest', { st:'wait' })).status === 409, tag + ': oyun başladıktan sonra katılınmaz');
 }

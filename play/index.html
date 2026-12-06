@@ -1182,6 +1182,30 @@ html[data-world="space"] .mapnm.low{background-color:var(--pink);background-imag
 @keyframes vsBob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes vsSad{50%{transform:translateY(5px) rotate(3deg)}}
 @keyframes vsShake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.vsppl.many{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.vsppl.many .vsslot.me i{background:#2fb3ff}.vsppl.many .vsslot.on:not(.me) i{background:#ff48b0}.vsppl.many .vsslot.on:last-child i{background:#ff48b0}
+.vscnt{margin:12px 0 -4px;text-align:center;font:900 .78rem var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.vscv.many{flex-wrap:wrap;justify-content:center;gap:10px}.vscv.many span{max-width:72px}.vscv.many span:not(.me) i{background:#ff48b0}.vscv span.me i{background:#2fb3ff}
+.vsrank{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-direction:column;gap:6px}
+.vsrank li{display:grid;grid-template-columns:28px 34px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:6px 10px 6px 6px;border:2px solid var(--ink);border-radius:14px;background:#fffaf0}
+.vsrank li.me{background:#fff2c2;box-shadow:0 0 0 2px #ffc400}
+.vsrank li.gone{opacity:.55}
+.vsrank .pl{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:900 .9rem var(--display);background:var(--m,#e7e1d3);color:#1d2a44;border:2px solid var(--ink)}
+.vsrank li>i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:900 1rem var(--display);font-style:normal;background:#ff48b0;color:#fff;border:2px solid var(--ink)}.vsrank li.me>i{background:#2fb3ff}
+.vsrank span{display:flex;flex-direction:column;min-width:0}.vsrank span b{font:800 .84rem var(--display);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vsrank span small{font:600 .68rem var(--display);color:var(--ink2)}
+.vsrank strong{font:900 1.3rem var(--display);color:var(--ink);min-width:1.6em;text-align:end}
+.vsrank em{padding:1px 7px;border-radius:999px;border:2px solid var(--ink);font:800 .58rem var(--display);font-style:normal;background:#00c27a;color:#fff}
+.vsrank em.st-done{background:#8a93a6}.vsrank em.st-left{background:#c0392b}.vsrank em.st-play{animation:vsPulse 1.4s ease-in-out infinite}
+.vsbar.many{gap:4px}
+.vsq{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 1px}
+.vsq i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:900 .78rem var(--display);font-style:normal;background:#ff48b0;color:#fff;border:2px solid var(--ink)}
+.vsq em{margin-top:-6px;min-width:22px;padding:0 4px;border-radius:999px;background:#fff;color:#1d2a44;font:900 .66rem var(--display);font-style:normal;text-align:center;border:1.5px solid var(--ink)}
+.vsq.lead i{box-shadow:0 0 0 2px #ffc400,0 0 10px rgba(255,196,0,.8)}.vsq.lead em{background:#ffc400}
+.vsq.s-done i{background:#8a93a6}.vsq.s-left{opacity:.5}.vsq.s-left i{background:#c0392b}
+.res-podium .vshero{background:radial-gradient(circle at 50% 30%,#e9f3ff,#8fb3d9 60%,#5a7ea6)}
+.res-podium .vsrays{background:repeating-conic-gradient(#fff 0 8deg,transparent 8deg 22deg);animation:vsSpin 14s linear infinite}
+.res-podium .vsfx i{width:8px;height:12px;border-radius:2px;background:var(--c);animation:vsConf 2.8s var(--d) ease-in infinite;transform:rotate(var(--r))}
+.res-podium .vsicon{animation:vsIcon .8s cubic-bezier(.2,1.5,.4,1) both,vsBob 1.8s 1s ease-in-out infinite}
 .calm .vsrays,.calm .vsfx{display:none}
 @media (prefers-reduced-motion:reduce){.vsrays,.vsfx{display:none}.vsicon,.vshero h2,.vshero p{animation:none!important}}
 .dopt[aria-pressed="true"]{background-color:#ffd84a}
@@ -3933,11 +3957,11 @@ function badgeList(){
     d.innerHTML = `<i>${badgeArt(B.id)}</i><b></b><span></span><em>${got ? '✓' : '+' + fmtN(B.g)}</em>${got ? '' : `<u class="blk" aria-hidden="true">${LOCK_SVG}</u>`}`; d.children[1].textContent = T('b_' + B.id); d.children[2].textContent = T(B.d[0], B.d[1]); box.appendChild(d); });
   return { box, n:vis.filter(B => badges.has(B.id)).length, of:vis.length };
 }
-/* ---------- Live duel: two players in one room play the same board at the same time and see each other live ----------
-   Each player writes only their own row and reads both. The rows travel through the game's own server when API_URL is set,
+/* ---------- Live duel: 2 to 5 players in one room play the same board at the same time and see each other live ----------
+   Each player writes only their own row and reads everybody's. The rows travel through the game's own server when API_URL is set,
    or through the shared database inside the Claude viewer. With neither, the duel is off and says why. */
 const PLAY_URL = 'https://mrtunahan.github.io/fisherman/play/';
-const DM_LIST = ['far', 'rounds', 'time'], DR_N = { lo:3, hi:100, def:15 }, DR_M = { lo:.5, hi:15, def:3 };
+const DM_LIST = ['far', 'rounds', 'time'], DR_N = { lo:3, hi:100, def:15 }, DR_M = { lo:.5, hi:15, def:3 }, DR_P = { lo:2, hi:5, def:2 };
 // inside the Claude viewer the duel always uses the viewer's own database (the viewer may block outside requests)
 const duelNet = () => window.claude && window.claude.use ? (Board.kind === 'claude' ? 'claude' : '') : API_URL ? 'api' : '';
 const ROOM_AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', STALE = 25000;
@@ -3951,10 +3975,22 @@ async function copyText(t){
 const ini = s => escH((String(s || '?').trim()[0] || '?').toLocaleUpperCase());
 const duelRec = () => ls.get('sekme-duelrec', { w:0, l:0, t:0 });
 function noteDuel(res){ const r = duelRec(); r[res === 'win' ? 'w' : res === 'draw' ? 't' : 'l']++; ls.set('sekme-duelrec', r); }
+const LV_MEDAL = ['#f5b800', '#b8c2cc', '#d08a4a'];
 const dmDesc = c => c.dm === 'rounds' ? T('dm_rounds_d', { n:fmtN(c.n) }) : c.dm === 'time' ? T('dm_time_d', { n:mmssT(c.secs) }) : T('dm_far_d');
-const Live = { room:'', role:'', cfg:null, me:{}, opp:null, oppAt:0, oppSeen:0, off:0, rtt:0, go:0, stage:'', res:'', why:'', iv:0, cdIv:0, unsub:null, ver:0, sent:'', sentAt:0, busy:false, again:false, joinT:0, fails:0 };
+const Live = { room:'', role:'', cfg:null, me:{}, opps:[], seen:{}, first:true, off:0, rtt:0, go:0, stage:'', res:'', why:'', iv:0, cdIv:0, unsub:null, ver:0, sent:'', sentAt:0, busy:false, again:false, joinT:0, fails:0 };
 const lvScore = r => !r ? 0 : Live.cfg && Live.cfg.dm === 'far' ? r.turn || 0 : r.broken || 0;
-const lvOppState = () => { const o = Live.opp; return !o ? 'wait' : o.st === 'left' || Date.now() - Live.oppSeen > STALE ? 'left' : o.st === 'done' ? 'done' : 'play'; };
+const lvMax = () => Math.max(2, Math.min(DR_P.hi, (Live.cfg && Live.cfg.max) || 2));
+// a rival is 'left' when they quit or went silent, 'done' when their own game is over, otherwise still playing
+const lvState = o => { if (!o) return 'wait'; const s = Live.seen[o.key]; return o.st === 'left' || s && Date.now() - s.t > STALE ? 'left' : o.st === 'done' ? 'done' : 'play'; };
+const lvIn = () => Live.opps.filter(o => lvState(o) !== 'left');
+/* everybody in the room, best first; players who left before finishing go last; equal scores share a place */
+function lvBoard(){
+  const c = Live.cfg || {}, me = Object.assign({ me:true, name:pname(), key:'me' }, Live.me, S && S.mode === 'duel' && Live.stage === 'play' ? { turn:S.turn, broken:S.broken } : {});
+  const all = [me].concat(Live.opps.map(o => Object.assign({}, o, { gone:lvState(o) === 'left' && o.st !== 'done' })));
+  all.forEach(r => { r.k = r.gone ? -1 : c.dm === 'far' ? (r.turn || 0) * 1e6 + (r.broken || 0) : r.broken || 0; });
+  all.sort((a, b) => b.k - a.k || (a.me ? -1 : b.me ? 1 : 0)); all.forEach(r => { r.place = 1 + all.filter(x => x.k > r.k).length; });
+  return all;
+}
 function lvSync(){ if (S && S.mode === 'duel' && Live.stage === 'play') Object.assign(Live.me, { turn:S.turn, broken:S.broken }); }
 
 /* transport */
@@ -3977,7 +4013,7 @@ async function lvPump(){
   }
   Live.busy = true;
   try{ let o; if (due){ Live.sent = sig; Live.sentAt = Date.now(); o = await lvApi({ id:pid, room, role:Live.role, row }); } else o = await lvApi(null, room);
-    if (Live.room === room){ Live.fails = 0; const rows = o.rows || []; lvApply(rows.find(x => x.me), rows.find(x => !x.me) || null); } }
+    if (Live.room === room){ Live.fails = 0; const rows = o.rows || []; lvApply(rows.find(x => x.me), rows.filter(x => !x.me)); } }
   catch(e){ if (Live.room === room){ Live.sent = ''; lvErr(e.code || 'net'); } }
   Live.busy = false; if (Live.again){ Live.again = false; lvPump(); }
 }
@@ -3985,54 +4021,59 @@ function lvWatch(){
   lvUnwatch(); if (duelNet() !== 'claude') return; const room = Live.room;
   try{ Live.unsub = Board.db.collection('duels').where('k', '==', 'L' + room).onSnapshot(snap => {
     if (Live.room !== room) return;
-    const rows = snap.docs.map(d => Object.assign({}, d.data() || {}, { me:d.id === Board.me })), me = rows.find(r => r.me), oth = rows.filter(r => !r.me);
-    let opp;
-    if (Live.role === 'host') opp = oth.filter(r => r.role === 'guest').sort((a, b) => (a.joined || a.at) - (b.joined || b.at))[0];
-    else { opp = oth.find(r => r.role === 'host'); const first = oth.filter(r => r.role === 'guest').sort((a, b) => (a.joined || a.at) - (b.joined || b.at))[0];
-      if (first && first.joined < Live.me.joined && Live.stage === 'lobby') return lvErr('full'); }
-    lvApply(me, opp || null);
+    const rows = snap.docs.map(d => Object.assign({}, d.data() || {}, { me:d.id === Board.me, key:d.id })), me = rows.find(r => r.me), oth = rows.filter(r => !r.me);
+    const host = rows.find(r => r.role === 'host'), guests = rows.filter(r => r.role === 'guest' && r.st !== 'left').sort((a, b) => (a.joined || a.at) - (b.joined || b.at));
+    if (Live.role === 'guest' && Live.stage === 'lobby' && host){
+      if (Live.first && host.go) return lvErr('started');
+      const max = Math.max(2, Math.min(DR_P.hi, (host.cfg && host.cfg.max) || 2)), mine = guests.findIndex(r => r.me);
+      if (mine >= max - 1) return lvErr('full');
+    }
+    if (host) Live.first = false;
+    // the host only counts guests who got a seat
+    lvApply(me, Live.role === 'host' ? oth.filter(r => r.role === 'guest' && (r.st === 'left' || guests.indexOf(r) < lvMax() - 1)) : oth);
   }, () => {}); }catch(e){}
 }
 function lvUnwatch(){ if (Live.unsub){ try{ Live.unsub(); }catch(e){} Live.unsub = null; } }
 function lvErr(code){
   if (code === 'taken' && Live.role === 'host' && Live.stage === 'lobby'){ Live.room = newRoom(); Live.sent = ''; lobbyDraw(true); lvWatch(); lvKick(); return; }
-  if ((code === 'none' || code === 'full') && Live.stage === 'lobby'){ toast(T('lv_e_' + code), 2600); liveQuit(); closeShop(); return; }
+  if ((code === 'none' || code === 'full' || code === 'started') && Live.stage === 'lobby'){ toast(T('lv_e_' + code), 2600); liveQuit(); closeShop(); return; }
   if (code === 'alone'){ Live.me.st = 'wait'; toast(T('lv_e_alone')); lobbyDraw(true); return; }
   if (++Live.fails === 5) toast(T('lv_e_net'), 2600);
 }
 
 /* the room's state machine: lobby → count → play → wait (I am done) → over */
-function lvApply(me, opp){
-  if (opp && opp.cfg && Live.role === 'guest' && !Live.cfg) Live.cfg = opp.cfg;
-  if (!Live.go){ const src = Live.role === 'host' ? me : opp;
-    if (src && src.go) Live.go = duelNet() === 'api' ? src.go - Live.off : Live.role === 'host' ? src.go : Date.now() + 3200; }
-  if (opp){ const at = opp.at || 0; if (at !== Live.oppAt || !Live.oppSeen){ Live.oppAt = at; Live.oppSeen = Date.now(); } }
-  Live.opp = opp; Live.ver++;
+function lvApply(me, opps){
+  const host = Live.role === 'host' ? me : opps.find(o => o.role === 'host');
+  if (host && host.cfg && Live.role === 'guest' && !Live.cfg) Live.cfg = host.cfg;
+  if (!Live.go && host && host.go) Live.go = duelNet() === 'api' ? host.go - Live.off : Live.role === 'host' ? host.go : Date.now() + 3200;
+  const now = Date.now(); opps.forEach(o => { const s = Live.seen[o.key]; if (!s || s.at !== o.at) Live.seen[o.key] = { at:o.at, t:now }; });
+  Live.opps = opps; Live.ver++;
   if (S && S.mode === 'duel' && S.phase !== 'over'){ hudKey = ''; renderHud(); }
   lvCheck();
 }
 function lvCheck(){
-  const now = Date.now(), o = Live.opp, c = Live.cfg;
+  const now = Date.now(), c = Live.cfg, host = Live.opps.find(o => o.role === 'host');
   if (Live.stage === 'lobby'){
-    if (Live.role === 'guest' && !o && now - Live.joinT > 8000) return lvErr('none');
-    if (Live.role === 'guest' && o && o.st === 'left'){ toast(T('lv_hostleft'), 2600); liveQuit(); closeShop(); return; }
+    if (Live.role === 'guest' && !host && now - Live.joinT > 8000) return lvErr('none');
+    if (Live.role === 'guest' && host && host.st === 'left'){ toast(T('lv_hostleft'), 2600); liveQuit(); closeShop(); return; }
     if (Live.go && c) return lvCount();
     return lobbyDraw();
   }
   if (Live.stage === 'wait') lvWaitDraw();
   if (Live.stage !== 'play' && Live.stage !== 'wait') return;
-  const gone = o ? lvOppState() === 'left' : now - Live.go > STALE;
+  const st = Live.opps.map(lvState), playing = st.filter(x => x === 'play').length, done = Live.opps.filter((o, i) => st[i] === 'done');
+  const allGone = Live.opps.length ? st.every(x => x === 'left') && !done.length : now - Live.go > STALE;
   if (Live.stage === 'play'){
     let why = '';
-    if (gone) why = 'left';
-    else if (c.dm === 'rounds' && o && o.fin) why = 'rfin';
-    else if (c.dm === 'far' && o && o.st === 'done' && o.alive === false && S.turn > o.turn) why = 'pass';
+    if (allGone) why = 'left';
+    else if (c.dm === 'rounds' && Live.opps.some(o => o.fin)) why = 'rfin';
+    else if (c.dm === 'far' && !playing && done.length && S.turn > Math.max(...done.map(o => o.turn || 0))) why = 'pass';
     if (why){ Live.why = why; toast(T('lv_end_' + why), 2600); S.flying = []; gameOver(); }
     return;
   }
-  if (gone || o && o.st === 'done') lvResult(gone);
+  if (!playing) lvResult(allGone);
 }
-function liveReset(){ clearInterval(Live.iv); clearInterval(Live.cdIv); lvUnwatch(); Object.assign(Live, { room:'', role:'', cfg:null, me:{}, opp:null, oppAt:0, oppSeen:0, go:0, stage:'', res:'', why:'', sent:'', sentAt:0, busy:false, again:false, fails:0 }); Live.ver++; const b = $('vsBar'); if (b) b.hidden = true; }
+function liveReset(){ clearInterval(Live.iv); clearInterval(Live.cdIv); lvUnwatch(); Object.assign(Live, { room:'', role:'', cfg:null, me:{}, opps:[], seen:{}, first:true, go:0, stage:'', res:'', why:'', sent:'', sentAt:0, busy:false, again:false, fails:0 }); Live.ver++; const b = $('vsBar'); if (b) b.hidden = true; }
 function lvOpen(room, role, cfg){
   liveReset(); Object.assign(Live, { room, role, cfg, stage:'lobby', joinT:Date.now(), me:{ st:'wait', turn:0, broken:0, alive:true, fin:false, joined:Date.now() } });
   Live.iv = setInterval(() => { lvSync(); lvKick(); lvCheck(); }, 1000);
@@ -4056,7 +4097,7 @@ function liveQuit(){
   liveReset();
 }
 function lvStart(){
-  if (!Live.opp || lvOppState() === 'left'){ toast(T('lv_e_alone')); return; }
+  if (!lvIn().length){ toast(T('lv_e_alone')); return; }
   Live.me.st = 'go'; if (duelNet() === 'claude') Live.go = Date.now() + 4000;
   lvKick(); lobbyDraw(true);
 }
@@ -4067,8 +4108,8 @@ function lvCount(){
   closeShop(); shopBack = null;
   newGame('duel', true, { seed:c.seed, dm:c.dm, n:c.n, secs:c.secs });
   const L = openLayer('lvcount'); if (!L) return; const d = document.createElement('div'); d.dataset.nav = 'lvcount'; d.className = 'vscount';
-  const o = Live.opp || {};
-  d.innerHTML = `<div class="vscv"><span><i>${ini(pname())}</i><b>${T('lv_you')}</b></span><em>VS</em><span><i>${ini(o.name)}</i><b>${escH(o.name || '')}</b></span></div><div class="vscn" id="vscN" aria-live="assertive"></div><p>${T('dm_' + c.dm)} · ${dmDesc(c)}</p>`;
+  const ppl = [`<span class="me"><i>${ini(pname())}</i><b>${T('lv_you')}</b></span>`].concat(lvIn().map(o => `<span><i>${ini(o.name)}</i><b>${escH(o.name || '')}</b></span>`));
+  d.innerHTML = `<div class="vscv${ppl.length > 2 ? ' many' : ''}">${ppl.length > 2 ? ppl.join('') : ppl.join('<em>VS</em>')}</div><div class="vscn" id="vscN" aria-live="assertive"></div><p>${T('dm_' + c.dm)} · ${dmDesc(c)}</p>`;
   L.appendChild(d);
   let shown = -1; const step = () => {
     const left = Math.ceil((Live.go - Date.now()) / 1000), n = $('vscN');
@@ -4092,19 +4133,23 @@ function lvEnd(){
 }
 function lvResult(forfeit){
   if (Live.stage === 'over') return; Live.stage = 'over';
-  const me = Live.me, o = Live.opp || {}, a = lvScore(me), b = lvScore(o);
-  let res = forfeit ? 'win' : a > b ? 'win' : a < b ? 'lose' : 'draw';
-  if (!forfeit && res === 'draw' && Live.cfg.dm === 'far') res = (me.broken || 0) > (o.broken || 0) ? 'win' : (me.broken || 0) < (o.broken || 0) ? 'lose' : 'draw';
-  Live.res = res; noteDuel(res); lvShow(res, forfeit);
+  const all = lvBoard(), me = all.find(r => r.me), firsts = all.filter(r => r.place === 1).length;
+  const res = me.place === 1 ? (firsts > 1 && !forfeit ? 'draw' : 'win') : me.place <= 3 && me.place < all.length && all.length > 2 ? 'podium' : 'lose';
+  Live.res = res; Live.place = me.place; noteDuel(res); lvShow(res, forfeit);
   setTimeout(() => { if (Live.stage === 'over'){ clearInterval(Live.iv); lvUnwatch(); } }, 12000);
 }
 
 /* screens */
+function lvSub(r){ const c = Live.cfg || {}; return !r ? '' : c.dm === 'far' ? T('ta_score', { n:fmtN(r.broken || 0) }) : c.dm === 'rounds' ? T('lv_round', { a:fmtN(Math.min(c.n, Math.max(1, r.turn || 1))), b:fmtN(c.n) }) : T('lb_turn', { n:fmtN(r.turn || 0) }); }
 function lvCard(r, mine){
-  const c = Live.cfg || {}, st = mine ? '' : lvOppState(), sc = lvScore(r);
-  const sub = c.dm === 'far' ? T('ta_score', { n:fmtN(r && r.broken || 0) }) : c.dm === 'rounds' ? T('lv_round', { a:fmtN(Math.min(c.n, Math.max(1, (r && r.turn) || 1))), b:fmtN(c.n) }) : T('lb_turn', { n:fmtN(r && r.turn || 0) });
-  return `<div class="vsc${mine ? ' me' : ''}"><i>${ini(mine ? pname() : r && r.name)}</i><b>${mine ? T('lv_you') : escH(r && r.name || '—')}</b><strong>${r ? fmtN(sc) : '—'}</strong><small>${c.dm === 'far' ? T('lv_u_far') : T('ta_score_l')}</small><span>${sub}</span>${st && st !== 'play' ? `<em class="st-${st}">${T('lv_st_' + st)}</em>` : st ? `<em class="st-play">${T('lv_st_play')}</em>` : ''}</div>`;
+  const c = Live.cfg || {}, st = mine ? '' : lvState(r), sc = lvScore(r);
+  return `<div class="vsc${mine ? ' me' : ''}"><i>${ini(mine ? pname() : r && r.name)}</i><b>${mine ? T('lv_you') : escH(r && r.name || '—')}</b><strong>${r ? fmtN(sc) : '—'}</strong><small>${c.dm === 'far' ? T('lv_u_far') : T('ta_score_l')}</small><span>${lvSub(r)}</span>${st && st !== 'play' ? `<em class="st-${st}">${T('lv_st_' + st)}</em>` : st ? `<em class="st-play">${T('lv_st_play')}</em>` : ''}</div>`;
 }
+/* with more than two players the comparison is a ranking list */
+function lvRank(){
+  return `<ol class="vsrank">${lvBoard().map(r => { const st = r.me ? '' : lvState(r); return `<li class="${r.me ? 'me' : ''}${r.gone ? ' gone' : ''}"><b class="pl" style="${r.place <= 3 && !r.gone ? '--m:' + LV_MEDAL[r.place - 1] : ''}">${r.gone ? '–' : r.place}</b><i>${ini(r.me ? pname() : r.name)}</i><span><b>${r.me ? T('lv_you') : escH(r.name || '—')}</b><small>${lvSub(r)}</small></span>${st && st !== 'play' ? `<em class="st-${st}">${T('lv_st_' + st)}</em>` : st ? `<em class="st-play">${T('lv_st_play')}</em>` : ''}<strong>${fmtN(lvScore(r))}</strong></li>`; }).join('')}</ol>`;
+}
+const lvCompare = () => Live.opps.length > 1 ? lvRank() : `<div class="vscmp">${lvCard(Live.me, true)}<b class="vsx">VS</b>${lvCard(Live.opps[0], false)}</div>`;
 function lvLobby(){
   const L = openLayer('lvlobby'); if (!L) return; const sh = document.createElement('div'); sh.dataset.nav = 'lvlobby'; sh.className = 'sheet shop vslobby';
   sh.innerHTML = `<div class="top"><div><p class="note">${T('mode_duel')}</p><h2>${T('lv_room')}</h2></div></div><div id="lvBody"></div>
@@ -4115,12 +4160,15 @@ function lvLobby(){
   lobbyDraw(true);
 }
 function lobbyDraw(force){
-  const b = $('lvBody'); if (!b) return; const c = Live.cfg, st = lvOppState(), o = st === 'play' || st === 'done' ? Live.opp : null, host = Live.role === 'host';
-  const sig = [Live.room, c && c.dm, o && o.name, st, Live.me.st].join('|'); if (!force && b.dataset.sig === sig) return; b.dataset.sig = sig;
+  const b = $('lvBody'); if (!b) return; const c = Live.cfg, host = Live.role === 'host', ins = lvIn(), max = lvMax();
+  const sig = [Live.room, c && c.dm, max, ins.map(o => o.key + o.name).join(','), Live.me.st].join('|'); if (!force && b.dataset.sig === sig) return; b.dataset.sig = sig;
+  const slot = (o, me) => `<div class="vsslot ${o || me ? 'on' : 'wait'}${me ? ' me' : ''}"><i>${me ? ini(pname()) : o ? ini(o.name) : '?'}</i><b>${me ? escH(pname()) : o ? escH(o.name) : T('lv_waiting')}</b><small>${me ? T(host ? 'lv_host' : 'lv_guest') : o ? T(o.role === 'host' ? 'lv_host' : 'lv_guest') : ''}</small></div>`;
+  const slots = [slot(null, true)].concat(Array.from({ length:max - 1 }, (_, i) => slot(ins[i], false)));
+  const o = ins.length > 0;
   b.innerHTML = `<div class="vscode"><small>${T('lv_code')}</small><div class="vscd" dir="ltr">${Live.room.split('').map(ch => `<i>${ch}</i>`).join('')}</div>${host ? `<div class="vsshare"><button type="button" class="ctl primary" id="lvShare">${svg('share')}<span>${T('lv_share')}</span></button><button type="button" class="ctl" id="lvCopy"><span>${T('lv_copy')}</span></button></div><input class="vslink" id="lvLink" readonly dir="ltr" value="${PLAY_URL}?r=${Live.room}" aria-label="${T('lv_share')}">` : ''}</div>
     ${c && MAPDEF[c.w] ? `<div class="vsrule"><img alt="" src="${atPic(c.w)}"><span><b>${T(MAPDEF[c.w].name)} · ${T('dm_' + c.dm)}</b><small>${dmDesc(c)}</small></span></div>` : ''}
-    <div class="vsppl"><div class="vsslot on"><i>${ini(pname())}</i><b>${escH(pname())}</b><small>${T(host ? 'lv_host' : 'lv_guest')}</small></div><div class="vsvs">VS</div><div class="vsslot ${o ? 'on' : 'wait'}"><i>${o ? ini(o.name) : '?'}</i><b>${o ? escH(o.name) : st === 'left' ? T('lv_st_left') : T('lv_waiting')}</b><small>${T(host ? 'lv_guest' : 'lv_host')}</small></div></div>
-    <p class="vshint">${host ? (Live.me.st === 'go' ? T('lv_count') : o ? T('lv_ready') : T('lv_wait_guest')) : T('lv_wait_host')}</p>`;
+    ${max > 2 ? `<p class="vscnt">${T('lv_count_n', { a:ins.length + 1, b:max })}</p><div class="vsppl many">${slots.join('')}</div>` : `<div class="vsppl">${slots[0]}<div class="vsvs">VS</div>${slots[1]}</div>`}
+    <p class="vshint">${host ? (Live.me.st === 'go' ? T('lv_count') : o ? T(max > 2 ? 'lv_ready_n' : 'lv_ready') : T('lv_wait_guest')) : T('lv_wait_host')}</p>`;
   const link = PLAY_URL + '?r=' + Live.room;
   b.querySelector('#lvShare')?.addEventListener('click', async () => {
     const text = T('lv_share_t', { m:T(MAPDEF[c.w].name), c:Live.room }) + '\n' + link + (isApp() ? '\n' + STORE_URL : '');
@@ -4134,42 +4182,54 @@ function lobbyDraw(force){
 }
 function lvWaitSheet(){
   const L = openLayer('lvwait'); if (!L) return; const sh = document.createElement('div'); sh.dataset.nav = 'lvwait'; sh.className = 'sheet shop vswait';
-  sh.innerHTML = `<div class="top"><div><p class="note">${T('mode_duel')}</p><h2>${T('lv_wait_h')}</h2></div></div><p class="vshint">${T('lv_wait_p')}</p><div class="vscmp" id="lvCmp"></div><div class="vsdots" aria-hidden="true"><i></i><i></i><i></i></div>
+  sh.innerHTML = `<div class="top"><div><p class="note">${T('mode_duel')}</p><h2>${T(Live.opps.length > 1 ? 'lv_wait_hn' : 'lv_wait_h')}</h2></div></div><p class="vshint">${T('lv_wait_p')}</p><div id="lvCmp"></div><div class="vsdots" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="acts"><button class="ctl" type="button" id="lvLeave">${svg('close')}${T('lv_leave')}</button></div>`;
   L.appendChild(sh); sh.querySelector('#lvLeave').addEventListener('click', () => { liveQuit(); closeShop(); ls.set('sekme-mode', 'free'); newGame('free'); openAtlas(); });
   lvWaitDraw();
 }
-function lvWaitDraw(){ const b = $('lvCmp'); if (!b) return; const h = lvCard(Live.me, true) + '<b class="vsx">VS</b>' + lvCard(Live.opp, false); if (b.dataset.h !== h){ b.dataset.h = h; b.innerHTML = h; } }
+function lvWaitDraw(){ const b = $('lvCmp'); if (!b) return; const h = lvCompare(); if (b.dataset.h !== h){ b.dataset.h = h; b.innerHTML = h; } }
 const LV_ICON = {
   win:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v12a14 14 0 0 1-28 0z" fill="#ffd23f" stroke="#1d2a44" stroke-width="3"/><path d="M18 13H9a9 9 0 0 0 10 11M46 13h9a9 9 0 0 1-10 11" fill="none" stroke="#1d2a44" stroke-width="3"/><path d="M28 34h8v10h-8z" fill="#f5b800" stroke="#1d2a44" stroke-width="3"/><path d="M20 46h24l3 9H17z" fill="#ffd23f" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><path d="M32 12l2.4 5 5.4.6-4 3.7 1.1 5.3L32 24l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="#fff6c2"/></svg>',
   lose:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 38a11 11 0 0 1 2-21.8A14 14 0 0 1 45 15a10 10 0 0 1 3 20z" fill="#cfd6e4" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><path d="M25 27q2-2 4 0M36 27q2-2 4 0" fill="none" stroke="#1d2a44" stroke-width="2.6" stroke-linecap="round"/><path d="M28 34q4-3 8 0" fill="none" stroke="#1d2a44" stroke-width="2.6" stroke-linecap="round"/><path d="M22 44l-3 7M32 44l-3 9M42 44l-3 7" stroke="#4a8fe0" stroke-width="3.2" stroke-linecap="round"/></svg>',
+  podium:n => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 4h9l5 16h-9zM44 4h-9l-5 16h9z" fill="#2fb3ff" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="40" r="18" fill="${LV_MEDAL[n - 1] || '#d08a4a'}" stroke="#1d2a44" stroke-width="3"/><circle cx="32" cy="40" r="12" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.5"/><text x="32" y="47.5" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="800" font-size="20" fill="#1d2a44">${n}</text></svg>`,
   draw:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 24l12-6 10 4-10 18-12-4z" fill="#ffb36b" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><path d="M60 24l-12-6-12 5 2 4 8-2 8 15 6-2z" fill="#7cc6ff" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><path d="M16 40l6 6c2 2 5 0 4-2 2 2 5 0 4-2 2 2 5 0 4-2 2 2 5 0 3-3l-9-11-8 3c-2 1-4-1-3-3l5-6" fill="#ffd9b0" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/></svg>' };
 function lvShow(res, forfeit){
   const L = openLayer('lvres'); if (!L) return; const sh = document.createElement('div'); sh.dataset.nav = 'lvres'; sh.className = 'sheet vsres res-' + res + (SET.calm ? ' calm' : '');
   const bits = res === 'win' ? Array.from({ length:28 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * .18}s;--c:${['#ff48b0', '#ffd23f', '#2fb3ff', '#00c27a', '#ff7a2f', '#a68bff'][i % 6]};--r:${(i * 53) % 360}deg"></i>`).join('')
+    : res === 'podium' ? Array.from({ length:16 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * .22}s;--c:${LV_MEDAL[(Live.place || 2) - 1]};--r:${(i * 53) % 360}deg"></i>`).join('')
     : res === 'lose' ? Array.from({ length:22 }, (_, i) => `<i style="--x:${(i * 41) % 100}%;--d:${(i % 11) * .13}s"></i>`).join('')
     : Array.from({ length:14 }, (_, i) => `<i style="--x:${(i * 29 + 7) % 100}%;--d:${(i % 7) * .25}s"></i>`).join('');
-  sh.innerHTML = `<div class="vshero"><div class="vsrays" aria-hidden="true"></div><div class="vsfx" aria-hidden="true">${bits}</div><div class="vsicon">${LV_ICON[res]}</div><h2>${T('lv_' + res)}</h2><p>${forfeit ? T('lv_forfeit') : T('lv_' + res + '_s')}</p></div>
-    <div class="vscmp">${lvCard(Live.me, true)}<b class="vsx">VS</b>${lvCard(Live.opp, false)}</div>
+  sh.innerHTML = `<div class="vshero"><div class="vsrays" aria-hidden="true"></div><div class="vsfx" aria-hidden="true">${bits}</div><div class="vsicon">${res === 'podium' ? LV_ICON.podium(Live.place) : LV_ICON[res]}</div><h2>${res === 'podium' ? T('lv_place', { n:Live.place }) : T('lv_' + res)}</h2><p>${forfeit ? T('lv_forfeit') : res === 'lose' && Live.opps.length > 1 ? T('lv_lose_p', { n:Live.place }) : T('lv_' + res + '_s')}</p></div>
+    ${lvCompare()}
     <p class="daily">${T('duel_rec', duelRec())}</p><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
     <div class="acts"><button class="ctl" type="button" id="lvHome">${T('lv_home')}</button><button class="ctl primary" type="button" id="lvAgain">${T('lv_new')}</button></div>`;
   L.appendChild(sh);
   sh.querySelector('#lvHome').addEventListener('click', () => { liveQuit(); closeShop(); ls.set('sekme-mode', 'free'); newGame('free'); openAtlas(); });
   sh.querySelector('#lvAgain').addEventListener('click', () => { liveQuit(); closeShop(); ls.set('sekme-mode', 'free'); newGame('free'); lbTab = 'duel'; openBoard(); });
-  if (res === 'win'){ sCard(); [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => blip(f, .22, 'triangle', .08), 120 + i * 110)); buzz([30, 40, 70]); try{ Logo.play(); }catch(e){} }
+  if (res === 'podium'){ [523, 659, 784].forEach((f, i) => setTimeout(() => blip(f, .2, 'triangle', .07), 120 + i * 120)); buzz([30, 40]); }
+  else if (res === 'win'){ sCard(); [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => blip(f, .22, 'triangle', .08), 120 + i * 110)); buzz([30, 40, 70]); try{ Logo.play(); }catch(e){} }
   else if (res === 'lose'){ [392, 349, 311, 262].forEach((f, i) => setTimeout(() => blip(f, .28, 'sine', .07), 150 + i * 180)); buzz([120]); shake = 8; }
   else { [523, 659, 523, 659].forEach((f, i) => setTimeout(() => blip(f, .16, 'triangle', .07), 120 + i * 140)); buzz([30, 30, 30]); }
 }
-/* the in-game bar: you and your rival side by side */
+/* the in-game bar: you and your rival side by side, or you and everybody's live score in a bigger room */
 function lvVsBar(){
   const el = $('vsBar'); if (!el) return; const on = !!(S && S.mode === 'duel' && Live.room && Live.stage === 'play');
   el.hidden = !on; if (!on) return;
-  const o = Live.opp, st = lvOppState(), me = lvScore({ turn:S.turn, broken:S.broken }), op = lvScore(o), c = Live.cfg;
-  const sub = !o ? '' : st !== 'play' ? T('lv_st_' + st) : c.dm === 'rounds' ? T('lv_round', { a:fmtN(Math.min(c.n, o.turn || 1)), b:fmtN(c.n) }) : c.dm === 'far' ? T('ta_score', { n:fmtN(o.broken || 0) }) : T('lb_turn', { n:fmtN(o.turn || 0) });
-  const h = `<span class="vsp me${me > op ? ' lead' : ''}"><i>${ini(pname())}</i><b>${T('lv_you')}</b><em>${fmtN(me)}</em></span><span class="vsx">VS</span><span class="vsp op s-${st}${op > me ? ' lead' : ''}"><em>${o ? fmtN(op) : '–'}</em><b>${o ? escH(o.name) : T('lv_waiting')}<small>${sub}</small></b><i>${o ? ini(o.name) : '?'}</i></span>`;
+  const c = Live.cfg, me = lvScore({ turn:S.turn, broken:S.broken }); let h;
+  if (Live.opps.length > 1){
+    const all = lvBoard(), mine = all.find(r => r.me);
+    h = `<span class="vsp me${mine.place === 1 ? ' lead' : ''}"><i>${ini(pname())}</i><b>${T('lv_you')}<small>#${mine.place}/${all.length}</small></b><em>${fmtN(me)}</em></span>` + all.filter(r => !r.me).map(r => { const st = lvState(r); return `<span class="vsq s-${st}${r.place === 1 && !r.gone ? ' lead' : ''}" title="${escH(r.name)}"><i>${ini(r.name)}</i><em>${r.gone ? '–' : fmtN(lvScore(r))}</em></span>`; }).join('');
+    el.classList.add('many');
+  } else {
+    const o = Live.opps[0], st = lvState(o), op = lvScore(o);
+    const sub = !o ? '' : st !== 'play' ? T('lv_st_' + st) : lvSub(o);
+    h = `<span class="vsp me${me > op ? ' lead' : ''}"><i>${ini(pname())}</i><b>${T('lv_you')}</b><em>${fmtN(me)}</em></span><span class="vsx">VS</span><span class="vsp op s-${st}${op > me ? ' lead' : ''}"><em>${o ? fmtN(op) : '–'}</em><b>${o ? escH(o.name) : T('lv_waiting')}<small>${sub}</small></b><i>${o ? ini(o.name) : '?'}</i></span>`;
+    el.classList.remove('many');
+  }
   if (el.dataset.h !== h){ el.dataset.h = h; el.innerHTML = h; }
 }
-function lvLine(){ const o = Live.opp; return o ? T('duel_opp_l', { n:escH(o.name) + ' · ' + fmtN(lvScore(o)) }) : T('duel_opp_wait'); }
+const lvTop = () => lvBoard().filter(r => !r.me && !r.gone)[0];
+function lvLine(){ const o = lvTop(); return !o ? T('duel_opp_wait') : T(Live.opps.length > 1 ? 'lv_lead' : 'duel_opp_l', { n:escH(o.name) + ' · ' + fmtN(lvScore(o)) }); }
 /* a room link (?r=CODE) joins straight away; the Claude viewer's database can take a moment to connect */
 function lvInvite(tries){
   let code = ''; try{ code = new URLSearchParams(location.search).get('r') || ''; if (!code && /[#&]r=/.test(location.hash)) code = location.hash.split('r=')[1].slice(0, 6); }catch(e){}
@@ -5141,10 +5201,11 @@ let lbTab = 'all', lbWorld = null;
 const DM_IC = { far:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>', rounds:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8v4l2.5 1.5"/></svg>', time:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>' };
 function duelBox(){
   const box = document.createElement('div'); box.className = 'duel dlink'; let dw = isOpen(WORLD) ? WORLD : 'sea';
-  const cfg = Object.assign({ dm:'rounds', n:DR_N.def, min:DR_M.def }, ls.get('sekme-duelcfg2', {})), r = duelRec(), net = duelNet();
+  const cfg = Object.assign({ dm:'rounds', n:DR_N.def, min:DR_M.def, max:DR_P.def }, ls.get('sekme-duelcfg2', {})), r = duelRec(), net = duelNet();
   if (!DM_LIST.includes(cfg.dm)) cfg.dm = 'rounds';
   const clampN = v => Math.max(DR_N.lo, Math.min(DR_N.hi, Math.round(+v) || DR_N.def)), clampM = v => Math.max(DR_M.lo, Math.min(DR_M.hi, Math.round((+String(v).replace(',', '.') || DR_M.def) * 2) / 2));
-  cfg.n = clampN(cfg.n); cfg.min = clampM(cfg.min);
+  const clampP = v => Math.max(DR_P.lo, Math.min(DR_P.hi, Math.round(+v) || DR_P.def));
+  cfg.n = clampN(cfg.n); cfg.min = clampM(cfg.min); cfg.max = clampP(cfg.max);
   const recH = `<div class="drec"><span><b>${fmtN(r.w)}</b>${T('duel_rw')}</span><span><b>${fmtN(r.t)}</b>${T('duel_rt')}</span><span><b>${fmtN(r.l)}</b>${T('duel_rl')}</span></div>`;
   if (!net){ box.innerHTML = `<div class="doff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/><path d="M3 3l18 18"/></svg><b>${T('lv_off_h')}</b><p>${T('lv_off')}</p></div>${recH}`; return { box, n:0, of:0 }; }
   const mapBtn = m => { const play = MAPS.includes(m.id), open = play && isOpen(m.id); return `<button type="button" class="dmap${play ? '' : ' soon'}" data-w="${m.id}" aria-pressed="${m.id === dw}"${open ? '' : ' disabled'}><img alt="" src="${atPic(m.id)}" loading="lazy"><span>${atName(m)}</span>${play ? (open ? '' : '<em>🔒</em>') : `<small>${T('at_soon')}</small>`}</button>`; };
@@ -5152,9 +5213,10 @@ function duelBox(){
     <p class="dor"><span>${T('lv_or')}</span></p>
     <p class="dlab">${T('dm_pick')}</p><div class="dmode" role="group" aria-label="${T('dm_pick')}">${DM_LIST.map(k => `<button type="button" class="dmb" data-m="${k}" aria-pressed="${cfg.dm === k}">${DM_IC[k]}<span>${T('dm_' + k)}</span></button>`).join('')}</div>
     <div class="dopts" id="dOpts"></div><p class="dmd" id="dmD"></p>
+    <div class="dopts" id="dPl"><label for="dMax">${T('dm_max_p')}</label><div class="dstep"><button type="button" data-d="-1" aria-label="−">−</button><input id="dMax" type="number" inputmode="numeric" min="${DR_P.lo}" max="${DR_P.hi}" step="1" value="${cfg.max}" dir="ltr"><button type="button" data-d="1" aria-label="+">+</button></div><span class="dunit">${T('lv_u_players')}</span></div>
     <p class="dlab">${T('lb_map')}</p><div class="dmaps" role="group" aria-label="${T('lb_map')}">${ATLAS.map(mapBtn).join('')}</div>
     <button type="button" class="ctl primary dsend" id="duelNew">${DM_IC.far}<span>${T('lv_create')}</span></button>${recH}`;
-  const live = () => ({ w:dw, dm:cfg.dm, n:cfg.dm === 'rounds' ? cfg.n : 0, secs:cfg.dm === 'time' ? Math.round(cfg.min * 60) : 0 });
+  const live = () => ({ w:dw, max:cfg.max, dm:cfg.dm, n:cfg.dm === 'rounds' ? cfg.n : 0, secs:cfg.dm === 'time' ? Math.round(cfg.min * 60) : 0 });
   const desc = () => { box.querySelector('#dmD').textContent = dmDesc(live()); ls.set('sekme-duelcfg2', cfg); };
   const draw = () => {
     box.querySelectorAll('.dmb').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === cfg.dm ? 'true' : 'false'));
@@ -5168,10 +5230,13 @@ function duelBox(){
   };
   box.querySelectorAll('.dmb').forEach(b => b.addEventListener('click', () => { cfg.dm = b.dataset.m; draw(); }));
   box.querySelectorAll('.dmap').forEach(b => b.addEventListener('click', () => { if (b.disabled) return; dw = b.dataset.w; box.querySelectorAll('.dmap').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); }));
+  { const pl = box.querySelector('#dMax'), setP = v => { cfg.max = clampP(v); pl.value = cfg.max; ls.set('sekme-duelcfg2', cfg); };
+    box.querySelectorAll('#dPl .dstep button').forEach(b => b.addEventListener('click', () => setP(cfg.max + +b.dataset.d)));
+    pl.addEventListener('change', () => setP(pl.value)); }
   const code = box.querySelector('#dCode'); code.addEventListener('input', () => { code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); });
   code.addEventListener('keydown', e => { if (e.key === 'Enter') liveJoin(code.value); });
   box.querySelector('#dJoin').addEventListener('click', () => liveJoin(code.value));
-  box.querySelector('#duelNew').addEventListener('click', () => { const v = box.querySelector('#dVal'); if (v){ if (cfg.dm === 'rounds') cfg.n = clampN(v.value); else cfg.min = clampM(v.value); } liveHost(live()); });
+  box.querySelector('#duelNew').addEventListener('click', () => { const v = box.querySelector('#dVal'); if (v){ if (cfg.dm === 'rounds') cfg.n = clampN(v.value); else cfg.min = clampM(v.value); } const pv = box.querySelector('#dMax'); if (pv) cfg.max = clampP(pv.value); liveHost(live()); });
   draw();
   return { box, n:0, of:0 };
 }
@@ -5196,14 +5261,20 @@ Object.assign(I18N.pt, {"dm_pick": "Tipo de duelo", "dm_far": "Clássico", "dm_g
 Object.assign(I18N.de, {"dm_pick": "Duellart", "dm_far": "Klassisch", "dm_goal": "Zielpunkte", "dm_time": "Auf Zeit", "dm_far_d": "Wer die weiteste Runde erreicht, gewinnt.", "dm_goal_d": "Wer {n} Fänge in den wenigsten Runden schafft, gewinnt.", "dm_time_d": "Wer in {n} am meisten fängt, gewinnt.", "dm_goal_p": "Fänge", "dm_time_p": "Zeit", "duel_opp": "Gegner", "duel_opp_l": "Gegner: {n}", "duel_opp_wait": "Warte auf Gegner", "duel_goal_l": "Ziel {a}/{b} Fänge", "duel_goal_ok": "Ziel erreicht!", "duel_wait": "Dein Gegner spielt noch: {a}", "dr_win": "Gewonnen! Du: {b} · Gegner: {a}", "dr_lose": "Verloren. Du: {b} · Gegner: {a}", "dr_tie": "Unentschieden! Du: {b} · Gegner: {a}", "duel_inv_m": "Dein Freund fordert dich auf {m} heraus. {d}", "duel_share3": "Hooook-Duell! {m}: {s}. {d} Schlag mich auf demselben Brett:", "duel_s3": "Tippt dein Freund auf den Link, öffnen sich dasselbe Brett und dieselben Ziele; der Punktestand deines Gegners erscheint im Spiel.", "ev_gold_t": "2× Gold", "ev_swift_t": "+30% Tempo", "ev_rich_t": "+3 Bälle", "ev_crystal_t": "+Bonus", "ev_lucky_t": "2× golden", "ev_xp_t": "2× XP", "ev_helper_t": "+Helfer", "ev_boss_t": "2× Truhe"});
 Object.assign(I18N.ar, {"dm_pick": "نوع المبارزة", "dm_far": "كلاسيكي", "dm_goal": "نقاط الهدف", "dm_time": "بالوقت", "dm_far_d": "يفوز من يصل إلى أبعد جولة.", "dm_goal_d": "يفوز من يحقق {n} صيدًا في أقل عدد من الجولات.", "dm_time_d": "يفوز من يصطاد أكثر خلال {n}.", "dm_goal_p": "الصيد", "dm_time_p": "المدة", "duel_opp": "المنافس", "duel_opp_l": "المنافس: {n}", "duel_opp_wait": "بانتظار المنافس", "duel_goal_l": "الهدف {a}/{b} صيد", "duel_goal_ok": "وصلت إلى الهدف!", "duel_wait": "منافسك ما زال يلعب: {a}", "dr_win": "فزت! أنت: {b} · المنافس: {a}", "dr_lose": "خسرت. أنت: {b} · المنافس: {a}", "dr_tie": "تعادل! أنت: {b} · المنافس: {a}", "duel_inv_m": "صديقك يتحداك في {m}. {d}", "duel_share3": "مبارزة Hooook! {m}: {s}. {d} تغلّب عليّ على اللوحة نفسها:", "duel_s3": "عندما يفتح صديقك الرابط تظهر اللوحة نفسها والأهداف نفسها؛ وتظهر نتيجة منافسك أثناء اللعب.", "ev_gold_t": "2× ذهب", "ev_swift_t": "+30% سرعة", "ev_rich_t": "+3 كرات", "ev_crystal_t": "+مكافآت", "ev_lucky_t": "2× ذهبية", "ev_xp_t": "2× خبرة", "ev_helper_t": "+مساعدون", "ev_boss_t": "2× صندوق"});
 /* live duel */
+Object.assign(I18N.tr, {"dm_max_p": "Oyuncu sayısı", "lv_u_players": "kişi", "lv_lead": "Lider: {n}", "lv_place": "{n}. OLDUN!", "lv_podium_s": "Kürsüdesin, harika iş!", "lv_lose_p": "{n}. sıradasın. Rövanşa ne dersin?", "lv_e_started": "Bu odada oyun çoktan başladı.", "lv_count_n": "Odada {a}/{b} oyuncu", "lv_ready_n": "Başlatınca oyun odadaki herkes için aynı anda açılır. Diğer yerlerin dolmasını da bekleyebilirsin.", "lv_wait_hn": "Diğerleri hâlâ oynuyor"});
+Object.assign(I18N.en, {"dm_max_p": "Players", "lv_u_players": "players", "lv_lead": "Leader: {n}", "lv_place": "YOU CAME {n}!", "lv_podium_s": "On the podium, great job!", "lv_lose_p": "You came {n}. Fancy a rematch?", "lv_e_started": "The game in this room has already started.", "lv_count_n": "{a}/{b} players in the room", "lv_ready_n": "When you start, the game opens for everyone in the room at once. You can also wait for the other seats to fill.", "lv_wait_hn": "The others are still playing"});
+Object.assign(I18N.es, {"dm_max_p": "Jugadores", "lv_u_players": "jugadores", "lv_lead": "Líder: {n}", "lv_place": "¡QUEDASTE {n}.º!", "lv_podium_s": "¡En el podio, gran trabajo!", "lv_lose_p": "Quedaste {n}.º. ¿Revancha?", "lv_e_started": "La partida de esta sala ya empezó.", "lv_count_n": "{a}/{b} jugadores en la sala", "lv_ready_n": "Al empezar, el juego se abre para todos a la vez. También puedes esperar a que se llenen los demás puestos.", "lv_wait_hn": "Los demás siguen jugando"});
+Object.assign(I18N.pt, {"dm_max_p": "Jogadores", "lv_u_players": "jogadores", "lv_lead": "Líder: {n}", "lv_place": "VOCÊ FICOU EM {n}º!", "lv_podium_s": "No pódio, ótimo trabalho!", "lv_lose_p": "Você ficou em {n}º. Que tal uma revanche?", "lv_e_started": "O jogo desta sala já começou.", "lv_count_n": "{a}/{b} jogadores na sala", "lv_ready_n": "Ao começar, o jogo abre para todos ao mesmo tempo. Você também pode esperar as outras vagas encherem.", "lv_wait_hn": "Os outros ainda estão jogando"});
+Object.assign(I18N.de, {"dm_max_p": "Spieler", "lv_u_players": "Spieler", "lv_lead": "Vorne: {n}", "lv_place": "PLATZ {n}!", "lv_podium_s": "Auf dem Podest, starke Leistung!", "lv_lose_p": "Du bist auf Platz {n}. Revanche?", "lv_e_started": "Das Spiel in diesem Raum hat schon begonnen.", "lv_count_n": "{a}/{b} Spieler im Raum", "lv_ready_n": "Beim Start öffnet sich das Spiel für alle gleichzeitig. Du kannst auch warten, bis die übrigen Plätze voll sind.", "lv_wait_hn": "Die anderen spielen noch"});
+Object.assign(I18N.ar, {"dm_max_p": "عدد اللاعبين", "lv_u_players": "لاعبين", "lv_lead": "المتصدر: {n}", "lv_place": "حللت في المركز {n}!", "lv_podium_s": "على منصة التتويج، عمل رائع!", "lv_lose_p": "حللت في المركز {n}. ما رأيك في مباراة ثأر؟", "lv_e_started": "بدأت اللعبة في هذه الغرفة بالفعل.", "lv_count_n": "{a}/{b} لاعبين في الغرفة", "lv_ready_n": "عند البدء تفتح اللعبة للجميع في اللحظة نفسها. يمكنك أيضًا انتظار امتلاء بقية المقاعد.", "lv_wait_hn": "الآخرون ما زالوا يلعبون"});
 Object.assign(I18N.tr, {"lv_link_ok": "Davet linki kopyalandı, arkadaşına yapıştır."});
 Object.assign(I18N.en, {"lv_link_ok": "Invite link copied, paste it to your friend."});
 Object.assign(I18N.es, {"lv_link_ok": "Enlace copiado, pégaselo a tu amigo."});
 Object.assign(I18N.pt, {"lv_link_ok": "Link copiado, cole para seu amigo."});
 Object.assign(I18N.de, {"lv_link_ok": "Einladungslink kopiert, schick ihn deinem Freund."});
 Object.assign(I18N.ar, {"lv_link_ok": "تم نسخ رابط الدعوة، أرسله إلى صديقك."});
-Object.assign(I18N.tr, {"dm_rounds": "Hedef tur", "dm_rounds_d": "{n} tur sonunda en çok avı yapan kazanır.", "dm_rounds_p": "Tur sayısı", "dm_time_p": "Süre", "dm_far_d": "En ileri tura giden kazanır; eşitlikte av sayısına bakılır.", "dm_time_d": "{n} içinde en çok avı yapan kazanır.", "duel_p": "Bir oda kur, arkadaşın kodla katılsın; aynı tahtada aynı anda yarışın.", "duel_h": "Canlı düello", "lv_room": "Düello odası", "lv_code": "Oda kodu", "lv_share": "Davet et", "lv_copy": "Kodu kopyala", "lv_host": "Kurucu", "lv_guest": "Rakip", "lv_waiting": "Bekleniyor…", "lv_wait_guest": "Arkadaşın davet linkine dokunduğunda ya da kodu girdiğinde burada görünecek.", "lv_ready": "Rakibin hazır! Başlatınca oyun ikiniz için aynı anda açılır.", "lv_wait_host": "Kurucunun başlatması bekleniyor. Oyun ikiniz için aynı anda açılacak.", "lv_count": "Başlıyor…", "lv_start": "Düelloyu başlat", "lv_leave": "Odadan çık", "lv_join_h": "Davet kodun var mı?", "lv_join": "Katıl", "lv_or": "ya da yeni oda kur", "lv_create": "Oda kur", "lv_u_rounds": "tur", "lv_u_min": "dakika", "lv_u_far": "Tur", "lv_off_h": "Düello için internet gerekli", "lv_off": "Canlı düello yalnızca çevrimiçi sunucuya bağlıyken oynanır. Sunucu bağlanınca bu sekme açılır.", "lv_e_code": "Oda kodu 6 karakter olmalı.", "lv_e_none": "Bu kodla açık bir oda bulunamadı.", "lv_e_full": "Bu oda dolu.", "lv_e_alone": "Önce rakibin odaya katılmalı.", "lv_e_net": "Bağlantı sorunu, yeniden deneniyor…", "lv_hostleft": "Kurucu odadan ayrıldı.", "lv_go": "Başla!", "lv_round": "Tur {a}/{b}", "lv_rdone": "Son tur bitti!", "lv_end_left": "Rakibin oyundan ayrıldı.", "lv_end_rfin": "Rakibin son turu bitirdi, düello sona erdi.", "lv_end_pass": "Rakibini geçtin!", "lv_wait_h": "Rakibin hâlâ oynuyor", "lv_wait_p": "Senin oyunun bitti. Rakibin de bitirince sonuç açıklanacak.", "lv_win": "KAZANDIN!", "lv_lose": "KAYBETTİN", "lv_draw": "BERABERE", "lv_win_s": "Harika avcılık, düello senin!", "lv_lose_s": "Bu sefer olmadı. Rövanşa ne dersin?", "lv_draw_s": "Kıl payı! İkiniz de aynı skoru yaptınız.", "lv_forfeit": "Rakibin ayrıldığı için düello senin.", "lv_new": "Yeni düello", "lv_home": "Ana sayfa", "lv_you": "Sen", "lv_st_play": "oynuyor", "lv_st_done": "bitirdi", "lv_st_left": "ayrıldı", "lv_st_wait": "bekleniyor", "lv_share_t": "Hooook düellosu! {m} haritasında canlı yarışalım. Oda kodu: {c}"});
-Object.assign(I18N.en, {"dm_rounds": "Set rounds", "dm_rounds_d": "Whoever has the most catches after {n} rounds wins.", "dm_rounds_p": "Rounds", "dm_time_p": "Time", "dm_far_d": "Whoever reaches the furthest round wins; catches break a tie.", "dm_time_d": "Whoever catches the most in {n} wins.", "duel_p": "Make a room and let your friend join with the code; race on the same board at the same time.", "duel_h": "Live duel", "lv_room": "Duel room", "lv_code": "Room code", "lv_share": "Invite", "lv_copy": "Copy code", "lv_host": "Host", "lv_guest": "Rival", "lv_waiting": "Waiting…", "lv_wait_guest": "Your friend shows up here when they tap the invite link or enter the code.", "lv_ready": "Your rival is ready! When you start, the game opens for both of you at once.", "lv_wait_host": "Waiting for the host to start. The game opens for both of you at once.", "lv_count": "Starting…", "lv_start": "Start the duel", "lv_leave": "Leave room", "lv_join_h": "Got an invite code?", "lv_join": "Join", "lv_or": "or make a new room", "lv_create": "Make a room", "lv_u_rounds": "rounds", "lv_u_min": "minutes", "lv_u_far": "Round", "lv_off_h": "The duel needs the internet", "lv_off": "Live duels are played only while connected to the online server. This tab opens once the server is connected.", "lv_e_code": "The room code has 6 characters.", "lv_e_none": "No open room with this code.", "lv_e_full": "This room is full.", "lv_e_alone": "Your rival has to join the room first.", "lv_e_net": "Connection problem, retrying…", "lv_hostleft": "The host left the room.", "lv_go": "Go!", "lv_round": "Round {a}/{b}", "lv_rdone": "Last round done!", "lv_end_left": "Your rival left the game.", "lv_end_rfin": "Your rival finished the last round; the duel is over.", "lv_end_pass": "You passed your rival!", "lv_wait_h": "Your rival is still playing", "lv_wait_p": "Your game is over. The result comes when your rival finishes too.", "lv_win": "YOU WON!", "lv_lose": "YOU LOST", "lv_draw": "DRAW", "lv_win_s": "Great fishing, the duel is yours!", "lv_lose_s": "Not this time. Fancy a rematch?", "lv_draw_s": "So close! You both made the same score.", "lv_forfeit": "Your rival left, so the duel is yours.", "lv_new": "New duel", "lv_home": "Home", "lv_you": "You", "lv_st_play": "playing", "lv_st_done": "finished", "lv_st_left": "left", "lv_st_wait": "waiting", "lv_share_t": "Hooook duel! Let us race live on {m}. Room code: {c}"});
+Object.assign(I18N.tr, {"dm_rounds": "Hedef tur", "dm_rounds_d": "{n} tur sonunda en çok avı yapan kazanır.", "dm_rounds_p": "Tur sayısı", "dm_time_p": "Süre", "dm_far_d": "En ileri tura giden kazanır; eşitlikte av sayısına bakılır.", "dm_time_d": "{n} içinde en çok avı yapan kazanır.", "duel_p": "Bir oda kur, en fazla 4 arkadaşın kodla katılsın; aynı tahtada aynı anda yarışın.", "duel_h": "Canlı düello", "lv_room": "Düello odası", "lv_code": "Oda kodu", "lv_share": "Davet et", "lv_copy": "Kodu kopyala", "lv_host": "Kurucu", "lv_guest": "Rakip", "lv_waiting": "Bekleniyor…", "lv_wait_guest": "Arkadaşın davet linkine dokunduğunda ya da kodu girdiğinde burada görünecek.", "lv_ready": "Rakibin hazır! Başlatınca oyun ikiniz için aynı anda açılır.", "lv_wait_host": "Kurucunun başlatması bekleniyor. Oyun ikiniz için aynı anda açılacak.", "lv_count": "Başlıyor…", "lv_start": "Düelloyu başlat", "lv_leave": "Odadan çık", "lv_join_h": "Davet kodun var mı?", "lv_join": "Katıl", "lv_or": "ya da yeni oda kur", "lv_create": "Oda kur", "lv_u_rounds": "tur", "lv_u_min": "dakika", "lv_u_far": "Tur", "lv_off_h": "Düello için internet gerekli", "lv_off": "Canlı düello yalnızca çevrimiçi sunucuya bağlıyken oynanır. Sunucu bağlanınca bu sekme açılır.", "lv_e_code": "Oda kodu 6 karakter olmalı.", "lv_e_none": "Bu kodla açık bir oda bulunamadı.", "lv_e_full": "Bu oda dolu.", "lv_e_alone": "Önce rakibin odaya katılmalı.", "lv_e_net": "Bağlantı sorunu, yeniden deneniyor…", "lv_hostleft": "Kurucu odadan ayrıldı.", "lv_go": "Başla!", "lv_round": "Tur {a}/{b}", "lv_rdone": "Son tur bitti!", "lv_end_left": "Rakibin oyundan ayrıldı.", "lv_end_rfin": "Rakibin son turu bitirdi, düello sona erdi.", "lv_end_pass": "Rakibini geçtin!", "lv_wait_h": "Rakibin hâlâ oynuyor", "lv_wait_p": "Senin oyunun bitti. Rakibin de bitirince sonuç açıklanacak.", "lv_win": "KAZANDIN!", "lv_lose": "KAYBETTİN", "lv_draw": "BERABERE", "lv_win_s": "Harika avcılık, düello senin!", "lv_lose_s": "Bu sefer olmadı. Rövanşa ne dersin?", "lv_draw_s": "Kıl payı! İkiniz de aynı skoru yaptınız.", "lv_forfeit": "Rakibin ayrıldığı için düello senin.", "lv_new": "Yeni düello", "lv_home": "Ana sayfa", "lv_you": "Sen", "lv_st_play": "oynuyor", "lv_st_done": "bitirdi", "lv_st_left": "ayrıldı", "lv_st_wait": "bekleniyor", "lv_share_t": "Hooook düellosu! {m} haritasında canlı yarışalım. Oda kodu: {c}"});
+Object.assign(I18N.en, {"dm_rounds": "Set rounds", "dm_rounds_d": "Whoever has the most catches after {n} rounds wins.", "dm_rounds_p": "Rounds", "dm_time_p": "Time", "dm_far_d": "Whoever reaches the furthest round wins; catches break a tie.", "dm_time_d": "Whoever catches the most in {n} wins.", "duel_p": "Make a room and let up to 4 friends join with the code; race on the same board at the same time.", "duel_h": "Live duel", "lv_room": "Duel room", "lv_code": "Room code", "lv_share": "Invite", "lv_copy": "Copy code", "lv_host": "Host", "lv_guest": "Rival", "lv_waiting": "Waiting…", "lv_wait_guest": "Your friend shows up here when they tap the invite link or enter the code.", "lv_ready": "Your rival is ready! When you start, the game opens for both of you at once.", "lv_wait_host": "Waiting for the host to start. The game opens for both of you at once.", "lv_count": "Starting…", "lv_start": "Start the duel", "lv_leave": "Leave room", "lv_join_h": "Got an invite code?", "lv_join": "Join", "lv_or": "or make a new room", "lv_create": "Make a room", "lv_u_rounds": "rounds", "lv_u_min": "minutes", "lv_u_far": "Round", "lv_off_h": "The duel needs the internet", "lv_off": "Live duels are played only while connected to the online server. This tab opens once the server is connected.", "lv_e_code": "The room code has 6 characters.", "lv_e_none": "No open room with this code.", "lv_e_full": "This room is full.", "lv_e_alone": "Your rival has to join the room first.", "lv_e_net": "Connection problem, retrying…", "lv_hostleft": "The host left the room.", "lv_go": "Go!", "lv_round": "Round {a}/{b}", "lv_rdone": "Last round done!", "lv_end_left": "Your rival left the game.", "lv_end_rfin": "Your rival finished the last round; the duel is over.", "lv_end_pass": "You passed your rival!", "lv_wait_h": "Your rival is still playing", "lv_wait_p": "Your game is over. The result comes when your rival finishes too.", "lv_win": "YOU WON!", "lv_lose": "YOU LOST", "lv_draw": "DRAW", "lv_win_s": "Great fishing, the duel is yours!", "lv_lose_s": "Not this time. Fancy a rematch?", "lv_draw_s": "So close! You both made the same score.", "lv_forfeit": "Your rival left, so the duel is yours.", "lv_new": "New duel", "lv_home": "Home", "lv_you": "You", "lv_st_play": "playing", "lv_st_done": "finished", "lv_st_left": "left", "lv_st_wait": "waiting", "lv_share_t": "Hooook duel! Let us race live on {m}. Room code: {c}"});
 Object.assign(I18N.es, {"dm_rounds": "Rondas fijas", "dm_rounds_d": "Gana quien tenga más capturas tras {n} rondas.", "dm_rounds_p": "Rondas", "dm_time_p": "Tiempo", "dm_far_d": "Gana quien llegue a la ronda más lejana; las capturas desempatan.", "dm_time_d": "Gana quien atrape más en {n}.", "duel_p": "Crea una sala y que tu amigo entre con el código; competid en el mismo tablero a la vez.", "duel_h": "Duelo en vivo", "lv_room": "Sala de duelo", "lv_code": "Código de sala", "lv_share": "Invitar", "lv_copy": "Copiar código", "lv_host": "Anfitrión", "lv_guest": "Rival", "lv_waiting": "Esperando…", "lv_wait_guest": "Tu amigo aparecerá aquí al tocar el enlace o escribir el código.", "lv_ready": "¡Tu rival está listo! Al empezar, el juego se abre para los dos a la vez.", "lv_wait_host": "Esperando a que el anfitrión empiece. El juego se abrirá para los dos a la vez.", "lv_count": "Empezando…", "lv_start": "Empezar el duelo", "lv_leave": "Salir de la sala", "lv_join_h": "¿Tienes un código?", "lv_join": "Unirse", "lv_or": "o crea una sala nueva", "lv_create": "Crear sala", "lv_u_rounds": "rondas", "lv_u_min": "minutos", "lv_u_far": "Ronda", "lv_off_h": "El duelo necesita internet", "lv_off": "Los duelos en vivo solo se juegan con conexión al servidor. Esta pestaña se abre cuando el servidor esté conectado.", "lv_e_code": "El código tiene 6 caracteres.", "lv_e_none": "No hay ninguna sala abierta con este código.", "lv_e_full": "Esta sala está llena.", "lv_e_alone": "Primero tu rival debe entrar en la sala.", "lv_e_net": "Problema de conexión, reintentando…", "lv_hostleft": "El anfitrión salió de la sala.", "lv_go": "¡Ya!", "lv_round": "Ronda {a}/{b}", "lv_rdone": "¡Última ronda terminada!", "lv_end_left": "Tu rival salió del juego.", "lv_end_rfin": "Tu rival terminó la última ronda; el duelo ha acabado.", "lv_end_pass": "¡Superaste a tu rival!", "lv_wait_h": "Tu rival sigue jugando", "lv_wait_p": "Tu partida terminó. El resultado llega cuando tu rival también termine.", "lv_win": "¡GANASTE!", "lv_lose": "PERDISTE", "lv_draw": "EMPATE", "lv_win_s": "¡Gran pesca, el duelo es tuyo!", "lv_lose_s": "Esta vez no. ¿Revancha?", "lv_draw_s": "¡Por poco! Los dos hicisteis la misma puntuación.", "lv_forfeit": "Tu rival se fue, así que el duelo es tuyo.", "lv_new": "Nuevo duelo", "lv_home": "Inicio", "lv_you": "Tú", "lv_st_play": "jugando", "lv_st_done": "terminó", "lv_st_left": "salió", "lv_st_wait": "esperando", "lv_share_t": "¡Duelo de Hooook! Compitamos en vivo en {m}. Código de sala: {c}"});
 Object.assign(I18N.pt, {"dm_rounds": "Rodadas fixas", "dm_rounds_d": "Vence quem tiver mais capturas após {n} rodadas.", "dm_rounds_p": "Rodadas", "dm_time_p": "Tempo", "dm_far_d": "Vence quem chegar à rodada mais longe; as capturas desempatam.", "dm_time_d": "Vence quem pegar mais em {n}.", "duel_p": "Crie uma sala e deixe seu amigo entrar com o código; disputem no mesmo tabuleiro ao mesmo tempo.", "duel_h": "Duelo ao vivo", "lv_room": "Sala de duelo", "lv_code": "Código da sala", "lv_share": "Convidar", "lv_copy": "Copiar código", "lv_host": "Anfitrião", "lv_guest": "Rival", "lv_waiting": "Aguardando…", "lv_wait_guest": "Seu amigo aparece aqui ao tocar no link ou digitar o código.", "lv_ready": "Seu rival está pronto! Ao começar, o jogo abre para os dois ao mesmo tempo.", "lv_wait_host": "Aguardando o anfitrião começar. O jogo abre para os dois ao mesmo tempo.", "lv_count": "Começando…", "lv_start": "Começar o duelo", "lv_leave": "Sair da sala", "lv_join_h": "Tem um código de convite?", "lv_join": "Entrar", "lv_or": "ou crie uma sala nova", "lv_create": "Criar sala", "lv_u_rounds": "rodadas", "lv_u_min": "minutos", "lv_u_far": "Rodada", "lv_off_h": "O duelo precisa de internet", "lv_off": "Duelos ao vivo só funcionam conectados ao servidor online. Esta aba abre quando o servidor estiver conectado.", "lv_e_code": "O código tem 6 caracteres.", "lv_e_none": "Nenhuma sala aberta com este código.", "lv_e_full": "Esta sala está cheia.", "lv_e_alone": "Seu rival precisa entrar na sala primeiro.", "lv_e_net": "Problema de conexão, tentando de novo…", "lv_hostleft": "O anfitrião saiu da sala.", "lv_go": "Já!", "lv_round": "Rodada {a}/{b}", "lv_rdone": "Última rodada concluída!", "lv_end_left": "Seu rival saiu do jogo.", "lv_end_rfin": "Seu rival terminou a última rodada; o duelo acabou.", "lv_end_pass": "Você passou seu rival!", "lv_wait_h": "Seu rival ainda está jogando", "lv_wait_p": "Seu jogo acabou. O resultado sai quando seu rival também terminar.", "lv_win": "VOCÊ VENCEU!", "lv_lose": "VOCÊ PERDEU", "lv_draw": "EMPATE", "lv_win_s": "Ótima pescaria, o duelo é seu!", "lv_lose_s": "Não foi desta vez. Que tal uma revanche?", "lv_draw_s": "Por pouco! Vocês fizeram a mesma pontuação.", "lv_forfeit": "Seu rival saiu, então o duelo é seu.", "lv_new": "Novo duelo", "lv_home": "Início", "lv_you": "Você", "lv_st_play": "jogando", "lv_st_done": "terminou", "lv_st_left": "saiu", "lv_st_wait": "aguardando", "lv_share_t": "Duelo no Hooook! Vamos disputar ao vivo em {m}. Código da sala: {c}"});
 Object.assign(I18N.de, {"dm_rounds": "Feste Runden", "dm_rounds_d": "Wer nach {n} Runden die meisten Fänge hat, gewinnt.", "dm_rounds_p": "Runden", "dm_time_p": "Zeit", "dm_far_d": "Wer die weiteste Runde erreicht, gewinnt; bei Gleichstand zählen die Fänge.", "dm_time_d": "Wer in {n} am meisten fängt, gewinnt.", "duel_p": "Erstelle einen Raum, dein Freund tritt mit dem Code bei; ihr spielt gleichzeitig auf demselben Brett.", "duel_h": "Live-Duell", "lv_room": "Duellraum", "lv_code": "Raumcode", "lv_share": "Einladen", "lv_copy": "Code kopieren", "lv_host": "Gastgeber", "lv_guest": "Gegner", "lv_waiting": "Warte…", "lv_wait_guest": "Dein Freund erscheint hier, sobald er den Link antippt oder den Code eingibt.", "lv_ready": "Dein Gegner ist bereit! Beim Start öffnet sich das Spiel für euch beide gleichzeitig.", "lv_wait_host": "Warte auf den Start des Gastgebers. Das Spiel öffnet sich für euch beide gleichzeitig.", "lv_count": "Gleich geht es los…", "lv_start": "Duell starten", "lv_leave": "Raum verlassen", "lv_join_h": "Hast du einen Einladungscode?", "lv_join": "Beitreten", "lv_or": "oder erstelle einen neuen Raum", "lv_create": "Raum erstellen", "lv_u_rounds": "Runden", "lv_u_min": "Minuten", "lv_u_far": "Runde", "lv_off_h": "Das Duell braucht Internet", "lv_off": "Live-Duelle gehen nur mit Verbindung zum Online-Server. Dieser Tab öffnet sich, sobald der Server verbunden ist.", "lv_e_code": "Der Raumcode hat 6 Zeichen.", "lv_e_none": "Kein offener Raum mit diesem Code.", "lv_e_full": "Dieser Raum ist voll.", "lv_e_alone": "Dein Gegner muss zuerst beitreten.", "lv_e_net": "Verbindungsproblem, neuer Versuch…", "lv_hostleft": "Der Gastgeber hat den Raum verlassen.", "lv_go": "Los!", "lv_round": "Runde {a}/{b}", "lv_rdone": "Letzte Runde geschafft!", "lv_end_left": "Dein Gegner hat das Spiel verlassen.", "lv_end_rfin": "Dein Gegner hat die letzte Runde beendet; das Duell ist vorbei.", "lv_end_pass": "Du hast deinen Gegner überholt!", "lv_wait_h": "Dein Gegner spielt noch", "lv_wait_p": "Dein Spiel ist vorbei. Das Ergebnis kommt, wenn dein Gegner auch fertig ist.", "lv_win": "GEWONNEN!", "lv_lose": "VERLOREN", "lv_draw": "UNENTSCHIEDEN", "lv_win_s": "Toller Fang, das Duell gehört dir!", "lv_lose_s": "Diesmal nicht. Revanche?", "lv_draw_s": "Knapp! Ihr habt beide gleich viele Punkte.", "lv_forfeit": "Dein Gegner ist gegangen, das Duell gehört dir.", "lv_new": "Neues Duell", "lv_home": "Start", "lv_you": "Du", "lv_st_play": "spielt", "lv_st_done": "fertig", "lv_st_left": "gegangen", "lv_st_wait": "wartet", "lv_share_t": "Hooook-Duell! Lass uns live auf {m} antreten. Raumcode: {c}"});
@@ -7251,9 +7322,9 @@ function loop(now){
 /* ---------- HUD ---------- */
 let hudKey = '';
 function renderHud(){
-  const best = S.mode === 'duel' ? 0 : ls.get(bestKey(), 0), ch = S.mode === 'duel' ? { t:Live.opp ? T('lv_st_' + lvOppState()) : '' } : hudChase(best), k = [S.turn, S.broken, Math.ceil(S.timeLeft || 0), LANG, S.balls + S.pending, S.paid, S.hearts, best, S.mode, ch.t, ch.p, WORLD, T(MAPDEF[WORLD].name), Live.ver].join('|');
+  const best = S.mode === 'duel' ? 0 : ls.get(bestKey(), 0), ch = S.mode === 'duel' ? { t:lvTop() ? escH(lvTop().name) : '' } : hudChase(best), k = [S.turn, S.broken, Math.ceil(S.timeLeft || 0), LANG, S.balls + S.pending, S.paid, S.hearts, best, S.mode, ch.t, ch.p, WORLD, T(MAPDEF[WORLD].name), Live.ver].join('|');
   if (k === hudKey) return; hudKey = k;
-  { const mn = $('mapNm'), nm = T(MAPDEF[WORLD].name); mn.classList.toggle('two', S.mode !== 'free'); if (S.mode === 'time' || S.mode === 'duel' && S.dm === 'time') mn.innerHTML = `<b dir="ltr">⏱ ${mmssT(S.timeLeft)}</b><small></small>`; else if (S.mode === 'duel') mn.innerHTML = `<b></b><small></small>`; else mn.textContent = nm; if (S.mode !== 'free'){ mn.querySelector('small').textContent = S.mode === 'duel' ? lvLine() : nm; if (S.mode === 'duel' && S.dm !== 'time') mn.querySelector('b').textContent = S.dm === 'rounds' && S.duelOpt ? T('lv_round', { a:fmtN(Math.min(S.turn, S.duelOpt.n)), b:fmtN(S.duelOpt.n) }) : nm; } mn.classList.toggle('low', (S.mode === 'time' || S.dm === 'time') && S.timeLeft <= 15); } $('turnN').textContent = fmtN(scoreOf()); renderBoss(); $('turnB').textContent = fmtN(scoreOf()); $('turnL').textContent = catchMode() ? T('ta_score_l') : T('l_turn'); { const n = S.balls + S.pending; $('ballN').textContent = fmtN(Math.min(n, BALL_CAP)); const sb = $('ballN').nextElementSibling; sb.textContent = n > BALL_CAP ? '⚡×' + Math.round(n / BALL_CAP * 10) / 10 : ''; sb.classList.toggle('pow', n > BALL_CAP); } renderHearts(); $('bestN').textContent = S.mode === 'duel' ? (Live.opp ? fmtN(lvScore(Live.opp)) : '—') : fmtN(Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
+  { const mn = $('mapNm'), nm = T(MAPDEF[WORLD].name); mn.classList.toggle('two', S.mode !== 'free'); if (S.mode === 'time' || S.mode === 'duel' && S.dm === 'time') mn.innerHTML = `<b dir="ltr">⏱ ${mmssT(S.timeLeft)}</b><small></small>`; else if (S.mode === 'duel') mn.innerHTML = `<b></b><small></small>`; else mn.textContent = nm; if (S.mode !== 'free'){ mn.querySelector('small').textContent = S.mode === 'duel' ? lvLine() : nm; if (S.mode === 'duel' && S.dm !== 'time') mn.querySelector('b').textContent = S.dm === 'rounds' && S.duelOpt ? T('lv_round', { a:fmtN(Math.min(S.turn, S.duelOpt.n)), b:fmtN(S.duelOpt.n) }) : nm; } mn.classList.toggle('low', (S.mode === 'time' || S.dm === 'time') && S.timeLeft <= 15); } $('turnN').textContent = fmtN(scoreOf()); renderBoss(); $('turnB').textContent = fmtN(scoreOf()); $('turnL').textContent = catchMode() ? T('ta_score_l') : T('l_turn'); { const n = S.balls + S.pending; $('ballN').textContent = fmtN(Math.min(n, BALL_CAP)); const sb = $('ballN').nextElementSibling; sb.textContent = n > BALL_CAP ? '⚡×' + Math.round(n / BALL_CAP * 10) / 10 : ''; sb.classList.toggle('pow', n > BALL_CAP); } renderHearts(); $('bestN').textContent = S.mode === 'duel' ? (lvTop() ? fmtN(lvScore(lvTop())) : '—') : fmtN(Math.max(best, S.turn)); { const g = $('gBar'); g.classList.toggle('off', ch.p == null); g.firstChild.style.width = Math.round(Math.max(.04, Math.min(1, ch.p || 0)) * 100) + '%'; } $('bestSub').textContent = ch.t; $('bestSt').classList.toggle('hot', !!ch.hot);
   $('modeLbl').textContent = catchMode() ? T('ta_score_l') : T('l_turn') + (S.mode === 'duel' ? '\n' + T('mode_duel') : '');
   $('bestLbl').textContent = S.mode === 'time' ? T('l_today') : S.mode === 'duel' ? T('duel_opp') : T('l_best');
   lvVsBar();

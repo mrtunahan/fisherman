@@ -6,12 +6,14 @@ Bu özellikler oyundaki `API_URL` boş olduğu sürece kapalıdır. Kapalıyken 
 
 ## Canlı düello nasıl çalışır?
 
-- Kurucu Düello sekmesinde türü (Klasik / Hedef tur / Süreli), tur sayısını ya da süreyi ve haritayı seçip **Oda kur**'a basar. 6 karakterlik bir oda kodu ve davet linki (`.../play/?r=KOD`) çıkar.
-- Rakip linke dokunur ya da kodu girer. Kurucu, rakip odaya girmeden **Başlat**'a basamaz (sunucu da reddeder).
+- Kurucu Düello sekmesinde türü (Klasik / Hedef tur / Süreli), tur sayısını ya da süreyi, **oyuncu sayısını (2–5)** ve haritayı seçip **Oda kur**'a basar. 6 karakterlik bir oda kodu ve davet linki (`.../play/?r=KOD`) çıkar.
+- Diğerleri linke dokunur ya da kodu girer. Oda dolunca ya da oyun başlayınca yeni oyuncu alınmaz. Kurucu, en az bir rakip odaya girmeden **Başlat**'a basamaz (sunucu da reddeder).
 - Başlatınca sunucu ortak bir başlangıç anı belirler; iki oyuncu 3-2-1 sayar ve aynı tahtada aynı anda başlar.
-- Oyun sırasında iki taraf da saniyede bir kendi skorunu yazar ve rakibinkini okur; ekranın üstünde canlı "Sen – Rakip" çubuğu görünür.
+- Oyun sırasında iki taraf da saniyede bir kendi skorunu yazar ve rakibinkini okur; ekranın üstünde canlı "Sen – Rakip" çubuğu (3+ kişide herkesin skoru ve senin sıran) görünür.
 - Hedef turda biri son turu bitirince, süreli oyunda süre dolunca iki oyunda birden biter. Klasikte elenen oyuncu bekler, rakibi onu geçince ya da o da elenince biter. Oyundan çıkan ya da 25 saniye ses vermeyen oyuncu hükmen kaybeder.
-- Sonunda kazanana kupa ve konfeti, kaybedene yağmur bulutu, berabere kalınca el sıkışma şovu çıkar.
+- Sonunda kazanana kupa ve konfeti, 2. ve 3.'ye madalya, kaybedene yağmur bulutu, berabere kalınca el sıkışma şovu ve 3+ kişide tam sıralama çıkar.
+
+**Sunucuyu güncellemek:** düello kodu değiştiğinde sunucuda `cd ~/fisherman && git pull && systemctl restart hooook` yeterlidir.
 
 Odalar 24 saat sonra veritabanından kendiliğinden silinir.
 

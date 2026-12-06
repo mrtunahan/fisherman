@@ -17,7 +17,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(([n, l, a]) => { localStorage.clear(); localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-wseen', 'true'); localStorage.setItem('sekme-lang', JSON.stringify(l)); localStorage.setItem('sekme-pname', JSON.stringify(n)); if (a) localStorage.setItem('sekme-apiurl', JSON.stringify(a)); }, [name, lang, api]);
     await p.reload(); await p.waitForTimeout(700); return p;
   };
-  const st = p => p.evaluate(() => { const L = window.__sk.live(), S = window.__sk.state(); return { stage:L.stage, room:L.room, res:L.res, opp:L.opp && L.opp.name, mode:S.mode, dm:S.dm, seed:S.seed, world:S.world, phase:S.phase, bar:!document.getElementById('vsBar').hidden }; });
+  const st = p => p.evaluate(() => { const L = window.__sk.live(), S = window.__sk.state(); return { stage:L.stage, room:L.room, res:L.res, opp:L.opps[0] && L.opps[0].name, n:L.opps.length, mode:S.mode, dm:S.dm, seed:S.seed, world:S.world, phase:S.phase, bar:!document.getElementById('vsBar').hidden }; });
   const until = async (p, f, ms = 9000) => { const t0 = Date.now(); while (Date.now() - t0 < ms){ const s = await st(p); if (f(s)) return s; await wait(200); } return st(p); };
 
   // 1. no server: the duel tab is off and says so
