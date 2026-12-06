@@ -4,12 +4,13 @@ const path = require('path'), { spawn } = require('child_process');
 const ROOT = path.resolve(__dirname, '..'), PAGE = 'file://' + path.join(ROOT, 'www/index.html');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const NAMES = { tr:['Deniz', 'Ali', 'Berk', 'Ece'], en:['Sam', 'Mia', 'Leo', 'Zoe'], es:['Lucía', 'Pablo', 'Sara', 'Diego'], pt:['Ana', 'João', 'Bia', 'Rafa'], de:['Lena', 'Max', 'Finn', 'Mia'], ar:['سارة', 'علي', 'يوسف', 'ليلى'] };
-module.exports = async function duelShots(b, lang, world, decorate){
+module.exports = async function duelShots(b, lang, world, shot, decorate){
+  const V = shot || { vw:390, vh:844, dpr:2 };
   const PORT = 8790 + Math.floor(Math.random() * 9), API = 'http://127.0.0.1:' + PORT;
   const srv = spawn(process.execPath, [path.join(ROOT, 'server/hooook-server.js')], { env:Object.assign({}, process.env, { PORT:String(PORT), DATA:path.join(require('os').tmpdir(), 'hookly-store-' + PORT + '.json'), DATABASE_URL:'' }), stdio:'ignore' });
   try {
     for (let i = 0; i < 40; i++){ try{ if ((await fetch(API + '/api/health')).ok) break; }catch(e){} await wait(150); }
-    const mk = async (name, i) => { const ctx = await b.newContext({ viewport:{ width:390, height:844 }, deviceScaleFactor:i ? 1 : 2 }), p = await ctx.newPage();
+    const mk = async (name, i) => { const ctx = await b.newContext({ viewport:{ width:V.vw, height:V.vh }, deviceScaleFactor:i ? 1 : V.dpr }), p = await ctx.newPage();
       await p.goto(PAGE + '#debug');
       await p.evaluate(([n, a, l, w, i]) => { localStorage.clear(); localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-wseen', 'true'); localStorage.setItem('sekme-runs', '3'); localStorage.setItem('sekme-lang', JSON.stringify(l)); localStorage.setItem('sekme-world', JSON.stringify(w));
         localStorage.setItem('sekme-pname', JSON.stringify(n)); localStorage.setItem('sekme-apiurl', JSON.stringify(a)); localStorage.setItem('sekme-coins', '12400'); localStorage.setItem('sekme-gems', '85');

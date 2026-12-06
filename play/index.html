@@ -22,7 +22,7 @@ img{max-width:100%}
 html,body{height:100%}
 [hidden]{display:none!important}
 body{background-color:var(--paper);color:var(--ink);font-family:var(--display);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.app{height:100%;box-sizing:border-box;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding-block:8px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.app{height:100%;box-sizing:border-box;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding-top:max(8px, env(safe-area-inset-top, 0px));padding-bottom:max(8px, env(safe-area-inset-bottom, 0px));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{display:flex;align-items:flex-end;font-family:"Archivo", "Arial Narrow", Arial, sans-serif;font-size:30px;line-height:.8;font-weight:900;font-stretch:115%;color:var(--blue);text-shadow:.04em .03em 0 var(--pink);cursor:pointer;position:relative;padding:2px 0 4px;flex:none;-webkit-user-select:none;user-select:none;letter-spacing:0}
 
@@ -573,7 +573,7 @@ body.atlas-open .nav{position:relative;z-index:105}
 @media (max-width:360px){.stats .hearts svg:not(.rod){width:21px;height:21px}}
 @media (max-width:340px){.stats{grid-template-columns:112px minmax(0,1fr) auto!important;column-gap:3px!important}.gamerods{inset-inline-start:46px;min-width:64px;padding:0 7px 0 5px;gap:4px;font-size:.84rem}.gamerods svg{width:18px;height:18px}.stats .mapnm{font-size:.78rem!important;padding-inline:6px!important;letter-spacing:0}.stats .hearts svg:not(.rod){width:17px!important;height:17px!important}}
 /* the sheets (shop, rods, events, reward) open above the map screen while it is up */
-body.atlas-open .layer{position:fixed;z-index:110;background:rgba(5,12,24,.55)}
+body.atlas-open .layer{position:fixed;z-index:110;background:rgba(5,12,24,.55);padding-top:max(14px, env(safe-area-inset-top, 0px));padding-bottom:max(14px, env(safe-area-inset-bottom, 0px))}
 /* ---------- map card ---------- */
 .mcard{--c:#09baca;position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(4,9,18,.6);backdrop-filter:blur(3px);animation:mcin .22s ease}
 .mcard.out{animation:mcout .18s ease forwards}
@@ -4609,7 +4609,7 @@ function resultCard(){
   g.fillStyle = ink; g.textAlign = 'center'; g.font = `900 40px ${disp}`; g.fillText(T('snap_beat'), -4, -10); g.font = `700 28px ${mono}`; g.fillText(T('lb_turn', { n:fmtN(S.turn) }), -4, 34); g.restore();
   // footer with the store link
   g.fillStyle = ink; g.fillRect(0, CH - 150, CW, 150); g.fillStyle = '#f2f0ea'; g.textAlign = 'left'; g.font = `800 44px ${disp}`; g.fillText(T('snap_get'), 60, CH - 82);
-  g.font = `600 26px ${mono}`; g.fillStyle = '#ffe800'; g.fillText('play.google.com/store/apps/details?id=com.mrtunahan.fisherman', 60, CH - 38);
+  g.font = `600 26px ${mono}`; g.fillStyle = '#ffe800'; g.fillText(STORE_URL.replace(/^https:\/\//, ''), 60, CH - 38);
   return c;
 }
 async function shareImage(c, text){
@@ -5306,8 +5306,12 @@ async function scheduleNotes(){
   const st = ls.get('sekme-streak', { last:0, n:0 }); if (st.n >= 2 && st.last !== today()){ const d = at(20, 13, 0); if (d.getTime() > now + 60000) list.push({ id:3, title:'Hookly', body:T('nt_streak', { n:st.n }), schedule:{ at:d, allowWhileIdle:true } }); }
   try{ await N.schedule({ notifications:list }); }catch(e){}
 }
-const STORE_URL = 'https://play.google.com/store/apps/details?id=com.mrtunahan.fisherman';
 const isApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+// 'android', 'ios' or 'web': store links, ad units and the purchase key differ per store
+const PLATFORM = (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform()) || 'web';
+const APP_STORE_ID = '';   // the number in the App Store link (App Store Connect > App Information > Apple ID); empty until the app exists there
+const GPLAY_URL = 'https://play.google.com/store/apps/details?id=com.mrtunahan.fisherman';
+const STORE_URL = PLATFORM === 'ios' && APP_STORE_ID ? 'https://apps.apple.com/app/id' + APP_STORE_ID : GPLAY_URL;
 function brag(t){ return `Hookly · ${T('sh_brag', { t:fmtN(t) })}` + (isApp() ? '\n' + STORE_URL : ''); }
 async function shareText(text, btn){
   const P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
@@ -5571,7 +5575,8 @@ function openBoard(){
     document.querySelectorAll('#layer .tabs > button').forEach(b => { b.style.fontSize = ''; b.style.whiteSpace = 'nowrap'; b.style.overflowWrap = 'normal'; let f = parseFloat(getComputedStyle(b).fontSize); while (b.scrollWidth > b.clientWidth + 1 && f > 10){ f -= .5; b.style.fontSize = f + 'px'; } if (b.scrollWidth > b.clientWidth + 1){ b.style.whiteSpace = 'normal'; b.style.overflowWrap = 'anywhere'; } }); };
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(fit); }).observe($('layer'), { childList:true, subtree:true }); addEventListener('resize', () => { if (!q) q = requestAnimationFrame(fit); }); }
 /* ---------- Diamonds: bought with real money in the Android app (Google Play Billing via RevenueCat), exchanged for gold ---------- */
-const RC_KEY = 'goog_REPLACE_WITH_REVENUECAT_ANDROID_KEY';   // RevenueCat public Android key; see docs/ANDROID.md
+// RevenueCat public keys, one per store (docs/ANDROID.md, docs/IOS.md)
+const RC_KEY = PLATFORM === 'ios' ? 'appl_REPLACE_WITH_REVENUECAT_IOS_KEY' : 'goog_REPLACE_WITH_REVENUECAT_ANDROID_KEY';
 const PACKS = [{ id:'gems_small', gems:100, k:'pk_s' }, { id:'gems_medium', gems:550, k:'pk_m' }, { id:'gems_large', gems:1200, k:'pk_l' }];
 const EXCHANGE = [{ g:20, c:1000 }, { g:100, c:6000 }, { g:250, c:16000 }];
 const OFFERS = [{ id:'no_ads', k:'noads' }, { id:'starter_pack', k:'start', gems:150, gold:5000, char:'kolomb' }];
@@ -5602,7 +5607,9 @@ async function buyPack(pk){
 }
 
 /* ---------- Ad breaks: only between runs (see adDue); real ads in the Android app, a placeholder elsewhere ---------- */
-const ADMOB = { interstitial:'ca-app-pub-3940256099942544/1033173712', reward:'ca-app-pub-3940256099942544/5224354917', testing:true };   // Google's test unit; replace before release
+// Google's test units per platform; replace with the real units of each AdMob app before release
+const ADMOB = PLATFORM === 'ios' ? { interstitial:'ca-app-pub-3940256099942544/4411468910', reward:'ca-app-pub-3940256099942544/1712485313', testing:true }
+  : { interstitial:'ca-app-pub-3940256099942544/1033173712', reward:'ca-app-pub-3940256099942544/5224354917', testing:true };
 /* the only interstitial comes between runs: never in a player's first day or first 3 runs, at most once every 3 minutes, never with "remove ads" */
 const AD_GAP = 3 * 60 * 1000, AD_FREE_RUNS = 3, AD_FREE_MS = 24 * 3600 * 1000;
 if (!ls.get('sekme-born', 0)) ls.set('sekme-born', Date.now());
@@ -5613,6 +5620,8 @@ async function adsInit(){
   const P = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob; if (!P) return; Ads.P = P;
   try{ await P.initialize({ initializeForTesting:ADMOB.testing }); }catch(e){}
   try{ const c = await P.requestConsentInfo(); if (c && c.isConsentFormAvailable && c.status === 'REQUIRED') await P.showConsentForm(); }catch(e){}
+  // iOS asks the player once whether ads may track them (App Tracking Transparency); a no still shows ads, just not personalised
+  if (PLATFORM === 'ios') try{ const t = await P.trackingAuthorizationStatus(); if (t && t.status === 'notDetermined') await P.requestTrackingAuthorization(); }catch(e){}
   adsPrepare();
 }
 function adsPrepare(){ if (!Ads.P) return; Ads.P.prepareInterstitial({ adId:ADMOB.interstitial, isTesting:ADMOB.testing }).then(() => { Ads.ready = true; }).catch(() => { Ads.ready = false; }); }

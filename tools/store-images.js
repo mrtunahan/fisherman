@@ -18,6 +18,10 @@ const TAG = { tr:'Topu fırlat · sektir · yakala', en:'Throw · bounce · catc
 const SUB = { tr:'At ve Kır', en:'Cast & Break', es:'Lanza y Rompe', pt:'Lança e Quebra', de:'Werfen & Brechen', ar:'ارمِ واكسر' };
 // FEATURE_ONLY=1 npm run store-images  → only the feature graphics (fast; the screenshots stay as they are)
 const FEATURE_ONLY = !!process.env.FEATURE_ONLY;
+// APPLE=1 npm run store-images  → App Store iPhone 6.9" screenshots (1290x2796) in store/<lang>/ios/, from a taller phone screen
+const APPLE = !!process.env.APPLE;
+const SHOT = APPLE ? { W:1290, H:2796, vw:430, vh:932, dpr:2.5, capTop:110, capH:380, capFont:104, phTop:560, phW:1000, rad:84, border:10 }
+  : { W:1080, H:1920, vw:390, vh:844, dpr:2, capTop:70, capH:250, capFont:82, phTop:360, phW:720, rad:64, border:8 };
 // pages are opened from a file so the local fonts load (setContent leaves them on about:blank, where file:// fonts are blocked)
 const TMP = path.join(require('os').tmpdir(), 'hookly-store-page.html');
 const show = async (pg, html) => { fs.writeFileSync(TMP, html); await pg.goto('file://' + TMP); };
@@ -27,9 +31,9 @@ const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#fbeccb', '#e4eef3', '#efe7f6', '#
   const b = await chromium.launch({ args:['--allow-file-access-from-files'] }); const errs = [];
   const langs = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(CAP);
   for (const lang of langs){
-    const out = path.join(ROOT, 'store', lang); fs.mkdirSync(out, { recursive:true });
+    const out = path.join(ROOT, 'store', lang, APPLE ? 'ios' : ''); fs.mkdirSync(out, { recursive:true });
     if (!FEATURE_ONLY){
-    const p = await b.newPage({ viewport:{ width:390, height:844 }, deviceScaleFactor:2 }); p.on('pageerror', e => errs.push(lang + ':' + e.message));
+    const p = await b.newPage({ viewport:{ width:SHOT.vw, height:SHOT.vh }, deviceScaleFactor:SHOT.dpr }); p.on('pageerror', e => errs.push(lang + ':' + e.message));
     const setup = async (w) => { await p.goto(PAGE + '#debug');
       await p.evaluate(([lang, w]) => { localStorage.clear(); localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-wseen', 'true'); localStorage.setItem('sekme-runs', '3'); localStorage.setItem('sekme-lang', JSON.stringify(lang)); localStorage.setItem('sekme-world', JSON.stringify(w));
         localStorage.setItem('sekme-coins', '12400'); localStorage.setItem('sekme-gems', '85'); localStorage.setItem('sekme-best', '96'); localStorage.setItem('sekme-maps', JSON.stringify(['space', 'dino', 'candy', 'arena', 'samurai', 'viking', 'egypt', 'castle']));
@@ -55,7 +59,7 @@ const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#fbeccb', '#e4eef3', '#efe7f6', '#
     await p.evaluate(() => window.__sk.take('mate')); await p.waitForTimeout(1500);
     await p.evaluate(() => { window.__sk.shoot(62); for (let i = 0; i < 16; i++) window.__sk.tick(.033); }); await p.waitForTimeout(150); raw.push(await p.screenshot());
     // 5-6. a live duel with four players, then the podium
-    { const d = await duelShots(b, lang, 'egypt', async H => { await H.evaluate(() => { const L = document.getElementById('layer'); L.replaceChildren(); L.hidden = true; });
+    { const d = await duelShots(b, lang, 'egypt', SHOT, async H => { await H.evaluate(() => { const L = document.getElementById('layer'); L.replaceChildren(); L.hidden = true; });
         await H.evaluate(([rows]) => { const K = window.__sk, S = K.state(); S.blocks = []; S.obs = [];
           rows.forEach(([c, r, h, mod]) => S.blocks.push({ c, r, hp:Math.round(h * .8), max:h, type:'n', burn:0, flash:0, yo:0, xo:0, dead:false, dir:c % 2 ? 1 : -1, ph:c * 1.7 + r, v:(c + r) % 3 === 1 ? 1 : 0, mod, armor:mod === 'armor' })); S.phase = 'aim'; },
           [[[0, 0, 70], [1, 0, 95], [3, 0, 60, 'armor'], [4, 0, 120], [6, 0, 85], [0, 1, 40], [2, 1, 55], [3, 1, 30], [5, 1, 75, 'split'], [1, 2, 25], [4, 2, 35], [6, 2, 20], [2, 3, 15]]]);
@@ -68,13 +72,13 @@ const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#fbeccb', '#e4eef3', '#efe7f6', '#
     await p.evaluate(() => { const S = window.__sk.state(); S.timeLeft = 97.4; S.broken = 42; S.paid = true; window.__sk.tick(.01); }); await p.waitForTimeout(300); raw.push(await p.screenshot());
     await p.close();
     // compose each screenshot: headline on a coloured ground, the game in a rounded phone frame
-    const c = await b.newPage({ viewport:{ width:1080, height:1920 } });
+    const c = await b.newPage({ viewport:{ width:SHOT.W, height:SHOT.H } }); const phH = Math.round(SHOT.phW * SHOT.vh / SHOT.vw);
     for (let i = 0; i < raw.length; i++){
       const rtl = lang === 'ar', cap = CAP[lang][i].split('\n').map(s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('<br>');
       await show(c, `<!doctype html><html dir="${rtl ? 'rtl' : 'ltr'}"><head><link rel="stylesheet" href="${FONTS}"><style>
-        html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:${BG[i]}}
-        .cap{position:absolute;left:70px;right:70px;top:70px;height:250px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 82px/1.08 'Fredoka','IBM Plex Sans Arabic',sans-serif;color:#1f1d1a;letter-spacing:-.01em}
-        .ph{position:absolute;left:50%;top:360px;transform:translateX(-50%);width:720px;height:1558px;border:8px solid #1f1d1a;border-radius:64px;overflow:hidden;box-shadow:14px 18px 0 #1f1d1a;background:#ece6d9}
+        html,body{margin:0;width:${SHOT.W}px;height:${SHOT.H}px;overflow:hidden;background:${BG[i]}}
+        .cap{position:absolute;left:70px;right:70px;top:${SHOT.capTop}px;height:${SHOT.capH}px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 ${SHOT.capFont}px/1.08 'Fredoka','IBM Plex Sans Arabic',sans-serif;color:#1f1d1a;letter-spacing:-.01em}
+        .ph{position:absolute;left:50%;top:${SHOT.phTop}px;transform:translateX(-50%);width:${SHOT.phW}px;height:${phH}px;border:${SHOT.border}px solid #1f1d1a;border-radius:${SHOT.rad}px;overflow:hidden;box-shadow:14px 18px 0 #1f1d1a;background:#ece6d9}
         .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
         .dot{position:absolute;width:26px;height:26px;border-radius:50%;background:#ff48b0;border:5px solid #1f1d1a}
       </style></head><body><div class="cap">${cap}</div><div class="ph"><img src="data:image/png;base64,${raw[i].toString('base64')}"></div><i class="dot" style="left:84px;top:330px"></i><i class="dot" style="right:96px;top:300px;background:#ffd23f"></i></body></html>`);
@@ -82,8 +86,8 @@ const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#fbeccb', '#e4eef3', '#efe7f6', '#
       await c.screenshot({ path:path.join(out, `screenshot-${i + 1}.png`) });
     }
     await c.close();
-    // foldables: Play asks for 1:1 and 4:3 (unfolded) and 10:16 (outer screen); several phones side by side on the wide ones
-    const FOLD = [['fold-1x1.png', 1800, 1800, [0, 4], 0], ['fold-4x3.png', 2048, 1536, [2, 3, 5], 2], ['fold-10x16.png', 1200, 1920, [1], 1]];
+    // foldables (Play only): Play asks for 1:1 and 4:3 (unfolded) and 10:16 (outer screen); several phones side by side on the wide ones
+    const FOLD = APPLE ? [] : [['fold-1x1.png', 1800, 1800, [0, 4], 0], ['fold-4x3.png', 2048, 1536, [2, 3, 5], 2], ['fold-10x16.png', 1200, 1920, [1], 1]];
     for (const [name, W, H, idx, ci] of FOLD){
       const f = await b.newPage({ viewport:{ width:W, height:H } }), rtl = lang === 'ar', cap = CAP[lang][ci].replace('\n', ' ').replace(/&/g, '&amp;').replace(/</g, '&lt;');
       const ph = Math.round(H - 420), pw = Math.round(ph * 390 / 844);
@@ -97,6 +101,7 @@ const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#fbeccb', '#e4eef3', '#efe7f6', '#
       await f.evaluate(() => document.fonts.ready); await f.waitForTimeout(150); await f.screenshot({ path:path.join(out, name) }); await f.close();
     }
     }
+    if (APPLE){ console.log('done', lang, 'ios'); continue; }   // the App Store has no feature graphic
     // feature graphic: the icon, the name, the store subtitle and the line over a parade of creatures
     const g = await b.newPage({ viewport:{ width:1024, height:500 } });
     await g.goto(PAGE + '#debug'); await g.evaluate(l => { localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-lang', JSON.stringify(l)); localStorage.setItem('sekme-login', JSON.stringify({ last:1e9, n:0 })); }, lang); await g.reload(); await g.waitForTimeout(900);
