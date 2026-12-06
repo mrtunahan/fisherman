@@ -164,44 +164,51 @@ Hookly: Lanza y Rompe
 ```
 
 
-**Kısa açıklama** (78/80):
+**Kısa açıklama** (73/80):
 ```
-¡Apunta, rebota y atrapa 220 criaturas! Puzle de bolas relajante sin internet.
+¡Apunta, rebota y atrapa! Puzle de bolas en 25 mapas y duelos con amigos.
 ```
 
-**Tam açıklama** (1594/4000):
+**Tam açıklama** (2513/4000):
 ```
 ¡Apunta, lanza, rebota en las paredes y atrápalos a todos! Hookly es un juego de puzle de rebote de bolas que se juega con un dedo: fácil de aprender y difícil de dejar.
 
-El número de cada criatura indica cuántos golpes necesitas para atraparla. En cada ronda las criaturas bajan una fila. Busca el ángulo perfecto, haz rebotar tus bolas y limpia el tablero con combos en cadena.
+El número de cada criatura indica cuántos golpes necesitas para atraparla. En cada ronda las criaturas bajan una fila. Busca el ángulo perfecto, haz rebotar tus bolas y limpia el tablero con combos en cadena. Cada ronda es un pequeño reto mental y cada tiro, una nueva estrategia.
 
-🌍 10 MUNDOS
-Mar, Academia, Espacio, Valle Dino, País de los Dulces, Arena de Gladiadores, Valle Samurái, Fiordo Vikingo, Desierto del Faraón y Castillo del Dragón, cada uno con sus criaturas, capitanes y música.
+🌍 UN CAMINO DE AVENTURA CON 25 MAPAS
+Empieza en la Cala de Coral y recorre el Lago Encantado, el Mar Estelar, el Pantano Dino, el Fiordo Vikingo, la Orilla del Nilo, el Lago del Dragón, el Lago de Lava, el Agujero en el Hielo, la Cala Fantasma, la Atlántida, el Mar Polar y mucho más hasta llegar al Remolino Cósmico. Cada mapa tiene sus propias criaturas, capitanes, música y jefes. Vence a los jefes para abrir el camino.
 
-🎣 50 CAPITANES Y PODERES DEL CEBO
+🎣 CAPITANES Y PODERES DEL CEBO
 Cada capitán lanza el cebo con su propio poder: golpe crítico, cebo perforante, cadena, llama y explosión. Los poderes crecen con el nivel del capitán.
 
+🃏 15 CARTAS DE PODER
+Veneno, rayo, división, rebote, imán, doble lanzamiento, tiempo extra y más. Con la nueva carta Segundo capitán, otro capitán sube al tablero durante 20 segundos y repite tus tiros en la misma dirección y con la misma fuerza.
+
 🎯 CADA PARTIDA ES DISTINTA
-• Cada mapa tiene sus jefes: vénce a todos para abrir el camino
-• Criaturas acorazadas, que se dividen, se deslizan o curan
-• Parachoques, piedras, portales, anillos de poder, prismas y muelles
-• 14 comodines: veneno, rayo, división, rebote, tiempo extra y más
-• Cada partida usa una caña y te da 3 corazones; las cañas se recargan
+• Criaturas acorazadas, que se dividen, se deslizan o se curan
+• Parachoques, piedras de rebote, portales, anillos de poder, prismas, muelles y un agujero negro
+• Cada partida usa una caña y te da 3 corazones; las cañas se recargan con el tiempo
+
+⚔️ DUELOS EN VIVO
+• Compite con tus amigos al mismo tiempo y en el mismo tablero
+• Todos empiezan igual: las mejoras y los bonus se desactivan en los duelos
+• Ceremonia de podio al final y revancha con un toque
+• O envía un enlace de desafío para que un amigo intente superarte en el mismo tablero
 
 🏆 COMPITE Y COLECCIONA
-• Reta a un amigo con un enlace en el mismo tablero
 • Contrarreloj: atrapa lo máximo en 180 segundos y sube en el ranking mundial
-• 3 eventos nuevos cada semana
+• 3 eventos nuevos cada semana con sus objetivos
 • Misiones diarias, semanales y mensuales
-• Insignias, calendario de recompensas, acuario y aspectos de bola
+• Insignias, calendario de recompensas, colección del acuario y aspectos de bola
 
-✨ POR QUÉ HOOOOK
+✨ ¿POR QUÉ HOOKLY?
 • Se juega con un dedo, ideal para pausas cortas
-• Juega sin internet
-• Música relajante y estilo dibujado a mano
-• Apto para toda la familia
+• El modo aventura funciona sin internet
+• Música relajante y un estilo adorable dibujado a mano
+• 6 idiomas
+• Apto para toda la familia, sin violencia
 
-Si te gustan los juegos de bolas, rompe ladrillos, puntería y puzles, Hookly es para ti.
+Si te gustan los juegos de bolas, de romper ladrillos, de puntería y los puzles, Hookly es para ti. ¡Lanza, rebota y atrápalos a todos!
 ```
 
 ---
@@ -214,44 +221,51 @@ Hookly: Lança e Quebra
 ```
 
 
-**Kısa açıklama** (79/80):
+**Kısa açıklama** (77/80):
 ```
-Mire, quique e pegue 220 criaturas! Quebra-cabeça de bolas relaxante e offline.
+Mire, quique e pegue! Quebra-cabeça de bolas em 25 mapas e duelos com amigos.
 ```
 
-**Tam açıklama** (1554/4000):
+**Tam açıklama** (2391/4000):
 ```
-Mire, lance, quique nas paredes e pegue todos! Hookly é um jogo de quebra-cabeça com bolas que quicam, jogado com um dedo: fácil de aprender e difícil de largar.
+Mire, lance, quique nas paredes e pegue todos! Hookly é um jogo de quebra-cabeça de bolas quicando que se joga com um dedo: fácil de aprender e difícil de largar.
 
-O número em cada criatura mostra quantos golpes são precisos para pegá-la. A cada rodada as criaturas descem uma fileira. Encontre o ângulo perfeito, faça as bolas quicarem e limpe o tabuleiro com combos em cadeia.
+O número em cada criatura mostra quantos golpes são necessários para pegá-la. A cada rodada as criaturas descem uma fileira. Encontre o ângulo perfeito, faça suas bolas quicarem e limpe o tabuleiro com combos em cadeia. Cada rodada é um pequeno desafio mental e cada lance, uma nova estratégia.
 
-🌍 10 MUNDOS
-Mar, Academia, Espaço, Vale Dino, Terra dos Doces, Arena dos Gladiadores, Vale Samurai, Fiorde Viking, Deserto do Faraó e Castelo do Dragão, cada um com suas criaturas, capitães e música.
+🌍 UM CAMINHO DE AVENTURA COM 25 MAPAS
+Comece na Enseada de Coral e passe pelo Lago Encantado, Mar Estelar, Pântano Dino, Fiorde Viking, Margem do Nilo, Lago do Dragão, Lago de Lava, Buraco no Gelo, Enseada Fantasma, Atlântida, Mar Polar e muito mais até chegar ao Redemoinho Cósmico. Cada mapa tem suas próprias criaturas, capitães, música e chefes. Vença os chefes para abrir o caminho.
 
-🎣 50 CAPITÃES E PODERES DA ISCA
+🎣 CAPITÃES E PODERES DA ISCA
 Cada capitão lança a isca com um poder próprio: golpe crítico, isca perfurante, corrente, chama e explosão. Os poderes crescem com o nível do capitão.
 
+🃏 15 CARTAS DE PODER
+Veneno, raio, divisão, ricochete, ímã, lance duplo, tempo extra e mais. Com a nova carta Segundo capitão, outro capitão entra no tabuleiro por 20 segundos e repete seus lances na mesma direção e com a mesma força!
+
 🎯 CADA PARTIDA É DIFERENTE
-• Cada mapa tem seus chefes: vença todos para abrir o caminho
-• Criaturas blindadas, que se dividem, deslizam ou curam
-• Para-choques, pedras, portais, anéis de poder, prismas e molas
-• 14 coringas: veneno, raio, divisão, ricochete, tempo extra e mais
-• Cada partida usa uma vara e dá 3 corações; as varas recarregam
+• Criaturas blindadas, que se dividem, deslizam ou se curam
+• Para-choques, pedras de ricochete, portais, anéis de poder, prismas, molas e um buraco negro
+• Cada partida usa uma vara e dá 3 corações; as varas recarregam com o tempo
+
+⚔️ DUELOS AO VIVO
+• Dispute com seus amigos ao mesmo tempo, no mesmo tabuleiro
+• Todos começam iguais: melhorias e bônus ficam desligados nos duelos
+• Cerimônia de pódio no final e revanche com um toque
+• Ou envie um link de desafio para um amigo tentar te superar no mesmo tabuleiro
 
 🏆 COMPITA E COLECIONE
-• Desafie um amigo com um link no mesmo tabuleiro
 • Contra o Tempo: pegue o máximo em 180 segundos e suba no ranking mundial
-• 3 eventos novos toda semana
+• 3 eventos novos toda semana com metas
 • Missões diárias, semanais e mensais
-• Emblemas, calendário de prêmios, aquário e visuais de bola
+• Emblemas, calendário de recompensas, coleção do aquário e visuais de bola
 
-✨ POR QUE HOOOOK
-• Jogado com um dedo, ótimo para pausas curtas
-• Jogue sem internet
-• Música relaxante e estilo desenhado à mão
-• Para toda a família
+✨ POR QUE HOOKLY?
+• Controle com um dedo, ideal para pausas curtas
+• O modo aventura funciona sem internet
+• Música relaxante e um estilo fofo desenhado à mão
+• 6 idiomas
+• Para toda a família, sem violência
 
-Se você gosta de jogos de bola, quebra-tijolos, mira e quebra-cabeças, Hookly é para você.
+Se você gosta de jogos de bola, quebra-tijolos, mira e quebra-cabeças, Hookly é para você. Lance, quique e pegue todos!
 ```
 
 ---
@@ -265,44 +279,51 @@ Hookly: Werfen & Brechen
 
 Diğer isim seçeneği: `Hookly: Wurf & Bruch`
 
-**Kısa açıklama** (80/80):
+**Kısa açıklama** (69/80):
 ```
-Zielen, abprallen, 220 süße Wesen fangen! Entspanntes Ball-Puzzle ohne Internet.
+Zielen, abprallen, fangen! Ballpuzzle mit 25 Karten und Live-Duellen.
 ```
 
-**Tam açıklama** (1569/4000):
+**Tam açıklama** (2457/4000):
 ```
-Zielen, werfen, von den Wänden abprallen lassen und alle fangen! Hookly ist ein Ball-Puzzle, das man mit einem Finger spielt: leicht zu lernen und schwer aus der Hand zu legen.
+Zielen, werfen, von den Wänden abprallen lassen und alle fangen! Hookly ist ein Ball-Abprall-Puzzlespiel, das du mit einem Finger spielst: leicht zu lernen und schwer aus der Hand zu legen.
 
-Die Zahl auf jedem Wesen zeigt, wie viele Treffer es braucht. Jede Runde rücken die Wesen eine Reihe näher. Finde den perfekten Winkel, lass deine Bälle abprallen und räume das Brett mit Kettenkombos ab.
+Die Zahl auf jedem Wesen zeigt, wie viele Treffer du brauchst, um es zu fangen. Jede Runde rücken die Wesen eine Reihe näher. Finde den perfekten Winkel, lass deine Bälle abprallen und räume das Brett mit Kettentreffern ab. Jede Runde ist eine kleine Denkaufgabe, jeder Wurf eine neue Strategie.
 
-🌍 10 WELTEN
-Meer, Akademie, Weltall, Dino-Tal, Zuckerland, Gladiatorenarena, Samurai-Tal, Wikingerfjord, Pharaonenwüste und Drachenburg, jede mit eigenen Wesen, Kapitänen und Musik.
+🌍 EIN ABENTEUERWEG MIT 25 KARTEN
+Starte in der Korallenbucht und reise über Zaubersee, Sternensee, Dinosumpf, Wikingerfjord, Nilufer, Drachensee, Lavasee, Eisloch, Geisterbucht, Atlantis, Polarmeer und mehr bis zum Kosmischen Strudel. Jede Karte hat eigene Wesen, Kapitäne, Musik und Bosse. Besiege die Bosse, um den Weg freizumachen.
 
-🎣 50 KAPITÄNE UND KÖDERKRÄFTE
-Jeder Kapitän wirft seinen Köder mit eigener Kraft: kritischer Treffer, Durchschlag, Kette, Flamme und Explosion. Die Kräfte wachsen mit dem Level des Kapitäns.
+🎣 KAPITÄNE UND KÖDERKRÄFTE
+Jeder Kapitän wirft seinen Köder mit einer eigenen Kraft: kritischer Treffer, durchbohrender Köder, Kette, Flamme und Explosion. Mit jedem Kapitänslevel wird die Kraft stärker.
 
-🎯 JEDER LAUF IST ANDERS
-• Jede Karte hat ihre Bosse: besiege alle, dann geht der Weg weiter
-• Gepanzerte, sich teilende, gleitende und heilende Wesen
-• Puffer, Abprallsteine, Portale, Kraftringe, Prismen und Federn
-• 14 Joker: Gift, Blitz, Teilung, Abpraller, Extrazeit und mehr
-• Jedes Spiel kostet eine Angel und gibt dir 3 Herzen; Angeln füllen sich auf
+🃏 15 KRAFTKARTEN
+Gift, Blitz, Teilung, Abpraller, Magnet, Doppelwurf, Extrazeit und mehr. Mit der neuen Karte Zweiter Kapitän kommt für 20 Sekunden ein zweiter Kapitän aufs Brett und wiederholt deine Würfe in dieselbe Richtung mit derselben Kraft!
 
-🏆 WETTKAMPF UND SAMMELN
-• Fordere Freunde per Link auf demselben Brett heraus
-• Zeitrennen: fange in 180 Sekunden am meisten und steig in der Weltrangliste
-• Jede Woche 3 neue Events
+🎯 JEDE RUNDE IST ANDERS
+• Gepanzerte, teilende, gleitende und heilende Wesen
+• Bumper, Prallsteine, Portale, Kraftringe, Prismen, Sprungfedern und ein Schwarzes Loch
+• Jede Runde kostet eine Angel und gibt dir 3 Herzen; Angeln füllen sich mit der Zeit auf
+
+⚔️ LIVE-DUELLE
+• Tritt gleichzeitig auf demselben Brett gegen deine Freunde an
+• Alle starten gleich: Upgrades und Boni sind im Duell aus
+• Siegerpodest am Ende und Revanche mit einem Tipp
+• Oder schick einen Herausforderungslink, und deine Freunde versuchen, dich auf demselben Brett zu schlagen
+
+🏆 MESSEN UND SAMMELN
+• Zeitjagd: Fang in 180 Sekunden so viel wie möglich und steig in der Weltrangliste auf
+• Jede Woche 3 neue Events mit Eventzielen
 • Tägliche, wöchentliche und monatliche Aufgaben
-• Abzeichen, Login-Kalender, Aquarium und Ball-Skins
+• Abzeichen, Login-Kalender, Aquarium-Sammlung und Ball-Designs
 
-✨ WARUM HOOOOK
+✨ WARUM HOOKLY?
 • Mit einem Finger spielbar, ideal für kurze Pausen
-• Ohne Internet spielbar
-• Entspannende Musik und handgezeichneter Stil
-• Für die ganze Familie
+• Der Abenteuermodus funktioniert offline
+• Entspannende Musik und ein niedlicher, handgezeichneter Stil
+• 6 Sprachen
+• Familienfreundlich, ohne Gewalt
 
-Wenn du Ballspiele, Steine-Zerbrecher, Zielspiele und Puzzles magst, ist Hookly genau richtig für dich.
+Wenn du Ballspiele, Steine-Brechen, Zielspiele und Puzzles magst, ist Hookly genau das Richtige für dich. Werfen, abprallen, alle fangen!
 ```
 
 ---
@@ -315,40 +336,49 @@ Hookly: ارمِ واكسر
 ```
 
 
-**Kısa açıklama** (76/80):
+**Kısa açıklama** (69/80):
 ```
-صوّب وارتدّ واصطد 220 مخلوقًا لطيفًا! لعبة ألغاز كرات مريحة تعمل بلا إنترنت.
+صوّب وارتدّ واصطد! ألغاز كرات في 25 خريطة ومبارزات مباشرة مع أصدقائك.
 ```
 
-**Tam açıklama** (1156/4000):
+**Tam açıklama** (1974/4000):
 ```
-صوّب، ارمِ، اجعل الكرة ترتد عن الجدران واصطدها كلها! Hookly لعبة ألغاز بالكرات المرتدة تُلعب بإصبع واحد: سهلة التعلم وصعبة الترك.
+صوّب، وارمِ، واجعل الكرة ترتدّ عن الجدران، واصطد كل المخلوقات! Hookly لعبة ألغاز بكرات مرتدة تُلعب بإصبع واحد: سهلة التعلّم ويصعب تركها.
 
-الرقم على كل مخلوق يبيّن عدد الضربات اللازمة لاصطياده. في كل جولة تقترب المخلوقات صفًا. ابحث عن الزاوية المثالية وارتدّ بكراتك ونظّف اللوحة بسلاسل من الضربات.
+الرقم على كل مخلوق يبيّن عدد الضربات اللازمة لاصطياده. في كل جولة تقترب المخلوقات صفًا واحدًا. ابحث عن الزاوية المثالية، واجعل كراتك ترتدّ، ونظّف اللوحة بضربات متسلسلة. كل جولة تحدٍّ ذهني صغير، وكل رمية استراتيجية جديدة.
 
-🌍 10 عوالم
-البحر والأكاديمية والفضاء ووادي الديناصورات وأرض الحلوى وساحة المصارعين ووادي الساموراي ومضيق الفايكنغ وصحراء الفرعون وقلعة التنين، ولكل عالم مخلوقاته وقباطنته وموسيقاه.
+🌍 طريق مغامرة من 25 خريطة
+ابدأ من خليج المرجان، ثم مرّ بالبحيرة المسحورة وبحر النجوم ومستنقع الديناصورات ومضيق الفايكنغ وضفة النيل وبحيرة التنين وبحيرة الحمم وحفرة الجليد وخليج الأشباح وأتلانتس والبحر القطبي وغيرها حتى تصل إلى الدوامة الكونية. لكل خريطة مخلوقاتها وقباطنتها وموسيقاها وزعماؤها. اهزم الزعماء لتفتح الطريق.
 
-🎣 50 قبطانًا وقوى الطُعم
-كل قبطان يرمي طُعمه بقوة خاصة: ضربة حرجة، طُعم خارق، سلسلة، لهب وانفجار. وتكبر القوة مع مستوى القبطان.
+🎣 القباطنة وقوى الطُعم
+يرمي كل قبطان طُعمه بقوة خاصة به: ضربة حرجة، وطُعم خارق، وسلسلة، ولهب، وانفجار. وتزداد القوة مع ارتفاع مستوى القبطان.
+
+🃏 15 بطاقة قوة
+سُم، وبرق، وانقسام، وارتداد، ومغناطيس، ورمية مزدوجة، ووقت إضافي، وغيرها. ومع بطاقة القبطان الثاني الجديدة، ينضم قبطان ثانٍ إلى اللوحة لمدة 20 ثانية ويكرر رمياتك في الاتجاه نفسه وبالقوة نفسها!
 
 🎯 كل جولة مختلفة
-• لكل خريطة زعماؤها: اهزمهم جميعًا ليُفتح الطريق
-• مخلوقات مدرعة ومنقسمة ومنزلقة وشافية
-• مصدّات وحجارة ارتداد وبوابات وحلقات قوة ومناشير ونوابض
-• 14 ورقة: سُم وبرق وانقسام وارتداد ووقت إضافي والمزيد
-• كل لعبة تستهلك صنارة وتمنحك 3 قلوب؛ وتمتلئ الصنارات مع الوقت
+• مخلوقات مدرّعة، وأخرى تنقسم أو تنزلق أو تشفي نفسها
+• مصدّات، وأحجار ارتداد، وبوابات، وحلقات قوة، ومناشير، ونوابض، وثقب أسود
+• كل جولة تستهلك صنارة واحدة وتمنحك 3 قلوب، والصنارات تمتلئ مع الوقت
 
-🏆 نافِس واجمع
-• تحدَّ صديقك برابط على اللوحة نفسها
-• ضد الوقت: اصطد أكثر ما يمكن في 180 ثانية وتقدّم في الترتيب العالمي
-• 3 فعاليات جديدة كل أسبوع
+⚔️ مبارزات مباشرة
+• تنافس مع أصدقائك في الوقت نفسه وعلى اللوحة نفسها
+• الجميع يبدأ متساويًا: الترقيات والمكافآت متوقفة في المبارزات
+• منصة تتويج في النهاية وإعادة المباراة بلمسة واحدة
+• أو أرسل رابط تحدٍّ ليحاول صديقك التفوق عليك على اللوحة نفسها
+
+🏆 نافس واجمع
+• ضد الوقت: اصطد أكبر عدد في 180 ثانية وتقدّم في الترتيب العالمي
+• 3 فعاليات جديدة كل أسبوع مع أهدافها
 • مهام يومية وأسبوعية وشهرية
-• شارات وتقويم دخول وحوض أسماك ومظاهر للكرة
+• شارات، وتقويم تسجيل دخول، ومجموعة الحوض المائي، وأشكال للكرات
 
 ✨ لماذا Hookly؟
 • تُلعب بإصبع واحد، مثالية للاستراحات القصيرة
-• العب بلا إنترنت
-• موسيقى هادئة وأسلوب مرسوم باليد
-• مناسبة لكل العائلة
+• وضع المغامرة يعمل دون إنترنت
+• موسيقى هادئة وأسلوب لطيف مرسوم باليد
+• 6 لغات
+• مناسبة لكل العائلة، بلا عنف
+
+إذا كنت تحب ألعاب الكرات وتكسير الطوب والتصويب والألغاز، فإن Hookly لك. ارمِ، وارتدّ، واصطدها كلها!
 ```
