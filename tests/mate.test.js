@@ -40,7 +40,8 @@ const { chromium } = require('playwright');
   { const d = await p.evaluate(() => { const S = window.__sk.state(); const lx = S.phase === 'fire' && S.toFire <= 0 && S.nextX !== null ? S.nextX : S.launchX; return Math.abs(S.mate.x - lx); }); console.log('gap', Math.round(d)); if (d < 120) fail('captains overlap, gap ' + d); }
   await p.screenshot({ path:path.join(OUT, 'mate_gap.png') });
   // the clock runs out: he dives and is gone
-  await p.evaluate(() => { const S = window.__sk.state(); S.mate.t = .2; if (S.phase !== 'fire'){ S.phase = 'aim'; window.__sk.shoot(100); } });
+  // a power pick that opened on the way pauses his clock (on purpose): close it so the clock can run out
+  await p.evaluate(() => { const L = document.getElementById('layer'); L.replaceChildren(); L.hidden = true; L.classList.remove('pick'); const S = window.__sk.state(); S.mate.t = .2; if (S.phase !== 'fire'){ S.phase = 'aim'; window.__sk.shoot(100); } });
   await p.waitForTimeout(500); m = await st(); console.log('diving', m); if (!m || m.st !== 'down') fail('not diving');
   await p.screenshot({ path:path.join(OUT, 'mate_dive.png') });
   await p.waitForTimeout(1600); m = await st(); if (m) fail('mate still there ' + JSON.stringify(m));
