@@ -42,4 +42,18 @@ post_install do |installer|
       File.write(f, out)
     end
   end
+  # Xcode 27 / Swift: an init inside the struct body stops the synthesized memberwise
+  # init(stringRepresentation:) that now clashes with RevenueCat's own public init.
+  pc = File.join(installer.sandbox.root.to_s, 'RevenueCat', 'Sources', 'Paywalls', 'PaywallColor.swift')
+  if File.exist?(pc)
+    src = File.read(pc, encoding: 'UTF-8')
+    unless src.include?('_hooklyNoMemberwise')
+      out = src.sub("    fileprivate var _underlyingColor: (any Sendable)?\n",
+        "    fileprivate var _underlyingColor: (any Sendable)?\n\n    fileprivate init(_hooklyNoMemberwise: Void) {\n        self.stringRepresentation = \"\"\n        self._underlyingColor = nil\n    }\n")
+      if out != src
+        File.chmod(0644, pc) rescue nil
+        File.write(pc, out)
+      end
+    end
+  end
 end
