@@ -32,4 +32,14 @@ post_install do |installer|
       c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
     end
   end
+  # Xcode 27: RevenueCat 5.67.1 "Ambiguous use of init(stringRepresentation:)" fix (iOS only)
+  f = File.join(installer.sandbox.root.to_s, 'RevenueCat', 'Sources', 'CustomerCenter', 'CustomerCenterConfigData.swift')
+  if File.exist?(f)
+    src = File.read(f, encoding: 'UTF-8')
+    out = src.gsub(/try RCColor\(stringRepresentation: (\w+)\)/) { "try JSONDecoder().decode(RCColor.self, from: JSONEncoder().encode(#{$1}))" }
+    if out != src
+      File.chmod(0644, f) rescue nil
+      File.write(f, out)
+    end
+  end
 end
