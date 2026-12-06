@@ -495,12 +495,12 @@ body.atlas-open .homeb{visibility:hidden}header > .purse{justify-self:end;grid-c
 .rpath{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .rpath .rp1{display:none}
 .rpath .bsh{fill:none;stroke:rgba(6,70,96,.25);stroke-width:26;stroke-linecap:round}
-.rpath .bpl line{stroke:#a89a8a;stroke-width:6.5;stroke-linecap:round}
-.rpath .bpo line{stroke:#6b5a4a;stroke-width:3.2;stroke-linecap:round}
+.rpath .bpl{fill:none;stroke:#a89a8a;stroke-width:28;stroke-dasharray:.72 .28;stroke-dashoffset:.36}
+.rpath .bpo{fill:none;stroke:#6b5a4a;stroke-width:3.2;stroke-linecap:round}
 .rpath .brl{fill:none;stroke:#7a6a5a;stroke-width:2.4}
 .rpath .br{opacity:.8}.rpath .br.on{opacity:1}
-.rpath .br.on .bpl line{stroke:#d9a064;filter:drop-shadow(0 1.5px 0 #5b3a1c)}
-.rpath .br.on .bpo line{stroke:#5b3a1c}.rpath .br.on .brl{stroke:#c9a46a}
+.rpath .br.on .bpl{stroke:#d9a064;filter:drop-shadow(0 1.5px 0 #5b3a1c)}
+.rpath .br.on .bpo{stroke:#5b3a1c}.rpath .br.on .brl{stroke:#c9a46a}
 .rn{position:absolute;width:var(--iw);height:var(--ih);margin-left:calc(var(--iw) / -2);animation:rnin .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 45ms)}
 .rn .rb{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;transition:transform .15s;-webkit-tap-highlight-color:transparent}
 .rn .rb:active{transform:translateY(2px) scale(.97)}
@@ -2786,13 +2786,13 @@ function pkArt(k, badge = ''){
   if (PK_IMG.has(k)) return `<div class="pkart pkpic" aria-hidden="true" style="--a:${CARDS[k].color}"><img alt="" src="ui/pw-${k}.webp" decoding="async" draggable="false">${badge}`
     + (k === 'reinforce' ? `<b class="pkx" dir="ltr">+${reinforceN()}</b>` : k === 'time' ? `<b class="pkx" dir="ltr">+${TA_CARD}s</b>` : '') + '</div>';
   if (k === 'mate'){ let cap = ''; try { cap = charThumb(fisherOf(S && S.fisher || selId())); } catch(e){}
-    return `<div class="pkart pkmatec" aria-hidden="true" style="--a:${CARDS[k].color};--scn:url(${atPic(WORLD)})"><i class="pkscn"></i>${badge}<i class="pkburst"></i>`
+    return `<div class="pkart pkmatec" aria-hidden="true" style="--a:${CARDS[k].color};--scn:url(${atThumb(WORLD)})"><i class="pkscn"></i>${badge}<i class="pkburst"></i>`
       + (cap ? `<img class="pko pkmate" alt="" src="${cap}" draggable="false">` : `<span class="pki" style="left:50%;top:46%;width:50%">${svg('mate')}</span>`)
       + `<svg class="pkfx" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 74Q12 66 25 74T50 74T75 74T100 74V100H0z" fill="#7fd3e6"/><path d="M0 74Q12 66 25 74T50 74T75 74T100 74" fill="none" stroke="#fff" stroke-width="3"/><g fill="#e6faff"><circle cx="22" cy="62" r="3"/><circle cx="78" cy="60" r="2.5"/><circle cx="70" cy="52" r="2"/></g></svg><b class="pkx" dir="ltr">${MATE_T}s</b></div>`; }
   const A = PK_ART[k] || { i:[[k, 50, 50, 50]] }, D = MAPDEF[WORLD], list = D.list.filter(x => !x.big), orb = skinOrb(skinNow());
   const sp = i => list[Math.min(list.length - 1, 2 + i * 2)] || list[0];
   const pos = (x, y, w, o) => `left:${x}%;top:${y}%;width:${w}%${o != null ? ';opacity:' + o : ''}`;
-  return `<div class="pkart" aria-hidden="true" style="--a:${CARDS[k].color};--scn:url(${atPic(WORLD)})"><i class="pkscn"></i>${badge}${A.burst ? '<i class="pkburst"></i>' : ''}${A.f ? `<svg class="pkfx" viewBox="0 0 100 100" preserveAspectRatio="none">${A.f}</svg>` : ''}`
+  return `<div class="pkart" aria-hidden="true" style="--a:${CARDS[k].color};--scn:url(${atThumb(WORLD)})"><i class="pkscn"></i>${badge}${A.burst ? '<i class="pkburst"></i>' : ''}${A.f ? `<svg class="pkfx" viewBox="0 0 100 100" preserveAspectRatio="none">${A.f}</svg>` : ''}`
     + (A.c || []).map((c, i) => `<img class="pko" alt="" src="${spPic(sp(i))}" style="${pos(c[0], c[1], Math.min(60, c[2] * 1.45), c[3])}" draggable="false">`).join('')
     + (A.i || []).map(c => `<span class="pki" style="${pos(c[1], c[2], c[3])}">${svg(c[0])}</span>`).join('')
     + (A.b || []).map(c => `<img class="pko pkb" alt="" src="${orb}" style="${pos(c[0], c[1], c[2] * 1.15)}" draggable="false">`).join('')
@@ -3700,7 +3700,8 @@ const SPR = {}, spr = k => { let im = SPR[k]; if (!im){ im = SPR[k] = new Image(
 function atlasLife(el, road, IW, cx, cy){
   if (SET.calm) return;
   const sea = el.querySelector('.atl-sea'), sky = el.querySelector('.atl-sky'), a = sea.getContext('2d'), b = sky.getContext('2d'); let cw = 0, ch = 0, dpr = 1;
-  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cw = el.clientWidth; ch = el.clientHeight; for (const c of [sea, sky]){ c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); } };
+  // soft waves, birds and clouds: 1.25x is sharp enough and the two full-screen layers cost far less to fill each frame than 2x
+  const size = () => { dpr = Math.min(1.25, devicePixelRatio || 1); cw = el.clientWidth; ch = el.clientHeight; for (const c of [sea, sky]){ c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); } };
   size(); addEventListener('resize', size);
   const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const acts = []; ATLAS.forEach((m, i) => { (LIFE[m.id] || []).forEach((k, j) => acts.push({ k, i, r:rnd(i * 7 + j * 3 + 1), r2:rnd(i * 11 + j * 5 + 2), sea:LIFE_SEA.has(k) })); if (i % 3 === 2 && !(LIFE[m.id] || []).includes('gull')) acts.push({ k:'gull', i, r:rnd(i * 5), r2:rnd(i * 9), sea:false }); });
@@ -3764,7 +3765,7 @@ const ISLET = ['<svg viewBox="0 0 80 64"><ellipse cx="40" cy="55" rx="39" ry="8"
   '<svg viewBox="0 0 80 64"><ellipse cx="40" cy="55" rx="34" ry="7" fill="#fff" opacity=".35"/><path d="M12 44Q14 34 40 34Q66 34 68 44Q64 56 40 57Q16 56 12 44Z" fill="#e9d29a"/><path d="M40 38Q36 22 44 8" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><path d="M44 8Q30 2 20 12Q32 8 44 8ZM44 8Q58 0 68 10Q56 6 44 8ZM44 8Q36 14 30 24Q40 14 44 8ZM44 8Q54 14 58 24Q50 13 44 8Z" fill="#2f9a45" stroke="#2f9a45" stroke-width="2" stroke-linejoin="round"/></svg>',
   '<svg viewBox="0 0 80 64"><ellipse cx="40" cy="55" rx="30" ry="6" fill="#fff" opacity=".35"/><path d="M14 50Q16 36 30 33Q38 22 50 30Q64 32 66 50Q40 58 14 50Z" fill="#8a8f96"/><path d="M30 33Q36 40 34 52M50 30Q46 40 52 52" fill="none" stroke="#6a6f76" stroke-width="2"/><path d="M18 46Q30 42 40 46" fill="none" stroke="#a8adb4" stroke-width="2"/></svg>',
   '<svg viewBox="0 0 80 64"><ellipse cx="40" cy="55" rx="37" ry="8" fill="#fff" opacity=".35"/><path d="M6 43Q8 32 40 32Q72 32 74 43Q70 57 40 58Q10 57 6 43Z" fill="#7c6a57"/><ellipse cx="40" cy="37" rx="34" ry="9" fill="#62c043"/><circle cx="26" cy="30" r="9" fill="#2f8a3a"/><circle cx="36" cy="26" r="10" fill="#3f9a45"/><circle cx="50" cy="31" r="8" fill="#2f8a3a"/><circle cx="58" cy="35" r="5" fill="#ffd23f"/><circle cx="20" cy="37" r="3" fill="#ff8ab6"/></svg>'];
-const atName = m => T(m.name), atPic = id => 'maps/' + id + '.webp', atArt = id => 'maps/card-' + id + '.webp';
+const atName = m => T(m.name), atPic = id => 'maps/' + id + '.webp', atThumb = id => 'maps/th-' + id + '.webp', atArt = id => 'maps/card-' + id + '.webp';
 function atState(m){
   const played = MAPS.includes(m.id);
   if (!played) return { kind:'soon', text:T('at_soon_d') };
@@ -3803,7 +3804,10 @@ function openAtlas(){
     el.style.paddingLeft = Math.round(st.left) + 'px'; el.style.paddingRight = Math.round(innerWidth - st.right) + 'px'; };
   place(); addEventListener('resize', place);
   const warm = id => { if (!warmed.has(id)){ warmed.add(id); const im = new Image(); im.decoding = 'async'; im.src = atArt(id); } };
-  setTimeout(() => { warm(WORLD); ATLAS.forEach(m => { if (atState(m).kind !== 'soon') warm(m.id); }); }, 120);
+  // the current map's card first, then the others one by one so no single frame decodes them all
+  const queue = ATLAS.filter(m => m.id !== WORLD && atState(m).kind !== 'soon').map(m => m.id), idle = window.requestIdleCallback || (f => setTimeout(f, 60));
+  const next = () => { if (!el.isConnected || !queue.length) return; warm(queue.shift()); setTimeout(() => idle(next), 250); };
+  setTimeout(() => { warm(WORLD); idle(next); }, 400);
   road.addEventListener('pointerdown', e => { const b = e.target.closest('.rb'); if (b) warm(ATLAS[+b.closest('.rn').dataset.i].id); }, { passive:true });
   road.addEventListener('click', e => {
     const b = e.target.closest('.rb'); if (!b) return; const i = +b.closest('.rn').dataset.i, m = ATLAS[i], st = atState(m); theme(i);
@@ -3817,13 +3821,14 @@ function openAtlas(){
     // a plank bridge between each pair: a sagging curve, planks across it, rope rails and posts on both sides
     let out = ''; for (let i = 1; i < pts.length; i++){ const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + 10, len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(6, Math.round(len / 9)), on = i <= walked;
       const P = t => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y1];
-      let planks = '', railA = '', railB = '', shadow = '', posts = '';
+      // planks are one dashed stroke across the curve (one dash per plank) and the posts one path: a few elements per bridge instead of dozens
+      let railA = '', railB = '', shadow = '', posts = '';
       for (let j = 0; j <= n; j++){ const t = j / n, [px, py] = P(t), [qx, qy] = P(Math.min(1, t + .01)), [rx, ry] = P(Math.max(0, t - .01)), dx = qx - rx, dy = qy - ry, dl = Math.hypot(dx, dy) || 1, nx = -dy / dl, ny = dx / dl, hw = 12;
-        planks += `<line x1="${(px - nx * hw).toFixed(1)}" y1="${(py - ny * hw).toFixed(1)}" x2="${(px + nx * hw).toFixed(1)}" y2="${(py + ny * hw).toFixed(1)}"/>`;
         railA += `${j ? 'L' : 'M'}${(px - nx * (hw + 1)).toFixed(1)} ${(py - ny * (hw + 1) - 7).toFixed(1)}`; railB += `${j ? 'L' : 'M'}${(px + nx * (hw + 1)).toFixed(1)} ${(py + ny * (hw + 1) - 7).toFixed(1)}`;
         shadow += `${j ? 'L' : 'M'}${px.toFixed(1)} ${(py + 12).toFixed(1)}`;
-        if (j % 4 === 0) for (const sgn of [-1, 1]){ const bx = px + sgn * nx * (hw + 1), by = py + sgn * ny * (hw + 1); posts += `<line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${(by - 9).toFixed(1)}"/>`; } }
-      out += `<g class="br${on ? ' on' : ''}"><path class="bsh" d="${shadow}"/><g class="bpl">${planks}</g><g class="bpo">${posts}</g><path class="brl" d="${railA}"/><path class="brl" d="${railB}"/></g>`; }
+        if (j % 4 === 0) for (const sgn of [-1, 1]){ const bx = px + sgn * nx * (hw + 1), by = py + sgn * ny * (hw + 1); posts += `M${bx.toFixed(1)} ${by.toFixed(1)}v-9`; } }
+      const deck = `M${x0.toFixed(1)} ${y0.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+      out += `<g class="br${on ? ' on' : ''}"><path class="bsh" d="${shadow}"/><path class="bpl" d="${deck}" pathLength="${n}"/><path class="bpo" d="${posts}"/><path class="brl" d="${railA}"/><path class="brl" d="${railB}"/></g>`; }
     road.querySelector('.bridges').innerHTML = out;
   };
   const cur = Math.max(0, ATLAS.findIndex(m => m.id === WORLD)); theme(cur);
@@ -4229,7 +4234,7 @@ function lobbyDraw(force){
   const slots = [slot(null, true)].concat(Array.from({ length:max - 1 }, (_, i) => slot(ins[i], false)));
   const o = ins.length > 0;
   b.innerHTML = `<div class="vscode"><small>${T('lv_code')}</small><div class="vscd" dir="ltr">${Live.room.split('').map(ch => `<i>${ch}</i>`).join('')}</div>${host ? `<div class="vsshare"><button type="button" class="ctl primary" id="lvShare">${svg('share')}<span>${T('lv_share')}</span></button><button type="button" class="ctl" id="lvCopy"><span>${T('lv_copy')}</span></button></div><input class="vslink" id="lvLink" readonly dir="ltr" value="${PLAY_URL}?r=${Live.room}" aria-label="${T('lv_share')}">` : ''}</div>
-    ${c && MAPDEF[c.w] ? `<div class="vsrule"><img alt="" src="${atPic(c.w)}"><span><b>${T(MAPDEF[c.w].name)} · ${T('dm_' + c.dm)}</b><small>${dmDesc(c)}</small></span></div>` : ''}
+    ${c && MAPDEF[c.w] ? `<div class="vsrule"><img alt="" src="${atThumb(c.w)}"><span><b>${T(MAPDEF[c.w].name)} · ${T('dm_' + c.dm)}</b><small>${dmDesc(c)}</small></span></div>` : ''}
     ${max > 2 ? `<p class="vscnt">${T('lv_count_n', { a:ins.length + 1, b:max })}</p><div class="vsppl many">${slots.join('')}</div>` : `<div class="vsppl">${slots[0]}<div class="vsvs">VS</div>${slots[1]}</div>`}
     <p class="vshint">${host ? (Live.me.st === 'go' ? T('lv_count') : o ? T(max > 2 ? 'lv_ready_n' : 'lv_ready') : T('lv_wait_guest')) : T('lv_wait_host')}</p>`;
   const link = PLAY_URL + '?r=' + Live.room;
@@ -5321,7 +5326,7 @@ function duelBox(){
   cfg.n = clampN(cfg.n); cfg.min = clampM(cfg.min); cfg.max = clampP(cfg.max);
   const recH = `<div class="drec"><span><b>${fmtN(r.w)}</b>${T('duel_rw')}</span><span><b>${fmtN(r.p)}</b>${T('duel_rp')}</span><span><b>${fmtN(r.t)}</b>${T('duel_rt')}</span><span><b>${fmtN(r.l)}</b>${T('duel_rl')}</span></div>`;
   if (!net){ box.innerHTML = `<div class="doff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/><path d="M3 3l18 18"/></svg><b>${T('lv_off_h')}</b><p>${T('lv_off')}</p></div>${recH}`; return { box, n:0, of:0 }; }
-  const mapBtn = m => { const play = MAPS.includes(m.id), open = play && isOpen(m.id); return `<button type="button" class="dmap${play ? '' : ' soon'}" data-w="${m.id}" aria-pressed="${m.id === dw}"${open ? '' : ' disabled'}><img alt="" src="${atPic(m.id)}" loading="lazy"><span>${atName(m)}</span>${play ? (open ? '' : '<em>🔒</em>') : `<small>${T('at_soon')}</small>`}</button>`; };
+  const mapBtn = m => { const play = MAPS.includes(m.id), open = play && isOpen(m.id); return `<button type="button" class="dmap${play ? '' : ' soon'}" data-w="${m.id}" aria-pressed="${m.id === dw}"${open ? '' : ' disabled'}><img alt="" src="${atThumb(m.id)}" loading="lazy"><span>${atName(m)}</span>${play ? (open ? '' : '<em>🔒</em>') : `<small>${T('at_soon')}</small>`}</button>`; };
   box.innerHTML = `<div class="djoin"><p class="dlab">${T('lv_join_h')}</p><div class="drow"><input id="dCode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234" aria-label="${T('lv_code')}" dir="ltr"><button type="button" class="ctl primary" id="dJoin">${T('lv_join')}</button></div></div>
     <p class="dor"><span>${T('lv_or')}</span></p>
     <p class="dlab">${T('dm_pick')}</p><div class="dmode" role="group" aria-label="${T('dm_pick')}">${DM_LIST.map(k => `<button type="button" class="dmb" data-m="${k}" aria-pressed="${cfg.dm === k}">${DM_IC[k]}<span>${T('dm_' + k)}</span></button>`).join('')}</div>
@@ -5472,7 +5477,7 @@ function openProfile(tab){
     const body = sh.querySelector('.pfbody'), sec = right => { if (right) body.insertAdjacentHTML('beforeend', `<h3 class="pfsec c"><small>${right}</small></h3>`); };
     if (pfTab === 'dex'){ const g = document.createElement('div'); g.className = 'pfgrid maps';
       MAPS.forEach((m, i) => { const all = dexOf(m), got = all.filter(sp => seen.has(sp.n)).length, open = isOpen(m), c = document.createElement('button'); c.type = 'button'; c.className = 'pfc pfmap' + (got === all.length ? ' full' : '') + (open ? '' : ' lock'); c.style.setProperty('--i', i);
-        c.innerHTML = `<img alt="" src="${atPic(m)}" loading="lazy"><b>${T(MAPDEF[m].name)}</b><em>${got}/${all.length}${got === all.length ? ' ✓' : ''}</em>`;
+        c.innerHTML = `<img alt="" src="${atThumb(m)}" loading="lazy"><b>${T(MAPDEF[m].name)}</b><em>${got}/${all.length}${got === all.length ? ' ✓' : ''}</em>`;
         if (open) c.addEventListener('click', () => openAquarium(m)); else c.disabled = true; g.appendChild(c); });
       body.appendChild(g); }
     else if (pfTab === 'caps'){ sec(T('pf_n_caps', { a:owned.length, b:allChars().length })); const g = document.createElement('div'); g.className = 'pfgrid caps';
@@ -5516,8 +5521,8 @@ function openBoard(){
   const tw = MAPS.includes(w) && !timeTab ? w : WORLD, tm = ATLAS.find(m => m.id === tw);
   sh.style.setProperty('--lbc', (tm && tm.color) || '#09baca'); if (!badgeTab || duelTab) sh.classList.add('main');
   const tabs = [['all', T('lb_all')], ['time', T('mode_time')], ['duel', T('duel_tab')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${lbTab === k}">${n}</button>`).join('');
-  const wName = w === 'all' ? T('lb_w_all') : T(MAPDEF[w].name), wPic = w === 'all' ? '' : atPic(w);
-  const ddItem = m => { const play = MAPS.includes(m.id), on = w === m.id; return `<button type="button" role="option" class="lbopt${on ? ' on' : ''}" data-w="${m.id}" aria-selected="${on}"${play ? '' : ' disabled aria-disabled="true"'}><img alt="" src="${atPic(m.id)}" loading="lazy"><span>${atName(m)}</span>${play ? (bestOf(m.id) ? `<em>${fmtN(bestOf(m.id))}</em>` : '') : `<small>${T('at_soon')}</small>`}</button>`; };
+  const wName = w === 'all' ? T('lb_w_all') : T(MAPDEF[w].name), wPic = w === 'all' ? '' : atThumb(w);
+  const ddItem = m => { const play = MAPS.includes(m.id), on = w === m.id; return `<button type="button" role="option" class="lbopt${on ? ' on' : ''}" data-w="${m.id}" aria-selected="${on}"${play ? '' : ' disabled aria-disabled="true"'}><img alt="" src="${atThumb(m.id)}" loading="lazy"><span>${atName(m)}</span>${play ? (bestOf(m.id) ? `<em>${fmtN(bestOf(m.id))}</em>` : '') : `<small>${T('at_soon')}</small>`}</button>`; };
   const pickW = badgeTab || timeTab ? '' : `<div class="lbpick"><span id="lbWl">${T('lb_map')}</span><div class="lbdd"><button type="button" class="lbsel" id="lbW" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbWl lbW">${wPic ? `<img alt="" src="${wPic}">` : `<i class="lball">${svg('trophy')}</i>`}<b>${wName}</b><i class="lbchev" aria-hidden="true"></i></button>
       <div class="lbmenu" role="listbox" aria-label="${T('lb_map')}" hidden><button type="button" role="option" class="lbopt${w === 'all' ? ' on' : ''}" data-w="all" aria-selected="${w === 'all'}"><i class="lball">${svg('trophy')}</i><span>${T('lb_w_all')}</span>${bestOf('all') ? `<em>${fmtN(bestOf('all'))}</em>` : ''}</button>${ATLAS.map(ddItem).join('')}</div></div></div>`;
   const BL = duelTab ? duelBox() : evTab ? eventList() : questTab ? questList() : badgeTab ? badgeList() : null;
@@ -5530,7 +5535,7 @@ function openBoard(){
       <p class="lbhead${Board.kind === 'local' ? ' long' : ''}" id="lbHead">${Board.kind !== 'local' ? T('lb_loading') : T('lb_local')}</p>
       <div class="lb" id="lbList"></div>
       <div class="lbme">${MEDAL}<span>${timeTab ? T('lb_mine_t') : T('lb_mine')}</span><em>${pill(mine)}</em></div>
-      ${timeTab || !recs.length ? '' : `<h3 class="lbrh"><span>${T('lb_recs')}</span></h3><div class="lbrecs">${recs.map(m => `<div class="lbr"><img alt="" src="${atPic(m)}"><span>${T(MAPDEF[m].name)}</span><em>${pill(bestOf(m))}</em></div>`).join('')}</div>`}</div>`}
+      ${timeTab || !recs.length ? '' : `<h3 class="lbrh"><span>${T('lb_recs')}</span></h3><div class="lbrecs">${recs.map(m => `<div class="lbr"><img alt="" src="${atThumb(m)}"><span>${T(MAPDEF[m].name)}</span><em>${pill(bestOf(m))}</em></div>`).join('')}</div>`}</div>`}
     <div class="acts"><button class="ctl" type="button" id="lbClose">${svg('close')}${T('close')}</button>${badgeTab ? '' : `<button class="ctl primary" type="button" id="lbShare" ${mine ? '' : 'disabled'}>${svg('share')}<span>${T('share')}</span></button>`}</div>`;
   const again = () => { const back = shopBack; closeShop(); shopBack = back; openBoard(); };
   sh.querySelectorAll('.tabs button[data-tab]').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.tab; again(); }));
@@ -5680,7 +5685,10 @@ function warmChars(w){ packWarm(w); const one = m => MAPDEF[m].chars.forEach(f =
 function setLang(l){ if (!LANGS[l]) return; LANG = l; ls.set('sekme-lang', l); applyLang(); if ($('atlas')){ $('atlas').remove(); openAtlas(); } }
 
 /* ---------- Guide ---------- */
+// drawn creature tiles for the guide, kept once made (the same tile is asked for on every visit)
+const FTHUMB = new Map();
 function fishThumb(sp, known){
+  const key = sp.n + (known ? '+' : '-') + LANG; if (FTHUMB.has(key)) return FTHUMB.get(key);
   const c = document.createElement('canvas'), w = 150, h = 80; c.width = w * 2; c.height = h * 2;
   const keep = cx; cx = c.getContext('2d'); cx.scale(2, 2);
   const TM = mapOf(sp), TD = MAPDEF[TM];
@@ -5691,7 +5699,7 @@ function fishThumb(sp, known){
   if (sp === SHROOM) drawShroom(CELL - 2 * GAP, .3, { ph:0 }); else drawSpecies(sp, CELL - 2 * GAP, .3, { ph:0 });
   cx.restore();
   if (!known){ cx.globalCompositeOperation = 'source-atop'; cx.fillStyle = '#2a2826'; cx.fillRect(0, 0, w, h); cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#f2f0ea'; cx.font = '900 22px "Fredoka", "IBM Plex Sans Arabic", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('?', w / 2, h / 2); }
-  cx = keep; return c.toDataURL();
+  cx = keep; const url = c.toDataURL(); FTHUMB.set(key, url); return url;
 }
 function openGuide(){
   if (S.phase === 'fire' || S.phase === 'settle') return;
@@ -5714,9 +5722,13 @@ function openGuide(){
   dexList().sort((a, c) => isBombSp(a) - isBombSp(c) || (a.from || 0) - (c.from || 0)).forEach(sp => {
     const known = seen.has(sp.n), d = document.createElement('div'); if (!known) d.className = 'no';
     const range = isBombSp(sp) ? T('bomb') : sp.upto === Infinity ? `${fmtN(sp.from)}+` : `${fmtN(sp.from)}–${fmtN(sp.upto)}`;
-    d.innerHTML = `<img alt="${known ? spName(sp) : T('unknown')}" src="${fishThumb(sp, known)}"><b>${known ? spName(sp) : '???'}<em>${range}</em></b><span>${known ? spNote(sp) : T('not_met')}</span>`;
-    dex.appendChild(d);
+    d.innerHTML = `<img alt="${known ? spName(sp) : T('unknown')}" src="${PX}" style="aspect-ratio:150/80"><b>${known ? spName(sp) : '???'}<em>${range}</em></b><span>${known ? spNote(sp) : T('not_met')}</span>`;
+    d._sp = [sp, known]; dex.appendChild(d);
   });
+  // tiles are drawn only as they scroll near the screen: drawing all of them up front stalled the opening
+  const fill = d => { if (!d._sp) return; const im = d.querySelector('img'); im.src = fishThumb(d._sp[0], d._sp[1]); d._sp = null; };
+  if ('IntersectionObserver' in window){ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ fill(e.target); io.unobserve(e.target); } }), { rootMargin:'300px 0px' }); dex.querySelectorAll(':scope > div').forEach(d => io.observe(d)); }
+  else dex.querySelectorAll(':scope > div').forEach(fill);
   sh.querySelector('#gCards').innerHTML = Object.keys(CARDS).map(k => row(k, CARDS[k].color, CARDS[k].name, CARDS[k].desc(1))).join('');
   sh.querySelectorAll('.glist i').forEach(i => { i.style.background = i.dataset.c; });
   sh.querySelector('#guideClose').addEventListener('click', () => { closeShop(); ls.set('sekme-guided', true); });
@@ -7504,7 +7516,8 @@ let frameAvg = 0, slowFor = 0;
 function loop(now){
   const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now;
   if (raw < 1){ frameAvg = frameAvg * .95 + raw * .05; if (!LITE && frameAvg > .028){ slowFor += raw; if (slowFor > 2.5){ LITE = true; bubbles.length = 0; fit(); } } else slowFor = 0; }
-  tick(dt); draw(); requestAnimationFrame(loop);
+  // the map screen covers the whole board: keep the game ticking but skip painting a canvas nobody sees
+  tick(dt); if (!document.body.classList.contains('atlas-open')) draw(); requestAnimationFrame(loop);
 }
 
 /* ---------- HUD ---------- */
