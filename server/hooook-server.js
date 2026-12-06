@@ -40,7 +40,9 @@ function cleanCfg(c){
 }
 function cleanRow(b, old){
   const r = { st:ST.includes(b.st) ? b.st : 'wait', name:clean(b.name) || 'Player', cap:typeof b.cap === 'string' && /^[a-z0-9_-]{1,16}$/.test(b.cap) ? b.cap : '',
-    turn:int(b.turn), broken:int(b.broken), alive:b.alive !== false, fin:!!b.fin, go:old && old.go || 0 };
+    turn:int(b.turn), broken:int(b.broken), alive:b.alive !== false, fin:!!b.fin, go:old && old.go || 0,
+    // a small profile picture (a tiny JPEG/WebP, sent now and then); kept from the last row when a row comes without it
+    av:typeof b.av === 'string' && b.av.length <= 16000 && /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(b.av) ? b.av : old && old.av || '' };
   return r;
 }
 // storage: PostgreSQL when DATABASE_URL is set, otherwise a map in memory (fine for one process and for tests)

@@ -21,6 +21,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const until = async (p, f, ms = 10000) => { const t0 = Date.now(); while (Date.now() - t0 < ms){ const s = await st(p); if (f(s)) return s; await wait(200); } return st(p); };
 
   const H = await player('Deniz'), A = await player('Ali'), B = await player('Berk'), C = await player('Can'), X = await player('Ece');
+  // Ali picked a creature as profile picture; the others keep their captain
+  await A.evaluate(() => { const sp = window.__sk.i18n && document.querySelector('img'); localStorage.setItem('sekme-avatar', JSON.stringify('maps/sea.webp')); });
   // the host picks 4 players in the duel tab
   await H.evaluate(() => { window.__sk.board(); document.querySelector('[data-tab=duel]').click(); }); await H.waitForTimeout(300);
   await H.evaluate(() => { document.querySelector('.dmb[data-m="rounds"]').click(); const v = document.getElementById('dVal'); v.value = '3'; v.dispatchEvent(new Event('change')); const m = document.getElementById('dMax'); m.value = '4'; m.dispatchEvent(new Event('change')); });
@@ -56,9 +58,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const res = {}; for (const [n, p] of [['H', H], ['A', A], ['B', B]]) res[n] = await until(p, s => s.stage === 'over', 14000);
   console.log('results', Object.entries(res).map(([n, s]) => n + ':' + s.res + '#' + s.place).join(' '));
   if (res.A.res !== 'win' || res.A.place !== 1 || res.H.res !== 'podium' || res.H.place !== 2 || res.B.place !== 3) fail('places ' + JSON.stringify(res));
-  await wait(1200);
+  await wait(2800);
   await A.screenshot({ path:path.join(OUT, 'lg_win.png') }); await H.screenshot({ path:path.join(OUT, 'lg_podium.png') });
-  { const r = await H.evaluate(() => [...document.querySelectorAll('.vsrank li')].map(li => li.querySelector('.pl').textContent + li.querySelector('span b').textContent)); console.log('ranking', r); if (r.length !== 4 || !/^1Ali/.test(r[0]) || !/^–Can/.test(r[3])) fail('ranking list ' + r); }
+  { const r = await H.evaluate(() => [[...document.querySelectorAll('.vspod .pc')].map(c => c.querySelector('.blk strong').textContent + c.querySelector('.nm').textContent), [...document.querySelectorAll('.vsrank.rest li')].map(li => li.querySelector('.pl').textContent + li.querySelector('span b').textContent), document.querySelectorAll('.vspod img').length, [...document.querySelectorAll('.vspod img')].some(i => /^data:image\/jpeg/.test(i.src))]);
+    console.log('podium', JSON.stringify(r)); if (r[0].join() !== '2Sen,1Ali,3Berk' || r[1].join() !== '–Can' || r[2] !== 3 || !r[3]) fail('podium ' + JSON.stringify(r)); }
   // wide screen: the lobby and ranking fit
   if (await H.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fail('hscroll');
   console.log('errors', errs); await b.close(); srv.kill(); process.exit(errs.length ? 1 : 0);

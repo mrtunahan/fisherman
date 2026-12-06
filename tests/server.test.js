@@ -43,10 +43,13 @@ async function duelFlow(U, post, tag){
   check((await put(G, 'guest', { st:'go' })).status === 409, tag + ': misafir başlatamaz');
   r = await (await put(H, 'host', { st:'go' })).json(); const h = r.rows.find(x => x.me);
   check(h.go > r.now && h.go - r.now <= 4500, tag + ': başlama zamanını sunucu verir');
+  await put(G, 'guest', { st:'wait', av:'data:image/jpeg;base64,QUJD' });
+  await put(G, 'guest', { st:'wait', av:'javascript:alert(1)' });
   await put(G, 'guest', { st:'play', turn:5, broken:9 });
   r = await (await fetch(U + '/api/duel?room=' + room + '&id=' + H)).json();
   const g = r.rows.find(x => x.role === 'guest');
   check(g && !g.me && g.broken === 9 && g.turn === 5 && r.rows.find(x => x.role === 'host').go === h.go, tag + ': iki oyuncu birbirinin skorunu görür');
+  check(g.av === 'data:image/jpeg;base64,QUJD', tag + ': profil resmi saklanır, geçersiz resim yok sayılır');
   // a 5-player room: four guests get in, the sixth player and late comers do not
   const room5 = room.slice(0, 5) + (room[5] === 'Z' ? 'Y' : 'Z'), put5 = (id, role, row) => post('/api/duel', { id, room:room5, role, row });
   r = await put5(H, 'host', { st:'wait', name:'Ev', cfg:{ w:'sea', seed:5, dm:'time', secs:60, max:5 } });

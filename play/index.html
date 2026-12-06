@@ -1206,6 +1206,31 @@ html[data-world="space"] .mapnm.low{background-color:var(--pink);background-imag
 .res-podium .vsrays{background:repeating-conic-gradient(#fff 0 8deg,transparent 8deg 22deg);animation:vsSpin 14s linear infinite}
 .res-podium .vsfx i{width:8px;height:12px;border-radius:2px;background:var(--c);animation:vsConf 2.8s var(--d) ease-in infinite;transform:rotate(var(--r))}
 .res-podium .vsicon{animation:vsIcon .8s cubic-bezier(.2,1.5,.4,1) both,vsBob 1.8s 1s ease-in-out infinite}
+.vsslot i,.vsc>i,.vsp i,.vscv i,.vsq i,.vsrank li>i,.vspod .pw i{overflow:hidden}
+.vsslot i img,.vsc>i img,.vsp i img,.vscv i img,.vsq i img,.vsrank li>i img,.vspod .pw i img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.res-win.multi .vshero,.res-podium.multi .vshero,.res-lose.multi .vshero,.res-draw.multi .vshero{padding-bottom:0}
+.res-lose.multi .vsfx i{z-index:3}
+.vspod{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:6px;width:100%;max-width:340px;margin-top:10px;padding-top:34px}
+.vspod .pc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.vspod .pw{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;margin-bottom:4px;animation:podDrop .55s calc(.35s + var(--i) * .45s + .3s) cubic-bezier(.3,1.6,.5,1) both;z-index:1}
+.vspod .pw i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:900 1.3rem var(--display);font-style:normal;background:#ff48b0;color:#fff;border:3px solid var(--m);box-shadow:0 0 0 2px var(--ink),0 4px 0 rgba(0,0,0,.25)}
+.vspod .p1 .pw i{width:64px;height:64px}
+.vspod .pc.me .pw i{background:#2fb3ff}
+.vspod .nm{max-width:100%;font:800 .74rem var(--display);color:#fff;text-shadow:0 1px 0 var(--ink),0 0 3px var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vspod .pw span{padding:0 8px;border-radius:999px;background:#fff;border:2px solid var(--ink);font:900 .8rem var(--display);color:var(--ink)}
+.vspod .crown{position:absolute;top:-24px;left:50%;width:40px;margin-left:-20px;animation:podCrown .6s calc(.35s + .9s + .75s) cubic-bezier(.3,1.8,.5,1) both}
+.vspod .crown svg{display:block;width:40px;height:26px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+.vspod .blk{width:100%;display:grid;place-items:start center;padding-top:6px;border:3px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;background:linear-gradient(180deg,var(--m),color-mix(in srgb,var(--m) 70%,#000));box-shadow:inset 0 3px 0 rgba(255,255,255,.45);transform-origin:bottom;animation:podRise .5s calc(.35s + var(--i) * .45s) cubic-bezier(.3,1.3,.5,1) both}
+.vspod .p1 .blk{height:96px}.vspod .p2 .blk{height:70px}.vspod .p3 .blk{height:50px}
+.vspod .blk strong{font:900 1.9rem/1 var(--display);color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
+.vspod .pc.me .blk{box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 0 0 3px #fff,0 0 18px rgba(255,255,255,.8)}
+.vspod .spot{position:absolute;left:50%;bottom:0;width:180px;height:260px;margin-left:-90px;background:radial-gradient(ellipse 50% 100% at 50% 100%,rgba(255,255,255,.45),transparent 70%);pointer-events:none;animation:vsUp .6s 1.6s both;z-index:0}
+.vspod .pc{position:relative;z-index:1}
+@keyframes podRise{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@keyframes podDrop{0%{transform:translateY(-70px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@keyframes podCrown{0%{transform:translateY(-30px) rotate(-30deg) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.vsrank.rest{margin-top:10px}
+@media (prefers-reduced-motion:reduce){.vspod .pw,.vspod .blk,.vspod .crown,.vspod .spot{animation:none!important}}
 .calm .vsrays,.calm .vsfx{display:none}
 @media (prefers-reduced-motion:reduce){.vsrays,.vsfx{display:none}.vsicon,.vshero h2,.vshero p{animation:none!important}}
 .dopt[aria-pressed="true"]{background-color:#ffd84a}
@@ -3972,6 +3997,20 @@ async function copyText(t){
   try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
   try{ const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; }catch(e){ return false; }
 }
+/* profile pictures: mine is shrunk once to a tiny JPEG and sent with my row; rivals without one show their captain or initial */
+const capPic = {};
+function avIn(r, me){
+  let src = me ? Live.myPic || avatarSrc() : r && r.av;
+  if (!src && r && r.cap){ if (!(r.cap in capPic)){ const f = allChars().find(x => x.id === r.cap); capPic[r.cap] = f ? charThumb(f) : ''; } src = capPic[r.cap]; }
+  return src ? `<img alt="" src="${qa(src)}" draggable="false">` : ini(me ? pname() : r && r.name);
+}
+function lvMakePic(){
+  Live.myPic = ''; Live.av = ''; const src = avatarSrc(); if (!src) return;
+  const im = new Image(); im.crossOrigin = 'anonymous';
+  im.onload = () => { try{ const c = document.createElement('canvas'), n = 72; c.width = c.height = n; const g = c.getContext('2d'), k = Math.max(n / im.width, n / im.height), w = im.width * k, h = im.height * k;
+    g.fillStyle = '#e9f3f4'; g.fillRect(0, 0, n, n); g.drawImage(im, (n - w) / 2, (n - h) / 2, w, h); Live.myPic = Live.av = c.toDataURL('image/jpeg', .75); Live.avAt = 0; lvKick(); }catch(e){} };
+  im.src = src;
+}
 const ini = s => escH((String(s || '?').trim()[0] || '?').toLocaleUpperCase());
 const duelRec = () => ls.get('sekme-duelrec', { w:0, l:0, t:0 });
 function noteDuel(res){ const r = duelRec(); r[res === 'win' ? 'w' : res === 'draw' ? 't' : 'l']++; ls.set('sekme-duelrec', r); }
@@ -4006,6 +4045,7 @@ async function lvPump(){
   const room = Live.room, net = duelNet(); if (!room || !net) return;
   const row = Object.assign({ name:pname(), cap:selId() }, Live.me), sig = JSON.stringify(row), due = sig !== Live.sent || Date.now() - Live.sentAt > 5000;
   if (Live.role === 'host') row.cfg = Live.cfg;
+  if (Live.av && (net === 'claude' || Date.now() - (Live.avAt || 0) > 30000)){ row.av = Live.av; if (due) Live.avAt = Date.now(); }
   if (net === 'claude'){
     if (!due) return; Live.sent = sig; Live.sentAt = Date.now();
     Object.assign(row, { k:'L' + room, role:Live.role, at:Date.now() }); if (Live.role === 'host' && Live.go) row.go = Live.go;
@@ -4076,7 +4116,7 @@ function lvCheck(){
 function liveReset(){ clearInterval(Live.iv); clearInterval(Live.cdIv); lvUnwatch(); Object.assign(Live, { room:'', role:'', cfg:null, me:{}, opps:[], seen:{}, first:true, go:0, stage:'', res:'', why:'', sent:'', sentAt:0, busy:false, again:false, fails:0 }); Live.ver++; const b = $('vsBar'); if (b) b.hidden = true; }
 function lvOpen(room, role, cfg){
   liveReset(); Object.assign(Live, { room, role, cfg, stage:'lobby', joinT:Date.now(), me:{ st:'wait', turn:0, broken:0, alive:true, fin:false, joined:Date.now() } });
-  Live.iv = setInterval(() => { lvSync(); lvKick(); lvCheck(); }, 1000);
+  Live.iv = setInterval(() => { lvSync(); lvKick(); lvCheck(); }, 1000); lvMakePic();
   lvWatch(); lvKick(); lvLobby();
 }
 function liveHost(cfg){
@@ -4108,7 +4148,7 @@ function lvCount(){
   closeShop(); shopBack = null;
   newGame('duel', true, { seed:c.seed, dm:c.dm, n:c.n, secs:c.secs });
   const L = openLayer('lvcount'); if (!L) return; const d = document.createElement('div'); d.dataset.nav = 'lvcount'; d.className = 'vscount';
-  const ppl = [`<span class="me"><i>${ini(pname())}</i><b>${T('lv_you')}</b></span>`].concat(lvIn().map(o => `<span><i>${ini(o.name)}</i><b>${escH(o.name || '')}</b></span>`));
+  const ppl = [`<span class="me"><i>${avIn(null, true)}</i><b>${T('lv_you')}</b></span>`].concat(lvIn().map(o => `<span><i>${avIn(o)}</i><b>${escH(o.name || '')}</b></span>`));
   d.innerHTML = `<div class="vscv${ppl.length > 2 ? ' many' : ''}">${ppl.length > 2 ? ppl.join('') : ppl.join('<em>VS</em>')}</div><div class="vscn" id="vscN" aria-live="assertive"></div><p>${T('dm_' + c.dm)} · ${dmDesc(c)}</p>`;
   L.appendChild(d);
   let shown = -1; const step = () => {
@@ -4143,12 +4183,20 @@ function lvResult(forfeit){
 function lvSub(r){ const c = Live.cfg || {}; return !r ? '' : c.dm === 'far' ? T('ta_score', { n:fmtN(r.broken || 0) }) : c.dm === 'rounds' ? T('lv_round', { a:fmtN(Math.min(c.n, Math.max(1, r.turn || 1))), b:fmtN(c.n) }) : T('lb_turn', { n:fmtN(r.turn || 0) }); }
 function lvCard(r, mine){
   const c = Live.cfg || {}, st = mine ? '' : lvState(r), sc = lvScore(r);
-  return `<div class="vsc${mine ? ' me' : ''}"><i>${ini(mine ? pname() : r && r.name)}</i><b>${mine ? T('lv_you') : escH(r && r.name || '—')}</b><strong>${r ? fmtN(sc) : '—'}</strong><small>${c.dm === 'far' ? T('lv_u_far') : T('ta_score_l')}</small><span>${lvSub(r)}</span>${st && st !== 'play' ? `<em class="st-${st}">${T('lv_st_' + st)}</em>` : st ? `<em class="st-play">${T('lv_st_play')}</em>` : ''}</div>`;
+  return `<div class="vsc${mine ? ' me' : ''}"><i>${mine ? avIn(null, true) : r ? avIn(r) : '?'}</i><b>${mine ? T('lv_you') : escH(r && r.name || '—')}</b><strong>${r ? fmtN(sc) : '—'}</strong><small>${c.dm === 'far' ? T('lv_u_far') : T('ta_score_l')}</small><span>${lvSub(r)}</span>${st && st !== 'play' ? `<em class="st-${st}">${T('lv_st_' + st)}</em>` : st ? `<em class="st-play">${T('lv_st_play')}</em>` : ''}</div>`;
 }
 /* with more than two players the comparison is a ranking list */
 function lvRank(){
-  return `<ol class="vsrank">${lvBoard().map(r => { const st = r.me ? '' : lvState(r); return `<li class="${r.me ? 'me' : ''}${r.gone ? ' gone' : ''}"><b class="pl" style="${r.place <= 3 && !r.gone ? '--m:' + LV_MEDAL[r.place - 1] : ''}">${r.gone ? '–' : r.place}</b><i>${ini(r.me ? pname() : r.name)}</i><span><b>${r.me ? T('lv_you') : escH(r.name || '—')}</b><small>${lvSub(r)}</small></span>${st && st !== 'play' ? `<em class="st-${st}">${T('lv_st_' + st)}</em>` : st ? `<em class="st-play">${T('lv_st_play')}</em>` : ''}<strong>${fmtN(lvScore(r))}</strong></li>`; }).join('')}</ol>`;
+  return `<ol class="vsrank">${lvBoard().map(r => { const st = r.me ? '' : lvState(r); return `<li class="${r.me ? 'me' : ''}${r.gone ? ' gone' : ''}"><b class="pl" style="${r.place <= 3 && !r.gone ? '--m:' + LV_MEDAL[r.place - 1] : ''}">${r.gone ? '–' : r.place}</b><i>${avIn(r, r.me)}</i><span><b>${r.me ? T('lv_you') : escH(r.name || '—')}</b><small>${lvSub(r)}</small></span>${st && st !== 'play' ? `<em class="st-${st}">${T('lv_st_' + st)}</em>` : st ? `<em class="st-play">${T('lv_st_play')}</em>` : ''}<strong>${fmtN(lvScore(r))}</strong></li>`; }).join('')}</ol>`;
 }
+/* the podium: 2nd, 1st and 3rd on blocks that rise one after another, the winner gets a crown; everybody else is listed below */
+function lvPodium(){
+  const all = lvBoard().filter(r => !r.gone), top = all.slice(0, 3), order = [1, 0, 2].filter(i => top[i]);
+  return `<div class="vspod n${top.length}">${order.map(i => { const r = top[i]; return `<div class="pc p${i + 1}${r.me ? ' me' : ''}" style="--i:${[2, 1, 0][i]};--m:${LV_MEDAL[Math.min(2, r.place - 1)]}">
+    <div class="pw">${i === 0 ? '<b class="crown" aria-hidden="true"><svg viewBox="0 0 40 26"><path d="M3 23L1 5l11 8 8-12 8 12 11-8-2 18z" fill="#ffd23f" stroke="#1d2a44" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="15" r="3" fill="#ff48b0"/></svg></b>' : ''}<i>${avIn(r, r.me)}</i><b class="nm">${r.me ? T('lv_you') : escH(r.name || '—')}</b><span>${fmtN(lvScore(r))}</span></div>
+    <div class="blk"><strong>${r.place}</strong></div></div>`; }).join('')}<div class="spot" aria-hidden="true"></div></div>`;
+}
+function lvRest(){ const rest = lvBoard().filter((r, i) => i > 2 || r.gone); if (!rest.length) return ''; return `<ol class="vsrank rest">${rest.map(r => { const st = r.me ? '' : lvState(r); return `<li class="${r.me ? 'me' : ''}${r.gone ? ' gone' : ''}"><b class="pl">${r.gone ? '–' : r.place}</b><i>${avIn(r, r.me)}</i><span><b>${r.me ? T('lv_you') : escH(r.name || '—')}</b><small>${lvSub(r)}</small></span>${st && st !== 'play' ? `<em class="st-${st}">${T('lv_st_' + st)}</em>` : ''}<strong>${fmtN(lvScore(r))}</strong></li>`; }).join('')}</ol>`; }
 const lvCompare = () => Live.opps.length > 1 ? lvRank() : `<div class="vscmp">${lvCard(Live.me, true)}<b class="vsx">VS</b>${lvCard(Live.opps[0], false)}</div>`;
 function lvLobby(){
   const L = openLayer('lvlobby'); if (!L) return; const sh = document.createElement('div'); sh.dataset.nav = 'lvlobby'; sh.className = 'sheet shop vslobby';
@@ -4162,7 +4210,7 @@ function lvLobby(){
 function lobbyDraw(force){
   const b = $('lvBody'); if (!b) return; const c = Live.cfg, host = Live.role === 'host', ins = lvIn(), max = lvMax();
   const sig = [Live.room, c && c.dm, max, ins.map(o => o.key + o.name).join(','), Live.me.st].join('|'); if (!force && b.dataset.sig === sig) return; b.dataset.sig = sig;
-  const slot = (o, me) => `<div class="vsslot ${o || me ? 'on' : 'wait'}${me ? ' me' : ''}"><i>${me ? ini(pname()) : o ? ini(o.name) : '?'}</i><b>${me ? escH(pname()) : o ? escH(o.name) : T('lv_waiting')}</b><small>${me ? T(host ? 'lv_host' : 'lv_guest') : o ? T(o.role === 'host' ? 'lv_host' : 'lv_guest') : ''}</small></div>`;
+  const slot = (o, me) => `<div class="vsslot ${o || me ? 'on' : 'wait'}${me ? ' me' : ''}"><i>${me ? avIn(null, true) : o ? avIn(o) : '?'}</i><b>${me ? escH(pname()) : o ? escH(o.name) : T('lv_waiting')}</b><small>${me ? T(host ? 'lv_host' : 'lv_guest') : o ? T(o.role === 'host' ? 'lv_host' : 'lv_guest') : ''}</small></div>`;
   const slots = [slot(null, true)].concat(Array.from({ length:max - 1 }, (_, i) => slot(ins[i], false)));
   const o = ins.length > 0;
   b.innerHTML = `<div class="vscode"><small>${T('lv_code')}</small><div class="vscd" dir="ltr">${Live.room.split('').map(ch => `<i>${ch}</i>`).join('')}</div>${host ? `<div class="vsshare"><button type="button" class="ctl primary" id="lvShare">${svg('share')}<span>${T('lv_share')}</span></button><button type="button" class="ctl" id="lvCopy"><span>${T('lv_copy')}</span></button></div><input class="vslink" id="lvLink" readonly dir="ltr" value="${PLAY_URL}?r=${Live.room}" aria-label="${T('lv_share')}">` : ''}</div>
@@ -4194,18 +4242,19 @@ const LV_ICON = {
   podium:n => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 4h9l5 16h-9zM44 4h-9l-5 16h9z" fill="#2fb3ff" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="40" r="18" fill="${LV_MEDAL[n - 1] || '#d08a4a'}" stroke="#1d2a44" stroke-width="3"/><circle cx="32" cy="40" r="12" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.5"/><text x="32" y="47.5" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="800" font-size="20" fill="#1d2a44">${n}</text></svg>`,
   draw:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 24l12-6 10 4-10 18-12-4z" fill="#ffb36b" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><path d="M60 24l-12-6-12 5 2 4 8-2 8 15 6-2z" fill="#7cc6ff" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><path d="M16 40l6 6c2 2 5 0 4-2 2 2 5 0 4-2 2 2 5 0 4-2 2 2 5 0 3-3l-9-11-8 3c-2 1-4-1-3-3l5-6" fill="#ffd9b0" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/></svg>' };
 function lvShow(res, forfeit){
-  const L = openLayer('lvres'); if (!L) return; const sh = document.createElement('div'); sh.dataset.nav = 'lvres'; sh.className = 'sheet vsres res-' + res + (SET.calm ? ' calm' : '');
+  const L = openLayer('lvres'); if (!L) return; const sh = document.createElement('div'), multi = Live.opps.length > 1; sh.dataset.nav = 'lvres'; sh.className = 'sheet vsres res-' + res + (multi ? ' multi' : '') + (SET.calm ? ' calm' : '');
   const bits = res === 'win' ? Array.from({ length:28 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * .18}s;--c:${['#ff48b0', '#ffd23f', '#2fb3ff', '#00c27a', '#ff7a2f', '#a68bff'][i % 6]};--r:${(i * 53) % 360}deg"></i>`).join('')
-    : res === 'podium' ? Array.from({ length:16 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * .22}s;--c:${LV_MEDAL[(Live.place || 2) - 1]};--r:${(i * 53) % 360}deg"></i>`).join('')
+    : res === 'podium' ? Array.from({ length:26 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${1.6 + (i % 7) * .2}s;--c:${['#ff48b0', '#ffd23f', '#2fb3ff', '#00c27a', '#ffffff', '#a68bff'][i % 6]};--r:${(i * 53) % 360}deg"></i>`).join('')
     : res === 'lose' ? Array.from({ length:22 }, (_, i) => `<i style="--x:${(i * 41) % 100}%;--d:${(i % 11) * .13}s"></i>`).join('')
     : Array.from({ length:14 }, (_, i) => `<i style="--x:${(i * 29 + 7) % 100}%;--d:${(i % 7) * .25}s"></i>`).join('');
-  sh.innerHTML = `<div class="vshero"><div class="vsrays" aria-hidden="true"></div><div class="vsfx" aria-hidden="true">${bits}</div><div class="vsicon">${res === 'podium' ? LV_ICON.podium(Live.place) : LV_ICON[res]}</div><h2>${res === 'podium' ? T('lv_place', { n:Live.place }) : T('lv_' + res)}</h2><p>${forfeit ? T('lv_forfeit') : res === 'lose' && Live.opps.length > 1 ? T('lv_lose_p', { n:Live.place }) : T('lv_' + res + '_s')}</p></div>
-    ${lvCompare()}
+  sh.innerHTML = `<div class="vshero"><div class="vsrays" aria-hidden="true"></div><div class="vsfx" aria-hidden="true">${bits}</div>${multi ? '' : `<div class="vsicon">${res === 'podium' ? LV_ICON.podium(Live.place) : LV_ICON[res]}</div>`}<h2>${res === 'podium' ? T('lv_place', { n:Live.place }) : T('lv_' + res)}</h2><p>${forfeit ? T('lv_forfeit') : res === 'lose' && multi ? T('lv_lose_p', { n:Live.place }) : T('lv_' + res + '_s')}</p>${multi ? lvPodium() : ''}</div>
+    ${multi ? lvRest() : lvCompare()}
     <p class="daily">${T('duel_rec', duelRec())}</p><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
     <div class="acts"><button class="ctl" type="button" id="lvHome">${T('lv_home')}</button><button class="ctl primary" type="button" id="lvAgain">${T('lv_new')}</button></div>`;
   L.appendChild(sh);
   sh.querySelector('#lvHome').addEventListener('click', () => { liveQuit(); closeShop(); ls.set('sekme-mode', 'free'); newGame('free'); openAtlas(); });
   sh.querySelector('#lvAgain').addEventListener('click', () => { liveQuit(); closeShop(); ls.set('sekme-mode', 'free'); newGame('free'); lbTab = 'duel'; openBoard(); });
+  if (multi && !SET.calm){ [196, 247, 294].forEach((f, i) => setTimeout(() => blip(f, .12, 'square', .05), 300 + i * 450)); setTimeout(() => { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, .2, 'triangle', .07), i * 90)); buzz([30, 30, 60]); }, 1700); }
   if (res === 'podium'){ [523, 659, 784].forEach((f, i) => setTimeout(() => blip(f, .2, 'triangle', .07), 120 + i * 120)); buzz([30, 40]); }
   else if (res === 'win'){ sCard(); [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => blip(f, .22, 'triangle', .08), 120 + i * 110)); buzz([30, 40, 70]); try{ Logo.play(); }catch(e){} }
   else if (res === 'lose'){ [392, 349, 311, 262].forEach((f, i) => setTimeout(() => blip(f, .28, 'sine', .07), 150 + i * 180)); buzz([120]); shake = 8; }
@@ -4218,12 +4267,12 @@ function lvVsBar(){
   const c = Live.cfg, me = lvScore({ turn:S.turn, broken:S.broken }); let h;
   if (Live.opps.length > 1){
     const all = lvBoard(), mine = all.find(r => r.me);
-    h = `<span class="vsp me${mine.place === 1 ? ' lead' : ''}"><i>${ini(pname())}</i><b>${T('lv_you')}<small>#${mine.place}/${all.length}</small></b><em>${fmtN(me)}</em></span>` + all.filter(r => !r.me).map(r => { const st = lvState(r); return `<span class="vsq s-${st}${r.place === 1 && !r.gone ? ' lead' : ''}" title="${escH(r.name)}"><i>${ini(r.name)}</i><em>${r.gone ? '–' : fmtN(lvScore(r))}</em></span>`; }).join('');
+    h = `<span class="vsp me${mine.place === 1 ? ' lead' : ''}"><i>${avIn(null, true)}</i><b>${T('lv_you')}<small>#${mine.place}/${all.length}</small></b><em>${fmtN(me)}</em></span>` + all.filter(r => !r.me).map(r => { const st = lvState(r); return `<span class="vsq s-${st}${r.place === 1 && !r.gone ? ' lead' : ''}" title="${escH(r.name)}"><i>${avIn(r)}</i><em>${r.gone ? '–' : fmtN(lvScore(r))}</em></span>`; }).join('');
     el.classList.add('many');
   } else {
     const o = Live.opps[0], st = lvState(o), op = lvScore(o);
     const sub = !o ? '' : st !== 'play' ? T('lv_st_' + st) : lvSub(o);
-    h = `<span class="vsp me${me > op ? ' lead' : ''}"><i>${ini(pname())}</i><b>${T('lv_you')}</b><em>${fmtN(me)}</em></span><span class="vsx">VS</span><span class="vsp op s-${st}${op > me ? ' lead' : ''}"><em>${o ? fmtN(op) : '–'}</em><b>${o ? escH(o.name) : T('lv_waiting')}<small>${sub}</small></b><i>${o ? ini(o.name) : '?'}</i></span>`;
+    h = `<span class="vsp me${me > op ? ' lead' : ''}"><i>${avIn(null, true)}</i><b>${T('lv_you')}</b><em>${fmtN(me)}</em></span><span class="vsx">VS</span><span class="vsp op s-${st}${op > me ? ' lead' : ''}"><em>${o ? fmtN(op) : '–'}</em><b>${o ? escH(o.name) : T('lv_waiting')}<small>${sub}</small></b><i>${o ? avIn(o) : '?'}</i></span>`;
     el.classList.remove('many');
   }
   if (el.dataset.h !== h){ el.dataset.h = h; el.innerHTML = h; }
