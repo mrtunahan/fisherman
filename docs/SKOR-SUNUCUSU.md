@@ -17,7 +17,7 @@ Odalar 24 saat sonra veritabanından kendiliğinden silinir.
 
 ## Neden bir alan adı gerekiyor?
 
-Android uygulamaları yalnızca **HTTPS** adreslerine bağlanır. HTTPS sertifikası almak için bir alan adı gerekir; çıplak IP adresiyle (84.46.241.81) olmaz. İki seçenek:
+Android uygulamaları yalnızca **HTTPS** adreslerine bağlanır. HTTPS sertifikası almak için bir alan adı gerekir; çıplak IP adresiyle (84.46.241.81) olmaz. Şu an ücretsiz `84-46-241-81.sslip.io` adresi kullanılıyor (kayıt gerekmez, IP'ye kendiliğinden gider). Diğer seçenekler:
 
 - Kendi alan adın varsa bir alt alan aç, örneğin `oyun.alanadin.com`, ve DNS'te sunucunun IP'sine yönlendir (A kaydı).
 - Alan adın yoksa ücretsiz bir alt alan adı kullan, örneğin duckdns.org.
@@ -147,13 +147,13 @@ Kontrol: tarayıcıda `https://oyun.alanadin.com/api/health` açılmalı.
 
 ## 4. Oyunda aç
 
-Oyunun kaynağında (`src/hooook.html`) `const API_URL = '' || ...` satırını bul ve baştaki `''` yerine adresini yaz:
+Oyunun kaynağında (`src/hooook.html`) `const API_SERVER = '...'` satırına sunucunun adresini yaz:
 
 ```
-const API_URL = 'https://oyun.alanadin.com' || ...
+const API_SERVER = 'https://84-46-241-81.sslip.io';
 ```
 
-(Satırın geri kalanı yalnızca testlerin yerel sunucu kullanması içindir, dokunma.)
+Şu an bu adres yazılı. Alan adı alırsan yalnızca bu satırı değiştirmen yeter. `#debug` ile açılan sürüm (testler) canlı sunucuya bağlanmaz.
 
 Sonra yeni sürüm derle. Oyunda:
 

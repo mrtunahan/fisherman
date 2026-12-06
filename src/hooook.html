@@ -3918,7 +3918,8 @@ function badgeList(){
    or through the shared database inside the Claude viewer. With neither, the duel is off and says why. */
 const PLAY_URL = 'https://mrtunahan.github.io/fisherman/play/';
 const DM_LIST = ['far', 'rounds', 'time'], DR_N = { lo:3, hi:100, def:15 }, DR_M = { lo:.5, hi:15, def:3 };
-const duelNet = () => API_URL ? 'api' : Board.kind === 'claude' ? 'claude' : '';
+// inside the Claude viewer the duel always uses the viewer's own database (the viewer may block outside requests)
+const duelNet = () => window.claude && window.claude.use ? (Board.kind === 'claude' ? 'claude' : '') : API_URL ? 'api' : '';
 const ROOM_AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', STALE = 25000;
 const newRoom = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), x => ROOM_AB[x & 31]).join('');
 const roomOk = s => /^[A-Z2-9]{6}$/.test(s);
@@ -4363,7 +4364,8 @@ function musicSync(){
 }
 
 /* ---------- Online leaderboard and cloud backup on your own server (off until API_URL is set) ---------- */
-const API_URL = '' || (location.hash.startsWith('#debug') && ls.get('sekme-apiurl', '')) || '';   // set the first '' to e.g. 'https://oyun.alanadin.com' ; see docs/SKOR-SUNUCUSU.md (tests point #debug builds at a local server)
+const API_SERVER = 'https://84-46-241-81.sslip.io';   // the game's own server; see docs/SKOR-SUNUCUSU.md
+const API_URL = location.hash.startsWith('#debug') ? ls.get('sekme-apiurl', '') : API_SERVER;   // #debug builds (tests) never touch the live server unless a test points them at one
 const pid = (() => { let v = ls.get('sekme-pid', ''); if (!v){ v = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, '0')).join(''); ls.set('sekme-pid', v); } return v; })();
 const pname = () => ls.get('sekme-pname', '') || T('lb_anon') + ' ' + pid.slice(0, 4).toUpperCase();
 async function api(path, body){
