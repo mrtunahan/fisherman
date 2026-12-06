@@ -27,13 +27,16 @@ Her dil için `store/<dil>/` klasöründe:
 
 | Dosya | Ölçü | Play Console alanı |
 |---|---|---|
-| `screenshot-1.png` … `screenshot-6.png` | 1080 × 1920 | Telefon ekran görüntüleri (sırayla yükle) |
+| `screenshot-1.png` … `screenshot-8.png` | 1080 × 1920 (9:16) | Telefon ekran görüntüleri (sırayla yükle, 8'in hepsi) |
+| `fold-1x1.png` | 1800 × 1800 (1:1) | Katlanabilir: açık ekran 1:1 |
+| `fold-4x3.png` | 2048 × 1536 (4:3) | Katlanabilir: açık ekran 4:3 |
+| `fold-10x16.png` | 1200 × 1920 (10:16) | Katlanabilir: dış ekran 10:16 |
 | `feature-graphic.png` | 1024 × 500 | Öne çıkan grafik |
 | `store/icon-512.png` | 512 × 512 | Uygulama simgesi (yeni Hookly simgesi; köşeleri Play kendisi yuvarlar) |
 
-Ekran görüntüsü başlıkları: 1) Nişan al, sektir, hepsini yakala · 2) Bossları yen, yeni haritayı aç · 3) 10 dünya, 220 sevimli yaratık · 4) Kaptanını seç, yem gücünü büyüt · 5) 180 saniye, dünya sıralaması · 6) Arkadaşına bağlantıyla meydan oku.
+Ekran görüntüsü başlıkları: 1) Nişan al, sektir, hepsini yakala · 2) Bossları yen, yeni haritayı aç · 3) 25 harita, tek macera yolu · 4) 2. Kaptan atışını aynen tekrarlar · 5) Arkadaşlarınla canlı düello · 6) Kürsüye çık, rövanş iste · 7) Kaptanını seç, yem gücünü büyüt · 8) 180 saniye, dünya sıralaması.
 
-İlk iki ekran görüntüsü en önemlisi: arama sonuçlarında çoğu zaman sadece onlar görünür. Bu yüzden ilk ikisi oyunun kendisini (nişan alma ve boss) gösteriyor.
+İlk iki ekran görüntüsü en önemlisi: arama sonuçlarında çoğu zaman sadece onlar görünür. Bu yüzden ilk ikisi oyunun kendisini (nişan alma ve boss) gösteriyor. Canlı düello ekranları (5 ve 6) yerel sunucu açılarak 4 oyunculu gerçek bir odada çekilir (`tools/store-duel-shots.js`).
 
 Görselleri yeniden üretmek için: `npm run store-images` (ya da tek dil için `node tools/store-images.js tr`).
 

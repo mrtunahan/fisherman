@@ -1,23 +1,27 @@
-// Localized Play Store images: 6 marketing screenshots (1080x1920, a headline over a framed game screen)
+// Localized Play Store images: 8 marketing screenshots (1080x1920, a headline over a framed game screen)
 // and a feature graphic (1024x500) per language. Run: npm run store-images
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
+const duelShots = require('./store-duel-shots');
 const ROOT = path.resolve(__dirname, '..'), PAGE = 'file://' + path.join(ROOT, 'www/index.html'), FONTS = 'file://' + path.join(ROOT, 'www/fonts/fonts.css');
 
 // headline per screenshot and language; keep them short (two lines at most)
 const CAP = {
-  tr:['Nişan al, sektir,\nhepsini yakala!', 'Bossları yen,\nyeni haritayı aç', '10 dünya,\n220 sevimli yaratık', 'Kaptanını seç,\nyem gücünü büyüt', '180 saniye,\ndünya sıralaması', 'Arkadaşına\nbağlantıyla meydan oku'],
-  en:['Aim, bounce,\ncatch them all!', 'Beat the bosses,\nopen the next map', '10 worlds,\n220 cute creatures', 'Pick a captain,\npower up your bait', '180 seconds,\nworld ranking', 'Challenge friends\nwith a link'],
-  es:['¡Apunta, rebota\ny atrápalos!', 'Vence a los jefes,\nabre el mapa', '10 mundos,\n220 criaturas', 'Elige capitán,\nmejora tu cebo', '180 segundos,\nranking mundial', 'Reta a tus amigos\ncon un enlace'],
-  pt:['Mire, quique e\npegue todos!', 'Vença os chefes,\nabra o mapa', '10 mundos,\n220 criaturas', 'Escolha o capitão,\nfortaleça a isca', '180 segundos,\nranking mundial', 'Desafie amigos\ncom um link'],
-  de:['Zielen, abprallen,\nalle fangen!', 'Bosse besiegen,\nneue Karte öffnen', '10 Welten,\n220 süße Wesen', 'Kapitän wählen,\nKöder verstärken', '180 Sekunden,\nWeltrangliste', 'Fordere Freunde\nper Link heraus'],
-  ar:['صوّب وارتدّ\nواصطدها كلها!', 'اهزم الزعماء\nوافتح الخريطة', '10 عوالم\nو220 مخلوقًا', 'اختر قبطانك\nوقوِّ طُعمك', '180 ثانية\nوترتيب عالمي', 'تحدَّ أصدقاءك\nبرابط'],
+  tr:['Nişan al, sektir,\nhepsini yakala!', 'Bossları yen,\nyeni haritayı aç', '25 harita,\ntek macera yolu', '2. Kaptan atışını\naynen tekrarlar!', 'Arkadaşlarınla\ncanlı düello', 'Kürsüye çık,\nrövanş iste!', 'Kaptanını seç,\nyem gücünü büyüt', '180 saniye,\ndünya sıralaması'],
+  en:['Aim, bounce,\ncatch them all!', 'Beat the bosses,\nopen the next map', '25 maps,\none adventure road', 'A second captain\nrepeats your throws!', 'Live duels\nwith your friends', 'Climb the podium,\ncall a rematch!', 'Pick a captain,\npower up your bait', '180 seconds,\nworld ranking'],
+  es:['¡Apunta, rebota\ny atrápalos!', 'Vence a los jefes,\nabre el mapa', '25 mapas,\nuna gran aventura', '¡Un 2.º capitán\nrepite tus tiros!', 'Duelos en vivo\ncon tus amigos', '¡Sube al podio,\npide la revancha!', 'Elige capitán,\nmejora tu cebo', '180 segundos,\nranking mundial'],
+  pt:['Mire, quique e\npegue todos!', 'Vença os chefes,\nabra o mapa', '25 mapas,\numa grande aventura', 'Um 2º capitão\nrepete seus lances!', 'Duelos ao vivo\ncom seus amigos', 'Suba ao pódio,\npeça revanche!', 'Escolha o capitão,\nfortaleça a isca', '180 segundos,\nranking mundial'],
+  de:['Zielen, abprallen,\nalle fangen!', 'Bosse besiegen,\nneue Karte öffnen', '25 Karten,\nein Abenteuerweg', 'Ein 2. Kapitän\nwiederholt deine Würfe!', 'Live-Duelle\nmit Freunden', 'Aufs Podest,\nRevanche fordern!', 'Kapitän wählen,\nKöder verstärken', '180 Sekunden,\nWeltrangliste'],
+  ar:['صوّب وارتدّ\nواصطدها كلها!', 'اهزم الزعماء\nوافتح الخريطة', '25 خريطة\nفي طريق مغامرة واحد', 'قبطان ثانٍ\nيكرر رمياتك!', 'مبارزات مباشرة\nمع أصدقائك', 'اصعد إلى المنصة\nواطلب الثأر!', 'اختر قبطانك\nوقوِّ طُعمك', '180 ثانية\nوترتيب عالمي'],
 };
 const TAG = { tr:'Topu fırlat · sektir · yakala', en:'Throw · bounce · catch', es:'Lanza · rebota · atrapa', pt:'Lance · quique · pegue', de:'Werfen · abprallen · fangen', ar:'ارمِ · ارتدّ · اصطد' };
 const SUB = { tr:'At ve Kır', en:'Cast & Break', es:'Lanza y Rompe', pt:'Lança e Quebra', de:'Werfen & Brechen', ar:'ارمِ واكسر' };
 // FEATURE_ONLY=1 npm run store-images  → only the feature graphics (fast; the screenshots stay as they are)
 const FEATURE_ONLY = !!process.env.FEATURE_ONLY;
-const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#efe7f6', '#f8e8ec', '#e4eef3'];
+// pages are opened from a file so the local fonts load (setContent leaves them on about:blank, where file:// fonts are blocked)
+const TMP = path.join(require('os').tmpdir(), 'hookly-store-page.html');
+const show = async (pg, html) => { fs.writeFileSync(TMP, html); await pg.goto('file://' + TMP); };
+const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#fbeccb', '#e4eef3', '#efe7f6', '#f8e8ec', '#dcefe4'];
 
 (async () => {
   const b = await chromium.launch({ args:['--allow-file-access-from-files'] }); const errs = [];
@@ -44,22 +48,30 @@ const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#efe7f6', '#f8e8ec', '#e4eef3'];
     // 2. a boss in the castle, balls flying
     await setup('castle'); await board([[2, 0, 9000, null, { sz:2, boss:true }], [0, 0, 400, 'armor'], [5, 0, 310], [6, 1, 250, 'slide'], [0, 2, 330], [4, 2, 500, 'split'], [1, 3, 120], [6, 3, 180]], { turn:50, balls:60 });
     await p.evaluate(() => { window.__sk.shoot(64); for (let i = 0; i < 34; i++) window.__sk.tick(.033); }); await p.waitForTimeout(120); raw.push(await p.screenshot());
-    // 3. ten worlds
+    // 3. the 25-map adventure road
     await setup('samurai'); await p.evaluate(() => window.__sk.worlds()); await p.waitForTimeout(1900); raw.push(await p.screenshot());
-    // 4. captains and bait powers
+    // 4. the second captain joins the board and mirrors the throw
+    await setup('sea'); await board([[0, 0, 140], [1, 0, 200], [2, 0, 90], [4, 0, 180], [5, 0, 260, 'armor'], [6, 0, 120], [0, 1, 60], [1, 1, 80, 'heal'], [3, 1, 70], [5, 1, 110], [6, 1, 90], [2, 2, 40], [4, 2, 55], [6, 2, 30, null, { gold:true }], [1, 3, 25], [3, 3, 35]], { turn:22, balls:24 });
+    await p.evaluate(() => window.__sk.take('mate')); await p.waitForTimeout(1500);
+    await p.evaluate(() => { window.__sk.shoot(62); for (let i = 0; i < 16; i++) window.__sk.tick(.033); }); await p.waitForTimeout(150); raw.push(await p.screenshot());
+    // 5-6. a live duel with four players, then the podium
+    { const d = await duelShots(b, lang, 'egypt', async H => { await H.evaluate(() => { const L = document.getElementById('layer'); L.replaceChildren(); L.hidden = true; });
+        await H.evaluate(([rows]) => { const K = window.__sk, S = K.state(); S.blocks = []; S.obs = [];
+          rows.forEach(([c, r, h, mod]) => S.blocks.push({ c, r, hp:Math.round(h * .8), max:h, type:'n', burn:0, flash:0, yo:0, xo:0, dead:false, dir:c % 2 ? 1 : -1, ph:c * 1.7 + r, v:(c + r) % 3 === 1 ? 1 : 0, mod, armor:mod === 'armor' })); S.phase = 'aim'; },
+          [[[0, 0, 70], [1, 0, 95], [3, 0, 60, 'armor'], [4, 0, 120], [6, 0, 85], [0, 1, 40], [2, 1, 55], [3, 1, 30], [5, 1, 75, 'split'], [1, 2, 25], [4, 2, 35], [6, 2, 20], [2, 3, 15]]]);
+        const box = await H.locator('canvas').boundingBox(); await H.mouse.move(box.x + box.width * .5, box.y + box.height * .45); await H.mouse.down(); await H.mouse.move(box.x + box.width * .62, box.y + box.height * .74, { steps:6 }); await H.waitForTimeout(250); });
+      raw.push(d.play, d.podium); }
+    // 7. captains and bait powers
     await setup('arena'); await p.evaluate(() => window.__sk.shopTab('fish')); await p.waitForTimeout(500); raw.push(await p.screenshot());
-    // 5. time attack: the clock in the middle, a +5 s clock on the board
+    // 8. time attack: the clock in the middle, a +5 s clock on the board
     await setup('viking'); await p.evaluate(() => window.__sk.mode('time')); await p.waitForTimeout(300); await board([[0, 0, 60], [2, 0, 80], [3, 0, 45], [5, 0, 70], [1, 1, 40], [4, 1, 55, 'armor'], [6, 1, 30], [0, 2, 25], [3, 2, 35], [5, 3, 20]], { turn:14, balls:18, obs:[{ c:2, r:4, kind:'clock', id:7, yo:0 }] });
     await p.evaluate(() => { const S = window.__sk.state(); S.timeLeft = 97.4; S.broken = 42; S.paid = true; window.__sk.tick(.01); }); await p.waitForTimeout(300); raw.push(await p.screenshot());
-    // 6. duel invitation over the egypt board
-    await setup('egypt');
-    await p.goto(PAGE.replace('index.html', 'index.html?d=HK8C0FFEET88') + '#debug'); await p.waitForTimeout(1600); await p.addStyleTag({ content:'#toast{display:none!important}' }); raw.push(await p.screenshot());
     await p.close();
     // compose each screenshot: headline on a coloured ground, the game in a rounded phone frame
     const c = await b.newPage({ viewport:{ width:1080, height:1920 } });
     for (let i = 0; i < raw.length; i++){
       const rtl = lang === 'ar', cap = CAP[lang][i].split('\n').map(s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('<br>');
-      await c.setContent(`<!doctype html><html dir="${rtl ? 'rtl' : 'ltr'}"><head><link rel="stylesheet" href="${FONTS}"><style>
+      await show(c, `<!doctype html><html dir="${rtl ? 'rtl' : 'ltr'}"><head><link rel="stylesheet" href="${FONTS}"><style>
         html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:${BG[i]}}
         .cap{position:absolute;left:70px;right:70px;top:70px;height:250px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 82px/1.08 'Fredoka','IBM Plex Sans Arabic',sans-serif;color:#1f1d1a;letter-spacing:-.01em}
         .ph{position:absolute;left:50%;top:360px;transform:translateX(-50%);width:720px;height:1558px;border:8px solid #1f1d1a;border-radius:64px;overflow:hidden;box-shadow:14px 18px 0 #1f1d1a;background:#ece6d9}
@@ -70,6 +82,20 @@ const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#efe7f6', '#f8e8ec', '#e4eef3'];
       await c.screenshot({ path:path.join(out, `screenshot-${i + 1}.png`) });
     }
     await c.close();
+    // foldables: Play asks for 1:1 and 4:3 (unfolded) and 10:16 (outer screen); several phones side by side on the wide ones
+    const FOLD = [['fold-1x1.png', 1800, 1800, [0, 4], 0], ['fold-4x3.png', 2048, 1536, [2, 3, 5], 2], ['fold-10x16.png', 1200, 1920, [1], 1]];
+    for (const [name, W, H, idx, ci] of FOLD){
+      const f = await b.newPage({ viewport:{ width:W, height:H } }), rtl = lang === 'ar', cap = CAP[lang][ci].replace('\n', ' ').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const ph = Math.round(H - 420), pw = Math.round(ph * 390 / 844);
+      await show(f, `<!doctype html><html dir="${rtl ? 'rtl' : 'ltr'}"><head><link rel="stylesheet" href="${FONTS}"><style>
+        html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:${BG[ci]}}
+        .cap{position:absolute;left:60px;right:60px;top:50px;height:230px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 ${idx.length > 1 ? 84 : 78}px/1.08 'Fredoka','IBM Plex Sans Arabic',sans-serif;color:#1f1d1a}
+        .row{position:absolute;left:0;right:0;top:320px;display:flex;justify-content:center;gap:70px;direction:ltr}
+        .ph{width:${pw}px;height:${ph}px;border:8px solid #1f1d1a;border-radius:56px;overflow:hidden;box-shadow:14px 18px 0 #1f1d1a;background:#ece6d9}
+        .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+      </style></head><body><div class="cap">${cap}</div><div class="row">${idx.map(i => `<div class="ph"><img src="data:image/png;base64,${raw[i].toString('base64')}"></div>`).join('')}</div></body></html>`);
+      await f.evaluate(() => document.fonts.ready); await f.waitForTimeout(150); await f.screenshot({ path:path.join(out, name) }); await f.close();
+    }
     }
     // feature graphic: the icon, the name, the store subtitle and the line over a parade of creatures
     const g = await b.newPage({ viewport:{ width:1024, height:500 } });

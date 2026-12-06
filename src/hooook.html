@@ -4318,7 +4318,10 @@ function lvVsBar(){
   if (el.dataset.h !== h){ el.dataset.h = h; el.innerHTML = h; }
 }
 const lvTop = () => lvBoard().filter(r => !r.me && !r.gone)[0];
-function lvLine(){ const o = lvTop(); return !o ? T('duel_opp_wait') : T(Live.opps.length > 1 ? 'lv_lead' : 'duel_opp_l', { n:escH(o.name) + ' · ' + fmtN(lvScore(o)) }); }
+function lvLine(){ const o = lvTop(); if (!o) return T('duel_opp_wait'); const multi = Live.opps.length > 1, me = multi && lvBoard().find(r => r.me);
+  // in a group room the leader line names whoever is first, the player included
+  const L = me && me.place === 1 ? { name:T('lv_you'), r:me } : { name:o.name, r:o };
+  return T(multi ? 'lv_lead' : 'duel_opp_l', { n:escH(L.name) + ' · ' + fmtN(lvScore(L.r)) }); }
 /* a room link (?r=CODE) joins straight away; the Claude viewer's database can take a moment to connect */
 function lvInvite(tries){
   let code = ''; try{ code = new URLSearchParams(location.search).get('r') || ''; if (!code && /[#&]r=/.test(location.hash)) code = location.hash.split('r=')[1].slice(0, 6); }catch(e){}
