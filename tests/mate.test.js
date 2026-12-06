@@ -16,11 +16,12 @@ const { chromium } = require('playwright');
   if (!got) fail('mate never offered');
   await p.waitForTimeout(400); if (!(await p.evaluate(() => !!document.querySelector('.pkmate')))) fail('no captain on the card');
   await p.screenshot({ path:path.join(OUT, 'mate_pick.png') });
+  { const r = await p.evaluate(() => [...document.querySelectorAll('.pkc .pkart')].map(e => { const b = e.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; })); console.log('card art sizes', JSON.stringify(r)); if (new Set(r.map(x => x.join())).size !== 1) fail('card art sizes differ ' + JSON.stringify(r)); }
   await p.evaluate(() => window.__sk.take('mate'));
   const st = () => p.evaluate(() => { const M = window.__sk.state().mate; return M && { st:M.st, k:Math.round(M.k * 100) / 100, t:Math.round(M.t * 10) / 10, aim:!!M.aim }; });
-  await p.waitForTimeout(450); await p.screenshot({ path:path.join(OUT, 'mate_rise.png') });
+  await p.waitForTimeout(500); await p.screenshot({ path:path.join(OUT, 'mate_rise.png') });
   let m = await st(); console.log('rising', m); if (!m || m.st !== 'up') fail('not rising ' + JSON.stringify(m));
-  await p.waitForTimeout(800); m = await st(); if (!m || m.st !== 'on') fail('not up ' + JSON.stringify(m));
+  await p.waitForTimeout(1200); m = await st(); if (!m || m.st !== 'on') fail('not up ' + JSON.stringify(m));
   // the clock does not run while aiming
   await p.waitForTimeout(1000); m = await st(); if (m.t !== 20) fail('clock ran while aiming ' + m.t);
   // throw, then hold the screen up and to the side: the mate throws there
@@ -33,10 +34,15 @@ const { chromium } = require('playwright');
   await p.screenshot({ path:path.join(OUT, 'mate_throw.png') });
   await p.mouse.up(); m = await st(); if (m.aim) fail('still aiming after release');
   if (!(m.t < 20)) fail('clock did not run while throwing');
+  // the main boat moves next to him: he slides away and they never overlap
+  await p.evaluate(() => { const S = window.__sk.state(); S.launchX = S.mate.x + 20; if (S.nextX !== null) S.nextX = S.launchX; });
+  await p.waitForTimeout(900);
+  { const d = await p.evaluate(() => { const S = window.__sk.state(); const lx = S.phase === 'fire' && S.toFire <= 0 && S.nextX !== null ? S.nextX : S.launchX; return Math.abs(S.mate.x - lx); }); console.log('gap', Math.round(d)); if (d < 120) fail('captains overlap, gap ' + d); }
+  await p.screenshot({ path:path.join(OUT, 'mate_gap.png') });
   // the clock runs out: he dives and is gone
   await p.evaluate(() => { window.__sk.state().mate.t = .2; });
   await p.waitForTimeout(500); m = await st(); console.log('diving', m); if (!m || m.st !== 'down') fail('not diving');
   await p.screenshot({ path:path.join(OUT, 'mate_dive.png') });
-  await p.waitForTimeout(1200); m = await st(); if (m) fail('mate still there ' + JSON.stringify(m));
+  await p.waitForTimeout(1600); m = await st(); if (m) fail('mate still there ' + JSON.stringify(m));
   console.log('errors', errs); await b.close(); process.exit(errs.length ? 1 : 0);
 })().catch(e => { console.log('FAIL', e); process.exit(1); });

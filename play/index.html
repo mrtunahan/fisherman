@@ -1272,7 +1272,7 @@ html[data-world="space"] .mapnm.low{background-color:var(--pink);background-imag
 .pkburst{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.16) 0 8deg,transparent 8deg 22deg)}
 .pkfx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pko{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.pko.pkmate{left:50%;top:44%;width:56%;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#fff8e6;animation:pkMate 2.4s ease-in-out infinite}@keyframes pkMate{0%,100%{transform:translate(-50%,-44%)}50%{transform:translate(-50%,-56%)}}@media (prefers-reduced-motion:reduce){.pko.pkmate{animation:none}}
+.pkart.pkmatec{aspect-ratio:16/10;align-self:center}.pko.pkmate{left:50%;top:44%;width:42%;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#fff8e6;animation:pkMate 2.4s ease-in-out infinite}@keyframes pkMate{0%,100%{transform:translate(-50%,-44%)}50%{transform:translate(-50%,-56%)}}@media (prefers-reduced-motion:reduce){.pko.pkmate{animation:none}}
 .pkb{border-radius:50%}
 .pki{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;display:grid;place-items:center;border:2.5px solid var(--pk-ink);border-radius:50%;background:#fffdf8;color:var(--pk-ink);box-shadow:0 3px 6px rgba(0,0,0,.25)}
 .pki svg{width:62%!important;height:62%!important;stroke-width:2.4;display:block}
@@ -2782,7 +2782,7 @@ function pkArt(k, badge = ''){
   if (PK_IMG.has(k)) return `<div class="pkart pkpic" aria-hidden="true" style="--a:${CARDS[k].color}"><img alt="" src="ui/pw-${k}.webp" decoding="async" draggable="false">${badge}`
     + (k === 'reinforce' ? `<b class="pkx" dir="ltr">+${reinforceN()}</b>` : k === 'time' ? `<b class="pkx" dir="ltr">+${TA_CARD}s</b>` : '') + '</div>';
   if (k === 'mate'){ let cap = ''; try { cap = charThumb(fisherOf(S && S.fisher || selId())); } catch(e){}
-    return `<div class="pkart" aria-hidden="true" style="--a:${CARDS[k].color};--scn:url(${atPic(WORLD)})"><i class="pkscn"></i>${badge}<i class="pkburst"></i>`
+    return `<div class="pkart pkmatec" aria-hidden="true" style="--a:${CARDS[k].color};--scn:url(${atPic(WORLD)})"><i class="pkscn"></i>${badge}<i class="pkburst"></i>`
       + (cap ? `<img class="pko pkmate" alt="" src="${cap}" draggable="false">` : `<span class="pki" style="left:50%;top:46%;width:50%">${svg('mate')}</span>`)
       + `<svg class="pkfx" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 74Q12 66 25 74T50 74T75 74T100 74V100H0z" fill="#7fd3e6"/><path d="M0 74Q12 66 25 74T50 74T75 74T100 74" fill="none" stroke="#fff" stroke-width="3"/><g fill="#e6faff"><circle cx="22" cy="62" r="3"/><circle cx="78" cy="60" r="2.5"/><circle cx="70" cy="52" r="2"/></g></svg><b class="pkx" dir="ltr">${MATE_T}s</b></div>`; }
   const A = PK_ART[k] || { i:[[k, 50, 50, 50]] }, D = MAPDEF[WORLD], list = D.list.filter(x => !x.big), orb = skinOrb(skinNow());
@@ -7198,7 +7198,7 @@ const ARC_TILE = { blob:ARC_GREEN, bat:ARC_PINK, wisp:ARC_LILAC, ghost:ARC_LILAC
 const MATE_T = 20;
 function callMate(){
   if (S.mate && S.mate.st !== 'down'){ S.mate.t += MATE_T; toast(T('mate_more', { n:MATE_T }), 2200); return; }
-  const x = S.launchX < W / 2 ? W * .74 : W * .26;
+  const x = mateSpot(mainX());
   S.mate = { x, t:MATE_T, k:S.mate ? S.mate.k : 0, st:'up', aim:null, fireT:0, cast:0 };
   mateSplash(x, true); toast(T('mate_up'), 2800);
   blip(160, .55, 'sine', .09, 3.2); setTimeout(() => blip(520, .18, 'triangle', .07, 1.5), 420); buzz([20, 30, 40]);
@@ -7211,10 +7211,23 @@ function mateSplash(x, up){
 }
 function mateDive(){ const M = S.mate; if (!M || M.st === 'down') return; M.st = 'down'; M.aim = null; mateAiming = false; mateSplash(M.x, false); toast(T('mate_bye'), 1800); blip(520, .5, 'sine', .08, .3); }
 function mateDir(px, py){ const M = S.mate, dx = px - M.x, dy = py - (FLOOR - 40); if (dy > -6) return null; let a = Math.atan2(-dy, dx); a = Math.max(MIN_ANG, Math.min(Math.PI - MIN_ANG, a)); return { x:Math.cos(a), y:-Math.sin(a) }; }
+const MATE_GAP = 125;
+const mainX = () => S.phase === 'fire' && S.toFire <= 0 && S.nextX !== null ? S.nextX : S.launchX;
+// the spot for the second captain: on the roomier side of the main boat, at least a boat and a half away from it
+function mateSpot(lx, cur){
+  const lo = 48, hi = W - 48, l = Math.max(lo, lx - MATE_GAP), r = Math.min(hi, lx + MATE_GAP);
+  if (cur != null && Math.abs(cur - lx) >= MATE_GAP) return cur;
+  const canL = lx - MATE_GAP >= lo, canR = lx + MATE_GAP <= hi;
+  if (cur != null && canL && canR) return cur < lx ? l : r;
+  if (canL && canR) return lx < W / 2 ? Math.max(r, Math.min(hi, W * .74)) : Math.min(l, Math.max(lo, W * .26));
+  return canR ? r : l;
+}
 function stepMate(dt){
   const M = S.mate; if (!M) return;
-  if (M.st === 'up'){ M.k = Math.min(1, M.k + dt / .9); if (M.k >= 1) M.st = 'on'; }
-  else if (M.st === 'down'){ M.k -= dt / .9; if (M.k <= 0){ S.mate = null; return; } }
+  { const to = mateSpot(mainX(), M.x), d = to - M.x; if (Math.abs(d) > .5) M.x += Math.sign(d) * Math.min(Math.abs(d), 320 * dt); }
+  if (M.k < 1 && !SET.calm && !LITE && Math.random() < dt * 30){ const e = M.k * M.k * (3 - 2 * M.k), yy = FLOOR - 2 + (1 - e) * (H - FLOOR + 110); bubbles.push({ x:M.x + (Math.random() - .5) * 46, y:Math.min(H - 4, yy + 10 + Math.random() * 20), r:1.5 + Math.random() * 3, life:.8 + Math.random() * .6 }); }
+  if (M.st === 'up'){ M.k = Math.min(1, M.k + dt / 1.3); if (M.k >= 1) M.st = 'on'; }
+  else if (M.st === 'down'){ M.k -= dt / 1.3; if (M.k <= 0){ S.mate = null; return; } }
   if (M.st !== 'down' && S.phase === 'fire' && $('layer').hidden){ M.t -= dt; if (M.t <= 0){ M.t = 0; mateDive(); return; } }
   if (M.st === 'on' && M.aim && S.phase === 'fire'){
     M.fireT -= dt * timeScale();
@@ -7225,13 +7238,13 @@ function stepMate(dt){
 }
 function drawMate(t, BS, MAPW, ARCW, NEWW){
   const M = S.mate; if (!M || S.phase === 'over') return;
-  const k = Math.max(0, Math.min(1, M.k)), e = k * k * (3 - 2 * k), sink = (1 - e) * 92;
+  const k = Math.max(0, Math.min(1, M.k)), e = k * k * (3 - 2 * k), sink = (1 - e) * (H - FLOOR + 110);
   const by = FLOOR - 2 + sink + (MAPW !== 'sea' ? 0 : Math.sin(t * 2.2 + 1.3) * 1.6), tilt = (MAPW !== 'sea' ? 0 : Math.sin(t * 1.7 + 2) * .045) + (1 - e) * (M.st === 'down' ? -.4 : .4);
   const ang = M.aim ? Math.atan2(M.aim.y, M.aim.x) : -Math.PI / 2 - .55 + Math.sin(t * 1.3 + 1) * .05;
   const ct = M.cast && t >= M.cast ? t - M.cast : 9;
   // a glow under the water while he comes up or goes down
-  if (k < 1){ cx.save(); cx.globalAlpha = (1 - e) * .6; cx.fillStyle = '#bff3ff'; cx.beginPath(); cx.ellipse(M.x, FLOOR + 4, 40 + 30 * e, 7, 0, 0, 7); cx.fill(); cx.restore(); }
-  cx.save(); cx.beginPath(); cx.rect(-50, -50, W + 100, FLOOR + 56); cx.clip();
+  if (k < 1){ const gy = Math.min(H - 6, FLOOR + (1 - e) * (H - FLOOR + 40)); cx.save(); cx.globalAlpha = .5 * (1 - e * .6); const g = cx.createRadialGradient(M.x, gy, 4, M.x, gy, 70); g.addColorStop(0, 'rgba(210,250,255,.9)'); g.addColorStop(1, 'rgba(210,250,255,0)'); cx.fillStyle = g; cx.beginPath(); cx.ellipse(M.x, gy, 70, 34, 0, 0, 7); cx.fill(); cx.restore(); }
+  cx.save(); cx.beginPath(); cx.rect(0, -50, W, H + 50); cx.clip(); if (k < 1) cx.globalAlpha = .55 + .45 * e;
   const [tx, ty] = drawRig(M.x, by, tilt, ang, ct, t, BS, MAPW, ARCW, NEWW);
   cx.restore();
   if (k < 1){ cx.save(); cx.globalAlpha = .9 * (1 - Math.abs(e - .5) * 2); cx.strokeStyle = '#e6faff'; cx.lineWidth = 2.5; cx.beginPath(); cx.ellipse(M.x, FLOOR + 3, 30 + 26 * e, 5 + 2 * e, 0, 0, 7); cx.stroke(); cx.restore(); }
