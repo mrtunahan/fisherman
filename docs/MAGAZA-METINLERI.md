@@ -47,49 +47,46 @@ Hookly: At ve Kır
 ```
 
 
-**Kısa açıklama** (77/80):
+**Kısa açıklama** (75/80):
 ```
-Topu fırlat, duvardan sektir, 220 yaratığı yakala! İnternetsiz bulmaca oyunu.
+Nişan al, sektir, yakala! 25 haritada top bulmacası ve arkadaşlarla düello.
 ```
 
-**Tam açıklama** (2078/4000):
+**Tam açıklama** (2210/4000):
 ```
 Nişan al, topu fırlat, duvarlardan sektir ve yaratıkları yakala! Hookly, tek parmakla oynanan, öğrenmesi kolay ama bırakması zor bir top sektirme ve bulmaca oyunu.
 
-Her yaratığın üstündeki sayı, kaç vuruşta yakalanacağını gösterir. Yaratıklar her turda bir sıra yaklaşır. Doğru açıyı bul, toplarını sektir, zincirleme vuruşlarla tahtayı temizle. Her tur bir zeka oyunu, her atış yeni bir strateji.
+Her yaratığın üstündeki sayı, kaç vuruşta yakalanacağını gösterir. Yaratıklar her turda bir sıra yaklaşır. Doğru açıyı bul, toplarını sektir, zincirleme vuruşlarla tahtayı temizle. Her tur küçük bir zeka oyunu, her atış yeni bir strateji.
 
-🌍 10 FARKLI DÜNYA
-• Mercan Koyu: balıklar, ahtapotlar ve balon balıkları
-• Büyülü Göl: büyücüler ve karanlık canavarlar
-• Yıldız Denizi: astronotlar, uzaylılar ve gezegenler
-• Dino Bataklığı: kaşifler ve sevimli dinozorlar
-• Şurup Irmağı: şekerciler ve yaramaz tatlılar
-• Arena Havuzu: gladyatörler, lejyonerler ve Kolezyum Kralı
-• Sakura Nehri: samuraylar, ninjalar ve Büyük Şogun
-• Viking Fiyordu: akıncılar, kalkan bakireleri ve Valhalla Lordu
-• Nil Kıyısı: mumyalar, kobralar ve sfenks
-• Ejder Gölü: goblinler, zırhlar ve ejderhalar
+🌍 25 HARİTALIK MACERA YOLU
+Mercan Koyu'ndan başla; Büyülü Göl, Yıldız Denizi, Dino Bataklığı, Viking Fiyordu, Nil Kıyısı, Ejder Gölü, Lav Gölü, Buz Deliği, Hayalet Koyu, Atlantis, Kutup Denizi ve daha fazlasını geçerek Kozmik Girdap'a ulaş. Her haritanın kendi yaratıkları, kaptanları, müziği ve bossları var. Bossları yen, yolun devamını aç.
 
-🎣 50 KAPTAN VE YEM GÜÇLERİ
-Her dünyada 5 kaptan seni bekliyor. Her kaptanın yemi kendine özgü bir güçle atılır: kritik vuruş, delici yem, zincir, alev ve patlama. Kaptanın seviyesi arttıkça gücü de büyür.
+🎣 KAPTANLAR VE YEM GÜÇLERİ
+Her kaptanın yemi kendine özgü bir güçle atılır: kritik vuruş, delici yem, zincir, alev ve patlama. Kaptanın seviyesi arttıkça gücü de büyür.
+
+🃏 15 GÜÇ KARTI
+Zehir, şimşek, bölünme, rikoşe, mıknatıs, çift atış, ek süre ve daha fazlası. Yeni 2. Kaptan kartıyla 20 saniye boyunca ikinci bir kaptan tahtaya çıkar ve senin atışlarını aynı yönde, aynı güçle tekrarlar!
 
 🎯 HER OYUN FARKLI
-• Her haritanın bossları: hepsini yen, yolun devamını aç
 • Zırhlı, bölünen, kayan ve iyileştiren özel yaratıklar
-• Tamponlar, sekme taşları, ışınlanma kapıları, güç halkası, prizma ve zıplama yayı
-• 14 joker: zehir, şimşek, bölünme, rikoşe, ek süre ve fazlası
+• Tamponlar, sekme taşları, ışınlanma kapıları, güç halkası, prizma, zıplama yayı ve kara delik
 • Her oyuna bir oltayla, 3 kalple çık; oltalar zamanla dolar
 
+⚔️ CANLI DÜELLO
+• Arkadaşlarınla aynı anda, aynı tahtada yarış
+• Herkes eşit başlar: yükseltmeler ve bonuslar düelloda kapalı
+• Maç sonunda kürsü töreni, tek dokunuşla rövanş
+• İstersen bağlantıyla meydan oku: arkadaşın aynı tahtada seni geçmeye çalışsın
+
 🏆 REKABET VE ÖDÜLLER
-• Arkadaşına bağlantıyla meydan oku: aynı tahtada kim daha ileri gidecek?
 • Zamana Karşı: 180 saniyede en çok yakalayan dünya sıralamasına girer
 • Her hafta 3 yeni etkinlik ve etkinlik görevleri
 • Günlük, haftalık ve aylık görevler
 • Rozetler, giriş takvimi, akvaryum koleksiyonu ve top görünümleri
 
-✨ NEDEN HOOOOK?
+✨ NEDEN HOOKLY?
 • Tek parmakla oynanır, kısa molalar için ideal
-• İnternet olmadan da oynayabilirsin
+• Macera modu internet olmadan da oynanır
 • Rahatlatıcı müzik ve sevimli el çizimi tarz
 • Türkçe dahil 6 dil
 • Her yaşa uygun, şiddet içermez
@@ -107,49 +104,46 @@ Hookly: Cast & Break
 ```
 
 
-**Kısa açıklama** (78/80):
+**Kısa açıklama** (79/80):
 ```
-Aim, bounce and catch 220 cute creatures! A relaxing offline ball puzzle game.
+Aim, bounce, catch! A ball puzzle across 25 maps, plus live duels with friends.
 ```
 
-**Tam açıklama** (2033/4000):
+**Tam açıklama** (2203/4000):
 ```
 Aim, throw, bounce off the walls and catch them all! Hookly is a one-finger ball bounce puzzle game that is easy to learn and hard to put down.
 
 The number on each creature shows how many hits it takes to catch it. Every round the creatures move one row closer. Find the perfect angle, bounce your balls and clear the board with chain combos. Every round is a little brain teaser, every shot a new strategy.
 
-🌍 10 WORLDS
-• Coral Cove: fish, octopuses and pufferfish
-• Enchanted Lake: wizards and shadowy monsters
-• Star Sea: astronauts, aliens and planets
-• Dino Swamp: explorers and cute dinosaurs
-• Syrup River: candy makers and cheeky sweets
-• Arena Pool: gladiators, legionaries and the Colosseum King
-• Sakura River: samurai, ninjas and the Great Shogun
-• Viking Fjord: raiders, shield-maidens and the Valhalla Lord
-• Nile Shore: mummies, cobras and a sphinx
-• Dragon Lake: goblins, haunted armour and dragons
+🌍 A 25-MAP ADVENTURE ROAD
+Start at Coral Cove and travel through Enchanted Lake, Star Sea, Dino Swamp, Viking Fjord, Nile Shore, Dragon Lake, Lava Lake, Ice Hole, Ghost Cove, Atlantis, Polar Sea and more, all the way to the Cosmic Whirlpool. Every map has its own creatures, captains, music and bosses. Beat the bosses to open the road ahead.
 
-🎣 50 CAPTAINS AND BAIT POWERS
-Five captains wait in every world. Each captain throws bait with a power of its own: critical hit, piercing bait, chain, flame and blast. Powers grow as your captain levels up.
+🎣 CAPTAINS AND BAIT POWERS
+Each captain throws bait with a power of its own: critical hit, piercing bait, chain, flame and blast. Powers grow as your captain levels up.
+
+🃏 15 POWER CARDS
+Poison, lightning, split, ricochet, magnet, double throw, extra time and more. With the new Second Captain card, a second captain joins the board for 20 seconds and repeats your throws in the same direction with the same power!
 
 🎯 EVERY RUN IS DIFFERENT
-• Every map has its bosses: beat them all to open the road ahead
 • Armoured, splitting, sliding and healing creatures
-• Bumpers, bounce stones, portals, power rings, prisms and springs
-• 14 jokers: poison, lightning, split, ricochet, extra time and more
+• Bumpers, bounce stones, portals, power rings, prisms, springs and a black hole
 • Each run takes one rod and gives you 3 hearts; rods refill over time
 
+⚔️ LIVE DUELS
+• Race your friends at the same time on the same board
+• Everyone starts equal: upgrades and bonuses are off in duels
+• A podium ceremony at the end and a one-tap rematch
+• Or send a challenge link and let a friend try to beat you on the same board
+
 🏆 COMPETE AND COLLECT
-• Challenge a friend with a link: who gets further on the same board?
 • Time Attack: catch the most in 180 seconds and climb the world ranking
 • 3 new events every week with event goals
 • Daily, weekly and monthly quests
 • Badges, a login calendar, an aquarium collection and ball skins
 
-✨ WHY HOOOOK?
+✨ WHY HOOKLY?
 • One-finger controls, perfect for short breaks
-• Play offline, no internet needed
+• Adventure mode works offline
 • Relaxing music and a cute hand-drawn style
 • 6 languages
 • Family friendly, no violence
