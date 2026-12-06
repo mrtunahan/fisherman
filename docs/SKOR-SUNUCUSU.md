@@ -1,6 +1,6 @@
 # Çevrimiçi sıralama, bulut yedeği ve canlı düello
 
-Hooook; çevrimiçi sıralama, "ilerlemeni yedekle" ve **canlı düello** için kendi sunucunda çalışan küçük bir servis kullanır: `server/hooook-server.js` (Node.js 18 veya üstü). Skorlar ve yedekler tek bir JSON dosyasında, düello odaları **PostgreSQL**'de tutulur.
+Hookly; çevrimiçi sıralama, "ilerlemeni yedekle" ve **canlı düello** için kendi sunucunda çalışan küçük bir servis kullanır: `server/hooook-server.js` (Node.js 18 veya üstü). Skorlar ve yedekler tek bir JSON dosyasında, düello odaları **PostgreSQL**'de tutulur.
 
 Bu özellikler oyundaki `API_URL` boş olduğu sürece kapalıdır. Kapalıyken oyun yalnızca cihazdaki rekorları gösterir ve Düello sekmesi "Düello için internet gerekli" uyarısı verir.
 
@@ -83,7 +83,7 @@ sudo nano /etc/systemd/system/hooook.service
 
 ```
 [Unit]
-Description=Hooook skor ve düello sunucusu
+Description=Hookly skor ve düello sunucusu
 After=network.target postgresql.service
 
 [Service]

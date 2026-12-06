@@ -18,7 +18,7 @@ const page = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#e9e7e0">
-<title>Hooook</title>
+<title>Hookly</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 ${base}
 ${style}

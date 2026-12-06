@@ -4,7 +4,7 @@ Bu metinler Play Console → **Kullanıcı sayısını artırın → Mağaza var
 
 ## Neden bu isim ve metinler?
 
-- **Oyun adı (en çok 30 karakter):** Google Play aramasında en ağır basan alan ad. "Hooook" kimse tarafından aranmayan özgün bir kelime; yanına türün arama kelimesini ekledik ("Top Sektirme Oyunu", "Bounce Ball Puzzle"). Telefondaki uygulama adı "Hooook" olarak kalır; bu yalnızca mağazadaki başlık.
+- **Oyun adı (en çok 30 karakter):** Google Play aramasında en ağır basan alan ad. Her dilde "Hookly" ve oyunu iki kelimeyle anlatan bir alt başlık: At ve Kır · Cast & Break · Lanza y Rompe · Lança e Quebra · Werfen & Brechen · ارمِ واكسر. Telefondaki uygulama adı yalnızca "Hookly"; alt başlık sadece mağazada görünür.
 - **Kısa açıklama (en çok 80 karakter):** İkinci en önemli alan. Ana kelimeler: top, sektir, yakala, bulmaca, internetsiz.
 - **Tam açıklama:** Kelimeler doğal cümlelerin içinde ve birkaç kez geçiyor (top oyunu, tuğla kırma, nişan alma, bulmaca, zeka oyunu, internetsiz). Aynı kelimeyi art arda sıralamak (doldurma) Google kurallarına aykırı ve sıralamayı düşürür; bu yüzden yapılmadı.
 - **Kurallara uyum:** "En iyi", "1 numara", "ücretsiz", fiyat ya da indirim gibi ifadeler ve başka oyunların adları **kullanılmadı**; Google bunları başlıkta ve görsellerde yasaklıyor.
@@ -29,7 +29,7 @@ Her dil için `store/<dil>/` klasöründe:
 |---|---|---|
 | `screenshot-1.png` … `screenshot-6.png` | 1080 × 1920 | Telefon ekran görüntüleri (sırayla yükle) |
 | `feature-graphic.png` | 1024 × 500 | Öne çıkan grafik |
-| `store/icon-512.png` | 512 × 512 | Uygulama simgesi (değişmedi) |
+| `store/icon-512.png` | 512 × 512 | Uygulama simgesi (yeni Hookly simgesi; köşeleri Play kendisi yuvarlar) |
 
 Ekran görüntüsü başlıkları: 1) Nişan al, sektir, hepsini yakala · 2) Bossları yen, yeni haritayı aç · 3) 10 dünya, 220 sevimli yaratık · 4) Kaptanını seç, yem gücünü büyüt · 5) 180 saniye, dünya sıralaması · 6) Arkadaşına bağlantıyla meydan oku.
 
@@ -41,12 +41,11 @@ Görselleri yeniden üretmek için: `npm run store-images` (ya da tek dil için 
 
 ## Türkçe (tr-TR)
 
-**Oyun adı** (26/30):
+**Oyun adı** (17/30):
 ```
-Hooook: Top Sektirme Oyunu
+Hookly: At ve Kır
 ```
 
-Diğer isim seçenekleri: `Hooook: Top Fırlat & Yakala` · `Hooook: Bulmaca Top Oyunu`
 
 **Kısa açıklama** (77/80):
 ```
@@ -55,7 +54,7 @@ Topu fırlat, duvardan sektir, 220 yaratığı yakala! İnternetsiz bulmaca oyun
 
 **Tam açıklama** (2078/4000):
 ```
-Nişan al, topu fırlat, duvarlardan sektir ve yaratıkları yakala! Hooook, tek parmakla oynanan, öğrenmesi kolay ama bırakması zor bir top sektirme ve bulmaca oyunu.
+Nişan al, topu fırlat, duvarlardan sektir ve yaratıkları yakala! Hookly, tek parmakla oynanan, öğrenmesi kolay ama bırakması zor bir top sektirme ve bulmaca oyunu.
 
 Her yaratığın üstündeki sayı, kaç vuruşta yakalanacağını gösterir. Yaratıklar her turda bir sıra yaklaşır. Doğru açıyı bul, toplarını sektir, zincirleme vuruşlarla tahtayı temizle. Her tur bir zeka oyunu, her atış yeni bir strateji.
 
@@ -95,19 +94,18 @@ Her dünyada 5 kaptan seni bekliyor. Her kaptanın yemi kendine özgü bir güç
 • Türkçe dahil 6 dil
 • Her yaşa uygun, şiddet içermez
 
-Top oyunları, tuğla kırma, nişan alma ve bulmaca oyunlarını seviyorsan Hooook tam sana göre. Oltanı at, sektir, hepsini yakala!
+Top oyunları, tuğla kırma, nişan alma ve bulmaca oyunlarını seviyorsan Hookly tam sana göre. Oltanı at, sektir, hepsini yakala!
 ```
 
 ---
 
 ## English (en-US)
 
-**Oyun adı** (26/30):
+**Oyun adı** (20/30):
 ```
-Hooook: Bounce Ball Puzzle
+Hookly: Cast & Break
 ```
 
-Diğer isim seçenekleri: `Hooook: Ball Bounce & Catch` · `Hooook: Aim & Bounce Balls`
 
 **Kısa açıklama** (78/80):
 ```
@@ -116,7 +114,7 @@ Aim, bounce and catch 220 cute creatures! A relaxing offline ball puzzle game.
 
 **Tam açıklama** (2033/4000):
 ```
-Aim, throw, bounce off the walls and catch them all! Hooook is a one-finger ball bounce puzzle game that is easy to learn and hard to put down.
+Aim, throw, bounce off the walls and catch them all! Hookly is a one-finger ball bounce puzzle game that is easy to learn and hard to put down.
 
 The number on each creature shows how many hits it takes to catch it. Every round the creatures move one row closer. Find the perfect angle, bounce your balls and clear the board with chain combos. Every round is a little brain teaser, every shot a new strategy.
 
@@ -156,19 +154,18 @@ Five captains wait in every world. Each captain throws bait with a power of its 
 • 6 languages
 • Family friendly, no violence
 
-If you enjoy ball games, brick breakers, aiming games and puzzles, Hooook is for you. Cast, bounce, catch them all!
+If you enjoy ball games, brick breakers, aiming games and puzzles, Hookly is for you. Cast, bounce, catch them all!
 ```
 
 ---
 
 ## Español (es-ES)
 
-**Oyun adı** (28/30):
+**Oyun adı** (21/30):
 ```
-Hooook: Juego de Bola Rebote
+Hookly: Lanza y Rompe
 ```
 
-Diğer isim seçenekleri: `Hooook: Lanza y Rebota`
 
 **Kısa açıklama** (78/80):
 ```
@@ -177,7 +174,7 @@ Diğer isim seçenekleri: `Hooook: Lanza y Rebota`
 
 **Tam açıklama** (1594/4000):
 ```
-¡Apunta, lanza, rebota en las paredes y atrápalos a todos! Hooook es un juego de puzle de rebote de bolas que se juega con un dedo: fácil de aprender y difícil de dejar.
+¡Apunta, lanza, rebota en las paredes y atrápalos a todos! Hookly es un juego de puzle de rebote de bolas que se juega con un dedo: fácil de aprender y difícil de dejar.
 
 El número de cada criatura indica cuántos golpes necesitas para atraparla. En cada ronda las criaturas bajan una fila. Busca el ángulo perfecto, haz rebotar tus bolas y limpia el tablero con combos en cadena.
 
@@ -207,19 +204,18 @@ Cada capitán lanza el cebo con su propio poder: golpe crítico, cebo perforante
 • Música relajante y estilo dibujado a mano
 • Apto para toda la familia
 
-Si te gustan los juegos de bolas, rompe ladrillos, puntería y puzles, Hooook es para ti.
+Si te gustan los juegos de bolas, rompe ladrillos, puntería y puzles, Hookly es para ti.
 ```
 
 ---
 
 ## Português (pt-BR)
 
-**Oyun adı** (29/30):
+**Oyun adı** (22/30):
 ```
-Hooook: Jogo de Bola Quicando
+Hookly: Lança e Quebra
 ```
 
-Diğer isim seçenekleri: `Hooook: Mire e Quique`
 
 **Kısa açıklama** (79/80):
 ```
@@ -228,7 +224,7 @@ Mire, quique e pegue 220 criaturas! Quebra-cabeça de bolas relaxante e offline.
 
 **Tam açıklama** (1554/4000):
 ```
-Mire, lance, quique nas paredes e pegue todos! Hooook é um jogo de quebra-cabeça com bolas que quicam, jogado com um dedo: fácil de aprender e difícil de largar.
+Mire, lance, quique nas paredes e pegue todos! Hookly é um jogo de quebra-cabeça com bolas que quicam, jogado com um dedo: fácil de aprender e difícil de largar.
 
 O número em cada criatura mostra quantos golpes são precisos para pegá-la. A cada rodada as criaturas descem uma fileira. Encontre o ângulo perfeito, faça as bolas quicarem e limpe o tabuleiro com combos em cadeia.
 
@@ -258,19 +254,19 @@ Cada capitão lança a isca com um poder próprio: golpe crítico, isca perfuran
 • Música relaxante e estilo desenhado à mão
 • Para toda a família
 
-Se você gosta de jogos de bola, quebra-tijolos, mira e quebra-cabeças, Hooook é para você.
+Se você gosta de jogos de bola, quebra-tijolos, mira e quebra-cabeças, Hookly é para você.
 ```
 
 ---
 
 ## Deutsch (de-DE)
 
-**Oyun adı** (27/30):
+**Oyun adı** (24/30):
 ```
-Hooook: Ball Abprall Puzzle
+Hookly: Werfen & Brechen
 ```
 
-Diğer isim seçenekleri: `Hooook: Zielen & Fangen`
+Diğer isim seçeneği: `Hookly: Wurf & Bruch`
 
 **Kısa açıklama** (80/80):
 ```
@@ -279,7 +275,7 @@ Zielen, abprallen, 220 süße Wesen fangen! Entspanntes Ball-Puzzle ohne Interne
 
 **Tam açıklama** (1569/4000):
 ```
-Zielen, werfen, von den Wänden abprallen lassen und alle fangen! Hooook ist ein Ball-Puzzle, das man mit einem Finger spielt: leicht zu lernen und schwer aus der Hand zu legen.
+Zielen, werfen, von den Wänden abprallen lassen und alle fangen! Hookly ist ein Ball-Puzzle, das man mit einem Finger spielt: leicht zu lernen und schwer aus der Hand zu legen.
 
 Die Zahl auf jedem Wesen zeigt, wie viele Treffer es braucht. Jede Runde rücken die Wesen eine Reihe näher. Finde den perfekten Winkel, lass deine Bälle abprallen und räume das Brett mit Kettenkombos ab.
 
@@ -309,19 +305,18 @@ Jeder Kapitän wirft seinen Köder mit eigener Kraft: kritischer Treffer, Durchs
 • Entspannende Musik und handgezeichneter Stil
 • Für die ganze Familie
 
-Wenn du Ballspiele, Steine-Zerbrecher, Zielspiele und Puzzles magst, ist Hooook genau richtig für dich.
+Wenn du Ballspiele, Steine-Zerbrecher, Zielspiele und Puzzles magst, ist Hookly genau richtig für dich.
 ```
 
 ---
 
 ## العربية (ar)
 
-**Oyun adı** (26/30):
+**Oyun adı** (18/30):
 ```
-Hooook: لعبة الكرة المرتدة
+Hookly: ارمِ واكسر
 ```
 
-Diğer isim seçenekleri: `Hooook: صوّب واصطد`
 
 **Kısa açıklama** (76/80):
 ```
@@ -330,7 +325,7 @@ Diğer isim seçenekleri: `Hooook: صوّب واصطد`
 
 **Tam açıklama** (1156/4000):
 ```
-صوّب، ارمِ، اجعل الكرة ترتد عن الجدران واصطدها كلها! Hooook لعبة ألغاز بالكرات المرتدة تُلعب بإصبع واحد: سهلة التعلم وصعبة الترك.
+صوّب، ارمِ، اجعل الكرة ترتد عن الجدران واصطدها كلها! Hookly لعبة ألغاز بالكرات المرتدة تُلعب بإصبع واحد: سهلة التعلم وصعبة الترك.
 
 الرقم على كل مخلوق يبيّن عدد الضربات اللازمة لاصطياده. في كل جولة تقترب المخلوقات صفًا. ابحث عن الزاوية المثالية وارتدّ بكراتك ونظّف اللوحة بسلاسل من الضربات.
 
@@ -354,7 +349,7 @@ Diğer isim seçenekleri: `Hooook: صوّب واصطد`
 • مهام يومية وأسبوعية وشهرية
 • شارات وتقويم دخول وحوض أسماك ومظاهر للكرة
 
-✨ لماذا Hooook؟
+✨ لماذا Hookly؟
 • تُلعب بإصبع واحد، مثالية للاستراحات القصيرة
 • العب بلا إنترنت
 • موسيقى هادئة وأسلوب مرسوم باليد

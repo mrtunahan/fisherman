@@ -14,13 +14,17 @@ const CAP = {
   ar:['صوّب وارتدّ\nواصطدها كلها!', 'اهزم الزعماء\nوافتح الخريطة', '10 عوالم\nو220 مخلوقًا', 'اختر قبطانك\nوقوِّ طُعمك', '180 ثانية\nوترتيب عالمي', 'تحدَّ أصدقاءك\nبرابط'],
 };
 const TAG = { tr:'Topu fırlat · sektir · yakala', en:'Throw · bounce · catch', es:'Lanza · rebota · atrapa', pt:'Lance · quique · pegue', de:'Werfen · abprallen · fangen', ar:'ارمِ · ارتدّ · اصطد' };
+const SUB = { tr:'At ve Kır', en:'Cast & Break', es:'Lanza y Rompe', pt:'Lança e Quebra', de:'Werfen & Brechen', ar:'ارمِ واكسر' };
+// FEATURE_ONLY=1 npm run store-images  → only the feature graphics (fast; the screenshots stay as they are)
+const FEATURE_ONLY = !!process.env.FEATURE_ONLY;
 const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#efe7f6', '#f8e8ec', '#e4eef3'];
 
 (async () => {
-  const b = await chromium.launch(); const errs = [];
+  const b = await chromium.launch({ args:['--allow-file-access-from-files'] }); const errs = [];
   const langs = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(CAP);
   for (const lang of langs){
     const out = path.join(ROOT, 'store', lang); fs.mkdirSync(out, { recursive:true });
+    if (!FEATURE_ONLY){
     const p = await b.newPage({ viewport:{ width:390, height:844 }, deviceScaleFactor:2 }); p.on('pageerror', e => errs.push(lang + ':' + e.message));
     const setup = async (w) => { await p.goto(PAGE + '#debug');
       await p.evaluate(([lang, w]) => { localStorage.clear(); localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-wseen', 'true'); localStorage.setItem('sekme-runs', '3'); localStorage.setItem('sekme-lang', JSON.stringify(lang)); localStorage.setItem('sekme-world', JSON.stringify(w));
@@ -66,21 +70,26 @@ const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#efe7f6', '#f8e8ec', '#e4eef3'];
       await c.screenshot({ path:path.join(out, `screenshot-${i + 1}.png`) });
     }
     await c.close();
-    // feature graphic: the game logo, the line and a parade of creatures
+    }
+    // feature graphic: the icon, the name, the store subtitle and the line over a parade of creatures
     const g = await b.newPage({ viewport:{ width:1024, height:500 } });
     await g.goto(PAGE + '#debug'); await g.evaluate(l => { localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-lang', JSON.stringify(l)); localStorage.setItem('sekme-login', JSON.stringify({ last:1e9, n:0 })); }, lang); await g.reload(); await g.waitForTimeout(900);
-    await g.evaluate(tag => { document.getAnimations().forEach(a => a.cancel());
+    const ICON = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'store/logo-notext.png')).toString('base64');
+    await g.evaluate(([tag, sub, icon, rtl]) => { document.getAnimations().forEach(a => a.cancel());
       const art = window.__sk.art(), pick = [['sea', 21], ['castle', 14], ['samurai', 3], ['space', 0], ['arena', 6], ['candy', 1], ['viking', 6], ['egypt', 4], ['dino', 9], ['arcane', 13]];
-      const br = document.getElementById('brand'); [...document.body.children].forEach(c => { if (c.tagName !== 'SCRIPT') c.style.display = 'none'; });
+      [...document.body.children].forEach(c => { if (c.tagName !== 'SCRIPT') c.style.display = 'none'; });
       const box = document.createElement('div'); box.style.cssText = 'position:fixed;inset:0;background:#ece6d9;overflow:hidden';
       const sea = document.createElement('div'); sea.style.cssText = 'position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#5ec4c4,#0078bf);border-top:6px solid #1f1d1a'; box.appendChild(sea);
       const spots = [[10, 20, 150], [40, 200, 130], [0, 340, 140], [880, 10, 140], [900, 180, 120], [870, 330, 150], [250, 372, 112], [420, 384, 104], [580, 376, 108], [730, 380, 104]];
       pick.forEach(([m, i], k) => { const a = art.find(x => x.m === m); if (!a) return; const im = document.createElement('img'); im.src = a.sp[i].img; const [x, y, s] = spots[k];
         im.style.cssText = `position:absolute;width:${s}px;height:${s}px;left:${x}px;top:${y}px;transform:rotate(${(k % 2 ? 7 : -7)}deg)`; box.appendChild(im); });
-      const mid = document.createElement('div'); mid.style.cssText = 'position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-62%);display:flex;flex-direction:row;align-items:center;gap:26px;background:#f8f3e9;border:6px solid #1f1d1a;border-radius:40px;box-shadow:10px 12px 0 #1f1d1a;padding:30px 56px 34px';
-      const lg = document.createElement('img'); lg.src = br.querySelector('img').src; lg.style.cssText = 'width:210px;height:210px;border-radius:44px;border:6px solid #1f1d1a;box-shadow:8px 10px 0 #1f1d1a;display:block'; mid.appendChild(lg);
-      const t = document.createElement('div'); t.textContent = tag; t.style.cssText = "font:700 36px/1.2 'Fredoka','IBM Plex Sans Arabic',sans-serif;color:#1f1d1a;max-width:470px"; mid.appendChild(t);
-      box.appendChild(mid); document.body.appendChild(box); }, TAG[lang]);
+      const mid = document.createElement('div'); mid.dir = 'ltr'; mid.style.cssText = 'position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-62%);display:flex;align-items:center;gap:30px;background:#f8f3e9;border:6px solid #1f1d1a;border-radius:40px;box-shadow:10px 12px 0 #1f1d1a;padding:26px 50px 26px 30px';
+      const lg = document.createElement('img'); lg.src = icon; lg.style.cssText = 'width:204px;height:204px;border-radius:46px;border:6px solid #1f1d1a;box-shadow:8px 10px 0 #1f1d1a;display:block;object-fit:cover'; mid.appendChild(lg);
+      const col = document.createElement('div'); col.style.cssText = 'display:flex;flex-direction:column;gap:6px;max-width:440px';
+      const nm = document.createElement('div'); nm.textContent = 'Hookly'; nm.style.cssText = "font:700 104px/0.95 'Fredoka',sans-serif;color:#ffd23f;-webkit-text-stroke:7px #1f1d1a;paint-order:stroke fill;text-shadow:6px 7px 0 #0078bf;letter-spacing:.01em"; col.appendChild(nm);
+      const sb = document.createElement('div'); sb.textContent = sub; if (rtl) sb.dir = 'rtl'; sb.style.cssText = "font:700 44px/1.1 'Fredoka','IBM Plex Sans Arabic',sans-serif;color:#0078bf;margin-top:6px"; col.appendChild(sb);
+      const tg = document.createElement('div'); tg.textContent = tag; if (rtl) tg.dir = 'rtl'; tg.style.cssText = "font:600 26px/1.2 'Fredoka','IBM Plex Sans Arabic',sans-serif;color:#1f1d1a;opacity:.8"; col.appendChild(tg);
+      mid.appendChild(col); box.appendChild(mid); document.body.appendChild(box); }, [TAG[lang], SUB[lang], ICON, lang === 'ar']);
     await g.evaluate(() => document.fonts.ready); await g.waitForTimeout(500); await g.screenshot({ path:path.join(out, 'feature-graphic.png') }); await g.close();
     console.log('done', lang);
   }

@@ -1,6 +1,6 @@
-# Hooook
+# Hookly
 
-![Hooook](assets/brand/hooook-logo.webp)
+![Hookly](assets/brand/hooook-logo.webp)
 
 Yemi fırlatıp sektirdiğin, yaratıkları sınıra ulaşmadan yakaladığın bir bulmaca oyunu. 10 harita, 2 oyun modu, 6 dil. Android'de Google Play'de, tarayıcıda [mrtunahan.github.io/fisherman/play](https://mrtunahan.github.io/fisherman/play/) adresinde oynanır.
 
@@ -84,7 +84,7 @@ Her haritanın 22 türü vardır: 15 ana tür, 6 ara sıra çıkan tür ve 1 pat
 
 ## Ekranlar
 
-- **Açılış:** Hooook logosu, canlı bir deniz sahnesinde. Oyun yalnızca "Başlamak için dokun" düğmesiyle açılır. Ardından günde bir kez haftanın etkinlikleri, sonra günlük ödül gelir.
+- **Açılış:** Hookly logosu, canlı bir deniz sahnesinde. Oyun yalnızca "Başlamak için dokun" düğmesiyle açılır. Ardından günde bir kez haftanın etkinlikleri, sonra günlük ödül gelir.
 - **Haritalar (ana ekran):** Açılıştan sonra gelen ekran; oyundan üstteki Haritalar düğmesiyle dönülür. Solda olta sayacı (🎣 3/3), sağda altın (🪙) koyu deniz yeşili haplardadır; altta Atölye, Sıralama, Profil, Ayarlar krem renkli yuvarlak bir şeritte durur (yeni bir şey varsa pembe nokta). Yolda bir tekne oyuncunun bulunduğu haritaya ilerler; her durağın yanında yalnızca haritanın adı yazar.
 - **Oyun ekranı:** Üstte durdurma tuşu ve olta hapı (koyu deniz yeşili), ortada haritanın adı, sağda canlı pembe kalpler. Yaratık kırılınca renkli parçalar ve beyaz damlacıklar saçılır (sıcak haritalarda kıvılcım); top çarptığı yerde kısa kıvılcım çizer, suya inerken küçük bir sıçrama yapar.
 - **Harita kartı:** Bir haritaya dokununca ortada açılır: haritanın kaptanlı resmi, numarası, sonraki haritanın nasıl açılacağı ve iki düğme (Serbest, Zamana Karşı). Kilitli haritada açılma koşulu ve elmasla açma görünür.
@@ -133,7 +133,7 @@ Oyun internetsiz çalışır. Yazı tipleri (Fredoka, Archivo, IBM Plex Mono, IB
 
 ## Uygulama kimliği
 
-`capacitor.config.json` içindeki uygulama kimliği **`com.mrtunahan.fisherman`**, uygulama adı **Hooook**. Uygulama kimliği Play Store'a ilk yüklemeden sonra değiştirilemez.
+`capacitor.config.json` içindeki uygulama kimliği **`com.mrtunahan.fisherman`**, uygulama adı **Hookly**. Uygulama kimliği Play Store'a ilk yüklemeden sonra değiştirilemez.
 
 ## Geliştirme
 

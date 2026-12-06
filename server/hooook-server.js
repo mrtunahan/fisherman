@@ -1,4 +1,4 @@
-// Hooook leaderboard, cloud backup and live duel server. Node.js 18+.
+// Hookly leaderboard, cloud backup and live duel server. Node.js 18+.
 // Scores and backups live in one JSON file. Live duel rooms live in PostgreSQL when DATABASE_URL is set
 // (npm install in this folder for the pg package, then load schema.sql), otherwise in memory.
 // Run: PORT=8787 DATA=/var/lib/hooook/data.json DATABASE_URL=postgres://hooook:...@127.0.0.1/hooook node hooook-server.js

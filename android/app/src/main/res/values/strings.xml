@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Hooook</string>
-    <string name="title_activity_main">Hooook</string>
+    <string name="app_name">Hookly</string>
+    <string name="title_activity_main">Hookly</string>
     <string name="package_name">com.mrtunahan.fisherman</string>
     <string name="custom_url_scheme">com.mrtunahan.fisherman</string>
 </resources>

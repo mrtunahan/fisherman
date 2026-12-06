@@ -1,4 +1,4 @@
--- Hooook live duels. One row per player per room; the room lives as long as its rows.
+-- Hookly live duels. One row per player per room; the room lives as long as its rows.
 CREATE TABLE IF NOT EXISTS duel_rows (
   room       text        NOT NULL,
   pid        text        NOT NULL,
