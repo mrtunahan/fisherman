@@ -62,6 +62,18 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await A.screenshot({ path:path.join(OUT, 'lg_win.png') }); await H.screenshot({ path:path.join(OUT, 'lg_podium.png') });
   { const r = await H.evaluate(() => [[...document.querySelectorAll('.vspod .pc')].map(c => c.querySelector('.blk strong').textContent + c.querySelector('.nm').textContent), [...document.querySelectorAll('.vsrank.rest li')].map(li => li.querySelector('.pl').textContent + li.querySelector('span b').textContent), document.querySelectorAll('.vspod img').length, [...document.querySelectorAll('.vspod img')].some(i => /^data:image\/jpeg/.test(i.src))]);
     console.log('podium', JSON.stringify(r)); if (r[0].join() !== '2Sen,1Ali,3Berk' || r[1].join() !== '–Can' || r[2] !== 3 || !r[3]) fail('podium ' + JSON.stringify(r)); }
+  // the record counts the podium on its own
+  { const r = await H.evaluate(() => JSON.parse(localStorage.getItem('sekme-duelrec'))); console.log('host record', JSON.stringify(r)); if (r.p !== 1 || r.l) fail('podium record ' + JSON.stringify(r)); }
+  // rematch: Ali asks, the others see the call on their result screen and join the new room with one tap
+  const oldRoom = h.room;
+  await A.evaluate(() => document.getElementById('lvRm').click()); await A.waitForTimeout(1200);
+  const ar = await st(A); console.log('rematch room', ar.stage, ar.room !== oldRoom); if (ar.stage !== 'lobby' || ar.room === oldRoom) fail('rematch did not open a room ' + JSON.stringify(ar));
+  for (const p of [H, B]){ let ok = false; for (let i = 0; i < 30 && !ok; i++){ ok = await p.evaluate(() => { const b = document.getElementById('lvRm'); return !!b && b.classList.contains('call'); }); if (!ok) await wait(200); } if (!ok) fail('no rematch call'); }
+  await H.screenshot({ path:path.join(OUT, 'lg_rematch.png') });
+  await H.evaluate(() => document.getElementById('lvRm').click()); await B.evaluate(() => document.getElementById('lvRm').click());
+  { const s2 = await until(A, s => s.n === 2); console.log('rematch lobby', s2.n); if (s2.n !== 2) fail('rematch lobby has ' + s2.n);
+    const hs = await until(H, s => s.room === ar.room && s.stage === 'lobby'); if (hs.room !== ar.room) fail('host did not join the rematch');
+    const seeds = await Promise.all([A, H].map(p => p.evaluate(() => window.__sk.live().cfg.seed))); if (seeds[0] !== seeds[1]) fail('rematch rules differ'); }
   // wide screen: the lobby and ranking fit
   if (await H.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fail('hscroll');
   console.log('errors', errs); await b.close(); srv.kill(); process.exit(errs.length ? 1 : 0);

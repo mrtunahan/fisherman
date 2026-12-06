@@ -4,11 +4,12 @@ const path = require('path'), fsx = require('fs');
 const PAGE = 'file://' + path.resolve(__dirname, '../www/index.html');
 const OUT = path.join(__dirname, 'out'); fsx.mkdirSync(OUT, { recursive:true });
 const { chromium } = require('playwright');
+const wait = ms => new Promise(r => setTimeout(r, ms));
 const FAKE = uid => `(() => {
   const subs = [];
-  window.__snap = rows => subs.forEach(s => { const docs = rows.filter(r => r.data.k === s.v).map(r => ({ id:r.id, data:() => r.data })); s.cb({ docs }); });
-  const q = name => { const o = { where:(f, op, v) => (o.v = v, o), orderBy:() => o, limit:() => o, get:async () => ({ docs:[], empty:true, size:0 }),
-    onSnapshot:(cb) => { if (name !== 'duels') return () => {}; const s = { v:o.v, cb }; subs.push(s); window.__pull(); return () => subs.splice(subs.indexOf(s), 1); } }; return o; };
+  window.__snap = rows => subs.forEach(s => { const docs = rows.filter(r => r.data[s.f] === s.v).map(r => ({ id:r.id, data:() => r.data })); s.cb({ docs }); });
+  const q = name => { const o = { where:(f, op, v) => (o.f = f, o.v = v, o), orderBy:() => o, limit:() => o, get:async () => ({ docs:[], empty:true, size:0 }),
+    onSnapshot:(cb) => { if (name !== 'duels') return () => {}; const s = { f:o.f, v:o.v, cb }; subs.push(s); window.__pull(); return () => subs.splice(subs.indexOf(s), 1); } }; return o; };
   const db = { collection:q, doc:p => ({ set:async row => { if (p.startsWith('duels/')) await window.__put(p.slice(6), JSON.stringify(row)); }, get:async () => ({ exists:false, data:() => null }), update:async () => {}, delete:async () => {} }) };
   window.claude = { use:async k => k === 'db' ? db : k === 'user' ? { id:async () => '${uid}' } : null };
 })();`;
@@ -45,5 +46,11 @@ const FAKE = uid => `(() => {
   g = await until(G, s => s.stage === 'over', 12000); h = await until(H, s => s.stage === 'over', 12000);
   console.log('result', h.res, g.res); if (h.res !== 'lose' || g.res !== 'win') fail('result ' + h.res + ' ' + g.res);
   await G.screenshot({ path:path.join(OUT, 'ldv_win.png') });
+  // rematch in the viewer: the winner asks, the loser sees it and joins the new room
+  await wait(1500); await G.evaluate(() => document.getElementById('lvRm').click()); await G.waitForTimeout(800);
+  const gr = await st(G); if (gr.stage !== 'lobby' || gr.room === h.room) fail('viewer rematch room ' + JSON.stringify(gr));
+  { let ok = false; for (let i = 0; i < 30 && !ok; i++){ ok = await H.evaluate(() => { const b = document.getElementById('lvRm'); return !!b && b.classList.contains('call'); }); if (!ok) await wait(200); } console.log('viewer rematch call', ok); if (!ok) fail('no rematch call in viewer'); }
+  await H.evaluate(() => document.getElementById('lvRm').click());
+  { const s2 = await until(G, s => s.opp === 'Deniz' && s.stage === 'lobby'); console.log('viewer rematch lobby', s2.opp); if (s2.opp !== 'Deniz') fail('viewer rematch join'); }
   console.log('errors', errs); await b.close(); process.exit(errs.length ? 1 : 0);
 })().catch(e => { console.log('FAIL', e); process.exit(1); });

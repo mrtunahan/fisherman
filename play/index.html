@@ -971,7 +971,8 @@ button.pfc{cursor:pointer}button.pfc:active{transform:translateY(2px)}
 .dmap[aria-pressed="true"] span{background:#1d2a44;color:#fff}
 .dmap[disabled]{cursor:default;filter:grayscale(.9);opacity:.55}
 .dsend{justify-content:center;gap:8px;border-radius:999px!important}
-.drec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.drec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.vsres>.lvrm{display:flex;align-items:center;width:auto;margin:10px 14px 0;justify-content:center;gap:8px}.vsres .lvrm svg{width:18px;height:18px}.vsres .lvrm.call{animation:rmCall 1.1s ease-in-out infinite;background:#ffd23f;color:#1f1d1a}@keyframes rmCall{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}@media (prefers-reduced-motion:reduce){.vsres .lvrm.call{animation:none}}
 .drec span{display:flex;flex-direction:column;align-items:center;border:2px solid var(--ink);border-radius:12px;background:#fffaf0;padding:5px 2px;font:700 .68rem var(--display);color:var(--ink2)}
 .drec b{font:900 1.15rem var(--display);color:var(--ink)}
 
@@ -2411,6 +2412,7 @@ const IC = {
   crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
   hammer:'<path d="M11 6.5 14.5 3l6.5 6.5-3.5 3.5zM13 9.5 3.5 19a1.5 1.5 0 0 0 2 2.1L15 11.5"/>',
   recall:'<path d="M12 4v12M6 10l6 6 6-6M5 20h14"/>',
+  again:'<path d="M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3"/><path d="M5 3v5h5M19 21v-5h-5"/>',
   mate:'<path d="M5 13h14M7 13c0-3.6 2.2-6 5-6s5 2.4 5 6M10 7.4 12 4l2 3.4"/><path d="M3 18c3-2 6-2 9 0s6 2 9 0M3 21.5c3-2 6-2 9 0s6 2 9 0"/>',
 };
 const svg = (k, color) => `<svg viewBox="0 0 24 24" fill="none" stroke="${color || 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
@@ -4022,8 +4024,9 @@ function lvMakePic(){
   im.src = src;
 }
 const ini = s => escH((String(s || '?').trim()[0] || '?').toLocaleUpperCase());
-const duelRec = () => ls.get('sekme-duelrec', { w:0, l:0, t:0 });
-function noteDuel(res){ const r = duelRec(); r[res === 'win' ? 'w' : res === 'draw' ? 't' : 'l']++; ls.set('sekme-duelrec', r); }
+const duelRec = () => Object.assign({ w:0, l:0, t:0, p:0 }, ls.get('sekme-duelrec', {}));
+// second or third place in a bigger room is its own count, not a loss
+function noteDuel(res){ const r = duelRec(); r[res === 'win' ? 'w' : res === 'draw' ? 't' : res === 'podium' ? 'p' : 'l']++; ls.set('sekme-duelrec', r); }
 const LV_MEDAL = ['#f5b800', '#b8c2cc', '#d08a4a'];
 const dmDesc = c => c.dm === 'rounds' ? T('dm_rounds_d', { n:fmtN(c.n) }) : c.dm === 'time' ? T('dm_time_d', { n:mmssT(c.secs) }) : T('dm_far_d');
 const Live = { room:'', role:'', cfg:null, me:{}, opps:[], seen:{}, first:true, off:0, rtt:0, go:0, stage:'', res:'', why:'', iv:0, cdIv:0, unsub:null, ver:0, sent:'', sentAt:0, busy:false, again:false, joinT:0, fails:0 };
@@ -4058,7 +4061,7 @@ async function lvPump(){
   if (Live.av && (net === 'claude' || Date.now() - (Live.avAt || 0) > 30000)){ row.av = Live.av; if (due) Live.avAt = Date.now(); }
   if (net === 'claude'){
     if (!due) return; Live.sent = sig; Live.sentAt = Date.now();
-    Object.assign(row, { k:'L' + room, role:Live.role, at:Date.now() }); if (Live.role === 'host' && Live.go) row.go = Live.go;
+    Object.assign(row, { k:'L' + room, role:Live.role, at:Date.now() }); if (Live.rmOf) row.rm = 'L' + Live.rmOf; if (Live.role === 'host' && Live.go) row.go = Live.go;
     try{ await Board.db.doc('duels/' + Board.me).set(row); }catch(e){} return;
   }
   Live.busy = true;
@@ -4083,7 +4086,7 @@ function lvWatch(){
     lvApply(me, Live.role === 'host' ? oth.filter(r => r.role === 'guest' && (r.st === 'left' || guests.indexOf(r) < lvMax() - 1)) : oth);
   }, () => {}); }catch(e){}
 }
-function lvUnwatch(){ if (Live.unsub){ try{ Live.unsub(); }catch(e){} Live.unsub = null; } }
+function lvUnwatch(){ if (Live.unsub){ try{ Live.unsub(); }catch(e){} Live.unsub = null; } if (Live.rmUnsub){ try{ Live.rmUnsub(); }catch(e){} Live.rmUnsub = null; } }
 function lvErr(code){
   if (code === 'taken' && Live.role === 'host' && Live.stage === 'lobby'){ Live.room = newRoom(); Live.sent = ''; lobbyDraw(true); lvWatch(); lvKick(); return; }
   if ((code === 'none' || code === 'full' || code === 'started') && Live.stage === 'lobby'){ toast(T('lv_e_' + code), 2600); liveQuit(); closeShop(); return; }
@@ -4109,6 +4112,7 @@ function lvCheck(){
     if (Live.go && c) return lvCount();
     return lobbyDraw();
   }
+  if (Live.stage === 'over') return lvRmDraw();
   if (Live.stage === 'wait') lvWaitDraw();
   if (Live.stage !== 'play' && Live.stage !== 'wait') return;
   const st = Live.opps.map(lvState), playing = st.filter(x => x === 'play').length, done = Live.opps.filter((o, i) => st[i] === 'done');
@@ -4123,10 +4127,10 @@ function lvCheck(){
   }
   if (!playing) lvResult(allGone);
 }
-function liveReset(){ clearInterval(Live.iv); clearInterval(Live.cdIv); lvUnwatch(); Object.assign(Live, { room:'', role:'', cfg:null, me:{}, opps:[], seen:{}, first:true, go:0, stage:'', res:'', why:'', sent:'', sentAt:0, busy:false, again:false, fails:0 }); Live.ver++; const b = $('vsBar'); if (b) b.hidden = true; }
+function liveReset(){ clearInterval(Live.iv); clearInterval(Live.cdIv); lvUnwatch(); Object.assign(Live, { room:'', role:'', cfg:null, me:{}, opps:[], seen:{}, first:true, go:0, stage:'', res:'', why:'', sent:'', sentAt:0, busy:false, again:false, fails:0, rmOf:'', rmOffer:null, rmSeen:'', overAt:0 }); Live.ver++; const b = $('vsBar'); if (b) b.hidden = true; }
 function lvOpen(room, role, cfg){
   liveReset(); Object.assign(Live, { room, role, cfg, stage:'lobby', joinT:Date.now(), me:{ st:'wait', turn:0, broken:0, alive:true, fin:false, joined:Date.now() } });
-  Live.iv = setInterval(() => { lvSync(); lvKick(); lvCheck(); }, 1000); lvMakePic();
+  Live.iv = setInterval(() => { lvSync(); if (Live.stage === 'over' && Date.now() - (Live.overAt || 0) > 600000){ clearInterval(Live.iv); lvUnwatch(); return; } lvKick(); lvCheck(); }, 1000); lvMakePic();
   lvWatch(); lvKick(); lvLobby();
 }
 function liveHost(cfg){
@@ -4186,7 +4190,8 @@ function lvResult(forfeit){
   const all = lvBoard(), me = all.find(r => r.me), firsts = all.filter(r => r.place === 1).length;
   const res = me.place === 1 ? (firsts > 1 && !forfeit ? 'draw' : 'win') : me.place <= 3 && me.place < all.length && all.length > 2 ? 'podium' : 'lose';
   Live.res = res; Live.place = me.place; noteDuel(res); lvShow(res, forfeit);
-  setTimeout(() => { if (Live.stage === 'over'){ clearInterval(Live.iv); lvUnwatch(); } }, 12000);
+  // keep listening while the result is up, so a rematch from anyone shows here; give up after ten minutes
+  Live.overAt = Date.now(); lvWatchRm();
 }
 
 /* screens */
@@ -4260,15 +4265,49 @@ function lvShow(res, forfeit){
   sh.innerHTML = `<div class="vshero"><div class="vsrays" aria-hidden="true"></div><div class="vsfx" aria-hidden="true">${bits}</div>${multi ? '' : `<div class="vsicon">${res === 'podium' ? LV_ICON.podium(Live.place) : LV_ICON[res]}</div>`}<h2>${res === 'podium' ? T('lv_place', { n:Live.place }) : T('lv_' + res)}</h2><p>${forfeit ? T('lv_forfeit') : res === 'lose' && multi ? T('lv_lose_p', { n:Live.place }) : T('lv_' + res + '_s')}</p>${multi ? lvPodium() : ''}</div>
     ${multi ? lvRest() : lvCompare()}
     <p class="daily">${T('duel_rec', duelRec())}</p><div class="earn">${svg('coin')}${T('earned', { n:fmtN(S.coins) })}</div>
-    <div class="acts"><button class="ctl" type="button" id="lvHome">${T('lv_home')}</button><button class="ctl primary" type="button" id="lvAgain">${T('lv_new')}</button></div>`;
+    <button class="ctl primary lvrm" type="button" id="lvRm"></button>
+    <div class="acts"><button class="ctl" type="button" id="lvHome">${T('lv_home')}</button><button class="ctl" type="button" id="lvAgain">${T('lv_new')}</button></div>`;
   L.appendChild(sh);
   sh.querySelector('#lvHome').addEventListener('click', () => { liveQuit(); closeShop(); ls.set('sekme-mode', 'free'); newGame('free'); openAtlas(); });
   sh.querySelector('#lvAgain').addEventListener('click', () => { liveQuit(); closeShop(); ls.set('sekme-mode', 'free'); newGame('free'); lbTab = 'duel'; openBoard(); });
+  sh.querySelector('#lvRm').addEventListener('click', e => { e.currentTarget.disabled = true; lvRematch(); }); lvRmDraw();
   if (multi && !SET.calm){ [196, 247, 294].forEach((f, i) => setTimeout(() => blip(f, .12, 'square', .05), 300 + i * 450)); setTimeout(() => { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, .2, 'triangle', .07), i * 90)); buzz([30, 30, 60]); }, 1700); }
   if (res === 'podium'){ [523, 659, 784].forEach((f, i) => setTimeout(() => blip(f, .2, 'triangle', .07), 120 + i * 120)); buzz([30, 40]); }
   else if (res === 'win'){ sCard(); [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => blip(f, .22, 'triangle', .08), 120 + i * 110)); buzz([30, 40, 70]); try{ Logo.play(); }catch(e){} }
   else if (res === 'lose'){ [392, 349, 311, 262].forEach((f, i) => setTimeout(() => blip(f, .28, 'sine', .07), 150 + i * 180)); buzz([120]); shake = 8; }
   else { [523, 659, 523, 659].forEach((f, i) => setTimeout(() => blip(f, .16, 'triangle', .07), 120 + i * 140)); buzz([30, 30, 30]); }
+}
+/* ---------- Rematch: one tap opens a new room with the same rules; everybody still on the result screen is offered to join it ---------- */
+// in the viewer the new room's host row names the old room (rm), so the old room can find it
+function lvWatchRm(){
+  if (duelNet() !== 'claude' || Live.rmUnsub) return; const room = Live.room;
+  try{ Live.rmUnsub = Board.db.collection('duels').where('rm', '==', 'L' + room).onSnapshot(snap => {
+    if (Live.room !== room || Live.stage !== 'over') return;
+    const d = snap.docs.map(x => Object.assign({}, x.data() || {}, { me:x.id === Board.me })).find(r => !r.me && r.role === 'host' && r.st !== 'left' && !r.go && /^L[A-Z2-9]{6}$/.test(r.k || ''));
+    Live.rmOffer = d ? { code:d.k.slice(1), name:d.name || '' } : null; lvRmDraw();
+  }, () => {}); }catch(e){}
+}
+// on the game server the one who asked writes the new room's code (next) into their row in the old room
+function lvRmFind(){
+  if (duelNet() === 'claude') return Live.rmOffer;
+  const o = Live.opps.find(r => r.next && /^[A-Z2-9]{6}$/.test(r.next) && r.next !== Live.room);
+  return o ? { code:o.next, name:o.name || '' } : null;
+}
+function lvRmDraw(){
+  const b = $('lvRm'); if (!b) return; const of = lvRmFind(), key = of ? of.code : '';
+  if (b.dataset.k === key) return; b.dataset.k = key;
+  b.classList.toggle('call', !!of);
+  b.innerHTML = `${svg('again')}<span>${of ? T('lv_rm_join', { n:escH(of.name) }) : T('lv_rm')}</span>`;
+  if (of && Live.rmSeen !== key){ Live.rmSeen = key; toast(T('lv_rm_call', { n:of.name }), 2600); sCard(); buzz([20, 30, 20]); }
+}
+async function lvRematch(){
+  const of = lvRmFind();
+  if (of){ liveQuit(); closeShop(); liveJoin(of.code); return; }
+  if (heartsNow() < 1) return openHearts();
+  const old = Live.room, role = Live.role, code = newRoom(), cfg = Object.assign({}, Live.cfg, { seed:(Math.random() * 2 ** 31) | 0 });
+  if (duelNet() === 'api'){ try{ await lvApi({ id:pid, room:old, role, row:Object.assign({ name:pname(), cap:selId() }, Live.me, { next:code }) }); }catch(e){} }
+  liveQuit(); closeShop();
+  lvOpen(code, 'host', cfg); Live.rmOf = old; Live.sent = ''; lvKick();
 }
 /* the in-game bar: you and your rival side by side, or you and everybody's live score in a bigger room */
 function lvVsBar(){
@@ -5057,16 +5096,22 @@ Object.assign(I18N.de, {"bs_h": "Bosse: {s}", "bs_left": "Noch {n} Bosse bis zur
 Object.assign(I18N.ar, {"bs_h": "زعماء {s}", "bs_left": "بقي {n} زعماء للخريطة التالية", "bs_open": "فُتحت {s}!", "lock_boss": "اهزم زعماء {s} الـ{n} ({k}/{n})"});
 /* time attack */
 Object.assign(I18N.tr, {"c_mate": "2. Kaptan", "cd_mate": "20 sn boyunca sudan ikinci bir kaptan çıkar ve senin attığın her topu aynı yöne, aynı güçte o da atar.", "mate_up": "2. Kaptan sudan çıktı! Attığın her topu aynı yöne o da atacak.", "mate_bye": "2. Kaptan suya daldı.", "mate_more": "2. Kaptana +{n} sn"});
+Object.assign(I18N.tr, {"duel_rp": "Kürsü", "lv_rm": "Rövanş", "lv_rm_join": "{n} rövanş istiyor · Katıl", "lv_rm_call": "{n} rövanş istiyor!"});
 Object.assign(I18N.tr, {"mode_time": "Zamana Karşı", "ta_up": "Süre doldu!", "ta_s": "sn", "ta_score": "{n} av", "ta_score_l": "Skor", "ta_sh": "{n} av yakaladım. Geçebilir misin?", "ta_over": "{t}. tura ulaştın", "ta_best": "En iyi skorun: {n}", "duel_tgt": "Hedef: {n}", "c_time": "Ek süre", "cd_time": "Süreye {n} sn ekle.", "q_daily": "Zamana karşı bir oyun oyna"});
 Object.assign(I18N.en, {"c_mate": "Second captain", "cd_mate": "A second captain rises from the water for 20 s and throws every ball you throw, the same way and just as hard.", "mate_up": "The second captain is up! He throws every ball you throw, the same way.", "mate_bye": "The second captain dived back down.", "mate_more": "Second captain +{n} s"});
+Object.assign(I18N.en, {"duel_rp": "Podiums", "lv_rm": "Rematch", "lv_rm_join": "{n} wants a rematch · Join", "lv_rm_call": "{n} wants a rematch!"});
 Object.assign(I18N.en, {"mode_time": "Time Attack", "ta_up": "Time is up!", "ta_s": "s", "ta_score": "{n} catches", "ta_score_l": "Score", "ta_sh": "I caught {n}. Can you beat it?", "ta_over": "You reached round {t}", "ta_best": "Your best score: {n}", "duel_tgt": "Target: {n}", "c_time": "Extra time", "cd_time": "Add {n} s to the clock.", "q_daily": "Play a time attack game"});
 Object.assign(I18N.es, {"c_mate": "Segundo capitán", "cd_mate": "Un segundo capitán sale del agua durante 20 s y lanza cada cebo que lances, en la misma dirección y con la misma fuerza.", "mate_up": "¡Llegó el segundo capitán! Lanza cada cebo que lances, en la misma dirección.", "mate_bye": "El segundo capitán se sumergió.", "mate_more": "Segundo capitán +{n} s"});
+Object.assign(I18N.es, {"duel_rp": "Podios", "lv_rm": "Revancha", "lv_rm_join": "{n} quiere la revancha · Unirse", "lv_rm_call": "¡{n} quiere la revancha!"});
 Object.assign(I18N.es, {"mode_time": "Contrarreloj", "ta_up": "¡Se acabó el tiempo!", "ta_s": "s", "ta_score": "{n} capturas", "ta_score_l": "Puntos", "ta_sh": "Atrapé {n}. ¿Puedes superarlo?", "ta_over": "Llegaste a la ronda {t}", "ta_best": "Tu mejor puntuación: {n}", "duel_tgt": "Objetivo: {n}", "c_time": "Tiempo extra", "cd_time": "Suma {n} s al reloj.", "q_daily": "Juega una contrarreloj"});
 Object.assign(I18N.pt, {"c_mate": "Segundo capitão", "cd_mate": "Um segundo capitão sai da água por 20 s e lança cada isca que você lançar, na mesma direção e com a mesma força.", "mate_up": "O segundo capitão chegou! Ele lança cada isca que você lançar, na mesma direção.", "mate_bye": "O segundo capitão mergulhou de volta.", "mate_more": "Segundo capitão +{n} s"});
+Object.assign(I18N.pt, {"duel_rp": "Pódios", "lv_rm": "Revanche", "lv_rm_join": "{n} quer revanche · Entrar", "lv_rm_call": "{n} quer revanche!"});
 Object.assign(I18N.pt, {"mode_time": "Contra o Tempo", "ta_up": "O tempo acabou!", "ta_s": "s", "ta_score": "{n} capturas", "ta_score_l": "Pontos", "ta_sh": "Peguei {n}. Consegue superar?", "ta_over": "Você chegou à rodada {t}", "ta_best": "Sua melhor pontuação: {n}", "duel_tgt": "Meta: {n}", "c_time": "Tempo extra", "cd_time": "Some {n} s ao relógio.", "q_daily": "Jogue uma partida contra o tempo"});
 Object.assign(I18N.de, {"c_mate": "Zweiter Kapitän", "cd_mate": "Ein zweiter Kapitän taucht für 20 s auf und wirft jeden Köder, den du wirfst, in dieselbe Richtung und genauso stark.", "mate_up": "Der zweite Kapitän ist da! Er wirft jeden deiner Köder in dieselbe Richtung mit.", "mate_bye": "Der zweite Kapitän ist abgetaucht.", "mate_more": "Zweiter Kapitän +{n} s"});
+Object.assign(I18N.de, {"duel_rp": "Podest", "lv_rm": "Revanche", "lv_rm_join": "{n} will Revanche · Beitreten", "lv_rm_call": "{n} will eine Revanche!"});
 Object.assign(I18N.de, {"mode_time": "Zeitrennen", "ta_up": "Die Zeit ist um!", "ta_s": "s", "ta_score": "{n} Fänge", "ta_score_l": "Punkte", "ta_sh": "Ich habe {n} gefangen. Schaffst du mehr?", "ta_over": "Du hast Runde {t} erreicht", "ta_best": "Deine Bestleistung: {n}", "duel_tgt": "Ziel: {n}", "c_time": "Extrazeit", "cd_time": "+{n} s auf die Uhr.", "q_daily": "Spiele ein Zeitrennen"});
 Object.assign(I18N.ar, {"c_mate": "القبطان الثاني", "cd_mate": "يخرج قبطان ثانٍ من الماء لمدة 20 ث ويرمي كل طُعم ترميه، في الاتجاه نفسه وبالقوة نفسها.", "mate_up": "وصل القبطان الثاني! سيرمي كل طُعم ترميه في الاتجاه نفسه.", "mate_bye": "غاص القبطان الثاني في الماء.", "mate_more": "القبطان الثاني +{n} ث"});
+Object.assign(I18N.ar, {"duel_rp": "منصة", "lv_rm": "إعادة المباراة", "lv_rm_join": "{n} يريد إعادة المباراة · انضم", "lv_rm_call": "{n} يريد إعادة المباراة!"});
 Object.assign(I18N.ar, {"mode_time": "ضد الوقت", "ta_up": "انتهى الوقت!", "ta_s": "ث", "ta_score": "{n} صيد", "ta_score_l": "النقاط", "ta_sh": "اصطدت {n}. هل تتفوق علي؟", "ta_over": "وصلت إلى الجولة {t}", "ta_best": "أفضل نتيجة لك: {n}", "duel_tgt": "الهدف: {n}", "c_time": "وقت إضافي", "cd_time": "أضف {n} ث إلى الساعة.", "q_daily": "العب مباراة ضد الوقت"});
 /* rods are the pool, hearts are the lives of one run */
 Object.assign(I18N.tr, {"h_note": "Her 10 dakikada bir olta dolar", "h_h": "Oltalar", "h_none": "Oltan kalmadı", "h_buy1": "1 olta", "rw_heart": "Reklam izle: +1 olta", "h_full": "Oltaların dolu", "h_next": "Sonraki olta {t} sonra", "h_bought": "+{n} olta", "h_plus": "+1 olta doldu", "nt_hearts": "Oltaların doldu, ava çıkma zamanı!", "ud_life": "En fazla {n} olta"});
@@ -5093,12 +5138,12 @@ Object.assign(I18N.es, {"ev_h": "Eventos de esta semana", "ev_h2": "Eventos sema
 Object.assign(I18N.pt, {"ev_h": "Eventos desta semana", "ev_h2": "Eventos semanais", "ev_note": "Os mesmos 3 eventos para todos · faltam {n} dias", "ev_see": "Detalhes e prêmios em Ranking → Eventos", "ev_goal": "Meta do evento", "ev_free": "As regras do evento valem no jogo livre; as metas avançam em todos os modos.", "ev_done": "Meta do evento concluída: {s} · +{n} diamantes", "lb_events": "Eventos", "ev_lucky": "Semana da Sorte", "ev_lucky_d": "Criaturas douradas aparecem o dobro.", "ev_xp": "Semana da Experiência", "ev_xp_d": "Os capitães sobem de nível duas vezes mais rápido.", "ev_helper": "Semana dos Ajudantes", "ev_helper_d": "Anéis de poder, prismas e molas aparecem mais.", "ev_boss": "Caça aos Chefes", "ev_boss_d": "Os baús de chefe dão o dobro de ouro e diamantes.", "q_boss": "Vença {n} chefes", "q_coins": "Ganhe {n} de ouro", "q_helper": "Use ajudantes {n} vezes", "q_h_d": "Diárias", "q_h_w": "Semanais", "q_h_m": "Mensais", "q_left": "faltam {d} d {h} h", "q_done_g": "Missão: {s} · +{n} diamantes", "q_note": "Missões diárias, semanais e mensais"});
 Object.assign(I18N.de, {"ev_h": "Events dieser Woche", "ev_h2": "Wochen-Events", "ev_note": "Dieselben 3 Events für alle · noch {n} Tage", "ev_see": "Details und Belohnungen unter Rangliste → Events", "ev_goal": "Event-Ziel", "ev_free": "Event-Regeln gelten im freien Spiel; Ziele zählen in jedem Modus.", "ev_done": "Event-Ziel geschafft: {s} · +{n} Diamanten", "lb_events": "Events", "ev_lucky": "Glückswoche", "ev_lucky_d": "Goldene Wesen erscheinen doppelt so oft.", "ev_xp": "Erfahrungswoche", "ev_xp_d": "Kapitäne steigen doppelt so schnell auf.", "ev_helper": "Helferwoche", "ev_helper_d": "Kraftringe, Prismen und Federn erscheinen öfter.", "ev_boss": "Bossjagd", "ev_boss_d": "Boss-Truhen geben doppelt Gold und Diamanten.", "q_boss": "Besiege {n} Bosse", "q_coins": "Verdiene {n} Gold", "q_helper": "Nutze Helfer {n}-mal", "q_h_d": "Täglich", "q_h_w": "Wöchentlich", "q_h_m": "Monatlich", "q_left": "noch {d} T {h} Std", "q_done_g": "Aufgabe: {s} · +{n} Diamanten", "q_note": "Tägliche, wöchentliche und monatliche Aufgaben"});
 Object.assign(I18N.ar, {"ev_h": "فعاليات هذا الأسبوع", "ev_h2": "الفعاليات الأسبوعية", "ev_note": "الفعاليات الثلاث نفسها للجميع · بقي {n} أيام", "ev_see": "التفاصيل والجوائز في الترتيب ← الفعاليات", "ev_goal": "هدف الفعالية", "ev_free": "قواعد الفعالية سارية في اللعب الحر؛ والأهداف تتقدم في كل الأوضاع.", "ev_done": "اكتمل هدف الفعالية: {s} · +{n} ألماسة", "lb_events": "الفعاليات", "ev_lucky": "أسبوع الحظ", "ev_lucky_d": "تظهر المخلوقات الذهبية ضعف المعتاد.", "ev_xp": "أسبوع الخبرة", "ev_xp_d": "يرتفع مستوى القباطنة بضعف السرعة.", "ev_helper": "أسبوع المساعدين", "ev_helper_d": "تظهر حلقات القوة والمناشير والنوابض أكثر.", "ev_boss": "صيد الزعماء", "ev_boss_d": "صناديق الزعماء تمنح ضعف الذهب والألماس.", "q_boss": "اهزم {n} زعماء", "q_coins": "اكسب {n} ذهب", "q_helper": "استخدم المساعدات {n} مرة", "q_h_d": "يومية", "q_h_w": "أسبوعية", "q_h_m": "شهرية", "q_left": "بقي {d} ي {h} س", "q_done_g": "مهمة: {s} · +{n} ألماس", "q_note": "مهام يومية وأسبوعية وشهرية"});
-Object.assign(I18N.tr, {"duel_inv_h": "Düello daveti", "duel_inv_p": "Arkadaşın seni {m} haritasında aynı tahtaya çağırıyor. {n}. turu geçebilir misin?", "duel_inv_p0": "Arkadaşın seni {m} haritasında aynı tahtaya çağırıyor.", "duel_rec": "Düello karnen: {w} galibiyet · {l} mağlubiyet · {t} beraberlik", "duel_link": "Paylaştığın bağlantıya dokunan herkes oyunu tarayıcıda hemen açar; bitirince rövanş bağlantısıyla sana karşılık verir."});
-Object.assign(I18N.en, {"duel_inv_h": "Duel invitation", "duel_inv_p": "Your friend calls you to the same board on {m}. Can you beat round {n}?", "duel_inv_p0": "Your friend calls you to the same board on {m}.", "duel_rec": "Duel record: {w} wins · {l} losses · {t} ties", "duel_link": "Anyone who taps the link you share opens the game in the browser right away, and can answer with a rematch link."});
-Object.assign(I18N.es, {"duel_inv_h": "Invitación a duelo", "duel_inv_p": "Tu amigo te reta en el mismo tablero de {m}. ¿Puedes superar la ronda {n}?", "duel_inv_p0": "Tu amigo te reta en el mismo tablero de {m}.", "duel_rec": "Tu historial: {w} victorias · {l} derrotas · {t} empates", "duel_link": "Quien toque el enlace abre el juego en el navegador al instante y puede responder con un enlace de revancha."});
-Object.assign(I18N.pt, {"duel_inv_h": "Convite para duelo", "duel_inv_p": "Seu amigo te chama para o mesmo tabuleiro em {m}. Consegue passar da rodada {n}?", "duel_inv_p0": "Seu amigo te chama para o mesmo tabuleiro em {m}.", "duel_rec": "Seu histórico: {w} vitórias · {l} derrotas · {t} empates", "duel_link": "Quem tocar no link abre o jogo no navegador na hora e pode responder com um link de revanche."});
-Object.assign(I18N.de, {"duel_inv_h": "Duell-Einladung", "duel_inv_p": "Dein Freund fordert dich auf demselben Brett in {m} heraus. Schaffst du mehr als Runde {n}?", "duel_inv_p0": "Dein Freund fordert dich auf demselben Brett in {m} heraus.", "duel_rec": "Duellbilanz: {w} Siege · {l} Niederlagen · {t} Unentschieden", "duel_link": "Wer auf den Link tippt, öffnet das Spiel sofort im Browser und kann mit einem Revanche-Link antworten."});
-Object.assign(I18N.ar, {"duel_inv_h": "دعوة مبارزة", "duel_inv_p": "يتحداك صديقك على اللوحة نفسها في {m}. هل تتجاوز الجولة {n}؟", "duel_inv_p0": "يتحداك صديقك على اللوحة نفسها في {m}.", "duel_rec": "سجل المبارزات: {w} فوز · {l} خسارة · {t} تعادل", "duel_link": "كل من يلمس الرابط يفتح اللعبة في المتصفح فورًا ويمكنه الرد برابط ثأر."});
+Object.assign(I18N.tr, {"duel_inv_h": "Düello daveti", "duel_inv_p": "Arkadaşın seni {m} haritasında aynı tahtaya çağırıyor. {n}. turu geçebilir misin?", "duel_inv_p0": "Arkadaşın seni {m} haritasında aynı tahtaya çağırıyor.", "duel_rec": "Düello karnen: {w} galibiyet · {p} kürsü · {t} beraberlik · {l} mağlubiyet", "duel_link": "Paylaştığın bağlantıya dokunan herkes oyunu tarayıcıda hemen açar; bitirince rövanş bağlantısıyla sana karşılık verir."});
+Object.assign(I18N.en, {"duel_inv_h": "Duel invitation", "duel_inv_p": "Your friend calls you to the same board on {m}. Can you beat round {n}?", "duel_inv_p0": "Your friend calls you to the same board on {m}.", "duel_rec": "Duel record: {w} wins · {p} podiums · {t} ties · {l} losses", "duel_link": "Anyone who taps the link you share opens the game in the browser right away, and can answer with a rematch link."});
+Object.assign(I18N.es, {"duel_inv_h": "Invitación a duelo", "duel_inv_p": "Tu amigo te reta en el mismo tablero de {m}. ¿Puedes superar la ronda {n}?", "duel_inv_p0": "Tu amigo te reta en el mismo tablero de {m}.", "duel_rec": "Tu historial: {w} victorias · {p} podios · {t} empates · {l} derrotas", "duel_link": "Quien toque el enlace abre el juego en el navegador al instante y puede responder con un enlace de revancha."});
+Object.assign(I18N.pt, {"duel_inv_h": "Convite para duelo", "duel_inv_p": "Seu amigo te chama para o mesmo tabuleiro em {m}. Consegue passar da rodada {n}?", "duel_inv_p0": "Seu amigo te chama para o mesmo tabuleiro em {m}.", "duel_rec": "Seu histórico: {w} vitórias · {p} pódios · {t} empates · {l} derrotas", "duel_link": "Quem tocar no link abre o jogo no navegador na hora e pode responder com um link de revanche."});
+Object.assign(I18N.de, {"duel_inv_h": "Duell-Einladung", "duel_inv_p": "Dein Freund fordert dich auf demselben Brett in {m} heraus. Schaffst du mehr als Runde {n}?", "duel_inv_p0": "Dein Freund fordert dich auf demselben Brett in {m} heraus.", "duel_rec": "Duellbilanz: {w} Siege · {p} Podestplätze · {t} Unentschieden · {l} Niederlagen", "duel_link": "Wer auf den Link tippt, öffnet das Spiel sofort im Browser und kann mit einem Revanche-Link antworten."});
+Object.assign(I18N.ar, {"duel_inv_h": "دعوة مبارزة", "duel_inv_p": "يتحداك صديقك على اللوحة نفسها في {m}. هل تتجاوز الجولة {n}؟", "duel_inv_p0": "يتحداك صديقك على اللوحة نفسها في {m}.", "duel_rec": "سجل المبارزات: {w} فوز · {p} منصة · {t} تعادل · {l} خسارة", "duel_link": "كل من يلمس الرابط يفتح اللعبة في المتصفح فورًا ويمكنه الرد برابط ثأر."});
 Object.assign(I18N.tr, {"u_shield": "Başlangıç kalkanı", "ud_shield": "Her oyuna {n} kalkanla başlarsın.", "ud_shield0": "Kalkansız başlarsın.", "u_luck": "Şans", "ud_luck": "Altın yaratıklar %{n} daha sık çıkar.", "ud_luck0": "Altın yaratıklar normal sıklıkta.", "u_xp": "Kaptan eğitimi", "ud_xp": "Kaptanlar %{n} daha hızlı seviye atlar.", "ud_xp0": "Kaptanlar normal hızda seviye atlar.", "u_pwr": "Yem ustalığı", "ud_pwr": "Yem gücü %{n} daha sık çalışır.", "ud_pwr0": "Yem gücü normal sıklıkta çalışır."});
 Object.assign(I18N.en, {"u_shield": "Starting shield", "ud_shield": "You start every run with {n} shields.", "ud_shield0": "You start without a shield.", "u_luck": "Luck", "ud_luck": "Golden creatures appear {n}% more often.", "ud_luck0": "Golden creatures appear as usual.", "u_xp": "Captain training", "ud_xp": "Captains level up {n}% faster.", "ud_xp0": "Captains level up at the usual pace.", "u_pwr": "Bait mastery", "ud_pwr": "Bait powers trigger {n}% more often.", "ud_pwr0": "Bait powers trigger as usual."});
 Object.assign(I18N.es, {"u_shield": "Escudo inicial", "ud_shield": "Empiezas cada partida con {n} escudos.", "ud_shield0": "Empiezas sin escudo.", "u_luck": "Suerte", "ud_luck": "Las criaturas doradas salen un {n} % más.", "ud_luck0": "Las criaturas doradas salen como siempre.", "u_xp": "Entrenamiento", "ud_xp": "Los capitanes suben de nivel un {n} % más rápido.", "ud_xp0": "Los capitanes suben de nivel al ritmo normal.", "u_pwr": "Maestría del cebo", "ud_pwr": "Los poderes del cebo se activan un {n} % más.", "ud_pwr0": "Los poderes del cebo se activan como siempre."});
@@ -5271,7 +5316,7 @@ function duelBox(){
   const clampN = v => Math.max(DR_N.lo, Math.min(DR_N.hi, Math.round(+v) || DR_N.def)), clampM = v => Math.max(DR_M.lo, Math.min(DR_M.hi, Math.round((+String(v).replace(',', '.') || DR_M.def) * 2) / 2));
   const clampP = v => Math.max(DR_P.lo, Math.min(DR_P.hi, Math.round(+v) || DR_P.def));
   cfg.n = clampN(cfg.n); cfg.min = clampM(cfg.min); cfg.max = clampP(cfg.max);
-  const recH = `<div class="drec"><span><b>${fmtN(r.w)}</b>${T('duel_rw')}</span><span><b>${fmtN(r.t)}</b>${T('duel_rt')}</span><span><b>${fmtN(r.l)}</b>${T('duel_rl')}</span></div>`;
+  const recH = `<div class="drec"><span><b>${fmtN(r.w)}</b>${T('duel_rw')}</span><span><b>${fmtN(r.p)}</b>${T('duel_rp')}</span><span><b>${fmtN(r.t)}</b>${T('duel_rt')}</span><span><b>${fmtN(r.l)}</b>${T('duel_rl')}</span></div>`;
   if (!net){ box.innerHTML = `<div class="doff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/><path d="M3 3l18 18"/></svg><b>${T('lv_off_h')}</b><p>${T('lv_off')}</p></div>${recH}`; return { box, n:0, of:0 }; }
   const mapBtn = m => { const play = MAPS.includes(m.id), open = play && isOpen(m.id); return `<button type="button" class="dmap${play ? '' : ' soon'}" data-w="${m.id}" aria-pressed="${m.id === dw}"${open ? '' : ' disabled'}><img alt="" src="${atPic(m.id)}" loading="lazy"><span>${atName(m)}</span>${play ? (open ? '' : '<em>🔒</em>') : `<small>${T('at_soon')}</small>`}</button>`; };
   box.innerHTML = `<div class="djoin"><p class="dlab">${T('lv_join_h')}</p><div class="drow"><input id="dCode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234" aria-label="${T('lv_code')}" dir="ltr"><button type="button" class="ctl primary" id="dJoin">${T('lv_join')}</button></div></div>
@@ -7240,7 +7285,15 @@ function drawMate(t, BS, MAPW, ARCW, NEWW){
   // a glow under the water while he comes up or goes down
   if (k < 1){ const gy = Math.min(H - 6, FLOOR + (1 - e) * (H - FLOOR + 40)); cx.save(); cx.globalAlpha = .5 * (1 - e * .6); const g = cx.createRadialGradient(M.x, gy, 4, M.x, gy, 70); g.addColorStop(0, 'rgba(210,250,255,.9)'); g.addColorStop(1, 'rgba(210,250,255,0)'); cx.fillStyle = g; cx.beginPath(); cx.ellipse(M.x, gy, 70, 34, 0, 0, 7); cx.fill(); cx.restore(); }
   cx.save(); cx.beginPath(); cx.rect(0, -50, W, H + 50); cx.clip(); if (k < 1) cx.globalAlpha = .55 + .45 * e;
-  const [tx, ty] = drawRig(M.x, by, tilt, ang, ct, t, BS, MAPW, ARCW, NEWW);
+  // a warm golden glow behind him, so he never looks like you
+  if (!LITE){ const pz = .75 + .25 * Math.sin(t * 3), gy = by - 22 * BS; cx.save(); cx.globalAlpha = Math.min(1, e * 1.2) * .55 * pz; const g = cx.createRadialGradient(M.x, gy, 6, M.x, gy, 58 * BS); g.addColorStop(0, 'rgba(255,214,64,.95)'); g.addColorStop(.55, 'rgba(255,190,40,.35)'); g.addColorStop(1, 'rgba(255,190,40,0)'); cx.fillStyle = g; cx.beginPath(); cx.arc(M.x, gy, 58 * BS, 0, 7); cx.fill(); cx.restore(); }
+  const mlook = Object.assign({}, charNow().look, { boat:'#ffc21a' });
+  const [tx, ty] = drawRig(M.x, by, tilt, ang, ct, t, BS, MAPW, ARCW, NEWW, mlook);
+  // a little pennant with "2" on a pole at the stern
+  if (e > .5){ const sx = M.x + (M.x < (S.launchX || 0) ? -26 : 26) * BS, sy = by - 6 * BS, top = sy - 42 * BS, wv = Math.sin(t * 5) * 2.5, d = M.x < (S.launchX || 0) ? -1 : 1;
+    cx.save(); cx.strokeStyle = '#5a3a1f'; cx.lineWidth = 2.4; cx.beginPath(); cx.moveTo(sx, sy); cx.lineTo(sx, top); cx.stroke();
+    cx.beginPath(); cx.moveTo(sx, top); cx.quadraticCurveTo(sx + d * 14, top + 4 + wv, sx + d * 26, top + 9 + wv * .6); cx.quadraticCurveTo(sx + d * 14, top + 14 + wv, sx, top + 18); cx.closePath(); cx.fillStyle = '#e8423f'; cx.fill(); cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.4; cx.stroke();
+    cx.fillStyle = '#fff'; cx.font = '900 11px "Fredoka", "IBM Plex Sans Arabic", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('2', sx + d * 9, top + 9 + wv * .5); cx.restore(); }
   cx.restore();
   if (k < 1){ cx.save(); cx.globalAlpha = .9 * (1 - Math.abs(e - .5) * 2); cx.strokeStyle = '#e6faff'; cx.lineWidth = 2.5; cx.beginPath(); cx.ellipse(M.x, FLOOR + 3, 30 + 26 * e, 5 + 2 * e, 0, 0, 7); cx.stroke(); cx.restore(); }
   const tipX = M.x + (tx - M.x) * BS, tipY = by + (ty - by) * BS;
@@ -7256,24 +7309,25 @@ function drawMate(t, BS, MAPW, ARCW, NEWW){
     cx.restore(); }
 }
 /* the captain in the boat with the arms and rod; returns the rod tip before scaling. Also draws the second captain (power card) */
-function drawRig(lx, by, tilt, ang, ct, t, BS, MAPW, ARCW, NEWW){
+function drawRig(lx, by, tilt, ang, ct, t, BS, MAPW, ARCW, NEWW, lk){
+  const look = lk || charNow().look;
   cx.save(); cx.translate(lx, by); cx.scale(BS, BS); cx.translate(-lx, -by);
   cx.save(); cx.translate(lx, by); cx.rotate(tilt);
-  if (ARCW) drawMage(charNow().look, t); else if (NEWW) (charNow().look.drag ? drawDragonHero : drawHero)(charNow().look, t); else drawFisher(charNow().look, t);
+  if (ARCW) drawMage(look, t); else if (NEWW) (look.drag ? drawDragonHero : drawHero)(look, t); else drawFisher(look, t);
   cx.restore();
   // hull in front of the body
   cx.save(); cx.translate(lx, by); cx.rotate(tilt);
   if (ARCW) drawParapet(); else if (NEWW) drawStand(MAPW, t); else {
-  cx.fillStyle = charNow().look.boat; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6;
+  cx.fillStyle = look.boat; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6;
   cx.beginPath(); cx.moveTo(-32, -10); cx.lineTo(32, -10); cx.quadraticCurveTo(28, 6, 20, 8); cx.lineTo(-20, 8); cx.quadraticCurveTo(-28, 6, -32, -10); cx.closePath(); cx.fill();
   cx.save(); cx.translate(1, .8); cx.stroke(); cx.restore();
   cx.fillStyle = '#f2f0ea'; cx.fillRect(-26, -6, 52, 3); cx.strokeRect(-26, -6, 52, 3);
-  if (charNow().look.cap) captainHull(charNow().look);
+  if (look.cap) captainHull(look);
   }
   cx.restore();
   // arms and rod
   const hx = lx + 2 + Math.cos(ang) * 8, hyy = by - 19 + Math.sin(ang) * 8, len = 52, tx = hx + Math.cos(ang) * len, ty = hyy + Math.sin(ang) * len;
-  cx.strokeStyle = charNow().look.coat; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
+  cx.strokeStyle = look.coat; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
   cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
   if (ARCW) drawStaff(hx, hyy, ang, len, t, ct); else if (NEWW) drawTool(MAPW, hx, hyy, ang, len, t, ct); else {
   const bend = ct < .45 ? Math.sin(ct * 14) * 6 : 2;
