@@ -35,6 +35,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   if (!(await H.evaluate(() => document.getElementById('lvStart').disabled))) fail('start enabled while alone');
   { const r = await fetch(API + '/api/duel', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ id:'a'.repeat(24), room:h.room, role:'host', row:{ st:'go' } }) }); if (r.status !== 409) fail('second host not refused ' + r.status); }
   await H.screenshot({ path:path.join(OUT, 'ld_lobby_host.png') });
+  // "Invite" puts the room link on the clipboard (desktop browsers too) and the link is shown in the lobby
+  await H.click('#lvShare'); await H.waitForTimeout(400);
+  { const r = await H.evaluate(() => [document.getElementById('toast').textContent, document.getElementById('lvLink').value]); console.log('invite', r);
+    if (!/kopyaland/i.test(r[0]) || !r[1].endsWith('?r=' + h.room)) fail('invite copy ' + r); }
+  await H.setViewportSize({ width:1380, height:760 }); await H.waitForTimeout(300); await H.screenshot({ path:path.join(OUT, 'ld_lobby_wide.png') }); await H.setViewportSize({ width:390, height:800 });
 
   // 3. a wrong code is refused; the invite link joins
   await G.evaluate(() => window.__sk.liveJoin('ZZZZZZ')); await G.waitForTimeout(1500);
