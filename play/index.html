@@ -1272,6 +1272,7 @@ html[data-world="space"] .mapnm.low{background-color:var(--pink);background-imag
 .pkburst{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.16) 0 8deg,transparent 8deg 22deg)}
 .pkfx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pko{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.pko.pkmate{left:50%;top:44%;width:56%;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#fff8e6;animation:pkMate 2.4s ease-in-out infinite}@keyframes pkMate{0%,100%{transform:translate(-50%,-44%)}50%{transform:translate(-50%,-56%)}}@media (prefers-reduced-motion:reduce){.pko.pkmate{animation:none}}
 .pkb{border-radius:50%}
 .pki{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;display:grid;place-items:center;border:2.5px solid var(--pk-ink);border-radius:50%;background:#fffdf8;color:var(--pk-ink);box-shadow:0 3px 6px rgba(0,0,0,.25)}
 .pki svg{width:62%!important;height:62%!important;stroke-width:2.4;display:block}
@@ -2410,6 +2411,7 @@ const IC = {
   crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
   hammer:'<path d="M11 6.5 14.5 3l6.5 6.5-3.5 3.5zM13 9.5 3.5 19a1.5 1.5 0 0 0 2 2.1L15 11.5"/>',
   recall:'<path d="M12 4v12M6 10l6 6 6-6M5 20h14"/>',
+  mate:'<path d="M5 13h14M7 13c0-3.6 2.2-6 5-6s5 2.4 5 6M10 7.4 12 4l2 3.4"/><path d="M3 18c3-2 6-2 9 0s6 2 9 0M3 21.5c3-2 6-2 9 0s6 2 9 0"/>',
 };
 const svg = (k, color) => `<svg viewBox="0 0 24 24" fill="none" stroke="${color || 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 
@@ -2418,13 +2420,13 @@ const CARD_DEF = {
   fire:{ max:3, color:'#ff6c2f', p:l => ({ n:3 * l, m:l }) }, split:{ max:3, color:'#5ec4c4', p:l => ({ n:l }) }, pierce:{ max:3, color:'#ffe800', p:l => ({ n:[5, 3, 2][l - 1] }) },
   blast:{ max:3, color:'#ff48b0', p:l => ({ n:2 * l }) }, bolt:{ max:3, color:'#9d7fd1', p:l => ({ n:8 * l }) }, ricochet:{ max:3, color:'#00a95c', p:l => ({ n:4 * l }) },
   power:{ max:5, color:'#f2f0ea', p:l => ({ n:1 + l }) }, magnet:{ max:2, color:'#7fb6e6', key:l => l === 1 ? 'cd_magnet1' : 'cd_magnet2' }, speed:{ max:2, color:'#ffb511' },
-  reinforce:{ max:99, color:'#ffd23f', key:() => S && S.balls >= BALL_CAP ? 'cd_reinforce_p' : 'cd_reinforce', p:() => ({ n:reinforceN(), p:S ? Math.round(reinforceN() / Math.max(S.balls, 1) * 100) : 10 }) }, double:{ max:1, color:'#ff48b0' }, life:{ max:2, color:'#ff8fc8' }, shield:{ max:2, color:'#8fd19e' }, time:{ max:99, color:'#7fb6e6', p:() => ({ n:TA_CARD }) },
+  reinforce:{ max:99, color:'#ffd23f', key:() => S && S.balls >= BALL_CAP ? 'cd_reinforce_p' : 'cd_reinforce', p:() => ({ n:reinforceN(), p:S ? Math.round(reinforceN() / Math.max(S.balls, 1) * 100) : 10 }) }, double:{ max:1, color:'#ff48b0' }, life:{ max:2, color:'#ff8fc8' }, shield:{ max:2, color:'#8fd19e' }, time:{ max:99, color:'#7fb6e6', p:() => ({ n:TA_CARD }) }, mate:{ max:99, color:'#2a98a6', p:() => ({ n:MATE_T }) },
 };
 const CARDS = {};
 Object.keys(CARD_DEF).forEach(k => { const D = CARD_DEF[k]; CARDS[k] = { max:D.max, color:D.color, get name(){ return T('c_' + k); }, desc:l => T(D.key ? D.key(l) : 'cd_' + k, D.p ? D.p(l || 1) : null) }; });
 // reinforcements keep up with a big late-game volley: at least 4, or a tenth of the balls you have
 const reinforceN = () => Math.max(4, Math.round(((S && S.balls) || 0) * .1));
-const WEIGHT = { time:4, fire:3, split:3, pierce:3, blast:3, bolt:3, ricochet:3, power:3, magnet:2, speed:2, reinforce:2, shield:1, double:1, life:1 };
+const WEIGHT = { time:4, fire:3, split:3, pierce:3, blast:3, bolt:3, ricochet:3, power:3, magnet:2, speed:2, reinforce:2, shield:1, double:1, life:1, mate:2 };
 
 /* ---------- Workshop: permanent upgrades bought with coins (free play only) ---------- */
 const SHOP_DEF = {
@@ -2504,7 +2506,7 @@ const ls = { get(k, d){ try{ const v = localStorage.getItem(k); return v == null
 
 /* ---------- Seeded random for the daily board ---------- */
 function attachRng(o){ o.rng = () => { let a = o.rs = (o.rs + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; return o; }
-function saveRun(){ if (!S || S.phase === 'over' || S.mode === 'duel') return; const o = Object.assign({}, S, { flying:[], aim:null, pull:null, combo:null, phase:S.offer ? 'card' : 'aim' }); delete o.rng; ls.set(runKey(S.mode, S.world), o); }
+function saveRun(){ if (!S || S.phase === 'over' || S.mode === 'duel') return; const o = Object.assign({}, S, { flying:[], aim:null, pull:null, combo:null, phase:S.offer ? 'card' : 'aim', mate:S.mate ? Object.assign({}, S.mate, { aim:null }) : null }); delete o.rng; ls.set(runKey(S.mode, S.world), o); }
 /* a rod is used up when a run ends (its 3 hearts are gone, time runs out, or the run is left for a new one); starting only needs one */
 function chargeRod(o){ if (!o || !o.paid || o.charged) return; o.charged = true; setHearts(heartsNow() - 1); hudKey = ''; }
 const dropRun = (m, keep) => { if (!keep) try{ const o = JSON.parse(localStorage.getItem(runKey(m)) || 'null'); if (o && !(S && S.mode === m && S.charged)) chargeRod(o); }catch(e){} try{ localStorage.removeItem(runKey(m)); }catch(e){} };
@@ -2771,13 +2773,18 @@ const PK_ART = {
   double:{ b:[[34, 52, 30], [66, 52, 30]], x:'×2' },
   life:{ i:[['life', 50, 46, 56]], x:'+1' },
   shield:{ c:[[50, 24, 30]], i:[['shield', 50, 66, 44]], f:'<path d="M0 92H100" stroke="#fff" stroke-width="5" stroke-dasharray="6 5"/>' },
-  time:{ i:[['time', 50, 46, 56]], x:'+' + 20 + 's' }
+  time:{ i:[['time', 50, 46, 56]], x:'+' + 20 + 's' },
+  mate:{ c:[[22, 22, 26], [80, 30, 24]], i:[['mate', 50, 56, 50]], f:'<path d="M0 84Q12 78 25 84T50 84T75 84T100 84V100H0z" fill="#7fd3e6" opacity=".85"/><g stroke="#ffd23f" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 6"><path d="M46 40L26 26"/><path d="M56 40L76 32"/></g>', x:'20s' }
 };
 /* painted art for every power (assets/ui/pw-<key>.webp); the hand-drawn scene below is the fallback */
 const PK_IMG = new Set(['fire', 'split', 'pierce', 'blast', 'bolt', 'ricochet', 'power', 'magnet', 'speed', 'reinforce', 'double', 'life', 'shield', 'time']);
 function pkArt(k, badge = ''){
   if (PK_IMG.has(k)) return `<div class="pkart pkpic" aria-hidden="true" style="--a:${CARDS[k].color}"><img alt="" src="ui/pw-${k}.webp" decoding="async" draggable="false">${badge}`
     + (k === 'reinforce' ? `<b class="pkx" dir="ltr">+${reinforceN()}</b>` : k === 'time' ? `<b class="pkx" dir="ltr">+${TA_CARD}s</b>` : '') + '</div>';
+  if (k === 'mate'){ let cap = ''; try { cap = charThumb(fisherOf(S && S.fisher || selId())); } catch(e){}
+    return `<div class="pkart" aria-hidden="true" style="--a:${CARDS[k].color};--scn:url(${atPic(WORLD)})"><i class="pkscn"></i>${badge}<i class="pkburst"></i>`
+      + (cap ? `<img class="pko pkmate" alt="" src="${cap}" draggable="false">` : `<span class="pki" style="left:50%;top:46%;width:50%">${svg('mate')}</span>`)
+      + `<svg class="pkfx" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 74Q12 66 25 74T50 74T75 74T100 74V100H0z" fill="#7fd3e6"/><path d="M0 74Q12 66 25 74T50 74T75 74T100 74" fill="none" stroke="#fff" stroke-width="3"/><g fill="#e6faff"><circle cx="22" cy="62" r="3"/><circle cx="78" cy="60" r="2.5"/><circle cx="70" cy="52" r="2"/></g></svg><b class="pkx" dir="ltr">${MATE_T}s</b></div>`; }
   const A = PK_ART[k] || { i:[[k, 50, 50, 50]] }, D = MAPDEF[WORLD], list = D.list.filter(x => !x.big), orb = skinOrb(skinNow());
   const sp = i => list[Math.min(list.length - 1, 2 + i * 2)] || list[0];
   const pos = (x, y, w, o) => `left:${x}%;top:${y}%;width:${w}%${o != null ? ';opacity:' + o : ''}`;
@@ -2813,6 +2820,7 @@ function take(k){
   S.cards[k] = lv(k) + 1; S.order.push(k); if (k !== 'reinforce') qProg('card', lv(k), true);
   if (k === 'reinforce'){ S.balls += reinforceN(); S.cards[k] = 0; }
   if (k === 'time'){ S.timeLeft += TA_CARD; S.cards[k] = 0; toast('⏱ +' + TA_CARD + ' ' + T('ta_s')); }
+  if (k === 'mate'){ S.cards[k] = 0; callMate(); }
   if (k === 'shield') S.shield = S.cards.shield;
   if (k === 'life'){ S.hearts = Math.min(S.hearts + 1, HEARTS_PER_ROD + 2); }
   S.offer = null; $('layer').hidden = true; S.phase = 'aim'; renderDeck(); renderHud(); blip(660, .12, 'triangle', .08); saveRun();
@@ -5046,11 +5054,17 @@ Object.assign(I18N.pt, {"bs_h": "Chefes de {s}", "bs_left": "Faltam {n} chefes p
 Object.assign(I18N.de, {"bs_h": "Bosse: {s}", "bs_left": "Noch {n} Bosse bis zur nächsten Karte", "bs_open": "{s} ist offen!", "lock_boss": "Besiege die {n} Bosse von {s} ({k}/{n})"});
 Object.assign(I18N.ar, {"bs_h": "زعماء {s}", "bs_left": "بقي {n} زعماء للخريطة التالية", "bs_open": "فُتحت {s}!", "lock_boss": "اهزم زعماء {s} الـ{n} ({k}/{n})"});
 /* time attack */
+Object.assign(I18N.tr, {"c_mate": "2. Kaptan", "cd_mate": "20 sn boyunca sudan ikinci bir kaptan çıkar. Atış sırasında ekrana basılı tut, istediğin açıya top atsın.", "mate_up": "2. Kaptan sudan çıktı! Atış sırasında ekrana basılı tut, o da atsın.", "mate_bye": "2. Kaptan suya daldı.", "mate_more": "2. Kaptana +{n} sn"});
 Object.assign(I18N.tr, {"mode_time": "Zamana Karşı", "ta_up": "Süre doldu!", "ta_s": "sn", "ta_score": "{n} av", "ta_score_l": "Skor", "ta_sh": "{n} av yakaladım. Geçebilir misin?", "ta_over": "{t}. tura ulaştın", "ta_best": "En iyi skorun: {n}", "duel_tgt": "Hedef: {n}", "c_time": "Ek süre", "cd_time": "Süreye {n} sn ekle.", "q_daily": "Zamana karşı bir oyun oyna"});
+Object.assign(I18N.en, {"c_mate": "Second captain", "cd_mate": "A second captain rises from the water for 20 s. Hold the screen during a throw and he throws at any angle you like.", "mate_up": "The second captain is up! Hold the screen during a throw and he throws too.", "mate_bye": "The second captain dived back down.", "mate_more": "Second captain +{n} s"});
 Object.assign(I18N.en, {"mode_time": "Time Attack", "ta_up": "Time is up!", "ta_s": "s", "ta_score": "{n} catches", "ta_score_l": "Score", "ta_sh": "I caught {n}. Can you beat it?", "ta_over": "You reached round {t}", "ta_best": "Your best score: {n}", "duel_tgt": "Target: {n}", "c_time": "Extra time", "cd_time": "Add {n} s to the clock.", "q_daily": "Play a time attack game"});
+Object.assign(I18N.es, {"c_mate": "Segundo capitán", "cd_mate": "Un segundo capitán sale del agua durante 20 s. Mantén pulsada la pantalla durante un lanzamiento y lanzará en el ángulo que quieras.", "mate_up": "¡Llegó el segundo capitán! Mantén pulsada la pantalla durante un lanzamiento y él también lanza.", "mate_bye": "El segundo capitán se sumergió.", "mate_more": "Segundo capitán +{n} s"});
 Object.assign(I18N.es, {"mode_time": "Contrarreloj", "ta_up": "¡Se acabó el tiempo!", "ta_s": "s", "ta_score": "{n} capturas", "ta_score_l": "Puntos", "ta_sh": "Atrapé {n}. ¿Puedes superarlo?", "ta_over": "Llegaste a la ronda {t}", "ta_best": "Tu mejor puntuación: {n}", "duel_tgt": "Objetivo: {n}", "c_time": "Tiempo extra", "cd_time": "Suma {n} s al reloj.", "q_daily": "Juega una contrarreloj"});
+Object.assign(I18N.pt, {"c_mate": "Segundo capitão", "cd_mate": "Um segundo capitão sai da água por 20 s. Segure a tela durante um lançamento e ele lança no ângulo que você quiser.", "mate_up": "O segundo capitão chegou! Segure a tela durante um lançamento e ele também lança.", "mate_bye": "O segundo capitão mergulhou de volta.", "mate_more": "Segundo capitão +{n} s"});
 Object.assign(I18N.pt, {"mode_time": "Contra o Tempo", "ta_up": "O tempo acabou!", "ta_s": "s", "ta_score": "{n} capturas", "ta_score_l": "Pontos", "ta_sh": "Peguei {n}. Consegue superar?", "ta_over": "Você chegou à rodada {t}", "ta_best": "Sua melhor pontuação: {n}", "duel_tgt": "Meta: {n}", "c_time": "Tempo extra", "cd_time": "Some {n} s ao relógio.", "q_daily": "Jogue uma partida contra o tempo"});
+Object.assign(I18N.de, {"c_mate": "Zweiter Kapitän", "cd_mate": "Ein zweiter Kapitän taucht für 20 s aus dem Wasser auf. Halte während eines Wurfs den Bildschirm gedrückt, und er wirft in jedem Winkel, den du willst.", "mate_up": "Der zweite Kapitän ist da! Halte während eines Wurfs den Bildschirm gedrückt, dann wirft er mit.", "mate_bye": "Der zweite Kapitän ist abgetaucht.", "mate_more": "Zweiter Kapitän +{n} s"});
 Object.assign(I18N.de, {"mode_time": "Zeitrennen", "ta_up": "Die Zeit ist um!", "ta_s": "s", "ta_score": "{n} Fänge", "ta_score_l": "Punkte", "ta_sh": "Ich habe {n} gefangen. Schaffst du mehr?", "ta_over": "Du hast Runde {t} erreicht", "ta_best": "Deine Bestleistung: {n}", "duel_tgt": "Ziel: {n}", "c_time": "Extrazeit", "cd_time": "+{n} s auf die Uhr.", "q_daily": "Spiele ein Zeitrennen"});
+Object.assign(I18N.ar, {"c_mate": "القبطان الثاني", "cd_mate": "يخرج قبطان ثانٍ من الماء لمدة 20 ث. اضغط مطولًا على الشاشة أثناء الرمي ليرمي بالزاوية التي تريدها.", "mate_up": "وصل القبطان الثاني! اضغط مطولًا على الشاشة أثناء الرمي ليرمي هو أيضًا.", "mate_bye": "غاص القبطان الثاني في الماء.", "mate_more": "القبطان الثاني +{n} ث"});
 Object.assign(I18N.ar, {"mode_time": "ضد الوقت", "ta_up": "انتهى الوقت!", "ta_s": "ث", "ta_score": "{n} صيد", "ta_score_l": "النقاط", "ta_sh": "اصطدت {n}. هل تتفوق علي؟", "ta_over": "وصلت إلى الجولة {t}", "ta_best": "أفضل نتيجة لك: {n}", "duel_tgt": "الهدف: {n}", "c_time": "وقت إضافي", "cd_time": "أضف {n} ث إلى الساعة.", "q_daily": "العب مباراة ضد الوقت"});
 /* rods are the pool, hearts are the lives of one run */
 Object.assign(I18N.tr, {"h_note": "Her 10 dakikada bir olta dolar", "h_h": "Oltalar", "h_none": "Oltan kalmadı", "h_buy1": "1 olta", "rw_heart": "Reklam izle: +1 olta", "h_full": "Oltaların dolu", "h_next": "Sonraki olta {t} sonra", "h_bought": "+{n} olta", "h_plus": "+1 olta doldu", "nt_hearts": "Oltaların doldu, ava çıkma zamanı!", "ud_life": "En fazla {n} olta"});
@@ -7180,6 +7194,88 @@ const TILE_PAL = { dino:DINO_TILE, arena:['#f2e7c9', '#d6e9e6', '#f6d3d0', '#d4e
 PACK_MAPS.forEach(P => { TILE_PAL[P.id] = P.tile; });
 const ARC_PINK = '#f7d3dc', ARC_CREAM = '#f6e8c8', ARC_GREEN = '#d3e6cc', ARC_LILAC = '#e4d9f4';
 const ARC_TILE = { blob:ARC_GREEN, bat:ARC_PINK, wisp:ARC_LILAC, ghost:ARC_LILAC, spider:ARC_GREEN, book:ARC_CREAM, skull:ARC_PINK, imp:ARC_PINK, gargoyle:ARC_LILAC, armor:ARC_CREAM, eye:ARC_PINK, golem:ARC_GREEN, cauldron:ARC_CREAM, dragon:ARC_GREEN };
+/* ---------- Second captain (power card): comes up from under the water, throws where you hold for 20 s of throwing, then dives ---------- */
+const MATE_T = 20;
+function callMate(){
+  if (S.mate && S.mate.st !== 'down'){ S.mate.t += MATE_T; toast(T('mate_more', { n:MATE_T }), 2200); return; }
+  const x = S.launchX < W / 2 ? W * .74 : W * .26;
+  S.mate = { x, t:MATE_T, k:S.mate ? S.mate.k : 0, st:'up', aim:null, fireT:0, cast:0 };
+  mateSplash(x, true); toast(T('mate_up'), 2800);
+  blip(160, .55, 'sine', .09, 3.2); setTimeout(() => blip(520, .18, 'triangle', .07, 1.5), 420); buzz([20, 30, 40]);
+}
+function mateSplash(x, up){
+  if (!SET.calm) waves.push({ x, y:FLOOR + 2, c:'rgba(230,250,255,.95)', life:.4, big:true });
+  if (SET.calm || LITE) return;
+  for (let i = 0; i < 16; i++){ const a = -Math.PI / 2 + (Math.random() - .5) * 1.8, v = 140 + Math.random() * 200; parts.push({ x:x + (Math.random() - .5) * 40, y:FLOOR, vx:Math.cos(a) * v, vy:Math.sin(a) * v * (up ? 1.1 : .7), life:.5 + Math.random() * .4, sz:3 + Math.random() * 4, c:i % 3 ? 'rgba(230,250,255,.95)' : '#7fd3e6', dr:1.2 }); }
+  for (let i = 0; i < 10; i++) bubbles.push({ x:x + (Math.random() - .5) * 50, y:FLOOR + 10 + Math.random() * 40, r:2 + Math.random() * 3, life:1 + Math.random() * .8 });
+}
+function mateDive(){ const M = S.mate; if (!M || M.st === 'down') return; M.st = 'down'; M.aim = null; mateAiming = false; mateSplash(M.x, false); toast(T('mate_bye'), 1800); blip(520, .5, 'sine', .08, .3); }
+function mateDir(px, py){ const M = S.mate, dx = px - M.x, dy = py - (FLOOR - 40); if (dy > -6) return null; let a = Math.atan2(-dy, dx); a = Math.max(MIN_ANG, Math.min(Math.PI - MIN_ANG, a)); return { x:Math.cos(a), y:-Math.sin(a) }; }
+function stepMate(dt){
+  const M = S.mate; if (!M) return;
+  if (M.st === 'up'){ M.k = Math.min(1, M.k + dt / .9); if (M.k >= 1) M.st = 'on'; }
+  else if (M.st === 'down'){ M.k -= dt / .9; if (M.k <= 0){ S.mate = null; return; } }
+  if (M.st !== 'down' && S.phase === 'fire' && $('layer').hidden){ M.t -= dt; if (M.t <= 0){ M.t = 0; mateDive(); return; } }
+  if (M.st === 'on' && M.aim && S.phase === 'fire'){
+    M.fireT -= dt * timeScale();
+    while (M.fireT <= 0){ M.fireT += .14;
+      if (S.flying.length < FLY_CAP){ S.flying.push({ x:M.x, y:FLOOR - R - 1, vx:M.aim.x, vy:M.aim.y, walls:0, pierce:false, pw:false, temp:true, split:true, mate:true, w:ballPow(), inside:new Set() }); M.cast = performance.now() / 1000; }
+    }
+  }
+}
+function drawMate(t, BS, MAPW, ARCW, NEWW){
+  const M = S.mate; if (!M || S.phase === 'over') return;
+  const k = Math.max(0, Math.min(1, M.k)), e = k * k * (3 - 2 * k), sink = (1 - e) * 92;
+  const by = FLOOR - 2 + sink + (MAPW !== 'sea' ? 0 : Math.sin(t * 2.2 + 1.3) * 1.6), tilt = (MAPW !== 'sea' ? 0 : Math.sin(t * 1.7 + 2) * .045) + (1 - e) * (M.st === 'down' ? -.4 : .4);
+  const ang = M.aim ? Math.atan2(M.aim.y, M.aim.x) : -Math.PI / 2 - .55 + Math.sin(t * 1.3 + 1) * .05;
+  const ct = M.cast && t >= M.cast ? t - M.cast : 9;
+  // a glow under the water while he comes up or goes down
+  if (k < 1){ cx.save(); cx.globalAlpha = (1 - e) * .6; cx.fillStyle = '#bff3ff'; cx.beginPath(); cx.ellipse(M.x, FLOOR + 4, 40 + 30 * e, 7, 0, 0, 7); cx.fill(); cx.restore(); }
+  cx.save(); cx.beginPath(); cx.rect(-50, -50, W + 100, FLOOR + 56); cx.clip();
+  const [tx, ty] = drawRig(M.x, by, tilt, ang, ct, t, BS, MAPW, ARCW, NEWW);
+  cx.restore();
+  if (k < 1){ cx.save(); cx.globalAlpha = .9 * (1 - Math.abs(e - .5) * 2); cx.strokeStyle = '#e6faff'; cx.lineWidth = 2.5; cx.beginPath(); cx.ellipse(M.x, FLOOR + 3, 30 + 26 * e, 5 + 2 * e, 0, 0, 7); cx.stroke(); cx.restore(); }
+  const tipX = M.x + (tx - M.x) * BS, tipY = by + (ty - by) * BS;
+  if (M.aim && M.st === 'on'){ cx.save(); cx.strokeStyle = '#ffd23f'; cx.lineWidth = 3; cx.setLineDash([3, 7]); cx.lineDashOffset = -t * 40; cx.beginPath(); cx.moveTo(tipX, tipY); cx.lineTo(tipX + M.aim.x * 150, tipY + M.aim.y * 150); cx.stroke(); cx.restore(); }
+  // a badge over his head: the "2" and the seconds left, with a ring that empties
+  if (e > .35){ const hy = by - 64 * BS - 14, f = Math.max(0, Math.min(1, M.t / MATE_T)), pulse = M.t < 4 && M.st !== 'down' ? 1 + Math.sin(t * 12) * .08 : 1;
+    cx.save(); cx.globalAlpha = Math.min(1, (e - .35) / .4); cx.translate(M.x, hy); cx.scale(pulse, pulse);
+    cx.fillStyle = '#1f1d1a'; rr(-27, -10, 58, 24, 12); cx.fill(); cx.fillStyle = '#fff8e6'; rr(-29, -12, 58, 24, 12); cx.fill(); cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 2; cx.stroke();
+    cx.beginPath(); cx.arc(-17, 0, 9, 0, 7); cx.fillStyle = '#2a98a6'; cx.fill(); cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.5; cx.stroke();
+    cx.strokeStyle = '#ffd23f'; cx.lineWidth = 3; cx.beginPath(); cx.arc(-17, 0, 9, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2); cx.stroke();
+    cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.font = '900 11px "Fredoka", "IBM Plex Sans Arabic", sans-serif'; cx.fillStyle = '#fff'; cx.fillText('2', -17, 1);
+    cx.font = '800 13px "Fredoka", "IBM Plex Sans Arabic", sans-serif'; cx.fillStyle = M.t < 4 ? '#e0402a' : '#1f1d1a'; cx.fillText(Math.ceil(M.t) + T('ta_s'), 8, 1);
+    cx.restore(); }
+}
+/* the captain in the boat with the arms and rod; returns the rod tip before scaling. Also draws the second captain (power card) */
+function drawRig(lx, by, tilt, ang, ct, t, BS, MAPW, ARCW, NEWW){
+  cx.save(); cx.translate(lx, by); cx.scale(BS, BS); cx.translate(-lx, -by);
+  cx.save(); cx.translate(lx, by); cx.rotate(tilt);
+  if (ARCW) drawMage(charNow().look, t); else if (NEWW) (charNow().look.drag ? drawDragonHero : drawHero)(charNow().look, t); else drawFisher(charNow().look, t);
+  cx.restore();
+  // hull in front of the body
+  cx.save(); cx.translate(lx, by); cx.rotate(tilt);
+  if (ARCW) drawParapet(); else if (NEWW) drawStand(MAPW, t); else {
+  cx.fillStyle = charNow().look.boat; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6;
+  cx.beginPath(); cx.moveTo(-32, -10); cx.lineTo(32, -10); cx.quadraticCurveTo(28, 6, 20, 8); cx.lineTo(-20, 8); cx.quadraticCurveTo(-28, 6, -32, -10); cx.closePath(); cx.fill();
+  cx.save(); cx.translate(1, .8); cx.stroke(); cx.restore();
+  cx.fillStyle = '#f2f0ea'; cx.fillRect(-26, -6, 52, 3); cx.strokeRect(-26, -6, 52, 3);
+  if (charNow().look.cap) captainHull(charNow().look);
+  }
+  cx.restore();
+  // arms and rod
+  const hx = lx + 2 + Math.cos(ang) * 8, hyy = by - 19 + Math.sin(ang) * 8, len = 52, tx = hx + Math.cos(ang) * len, ty = hyy + Math.sin(ang) * len;
+  cx.strokeStyle = charNow().look.coat; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
+  cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
+  if (ARCW) drawStaff(hx, hyy, ang, len, t, ct); else if (NEWW) drawTool(MAPW, hx, hyy, ang, len, t, ct); else {
+  const bend = ct < .45 ? Math.sin(ct * 14) * 6 : 2;
+  cx.strokeStyle = '#6b3d1f'; cx.lineWidth = 2.6; cx.beginPath(); cx.moveTo(hx - Math.cos(ang) * 8, hyy - Math.sin(ang) * 8);
+  cx.quadraticCurveTo(hx + Math.cos(ang) * len * .6 - Math.sin(ang) * bend, hyy + Math.sin(ang) * len * .6 + Math.cos(ang) * bend, tx, ty); cx.stroke();
+  }
+  cx.fillStyle = '#1f1d1a'; cx.beginPath(); cx.arc(hx + Math.cos(ang) * 3, hyy + Math.sin(ang) * 3, 2.6, 0, 7); cx.fill();
+  cx.restore();
+  return [tx, ty];
+}
 function draw(){
   const t = performance.now() / 1000, MAPW = WORLD, ARCW = MAPW === 'arcane', NEWW = MAPW !== 'sea' && !ARCW;
   if (!grainPat){ grainPat = cx.createPattern(TEX.grain, 'repeat'); dotPat = cx.createPattern(TEX.dots, 'repeat'); }
@@ -7251,31 +7347,8 @@ function draw(){
     const ct = S.cast && t >= S.cast ? t - S.cast : 9;
     if (ct < .45 && aimD){ const back = -Math.PI / 2 + (aimD.x > 0 ? -.9 : .9), k = ct < .18 ? ct / .18 : 1 - (ct - .18) / .27, e = k * k * (3 - 2 * k); ang = ang + (back - ang) * e; }
     const BS = MAPW === 'sea' ? 1.55 : 1.35;
-    cx.save(); cx.translate(lx, by); cx.scale(BS, BS); cx.translate(-lx, -by);
-    cx.save(); cx.translate(lx, by); cx.rotate(tilt);
-    if (ARCW) drawMage(charNow().look, t); else if (NEWW) (charNow().look.drag ? drawDragonHero : drawHero)(charNow().look, t); else drawFisher(charNow().look, t);
-    cx.restore();
-    // hull in front of the body
-    cx.save(); cx.translate(lx, by); cx.rotate(tilt);
-    if (ARCW) drawParapet(); else if (NEWW) drawStand(MAPW, t); else {
-    cx.fillStyle = charNow().look.boat; cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.6;
-    cx.beginPath(); cx.moveTo(-32, -10); cx.lineTo(32, -10); cx.quadraticCurveTo(28, 6, 20, 8); cx.lineTo(-20, 8); cx.quadraticCurveTo(-28, 6, -32, -10); cx.closePath(); cx.fill();
-    cx.save(); cx.translate(1, .8); cx.stroke(); cx.restore();
-    cx.fillStyle = '#f2f0ea'; cx.fillRect(-26, -6, 52, 3); cx.strokeRect(-26, -6, 52, 3);
-    if (charNow().look.cap) captainHull(charNow().look);
-    }
-    cx.restore();
-    // arms and rod
-    const hx = lx + 2 + Math.cos(ang) * 8, hyy = by - 19 + Math.sin(ang) * 8, len = 52, tx = hx + Math.cos(ang) * len, ty = hyy + Math.sin(ang) * len;
-    cx.strokeStyle = charNow().look.coat; cx.lineWidth = 4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
-    cx.strokeStyle = '#1f1d1a'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(lx - 6, by - 24); cx.lineTo(hx + Math.cos(ang) * 4, hyy + Math.sin(ang) * 4); cx.stroke();
-    if (ARCW) drawStaff(hx, hyy, ang, len, t, ct); else if (NEWW) drawTool(MAPW, hx, hyy, ang, len, t, ct); else {
-    const bend = ct < .45 ? Math.sin(ct * 14) * 6 : 2;
-    cx.strokeStyle = '#6b3d1f'; cx.lineWidth = 2.6; cx.beginPath(); cx.moveTo(hx - Math.cos(ang) * 8, hyy - Math.sin(ang) * 8);
-    cx.quadraticCurveTo(hx + Math.cos(ang) * len * .6 - Math.sin(ang) * bend, hyy + Math.sin(ang) * len * .6 + Math.cos(ang) * bend, tx, ty); cx.stroke();
-    }
-    cx.fillStyle = '#1f1d1a'; cx.beginPath(); cx.arc(hx + Math.cos(ang) * 3, hyy + Math.sin(ang) * 3, 2.6, 0, 7); cx.fill();
-    cx.restore();
+    drawMate(t, BS, MAPW, ARCW, NEWW);
+    const [tx, ty] = drawRig(lx, by, tilt, ang, ct, t, BS, MAPW, ARCW, NEWW);
     const tipX = lx + (tx - lx) * BS, tipY = by + (ty - by) * BS;
     if (S.phase === 'aim'){
       if (S.aim) drawSight(aimTrace(S.aim), tipX, tipY, t);
@@ -7343,6 +7416,7 @@ function tick(dt){
   if (S.mode === 'duel' && Live.stage === 'play' && S.dm === 'time'){ S.timeLeft = Math.max(0, Live.cfg.secs - (Date.now() - Live.go) / 1000); if (S.timeLeft <= 0){ S.flying = []; toast(T('ta_up')); gameOver(); return; } if (Math.ceil(S.timeLeft) !== S.shownT){ S.shownT = Math.ceil(S.timeLeft); renderHud(); } }
   else if (S.mode === 'time' && S.paid && $('layer').hidden && (S.phase === 'aim' || S.phase === 'fire' || S.phase === 'settle')){ S.timeLeft -= dt; if (S.timeLeft <= 0){ S.timeLeft = 0; S.flying = []; toast(T('ta_up')); gameOver(); return; } if (Math.ceil(S.timeLeft) !== S.shownT){ S.shownT = Math.ceil(S.timeLeft); renderHud(); } }
   if (S.phase === 'fire') stepFire(dt);
+  stepMate(dt);
   for (const b of S.blocks){ b.flash = Math.max(0, b.flash - dt * 5); b.hit = Math.max(0, (b.hit || 0) - dt * 2.5); if (!SET.calm && !LITE && Math.random() < dt * .35) bubbles.push({ x:b.c * CELL + CELL / 2 + b.dir * 18, y:b.r * CELL + CELL / 2 - 4, r:1.5 + Math.random() * 2, life:1.4 }); b.yo *= Math.pow(.0005, dt); if (Math.abs(b.yo) < .3) b.yo = 0; }
   for (const g of S.rings){ g.yo *= Math.pow(.0005, dt); if (Math.abs(g.yo) < .3) g.yo = 0; }
   for (const b of S.blocks) if (b.xo){ b.xo *= Math.pow(.002, dt); if (Math.abs(b.xo) < .3) b.xo = 0; }
@@ -7397,16 +7471,18 @@ function renderControls(){
 /* ---------- Input ---------- */
 function toWorld(e){ const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / scale, (e.clientY - r.top) / scale]; }
 // Pull back to aim: touch anywhere, drag down, and the bait flies the opposite way. Short or upward drags cancel.
-let aiming = false;
+let aiming = false, mateAiming = false;
 function pullDir(){
   const p = S.pull, dx = p.sx - p.cx, dy = p.sy - p.cy, d = Math.hypot(dx, dy);
   if (d < 22 || dy > -10){ p.ok = false; return null; }
   let a = Math.atan2(-dy, dx); a = Math.max(MIN_ANG, Math.min(Math.PI - MIN_ANG, a)); p.ok = true; p.pow = Math.min(1, d / 140);
   return { x:Math.cos(a), y:-Math.sin(a) };
 }
-cv.addEventListener('pointerdown', e => { if (S.phase === 'nohearts' || (!S.paid && heartsNow() < 1 && S.phase === 'aim' && $('layer').hidden)){ openHearts(); return; } if (S.phase !== 'aim' || !$('layer').hidden) return; aiming = true; cv.setPointerCapture(e.pointerId); const [x, y] = toWorld(e); S.pull = { sx:x, sy:y, cx:x, cy:y, ok:false }; S.aim = null; audio(); });
-cv.addEventListener('pointermove', e => { if (!aiming || S.phase !== 'aim') return; const [x, y] = toWorld(e); S.pull.cx = x; S.pull.cy = y; S.aim = pullDir(); });
-cv.addEventListener('pointerup', () => { if (!aiming) return; aiming = false; if (S.phase === 'aim'){ const d = S.aim; S.pull = null; S.aim = null; if (d){ shoot(d); tutStep('shot'); } } });
+cv.addEventListener('pointerdown', e => { if (S.phase === 'fire' && S.mate && S.mate.st !== 'down' && $('layer').hidden){ mateAiming = true; cv.setPointerCapture(e.pointerId); const [x, y] = toWorld(e); S.mate.aim = mateDir(x, y); if (!S.mate.cast) S.mate.cast = performance.now() / 1000; return; } if (S.phase === 'nohearts' || (!S.paid && heartsNow() < 1 && S.phase === 'aim' && $('layer').hidden)){ openHearts(); return; } if (S.phase !== 'aim' || !$('layer').hidden) return; aiming = true; cv.setPointerCapture(e.pointerId); const [x, y] = toWorld(e); S.pull = { sx:x, sy:y, cx:x, cy:y, ok:false }; S.aim = null; audio(); });
+cv.addEventListener('pointermove', e => { if (mateAiming && S.mate && S.mate.st !== 'down'){ const [x, y] = toWorld(e); S.mate.aim = mateDir(x, y); return; } if (!aiming || S.phase !== 'aim') return; const [x, y] = toWorld(e); S.pull.cx = x; S.pull.cy = y; S.aim = pullDir(); });
+const mateUp = () => { if (!mateAiming) return false; mateAiming = false; if (S.mate) S.mate.aim = null; return true; };
+cv.addEventListener('pointercancel', mateUp);
+cv.addEventListener('pointerup', () => { if (mateUp()) return; if (!aiming) return; aiming = false; if (S.phase === 'aim'){ const d = S.aim; S.pull = null; S.aim = null; if (d){ shoot(d); tutStep('shot'); } } });
 cv.addEventListener('pointercancel', () => { aiming = false; if (S){ S.aim = null; S.pull = null; } });
 $('fastBtn').addEventListener('click', () => { if (S.phase !== 'fire') return; S.fast = !S.fast; renderControls(); });
 $('recallBtn').addEventListener('click', recall);
