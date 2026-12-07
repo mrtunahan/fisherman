@@ -382,3 +382,40 @@ Hookly: ارمِ واكسر
 
 إذا كنت تحب ألعاب الكرات وتكسير الطوب والتصويب والألغاز، فإن Hookly لك. ارمِ، وارتدّ، واصطدها كلها!
 ```
+
+## App Store uygulama içi ürünler (6 dil)
+
+Apple sınırları: görünen ad en fazla 30, açıklama en fazla 45 karakter.
+
+| Ürün | Dil | Görünen ad | Açıklama |
+|---|---|---|---|
+| `gems_small` | Türkçe | Bir avuç elmas | 100 elmas |
+| | English (U.S.) | A Handful of Diamonds | 100 diamonds |
+| | Spanish (Spain) | Un puñado de diamantes | 100 diamantes |
+| | Portuguese (Portugal) | Um punhado de diamantes | 100 diamantes |
+| | German | Eine Handvoll Diamanten | 100 Diamanten |
+| | Arabic | حفنة ألماس | 100 ألماسة |
+| `gems_medium` | Türkçe | Bir kova elmas | 550 elmas |
+| | English (U.S.) | A Bucket of Diamonds | 550 diamonds |
+| | Spanish (Spain) | Un cubo de diamantes | 550 diamantes |
+| | Portuguese (Portugal) | Um balde de diamantes | 550 diamantes |
+| | German | Ein Eimer Diamanten | 550 Diamanten |
+| | Arabic | دلو ألماس | 550 ألماسة |
+| `gems_large` | Türkçe | Bir sandık elmas | 1.200 elmas |
+| | English (U.S.) | A Chest of Diamonds | 1,200 diamonds |
+| | Spanish (Spain) | Un cofre de diamantes | 1.200 diamantes |
+| | Portuguese (Portugal) | Um baú de diamantes | 1.200 diamantes |
+| | German | Eine Truhe Diamanten | 1.200 Diamanten |
+| | Arabic | صندوق ألماس | 1,200 ألماسة |
+| `no_ads` | Türkçe | Reklamları kaldır | Oyunlar arası reklamlar kalkar |
+| | English (U.S.) | Remove Ads | No more ads between runs |
+| | Spanish (Spain) | Quitar anuncios | Sin anuncios entre partidas |
+| | Portuguese (Portugal) | Remover anúncios | Sem anúncios entre partidas |
+| | German | Werbung entfernen | Keine Werbung mehr zwischen Spielen |
+| | Arabic | إزالة الإعلانات | لا إعلانات بين الألعاب |
+| `starter_pack` | Türkçe | Başlangıç paketi | 150 elmas, 5.000 altın ve Kristof Kolomb |
+| | English (U.S.) | Starter Pack | 150 diamonds, 5,000 gold, Captain Columbus |
+| | Spanish (Spain) | Pack de inicio | 150 diamantes, 5.000 de oro y Colón |
+| | Portuguese (Portugal) | Pacote inicial | 150 diamantes, 5.000 de ouro e Colombo |
+| | German | Startpaket | 150 Diamanten, 5.000 Gold + Kolumbus |
+| | Arabic | حزمة البداية | 150 ألماسة + 5,000 ذهب + كولومبوس |
