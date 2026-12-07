@@ -5300,7 +5300,7 @@ async function scheduleNotes(){
 const isApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 // 'android', 'ios' or 'web': store links, ad units and the purchase key differ per store
 const PLATFORM = (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform()) || 'web';
-const APP_STORE_ID = '';   // the number in the App Store link (App Store Connect > App Information > Apple ID); empty until the app exists there
+const APP_STORE_ID = '6843939746';   // the number in the App Store link (App Store Connect > App Information > Apple ID); empty until the app exists there
 const GPLAY_URL = 'https://play.google.com/store/apps/details?id=com.mrtunahan.fisherman';
 const STORE_URL = PLATFORM === 'ios' && APP_STORE_ID ? 'https://apps.apple.com/app/id' + APP_STORE_ID : GPLAY_URL;
 function brag(t){ return `Hookly · ${T('sh_brag', { t:fmtN(t) })}` + (isApp() ? '\n' + STORE_URL : ''); }
