@@ -419,3 +419,142 @@ Apple sınırları: görünen ad en fazla 30, açıklama en fazla 45 karakter.
 | | Portuguese (Portugal) | Pacote inicial | 150 diamantes, 5.000 de ouro e Colombo |
 | | German | Startpaket | 150 Diamanten, 5.000 Gold + Kolumbus |
 | | Arabic | حزمة البداية | 150 ألماسة + 5,000 ذهب + كولومبوس |
+
+## App Store sürüm sayfası (6 dil)
+
+Uygulama adı ve alt başlık **App Information** sayfasına; tanıtım metni, açıklama, anahtar kelimeler ve adresler **sürüm (1.0.9)** sayfasına girilir. Dil, sağ üstteki dil menüsünden seçilir. **Açıklama** her dilde yukarıdaki Play bölümündeki **Tam açıklama** metninin aynısıdır.
+
+Sınırlar: ad ve alt başlık 30, tanıtım metni 170, anahtar kelimeler 100 karakter (virgülle, boşluksuz; ad ve alt başlıktaki kelimeler tekrar yazılmaz, Apple onları zaten arar).
+
+Her dilde ortak:
+
+- **Support URL:** `https://mrtunahan.github.io/fisherman/support/`
+- **Marketing URL:** boş
+- **Privacy Policy URL** (App Privacy): `https://mrtunahan.github.io/fisherman/privacy/`
+- **Copyright:** `2026 Ahmet Tunahan Korkmaz`
+
+### Turkish
+
+Açıklama: yukarıdaki **Türkçe (tr-TR)** bölümünün tam açıklaması.
+
+**Ad:**
+```
+Hookly: At ve Kır
+```
+**Alt başlık (Subtitle):**
+```
+Top sektir, yakala, bulmaca
+```
+**Tanıtım metni (Promotional Text):**
+```
+Yeni: arkadaşlarınla canlı düello ve 2. Kaptan kartı! 25 haritalık macera yolunda nişan al, topu sektir, yaratıkların hepsini yakala.
+```
+**Anahtar kelimeler (Keywords):**
+```
+top,sektirme,zeka,internetsiz,tuğla,kırma,nişan,balık,yakalama,düello,arcade,strateji,rahatlatıcı
+```
+
+### English (U.S.)
+
+Açıklama: yukarıdaki **English (en-US)** bölümünün tam açıklaması.
+
+**Ad:**
+```
+Hookly: Cast & Break
+```
+**Alt başlık (Subtitle):**
+```
+Aim, bounce & catch puzzle
+```
+**Tanıtım metni (Promotional Text):**
+```
+New: live duels with friends and the 2nd Captain card! Aim, bounce your shots and catch every creature on a 25-map adventure road.
+```
+**Anahtar kelimeler (Keywords):**
+```
+ball,bouncer,brick,breaker,shooter,offline,fishing,monster,catch,duel,arcade,casual,relaxing,game
+```
+
+### Spanish (Spain)
+
+Açıklama: yukarıdaki **Español (es-ES)** bölümünün tam açıklaması.
+
+**Ad:**
+```
+Hookly: Lanza y Rompe
+```
+**Alt başlık (Subtitle):**
+```
+Apunta, rebota y atrapa
+```
+**Tanıtım metni (Promotional Text):**
+```
+Novedad: duelos en vivo con amigos y la carta 2.º Capitán. Apunta, rebota y atrapa a todas las criaturas en 25 mapas de aventura.
+```
+**Anahtar kelimeler (Keywords):**
+```
+bola,rebote,ladrillos,romper,puzzle,rompecabezas,sin,internet,pesca,monstruos,duelo,arcade,juego
+```
+
+### Portuguese (Portugal) / (Brazil)
+
+Açıklama: yukarıdaki **Português (pt-BR)** bölümünün tam açıklaması.
+
+**Ad:**
+```
+Hookly: Lança e Quebra
+```
+**Alt başlık (Subtitle):**
+```
+Mira, ricocheteia e apanha
+```
+**Tanıtım metni (Promotional Text):**
+```
+Novidade: duelos ao vivo com amigos e a carta 2.º Capitão! Mira, ricocheteia e apanha todas as criaturas em 25 mapas de aventura.
+```
+**Anahtar kelimeler (Keywords):**
+```
+bola,quicar,tijolos,quebrar,puzzle,quebra-cabeça,offline,pesca,monstros,duelo,arcade,jogo,casual
+```
+
+### German
+
+Açıklama: yukarıdaki **Deutsch (de-DE)** bölümünün tam açıklaması.
+
+**Ad:**
+```
+Hookly: Werfen & Brechen
+```
+**Alt başlık (Subtitle):**
+```
+Zielen, abprallen, fangen
+```
+**Tanıtım metni (Promotional Text):**
+```
+Neu: Live-Duelle mit Freunden und die Karte 2. Kapitän! Ziele, lass abprallen und fang alle Kreaturen auf 25 Abenteuerkarten.
+```
+**Anahtar kelimeler (Keywords):**
+```
+ball,abprallen,steine,brechen,puzzle,rätsel,offline,angeln,monster,fangen,duell,arcade,spiel
+```
+
+### Arabic
+
+Açıklama: yukarıdaki **العربية (ar)** bölümünün tam açıklaması.
+
+**Ad:**
+```
+Hookly: ارمِ واكسر
+```
+**Alt başlık (Subtitle):**
+```
+صوّب وارتد واصطد
+```
+**Tanıtım metni (Promotional Text):**
+```
+جديد: مبارزات مباشرة مع الأصدقاء وبطاقة القبطان الثاني! صوّب وارتد واصطد كل المخلوقات في 25 خريطة مغامرة.
+```
+**Anahtar kelimeler (Keywords):**
+```
+كرة,ارتداد,طوب,كسر,ألغاز,ذكاء,بدون,إنترنت,صيد,وحوش,مبارزة,أركيد,لعبة
+```
