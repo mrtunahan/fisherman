@@ -5567,7 +5567,7 @@ function openBoard(){
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(fit); }).observe($('layer'), { childList:true, subtree:true }); addEventListener('resize', () => { if (!q) q = requestAnimationFrame(fit); }); }
 /* ---------- Diamonds: bought with real money in the Android app (Google Play Billing via RevenueCat), exchanged for gold ---------- */
 // RevenueCat public keys, one per store (docs/ANDROID.md, docs/IOS.md)
-const RC_KEY = PLATFORM === 'ios' ? 'appl_REPLACE_WITH_REVENUECAT_IOS_KEY' : 'goog_REPLACE_WITH_REVENUECAT_ANDROID_KEY';
+const RC_KEY = PLATFORM === 'ios' ? 'appl_fOQYXSmxAdWBZloVjbWRHsNfHoW' : 'goog_REPLACE_WITH_REVENUECAT_ANDROID_KEY';
 const PACKS = [{ id:'gems_small', gems:100, k:'pk_s' }, { id:'gems_medium', gems:550, k:'pk_m' }, { id:'gems_large', gems:1200, k:'pk_l' }];
 const EXCHANGE = [{ g:20, c:1000 }, { g:100, c:6000 }, { g:250, c:16000 }];
 const OFFERS = [{ id:'no_ads', k:'noads' }, { id:'starter_pack', k:'start', gems:150, gold:5000, char:'kolomb' }];
