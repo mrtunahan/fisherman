@@ -12,7 +12,7 @@ const PORT = +process.env.PORT || 8787;
 const DATA = process.env.DATA || path.join(__dirname, 'data.json');
 const MAX_BODY = 256 * 1024;
 
-let db = { scores:{}, saves:{} };
+let db = { scores:{}, saves:{}, reports:{} };
 try { db = Object.assign(db, JSON.parse(fs.readFileSync(DATA, 'utf8'))); } catch (e) {}
 let dirty = false;
 setInterval(() => {
@@ -140,9 +140,16 @@ http.createServer(async (req, res) => {
       FIELDS.filter(k => k.startsWith('best') || k === 'ta').forEach(k => { row[k] = Math.max(row[k], int(old[k])); });
       db.scores[b.id] = row; dirty = true; return send(res, 200, { ok:true });
     }
+    // a player reports another one's name (App Store guideline 1.2); after 3 different reporters the name is no longer shown
+    if (req.method === 'POST' && url.pathname === '/api/report'){
+      const b = await body(req); if (!ID.test(b.id || '') || !ID.test(b.who || '') || b.id === b.who) return send(res, 400, { error:'id' });
+      const r = db.reports[b.who] || (db.reports[b.who] = { by:[], name:'', at:0 }); if (!r.by.includes(b.id)) r.by.push(b.id); r.by = r.by.slice(-50); r.name = clean(b.name); r.at = Date.now();
+      dirty = true; console.log('report', b.who, JSON.stringify(r.name), r.by.length); return send(res, 200, { ok:true });
+    }
     if (req.method === 'GET' && url.pathname === '/api/scores'){
       const order = ['dayTurn', 'ta'].includes(url.searchParams.get('order')) ? url.searchParams.get('order') : 'best';
       const rows = Object.entries(db.scores).map(([id, r]) => Object.assign({ id }, r)).filter(r => r[order] > 0).sort((a, b) => b[order] - a[order]).slice(0, 200);
+      rows.forEach(r => { const rp = db.reports && db.reports[r.id]; if (rp && rp.by.length >= 3) r.name = 'Player'; });
       return send(res, 200, rows);
     }
     if (req.method === 'POST' && url.pathname === '/api/save'){

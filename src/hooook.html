@@ -800,6 +800,8 @@ button.pfc{cursor:pointer}button.pfc:active{transform:translateY(2px)}
 .lbs .lb .rw{border-bottom:1.5px dashed rgba(31,29,26,.45)}
 .lbhead::before,.lbhead::after{content:"";flex:0 0 18px;height:2px;background:var(--ink);border-radius:2px}
 .lbs .lb:empty{display:none}
+.lbs .lb .rw.rp,.lbs .pod.on{cursor:pointer}
+.lbs .rphint{margin:8px 4px 2px;font:600 .72rem/1.3 var(--display);text-align:center;opacity:.7}
 .lbs .lb .rw.top1,.lbs .lb .rw.top2,.lbs .lb .rw.top3{display:none}
 .lbme{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:14px;background:#fffaf0;padding:6px 8px;box-shadow:0 2px 0 var(--ink)}
 .lbme svg{width:30px;height:34px;flex:none}
@@ -1441,6 +1443,31 @@ html[data-world="castle"] .mapnm.low{background-color:var(--pink);background-ima
   .stats .turn{display:none!important}
   header > .brand{grid-column:1;justify-self:center}
 }
+/* ---------- iOS (App Store build) only: html.ios is set at start-up on iOS ---------- */
+/* the page itself has no safe-area padding there (.app already keeps clear of the notch and home bar), so nothing is counted twice */
+html.ios{padding:0!important}
+html.ios .app{padding-top:max(8px, env(safe-area-inset-top, 0px));padding-bottom:max(10px, calc(env(safe-area-inset-bottom, 0px) - 12px))}
+/* the map screen runs under the header and the tabs: no faded edge, the pills are solid */
+html.ios .atl-scroll{-webkit-mask-image:none;mask-image:none}
+html.ios body.atlas-open .homerods,html.ios body.atlas-open .app > header > .purse{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#0b4652}
+/* the map card: the picture without its printed tag and close button, plain buttons */
+html.ios .mc-tag,html.ios .mc-ic,html.ios .mc-buy svg{display:none}
+html.ios .mc-art{aspect-ratio:560/250;overflow:hidden}
+html.ios .mc-art img{position:absolute;left:0;top:-40%;width:100%;height:auto}
+html.ios .mc-x{top:9%;right:3.2%;width:40px;box-shadow:0 3px 0 rgba(14,32,51,.45)}
+@media (max-width:899px){
+  /* the game's two top rows share one grid: left edge, centre line and right edge line up */
+  html.ios .app > header,html.ios .stats{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;column-gap:10px!important}
+  html.ios .stats{align-items:center!important}
+  html.ios .stats .pauseb{grid-column:1;justify-self:start}
+  html.ios .stats .mapnm{grid-column:2;justify-self:center}
+  html.ios .stats .side,html.ios .stats > .lives,html.ios .stats .hearts{justify-self:end}
+  html.ios .gamerods{display:none!important}
+  html.ios .bossbrand .bossic{width:40px;height:40px;margin-inline-end:-12px}
+  html.ios .bossbrand .bossic.tile{width:36px;height:36px}
+  html.ios .bossbrand .bturn{height:34px;padding-inline:16px 12px}
+  html.ios .bossbrand .bturn b{font-size:1.35rem}
+}
 </style>
 
 <div class="app">
@@ -1481,6 +1508,8 @@ html[data-world="castle"] .mapnm.low{background-color:var(--pink);background-ima
 </div>
 
 <script>
+// iOS (App Store build): a class on <html> so the iOS-only layout fixes below apply there and nowhere else
+try{ if (window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === 'ios') document.documentElement.classList.add('ios'); }catch(e){}
 (() => {
 'use strict';
 /* ---------- Languages: Turkish, English, Spanish, Portuguese, German, Arabic ---------- */
@@ -1516,7 +1545,7 @@ tr:{
   unknown:'Bilinmeyen tür', not_met:'Henüz karşılaşmadın.', bomb:'bomba',
   tut1a:'PARMAĞINI EKRANDA AŞAĞI ÇEK', tut1b:'BIRAKINCA YEM YUKARI GİDER', tut2a:'PEMBE SOLUCANLAR', tut2b:'BİR SONRAKİ ATIŞA +1 YEM VERİR', tut3a:'CANLILAR DENİZE ULAŞIRSA', tut3b:'BİR KALBİN GİDER',
   cancel:'İPTAL · AŞAĞI ÇEK', combo:'{n} AV!', combo_big:'BÜYÜK VURGUN', combo_mid:'GÜZEL ATIŞ', combo_lo:'KOMBO', bait_float:'+1 yem',
-  lb_h:'Sıralama', lb_note:'En çok ilerleyen balıkçılar', lb_all:'Tüm zamanlar', lb_today:'Bugün', lb_you:'sen', lb_empty:'Henüz kimse yok. İlk sen ol!', lb_local:'Çevrimiçi sıralama bu sürümde yok. Kendi rekorların burada; sonucunu paylaşıp arkadaşlarına meydan oku.', lb_turn:'{n}. tur', lb_loading:'Yükleniyor…', lb_anon:'Balıkçı', lb_best:'En iyin: {n}. tur', lb_dbest:'Bugünkü en iyin: {n}. tur', lb_fail:'Sıralama şu an yüklenemedi.',
+  lb_h:'Sıralama', rp_q:'“{n}” adını uygunsuz olarak bildirip sıralamadan gizlemek istiyor musun?', rp_ok:'Bildirildi. Bu oyuncuyu artık görmeyeceksin.', rp_hint:'Uygunsuz bir adı bildirmek ve gizlemek için üzerine dokun.', nm_bad:'Bu ad kullanılamaz. Lütfen başka bir ad seç.', lb_note:'En çok ilerleyen balıkçılar', lb_all:'Tüm zamanlar', lb_today:'Bugün', lb_you:'sen', lb_empty:'Henüz kimse yok. İlk sen ol!', lb_local:'Çevrimiçi sıralama bu sürümde yok. Kendi rekorların burada; sonucunu paylaşıp arkadaşlarına meydan oku.', lb_turn:'{n}. tur', lb_loading:'Yükleniyor…', lb_anon:'Balıkçı', lb_best:'En iyin: {n}. tur', lb_dbest:'Bugünkü en iyin: {n}. tur', lb_fail:'Sıralama şu an yüklenemedi.',
   ad_h:'Reklam arası', ad_sub:'{n} tur geride kaldı', ad_watch:'Reklamı izle', ad_skip:'Altınla geç', ad_ph:'REKLAM', ad_ph2:'Uygulamada burada kısa bir reklam gösterilir.', ad_wait:'{n} sn', ad_cont:'Devam et',
   c_fire:'Zehir', c_split:'Bölünme', c_pierce:'Delici', c_blast:'Patlama', c_bolt:'Şimşek', c_ricochet:'Rikoşe', c_power:'Güç', c_magnet:'Mıknatıs', c_speed:'Hız', c_reinforce:'Takviye', c_double:'Çift Atış', c_life:'Ekstra Can', c_shield:'Ağ',
   cd_fire:'Vurduğun canlı her tur sonunda {n} hasar daha alır.', cd_split:'Her yem ilk çarpışmada {n} kopya daha çıkarır.', cd_pierce:'Her {n} yemden biri canlıların arasından geçer.', cd_blast:'Yakalanan canlı dört komşusuna {n} hasar verir.', cd_bolt:'Her vuruşta %{n} ihtimalle rastgele bir canlıya 3 kat hasar.', cd_ricochet:'Yem duvardan her sekişte +1 hasar kazanır (en çok +{n}).', cd_power:'Her vuruş {n} hasar verir.', cd_magnet1:'Yüzen yemler yakından geçen atışlara çekilir.', cd_magnet2:'Yüzen yemler atışlara güçlü çekilir.', cd_speed:'Yemler %25 daha hızlı uçar ve daha sık atılır.', cd_reinforce:'Hemen {n} yem kazan.', cd_double:'Her atışta yemlerin iki katını fırlatırsın.', cd_life:'Bir kalp daha: canlılar denize kaçınca oyun hemen bitmez.', cd_shield:'Denize ulaşan sırayı bir kez ağ yakalar, can gitmez.',
@@ -1551,7 +1580,7 @@ en:{
   unknown:'Unknown species', not_met:'Not met yet.', bomb:'bomb',
   tut1a:'PULL YOUR FINGER DOWN', tut1b:'RELEASE AND THE BAIT FLIES UP', tut2a:'PINK WORMS', tut2b:'GIVE +1 BAIT FOR THE NEXT THROW', tut3a:'IF CREATURES REACH THE SEA', tut3b:'YOU LOSE A HEART',
   cancel:'CANCEL · PULL DOWN', combo:'{n} CAUGHT!', combo_big:'HUGE HAUL', combo_mid:'NICE THROW', combo_lo:'COMBO', bait_float:'+1 bait',
-  lb_h:'Leaderboard', lb_note:'The furthest fishers', lb_all:'All time', lb_today:'Today', lb_you:'you', lb_empty:'Nobody yet. Be the first!', lb_local:'The online leaderboard is not in this version. Your records are here; share your result and challenge your friends.', lb_turn:'Round {n}', lb_loading:'Loading…', lb_anon:'Fisher', lb_best:'Your best: round {n}', lb_dbest:'Your best today: round {n}', lb_fail:'The leaderboard could not load right now.',
+  lb_h:'Leaderboard', rp_q:'Report “{n}” as inappropriate and hide this player from the leaderboard?', rp_ok:'Reported. You will no longer see this player.', rp_hint:'Tap a name to report and hide it.', nm_bad:'This name cannot be used. Please choose another one.', lb_note:'The furthest fishers', lb_all:'All time', lb_today:'Today', lb_you:'you', lb_empty:'Nobody yet. Be the first!', lb_local:'The online leaderboard is not in this version. Your records are here; share your result and challenge your friends.', lb_turn:'Round {n}', lb_loading:'Loading…', lb_anon:'Fisher', lb_best:'Your best: round {n}', lb_dbest:'Your best today: round {n}', lb_fail:'The leaderboard could not load right now.',
   ad_h:'Ad break', ad_sub:'{n} rounds done', ad_watch:'Watch the ad', ad_skip:'Skip with gold', ad_ph:'AD', ad_ph2:'In the app, a short ad plays here.', ad_wait:'{n} s', ad_cont:'Continue',
   c_fire:'Poison', c_split:'Split', c_pierce:'Pierce', c_blast:'Blast', c_bolt:'Lightning', c_ricochet:'Ricochet', c_power:'Power', c_magnet:'Magnet', c_speed:'Speed', c_reinforce:'Reinforce', c_double:'Double Throw', c_life:'Extra Heart', c_shield:'Net',
   cd_fire:'A creature you hit takes {n} more damage at the end of each round.', cd_split:'Each bait makes {n} more copies on its first hit.', cd_pierce:'One in every {n} baits passes through creatures.', cd_blast:'A caught creature deals {n} damage to its four neighbours.', cd_bolt:'Each hit has a {n}% chance to deal triple damage to a random creature.', cd_ricochet:'Bait gains +1 damage for each wall bounce (up to +{n}).', cd_power:'Each hit deals {n} damage.', cd_magnet1:'Floating bait drifts toward throws that pass nearby.', cd_magnet2:'Floating bait is strongly pulled toward throws.', cd_speed:'Bait flies 25% faster and is thrown more often.', cd_reinforce:'Get {n} bait right now.', cd_double:'You throw twice as much bait every time.', cd_life:'One more heart: the run does not end at once when creatures escape.', cd_shield:'Once, a net catches the row that reaches the sea, and you keep your heart.',
@@ -1586,7 +1615,7 @@ es:{
   unknown:'Especie desconocida', not_met:'Aún no la has visto.', bomb:'bomba',
   tut1a:'DESLIZA EL DEDO HACIA ABAJO', tut1b:'AL SOLTAR, EL CEBO SUBE', tut2a:'GUSANOS ROSAS', tut2b:'DAN +1 CEBO PARA EL SIGUIENTE TIRO', tut3a:'SI LAS CRIATURAS LLEGAN AL MAR', tut3b:'PIERDES UN CORAZÓN',
   cancel:'CANCELAR · DESLIZA ABAJO', combo:'¡{n} CAPTURAS!', combo_big:'GRAN PESCA', combo_mid:'BUEN TIRO', combo_lo:'COMBO', bait_float:'+1 cebo',
-  lb_h:'Clasificación', lb_note:'Los pescadores que más llegaron', lb_all:'Histórico', lb_today:'Hoy', lb_you:'tú', lb_empty:'Todavía no hay nadie. ¡Sé el primero!', lb_local:'La clasificación en línea no está en esta versión. Aquí están tus récords; comparte tu resultado y reta a tus amigos.', lb_turn:'Ronda {n}', lb_loading:'Cargando…', lb_anon:'Pescador', lb_best:'Tu mejor: ronda {n}', lb_dbest:'Tu mejor de hoy: ronda {n}', lb_fail:'No se pudo cargar la clasificación.',
+  lb_h:'Clasificación', rp_q:'¿Denunciar “{n}” como inapropiado y ocultar a este jugador de la clasificación?', rp_ok:'Denunciado. Ya no verás a este jugador.', rp_hint:'Toca un nombre para denunciarlo y ocultarlo.', nm_bad:'Este nombre no se puede usar. Elige otro.', lb_note:'Los pescadores que más llegaron', lb_all:'Histórico', lb_today:'Hoy', lb_you:'tú', lb_empty:'Todavía no hay nadie. ¡Sé el primero!', lb_local:'La clasificación en línea no está en esta versión. Aquí están tus récords; comparte tu resultado y reta a tus amigos.', lb_turn:'Ronda {n}', lb_loading:'Cargando…', lb_anon:'Pescador', lb_best:'Tu mejor: ronda {n}', lb_dbest:'Tu mejor de hoy: ronda {n}', lb_fail:'No se pudo cargar la clasificación.',
   ad_h:'Pausa publicitaria', ad_sub:'{n} rondas superadas', ad_watch:'Ver anuncio', ad_skip:'Saltar con oro', ad_ph:'ANUNCIO', ad_ph2:'En la app aquí se muestra un anuncio breve.', ad_wait:'{n} s', ad_cont:'Continuar',
   c_fire:'Veneno', c_split:'División', c_pierce:'Perforante', c_blast:'Explosión', c_bolt:'Rayo', c_ricochet:'Rebote', c_power:'Fuerza', c_magnet:'Imán', c_speed:'Velocidad', c_reinforce:'Refuerzo', c_double:'Doble lanzamiento', c_life:'Corazón extra', c_shield:'Red',
   cd_fire:'La criatura golpeada recibe {n} de daño extra al final de cada ronda.', cd_split:'Cada cebo crea {n} copias más en su primer golpe.', cd_pierce:'Uno de cada {n} cebos atraviesa a las criaturas.', cd_blast:'Una criatura capturada hace {n} de daño a sus cuatro vecinas.', cd_bolt:'Cada golpe tiene un {n} % de probabilidad de hacer triple daño a una criatura al azar.', cd_ricochet:'El cebo gana +1 de daño por cada rebote en la pared (hasta +{n}).', cd_power:'Cada golpe hace {n} de daño.', cd_magnet1:'Los cebos flotantes se acercan a los lanzamientos cercanos.', cd_magnet2:'Los cebos flotantes son atraídos con fuerza.', cd_speed:'Los cebos vuelan un 25 % más rápido y se lanzan más seguido.', cd_reinforce:'Gana {n} cebos ahora mismo.', cd_double:'Lanzas el doble de cebos cada vez.', cd_life:'Un corazón más: la partida no termina enseguida cuando escapan.', cd_shield:'Una vez, una red atrapa la fila que llega al mar y no pierdes corazón.',
@@ -1621,7 +1650,7 @@ pt:{
   unknown:'Espécie desconhecida', not_met:'Ainda não encontrada.', bomb:'bomba',
   tut1a:'PUXE O DEDO PARA BAIXO', tut1b:'AO SOLTAR, A ISCA SOBE', tut2a:'MINHOCAS ROSA', tut2b:'DÃO +1 ISCA NO PRÓXIMO LANCE', tut3a:'SE AS CRIATURAS CHEGAREM AO MAR', tut3b:'VOCÊ PERDE UM CORAÇÃO',
   cancel:'CANCELAR · PUXE PARA BAIXO', combo:'{n} CAPTURAS!', combo_big:'PESCARIA ENORME', combo_mid:'BELO LANCE', combo_lo:'COMBO', bait_float:'+1 isca',
-  lb_h:'Ranking', lb_note:'Os pescadores que mais avançaram', lb_all:'Geral', lb_today:'Hoje', lb_you:'você', lb_empty:'Ainda não há ninguém. Seja o primeiro!', lb_local:'O ranking online não está nesta versão. Seus recordes estão aqui; compartilhe o resultado e desafie seus amigos.', lb_turn:'Rodada {n}', lb_loading:'Carregando…', lb_anon:'Pescador', lb_best:'Seu melhor: rodada {n}', lb_dbest:'Seu melhor hoje: rodada {n}', lb_fail:'Não foi possível carregar o ranking agora.',
+  lb_h:'Ranking', rp_q:'Denunciar “{n}” como inadequado e ocultar este jogador do ranking?', rp_ok:'Denunciado. Você não verá mais este jogador.', rp_hint:'Toque em um nome para denunciá-lo e ocultá-lo.', nm_bad:'Este nome não pode ser usado. Escolha outro.', lb_note:'Os pescadores que mais avançaram', lb_all:'Geral', lb_today:'Hoje', lb_you:'você', lb_empty:'Ainda não há ninguém. Seja o primeiro!', lb_local:'O ranking online não está nesta versão. Seus recordes estão aqui; compartilhe o resultado e desafie seus amigos.', lb_turn:'Rodada {n}', lb_loading:'Carregando…', lb_anon:'Pescador', lb_best:'Seu melhor: rodada {n}', lb_dbest:'Seu melhor hoje: rodada {n}', lb_fail:'Não foi possível carregar o ranking agora.',
   ad_h:'Intervalo de anúncio', ad_sub:'{n} rodadas concluídas', ad_watch:'Ver anúncio', ad_skip:'Pular com ouro', ad_ph:'ANÚNCIO', ad_ph2:'No app, um anúncio curto aparece aqui.', ad_wait:'{n} s', ad_cont:'Continuar',
   c_fire:'Veneno', c_split:'Divisão', c_pierce:'Perfurante', c_blast:'Explosão', c_bolt:'Raio', c_ricochet:'Ricochete', c_power:'Força', c_magnet:'Ímã', c_speed:'Velocidade', c_reinforce:'Reforço', c_double:'Lance duplo', c_life:'Coração extra', c_shield:'Rede',
   cd_fire:'A criatura atingida sofre mais {n} de dano no fim de cada rodada.', cd_split:'Cada isca cria mais {n} cópias no primeiro acerto.', cd_pierce:'Uma em cada {n} iscas atravessa as criaturas.', cd_blast:'Uma criatura capturada causa {n} de dano às quatro vizinhas.', cd_bolt:'Cada acerto tem {n}% de chance de causar dano triplo em uma criatura aleatória.', cd_ricochet:'A isca ganha +1 de dano a cada quique na parede (até +{n}).', cd_power:'Cada acerto causa {n} de dano.', cd_magnet1:'Iscas flutuantes se aproximam dos lances próximos.', cd_magnet2:'Iscas flutuantes são puxadas com força.', cd_speed:'As iscas voam 25% mais rápido e são lançadas com mais frequência.', cd_reinforce:'Ganhe {n} iscas agora.', cd_double:'Você lança o dobro de iscas toda vez.', cd_life:'Mais um coração: a partida não acaba de imediato quando escapam.', cd_shield:'Uma vez, uma rede segura a fileira que chega ao mar e você não perde coração.',
@@ -1656,7 +1685,7 @@ de:{
   unknown:'Unbekannte Art', not_met:'Noch nicht getroffen.', bomb:'Bombe',
   tut1a:'ZIEH DEN FINGER NACH UNTEN', tut1b:'LOSLASSEN: DER KÖDER FLIEGT HOCH', tut2a:'ROSA WÜRMER', tut2b:'GEBEN +1 KÖDER FÜR DEN NÄCHSTEN WURF', tut3a:'ERREICHEN TIERE DAS MEER', tut3b:'VERLIERST DU EIN HERZ',
   cancel:'ABBRECHEN · NACH UNTEN ZIEHEN', combo:'{n} GEFANGEN!', combo_big:'RIESENFANG', combo_mid:'SCHÖNER WURF', combo_lo:'KOMBO', bait_float:'+1 Köder',
-  lb_h:'Bestenliste', lb_note:'Die Angler, die am weitesten kamen', lb_all:'Gesamt', lb_today:'Heute', lb_you:'du', lb_empty:'Noch niemand da. Sei der Erste!', lb_local:'Die Online-Bestenliste gibt es in dieser Version nicht. Hier sind deine Rekorde; teile dein Ergebnis und fordere Freunde heraus.', lb_turn:'Runde {n}', lb_loading:'Lädt…', lb_anon:'Angler', lb_best:'Dein Bestwert: Runde {n}', lb_dbest:'Heute am besten: Runde {n}', lb_fail:'Die Bestenliste konnte gerade nicht geladen werden.',
+  lb_h:'Bestenliste', rp_q:'„{n}“ als unangemessen melden und diesen Spieler in der Bestenliste ausblenden?', rp_ok:'Gemeldet. Du siehst diesen Spieler nicht mehr.', rp_hint:'Tippe auf einen Namen, um ihn zu melden und auszublenden.', nm_bad:'Dieser Name kann nicht verwendet werden. Bitte wähle einen anderen.', lb_note:'Die Angler, die am weitesten kamen', lb_all:'Gesamt', lb_today:'Heute', lb_you:'du', lb_empty:'Noch niemand da. Sei der Erste!', lb_local:'Die Online-Bestenliste gibt es in dieser Version nicht. Hier sind deine Rekorde; teile dein Ergebnis und fordere Freunde heraus.', lb_turn:'Runde {n}', lb_loading:'Lädt…', lb_anon:'Angler', lb_best:'Dein Bestwert: Runde {n}', lb_dbest:'Heute am besten: Runde {n}', lb_fail:'Die Bestenliste konnte gerade nicht geladen werden.',
   ad_h:'Werbepause', ad_sub:'{n} Runden geschafft', ad_watch:'Werbung ansehen', ad_skip:'Mit Gold überspringen', ad_ph:'WERBUNG', ad_ph2:'In der App erscheint hier kurze Werbung.', ad_wait:'{n} s', ad_cont:'Weiter',
   c_fire:'Gift', c_split:'Teilung', c_pierce:'Durchbohren', c_blast:'Explosion', c_bolt:'Blitz', c_ricochet:'Abpraller', c_power:'Kraft', c_magnet:'Magnet', c_speed:'Tempo', c_reinforce:'Nachschub', c_double:'Doppelwurf', c_life:'Extraherz', c_shield:'Netz',
   cd_fire:'Ein getroffenes Tier erleidet am Ende jeder Runde {n} weiteren Schaden.', cd_split:'Jeder Köder erzeugt beim ersten Treffer {n} weitere Kopien.', cd_pierce:'Einer von je {n} Ködern fliegt durch die Tiere hindurch.', cd_blast:'Ein gefangenes Tier macht seinen vier Nachbarn {n} Schaden.', cd_bolt:'Jeder Treffer hat {n} % Chance auf dreifachen Schaden an einem zufälligen Tier.', cd_ricochet:'Der Köder gewinnt +1 Schaden pro Wandabpraller (bis +{n}).', cd_power:'Jeder Treffer macht {n} Schaden.', cd_magnet1:'Schwimmende Köder treiben zu nahen Würfen.', cd_magnet2:'Schwimmende Köder werden stark angezogen.', cd_speed:'Köder fliegen 25 % schneller und werden öfter geworfen.', cd_reinforce:'Sofort {n} Köder bekommen.', cd_double:'Du wirfst jedes Mal doppelt so viele Köder.', cd_life:'Ein Herz mehr: Das Spiel endet nicht sofort, wenn Tiere entkommen.', cd_shield:'Einmal fängt ein Netz die Reihe, die das Meer erreicht, und du behältst dein Herz.',
@@ -1691,7 +1720,7 @@ ar:{
   unknown:'نوع غير معروف', not_met:'لم تقابله بعد.', bomb:'قنبلة',
   tut1a:'اسحب إصبعك للأسفل', tut1b:'عند الترك يصعد الطُّعم', tut2a:'الديدان الوردية', tut2b:'تعطي +1 طُعم للرمية التالية', tut3a:'إذا وصلت المخلوقات إلى البحر', tut3b:'تخسر قلبًا',
   cancel:'إلغاء · اسحب للأسفل', combo:'{n} صيد!', combo_big:'صيد ضخم', combo_mid:'رمية رائعة', combo_lo:'كومبو', bait_float:'+1 طُعم',
-  lb_h:'الترتيب', lb_note:'الصيادون الأبعد وصولًا', lb_all:'كل الأوقات', lb_today:'اليوم', lb_you:'أنت', lb_empty:'لا أحد بعد. كن الأول!', lb_local:'الترتيب عبر الإنترنت غير موجود في هذه النسخة. هنا أرقامك القياسية؛ شارك نتيجتك وتحدَّ أصدقاءك.', lb_turn:'الجولة {n}', lb_loading:'جارٍ التحميل…', lb_anon:'صياد', lb_best:'أفضل نتيجة لك: الجولة {n}', lb_dbest:'أفضل نتيجة اليوم: الجولة {n}', lb_fail:'تعذر تحميل الترتيب الآن.',
+  lb_h:'الترتيب', rp_q:'هل تريد الإبلاغ عن «{n}» كاسم غير لائق وإخفاء هذا اللاعب من الترتيب؟', rp_ok:'تم الإبلاغ. لن ترى هذا اللاعب بعد الآن.', rp_hint:'اضغط على اسم للإبلاغ عنه وإخفائه.', nm_bad:'لا يمكن استخدام هذا الاسم. يرجى اختيار اسم آخر.', lb_note:'الصيادون الأبعد وصولًا', lb_all:'كل الأوقات', lb_today:'اليوم', lb_you:'أنت', lb_empty:'لا أحد بعد. كن الأول!', lb_local:'الترتيب عبر الإنترنت غير موجود في هذه النسخة. هنا أرقامك القياسية؛ شارك نتيجتك وتحدَّ أصدقاءك.', lb_turn:'الجولة {n}', lb_loading:'جارٍ التحميل…', lb_anon:'صياد', lb_best:'أفضل نتيجة لك: الجولة {n}', lb_dbest:'أفضل نتيجة اليوم: الجولة {n}', lb_fail:'تعذر تحميل الترتيب الآن.',
   ad_h:'فاصل إعلاني', ad_sub:'مرت {n} جولات', ad_watch:'شاهد الإعلان', ad_skip:'تخطَّ بالذهب', ad_ph:'إعلان', ad_ph2:'في التطبيق يظهر هنا إعلان قصير.', ad_wait:'{n} ث', ad_cont:'متابعة',
   c_fire:'سُم', c_split:'انقسام', c_pierce:'اختراق', c_blast:'انفجار', c_bolt:'برق', c_ricochet:'ارتداد', c_power:'قوة', c_magnet:'مغناطيس', c_speed:'سرعة', c_reinforce:'إمداد', c_double:'رمية مزدوجة', c_life:'قلب إضافي', c_shield:'شبكة',
   cd_fire:'يتلقى المخلوق المصاب {n} ضرر إضافي في نهاية كل جولة.', cd_split:'كل طُعم يصنع {n} نسخ إضافية عند أول اصطدام.', cd_pierce:'واحد من كل {n} طُعم يمر عبر المخلوقات.', cd_blast:'المخلوق المصطاد يحدث {n} ضرر لجيرانه الأربعة.', cd_bolt:'لكل ضربة فرصة {n}% لإحداث ضرر ثلاثي بمخلوق عشوائي.', cd_ricochet:'يكسب الطُّعم +1 ضرر مع كل ارتداد عن الجدار (حتى +{n}).', cd_power:'كل ضربة تحدث {n} ضرر.', cd_magnet1:'ينجذب الطُّعم العائم نحو الرميات القريبة.', cd_magnet2:'ينجذب الطُّعم العائم بقوة نحو الرميات.', cd_speed:'يطير الطُّعم أسرع بنسبة 25% ويُرمى أكثر.', cd_reinforce:'احصل على {n} طُعم الآن.', cd_double:'ترمي ضعف الطُّعم في كل مرة.', cd_life:'قلب إضافي: لا تنتهي اللعبة فورًا عند هروب المخلوقات.', cd_shield:'مرة واحدة تمسك الشبكة الصف الذي يصل إلى البحر ولا تخسر قلبًا.',
@@ -3668,10 +3697,11 @@ async function loadBoard(tab, w){
   // older rows only had one record, which was always the sea
   const val = r => { if (tab === 'time') return r.ta || 0; const p = tab === 'today' ? 'day' : 'best', all = tab === 'today' ? r.dayTurn : r.best; if (w === 'all') return all; const v = r[p + MAPDEF[w].fld]; if (v != null) return v; return w === 'sea' && r[p + 'Arc'] == null ? all : 0; };
   rows = rows.map(r => ({ id:r.id, cap:typeof r.cap === 'string' ? r.cap : '', v:+val(r) || 0 })).filter(r => r.v > 0);
-  rows.sort((a, b) => b.v - a.v); rows = rows.slice(0, 50);
+  rows.sort((a, b) => b.v - a.v); rows = rows.slice(0, 60);
   let names = apiNames; if (Board.kind !== 'api') try{ names = await Board.user.profiles(rows.map(r => r.id)); }catch(e){}
   const picOf = n => { const u = n && (n.avatar || n.avatarUrl || n.picture || n.image || n.photo); return typeof u === 'string' && /^(https:|data:image\/)/.test(u) ? u : ''; };
-  return rows.map((r, i) => ({ rank:i + 1, v:r.v, cap:r.cap, pic:picOf(names[r.id]), me:r.id === Board.me, name:(names[r.id] && names[r.id].name) || T('lb_anon') }));
+  const hid = hidden(); rows = rows.filter(r => r.id === Board.me || !hid.has(r.id));
+  return rows.map((r, i) => ({ rank:i + 1, id:r.id, v:r.v, cap:r.cap, pic:picOf(names[r.id]), me:r.id === Board.me, name:nickShow((names[r.id] && names[r.id].name) || '') || T('lb_anon') }));
 }
 /* ---------- Maps: each world keeps its own run and records ---------- */
 const runKey = (m, w) => 'sekme-run-' + m + MAPDEF[w || WORLD].key;
@@ -3791,7 +3821,10 @@ function openAtlas(){
   // the home screen sits between the app's own header and tabs; the road takes the game area's width
   const place = () => { if (!el.isConnected){ removeEventListener('resize', place); return; } const hd = document.querySelector('.app > header').getBoundingClientRect(), st = $('stage').getBoundingClientRect(), nv = document.querySelector('.nav').getBoundingClientRect();
     const navUnder = nv.left < st.right && nv.right > st.left;
-    el.style.paddingTop = Math.round(hd.bottom + 4) + 'px'; el.style.paddingBottom = Math.round(navUnder ? innerHeight - nv.top + 6 : 8) + 'px';
+    const top = Math.round(hd.bottom + 4), bot = Math.round(navUnder ? innerHeight - nv.top + 6 : 8);
+    // on iOS the road runs under the header and the tabs (no cut edge); elsewhere it sits between them
+    if (document.documentElement.classList.contains('ios')){ el.style.paddingTop = el.style.paddingBottom = '0px'; sc.style.paddingTop = top + 'px'; sc.style.paddingBottom = bot + 'px'; }
+    else { el.style.paddingTop = top + 'px'; el.style.paddingBottom = bot + 'px'; }
     el.style.paddingLeft = Math.round(st.left) + 'px'; el.style.paddingRight = Math.round(innerWidth - st.right) + 'px'; };
   place(); addEventListener('resize', place);
   const warm = id => { if (!warmed.has(id)){ warmed.add(id); const im = new Image(); im.decoding = 'async'; im.src = atArt(id); } };
@@ -3848,8 +3881,8 @@ function openMapCard(m, closeAtlas){
       <div class="mc-art" style="background-image:url(${atPic(m.id)})"><img alt="" src="${atArt(m.id)}" decoding="sync"><span class="mc-tag">${T('mc_tag', { a:String(i + 1).padStart(2, '0'), b:ATLAS.length })}</span><button type="button" class="mc-x" aria-label="${T('close')}">${svg('close')}</button></div>
       <div class="mc-body"><h2></h2>${nextTxt ? `<small>${T('mc_nexth')}</small><p></p>` : ''}
         ${nx && !isOpen(nx) ? `<span class="mc-pips">${Array.from({ length:bossN(m.id) }, (_, j) => `<u class="${j < bossesDown(m.id) ? 'on' : ''}"></u>`).join('')}<em>${bossesDown(m.id)}/${bossN(m.id)}</em></span>` : ''}
-        ${lock ? `<p class="mc-lock">🔒 ${st.text}</p>${st.price ? `<button type="button" class="mc-buy" ${st.canBuy ? '' : 'disabled'}>${svg('gem')} ${st.price} · ${T('lock_gems')}</button>` : ''}`
-          : `<small>${T('mc_mode')}</small><div class="mc-modes"><button type="button" class="mc-go" data-m="free">▶ ${T('mode_free')}</button><button type="button" class="mc-go alt" data-m="time">⏱ ${T('mode_time')}</button></div>`}</div></div>`;
+        ${lock ? `<p class="mc-lock"><i class="mc-ic">🔒 </i>${st.text}</p>${st.price ? `<button type="button" class="mc-buy" ${st.canBuy ? '' : 'disabled'}>${svg('gem')} ${st.price} · ${T('lock_gems')}</button>` : ''}`
+          : `<small>${T('mc_mode')}</small><div class="mc-modes"><button type="button" class="mc-go" data-m="free"><i class="mc-ic">▶ </i>${T('mode_free')}</button><button type="button" class="mc-go alt" data-m="time"><i class="mc-ic">⏱ </i>${T('mode_time')}</button></div>`}</div></div>`;
   bd.querySelector('h2').textContent = atName(m); const p = bd.querySelector('.mc-body p'); if (p) p.textContent = nextTxt;
   document.body.appendChild(bd); sCard();
   const shut = () => { bd.classList.add('out'); setTimeout(() => bd.remove(), 180); };
@@ -4096,6 +4129,7 @@ function lvApply(me, opps){
   if (host && host.cfg && Live.role === 'guest' && !Live.cfg) Live.cfg = host.cfg;
   if (!Live.go && host && host.go) Live.go = duelNet() === 'api' ? host.go - Live.off : Live.role === 'host' ? host.go : Date.now() + 3200;
   const now = Date.now(); opps.forEach(o => { const s = Live.seen[o.key]; if (!s || s.at !== o.at) Live.seen[o.key] = { at:o.at, t:now }; });
+  opps.forEach(o => { if (o && o.name) o.name = nickShow(o.name); });
   Live.opps = opps; Live.ver++;
   if (S && S.mode === 'duel' && S.phase !== 'over'){ hudKey = ''; renderHud(); }
   lvCheck();
@@ -4556,6 +4590,25 @@ const API_SERVER = 'https://84-46-241-81.sslip.io';   // the game's own server; 
 const API_URL = location.hash.startsWith('#debug') ? ls.get('sekme-apiurl', '') : API_SERVER;   // #debug builds (tests) never touch the live server unless a test points them at one
 const pid = (() => { let v = ls.get('sekme-pid', ''); if (!v){ v = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, '0')).join(''); ls.set('sekme-pid', v); } return v; })();
 const pname = () => ls.get('sekme-pname', '') || T('lb_anon') + ' ' + pid.slice(0, 4).toUpperCase();
+/* player names other people see: a word filter on the way in and out, and a report-and-hide on the leaderboard (App Store guideline 1.2) */
+const RUDE = ['amk','aq','amq','amcik','amcık','orospu','orosbu','pic','piç','sik','sikis','sikiş','siktir','yarak','yarrak','got','göt','gotveren','ibne','pezevenk','kahpe','kaltak','serefsiz','şerefsiz','gavat','puşt','pust','dalyarak','yavsak','yavşak','ananı','anani','anan','bok',
+  'fuck','fck','fuk','shit','bitch','cunt','dick','cock','pussy','whore','slut','nigger','nigga','fag','faggot','retard','rape','porn','penis','vagina','asshole','bastard','nazi','hitler',
+  'puta','puto','mierda','coño','cabron','cabrón','pendejo','caralho','porra','buceta','foda','merda','viado','fotze','scheisse','scheiße','hure','wichser','arschloch','schlampe','كس','زب','شرموط','قحبة','منيوك'];
+const RUDE_N = RUDE.map(w => nickFold(w));
+function nickFold(v){ return String(v || '').toLocaleLowerCase('tr').replace(/[0@4]/g, c => ({ '0':'o', '@':'a', '4':'a' })[c]).replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/[5$]/g, 's').replace(/7/g, 't')
+  .replace(/[ıİ]/g, 'i').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/[áàâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[íìî]/g, 'i').replace(/[óòôõ]/g, 'o').replace(/[úùû]/g, 'u').replace(/ñ/g, 'n').replace(/ß/g, 'ss').replace(/[^\p{L}]/gu, ''); }
+function isRude(v){ const f = nickFold(v), words = String(v || '').toLocaleLowerCase('tr').split(/[^\p{L}\d@$!|]+/u).map(nickFold).filter(Boolean);
+  // short words only count as a whole word (so "Sikander" or "Pickle" pass), longer ones anywhere in the name
+  return RUDE_N.some(w => w.length <= 4 ? words.includes(w) : f.includes(w)); }
+const nickShow = v => isRude(v) ? T('lb_anon') : v;
+const hidden = () => new Set(ls.get('sekme-hidden', []));
+function reportName(id, name, after){
+  if (!id || id === Board.me) return;
+  if (!confirm(T('rp_q', { n:name }))) return;
+  const h = hidden(); h.add(id); ls.set('sekme-hidden', [...h].slice(-500));
+  if (Board.kind === 'api') api('/api/report', { id:pid, who:id, name:String(name || '').slice(0, 40) }).catch(() => {});
+  toast(T('rp_ok'), 2400); if (after) after();
+}
 async function api(path, body){
   const r = await fetch(API_URL + path, body ? { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) } : {});
   if (!r.ok) throw new Error('http ' + r.status); return r.json();
@@ -5466,7 +5519,7 @@ function openProfile(tab){
     sh.querySelector('.pfwho h2').textContent = pname();
     sh.querySelector('.pfnedit').addEventListener('click', () => { const box = sh.querySelector('.pfname'), inp = document.createElement('input'); inp.className = 'pfnin'; inp.maxLength = 20; inp.value = ls.get('sekme-pname', '') || pname(); inp.setAttribute('aria-label', T('nm_edit')); inp.autocomplete = 'off';
       box.replaceChildren(inp); inp.focus(); inp.select(); let done = false;
-      const save = ok => { if (done) return; done = true; if (ok){ const v = inp.value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20); ls.set('sekme-pname', v); lastSubmit = ''; submitScore(); } draw(); };
+      const save = ok => { if (done) return; done = true; if (ok){ const v = inp.value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20); if (isRude(v)) toast(T('nm_bad'), 2600); else ls.set('sekme-pname', v); lastSubmit = ''; submitScore(); } draw(); };
       inp.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); save(true); } else if (e.key === 'Escape'){ e.preventDefault(); save(false); } }); inp.addEventListener('blur', () => save(true)); });
     sh.querySelector('.pfav').addEventListener('click', () => openAvatarPick(draw));
     const body = sh.querySelector('.pfbody'), sec = right => { if (right) body.insertAdjacentHTML('beforeend', `<h3 class="pfsec c"><small>${right}</small></h3>`); };
@@ -5555,8 +5608,10 @@ function openBoard(){
     if (!rows.length){ head.textContent = T('lb_empty'); return; }
     head.hidden = true;
     if (rows[0].me){ Board.wasTop = true; checkBadges(); }
-    rows.slice(0, 3).forEach(r => { const pod = sh.querySelector('.pod.p' + r.rank); pod.classList.add('on'); pod.querySelector('.av').innerHTML = lbAvatar(r); const nm = pod.querySelector('small'); nm.textContent = r.me ? T('lb_you') : r.name; pod.title = r.name + ' · ' + pill(r.v); });
-    rows.forEach(r => { const d = document.createElement('div'); d.className = 'rw' + (r.me ? ' me' : '') + (r.rank <= 3 ? ' top' + r.rank : ''); d.innerHTML = '<b></b><span></span><em></em>'; d.children[0].textContent = r.rank; d.children[1].textContent = r.me ? `${r.name} (${T('lb_you')})` : r.name; d.children[2].textContent = timeTab ? T('ta_score', { n:fmtN(r.v) }) : T('lb_turn', { n:fmtN(r.v) }); box.appendChild(d); });
+    rows.slice(0, 3).forEach(r => { const pod = sh.querySelector('.pod.p' + r.rank); pod.classList.add('on'); pod.querySelector('.av').innerHTML = lbAvatar(r); const nm = pod.querySelector('small'); nm.textContent = r.me ? T('lb_you') : r.name; pod.title = r.name + ' · ' + pill(r.v); if (!r.me) pod.onclick = () => reportName(r.id, r.name, again); });
+    rows.forEach(r => { const d = document.createElement('div'); d.className = 'rw' + (r.me ? ' me' : '') + (r.rank <= 3 ? ' top' + r.rank : ''); d.innerHTML = '<b></b><span></span><em></em>'; d.children[0].textContent = r.rank; d.children[1].textContent = r.me ? `${r.name} (${T('lb_you')})` : r.name; d.children[2].textContent = timeTab ? T('ta_score', { n:fmtN(r.v) }) : T('lb_turn', { n:fmtN(r.v) });
+      if (!r.me){ d.classList.add('rp'); d.addEventListener('click', () => reportName(r.id, r.name, again)); } box.appendChild(d); });
+    if (rows.some(r => !r.me)){ const n = document.createElement('p'); n.className = 'rphint'; n.textContent = T('rp_hint'); box.appendChild(n); }
   }).catch(() => { clearTimeout(timer); head.textContent = T('lb_fail'); });
 }
 
@@ -5659,7 +5714,7 @@ function openSettings(){
   rows.forEach(([k, name, help]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tg stg'; b.setAttribute('aria-pressed', SET[k] ? 'true' : 'false'); b.innerHTML = `<u class="sic" aria-hidden="true">${SET_IC[k]}</u><span>${name}<small>${help}</small></span><i aria-hidden="true"></i>`;
     b.addEventListener('click', () => { SET[k] = !SET[k]; saveSet(); b.setAttribute('aria-pressed', SET[k] ? 'true' : 'false'); if (k === 'snd' || k === 'music') setTimeout(musicSync, 0); if (k === 'snd'){ soundOn = SET.snd; ls.set('sekme-sound', soundOn); } if (k === 'vib') buzz(20); }); box.appendChild(b); });
   sh.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.l); const back = shopBack; closeShop(); shopBack = back; openSettings(); }));
-  const nm = sh.querySelector('#onName'); if (nm){ nm.value = ls.get('sekme-pname', ''); nm.placeholder = pname(); nm.addEventListener('change', () => { ls.set('sekme-pname', nm.value.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 20)); lastSubmit = ''; submitScore(); }); }
+  const nm = sh.querySelector('#onName'); if (nm){ nm.value = ls.get('sekme-pname', ''); nm.placeholder = pname(); nm.addEventListener('change', () => { const v = nm.value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20); if (isRude(v)){ toast(T('nm_bad'), 2600); nm.value = ls.get('sekme-pname', ''); return; } ls.set('sekme-pname', v); lastSubmit = ''; submitScore(); }); }
   sh.querySelector('#onSave')?.addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; try{ const c = await cloudBackup(); b.textContent = T('on_code', { c }); }catch(err){ toast(T('on_fail')); b.disabled = false; } });
   sh.querySelector('#onLoad')?.addEventListener('click', async () => { const v = sh.querySelector('#onCode').value; if (!v.trim()) return; try{ await cloudRestore(v); toast(T('on_load_ok')); setTimeout(() => location.reload(), 900); }catch(err){ toast(err && err.message === 'none' || /404/.test(String(err && err.message)) ? T('on_bad') : T('on_fail')); } });
   sh.querySelector('#sGuide').addEventListener('click', () => { closeShop(); openGuide(); });
