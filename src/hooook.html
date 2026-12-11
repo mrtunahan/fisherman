@@ -840,7 +840,8 @@ button.pfc{cursor:pointer}button.pfc:active{transform:translateY(2px)}
 @media (max-width:360px){.lbs .top{grid-template-columns:42px minmax(0,1fr) 42px}.lbs .top h2{font-size:1.55rem}.lbs .tabs:not(.wtabs){grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.pod .av{width:38px;height:38px}.pod.p1 .av{width:46px;height:46px}.lbme span,.lbr span{font-size:.84rem}.lbme em,.lbr em{padding:5px 8px;font-size:.84rem}.lbsel select{font-size:.86rem;padding-inline:42px 30px;text-overflow:clip}.lbpick{gap:6px;font-size:.84rem}}
 /* the profile, as the designer drew it: parchment in a gold and rope frame */
 .sheet.shop.profile{--navy:#1d2a44;--gold:#f2b82c;--brown:#6b4420;border:3px solid var(--brown);border-radius:24px;outline:2px dashed #b9852f;outline-offset:-9px;box-shadow:0 0 0 3px #e3b04a,0 0 0 5px var(--brown),0 7px 0 5px var(--brown);background-color:#f5e4bd;background-image:radial-gradient(ellipse at 50% 0,#fdf3da 0,#f5e4bd 55%,#ecd49f 100%);padding:16px 14px 16px;gap:12px}
-.profile .pfhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.profile .pfhead{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:center}
+.profile .pfhead > .lbback{align-self:start}
 .profile .pfav{position:relative;width:84px;height:84px;padding:0;border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 0 2.5px var(--brown),0 4px 0 2.5px var(--brown);background:#fff6dc;cursor:pointer;overflow:visible}
 .profile .pfav img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .profile .pfed{position:absolute;inset-inline-end:-4px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;border:2px solid var(--gold);display:grid;place-items:center;font:700 .8rem/1 var(--display);font-style:normal}
@@ -2937,9 +2938,9 @@ function openShop(tab){
   const sh = document.createElement('div'); sh.dataset.nav = 'shop'; sh.className = 'sheet shop ws parch';
   const draw = () => {
     const tabs = [['up', T('tab_up')], ['fish', T('tab_fish')], ['skin', T('tab_skin')], ['gems', T('tab_gems')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${shopTab === k}">${n}</button>`).join('');
-    sh.innerHTML = `<div class="top"><span class="tools" aria-hidden="true">${WS_ART}</span><div class="ttl"><h2>${T('shop_h')}</h2><p class="note">${T('shop_note')}</p></div><div class="wallet"><span class="wv">${COIN}<span>${fmtN(wallet)}</span></span><span class="wv gemv">${svg('gem')}<span>${fmtN(gems)}</span></span></div></div>
+    sh.innerHTML = `<div class="top"><button type="button" class="lbback" id="shopClose" aria-label="${T('go_back')}">${svg('back')}</button><div class="ttl"><h2>${T('shop_h')}</h2><p class="note">${T('shop_note')}</p></div><div class="wallet"><span class="wv">${COIN}<span>${fmtN(wallet)}</span></span><span class="wv gemv">${svg('gem')}<span>${fmtN(gems)}</span></span></div></div>
       <div class="tabs" role="group">${tabs}</div><div class="ups"></div><p class="note" id="shopInfo"></p>
-      <div class="acts"><button class="ctl" type="button" id="shopClose">${svg('close')}${T('close')}</button>${S.phase === 'over' || S.turn <= 1 ? `<button class="ctl primary" type="button" id="shopPlay">${T('new_game')}</button>` : ''}</div>`;
+      ${S.phase === 'over' || S.turn <= 1 ? `<div class="acts"><button class="ctl primary" type="button" id="shopPlay">${T('new_game')}</button></div>` : ''}`;
     sh.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { shopTab = b.dataset.tab; draw(); }));
     const list = sh.querySelector('.ups'), info = sh.querySelector('#shopInfo');
     const restart = () => { if (S.turn <= 1 && S.phase === 'aim' && S.mode === 'free'){ const back = shopBack; newGame('free', true); openShop(); shopBack = back; return true; } return false; };
@@ -3007,7 +3008,7 @@ function openLayer(kind){
   const L = $('layer'), cur = L.hidden ? null : L.querySelector(':scope > [data-nav]');
   if (cur && cur.dataset.nav === kind) return null;
   if (L.hidden) shopBack = null; else if (!cur) shopBack = [...L.childNodes];
-  L.hidden = false; L.replaceChildren(); L.classList.remove('pick'); return L;
+  L.hidden = false; L.replaceChildren(); L.classList.remove('pick'); const mh = $('midHint'); if (mh) mh.hidden = true; return L;
 }
 function closeShop(){ const L = $('layer'); L.replaceChildren(); L.classList.remove('pick'); if (shopBack && shopBack.length){ shopBack.forEach(n => L.appendChild(n)); } else L.hidden = true; shopBack = null; }
 const WS_ART = '<svg viewBox="0 0 96 72"><g stroke="#1f1d1a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="34" cy="58" rx="27" ry="9" fill="#c99a5b"/><ellipse cx="34" cy="55" rx="21" ry="6.5" fill="#dcb174"/><ellipse cx="34" cy="53" rx="13" ry="4" fill="#c99a5b"/><path d="M14 55c6 4 34 4 40 0M20 59c8 3 22 3 28 0" fill="none" stroke-width="1.4"/><path d="M30 60L60 16" stroke="#7a4a22" stroke-width="7"/><path d="M30 60L60 16" stroke="#b9773f" stroke-width="3.4"/><path d="M44 8l25 13-5 9-25-13z" fill="#9aa3ab"/><path d="M45 9l23 12" stroke="#e5ebef" stroke-width="1.4"/><path d="M62 30l4-8 12 6c6 3 7 9 3 12" fill="#9aa3ab"/><path d="M80 10v34c0 10-9 15-17 12-6-2-8-8-8-8l6-4" fill="none" stroke="#5d666e" stroke-width="5"/><path d="M80 10v34c0 10-9 15-17 12-6-2-8-8-8-8l6-4" fill="none" stroke="#b8c1c8" stroke-width="2"/><circle cx="80" cy="7" r="4" fill="#9aa3ab"/></g></svg>';
@@ -5543,12 +5544,11 @@ function openProfile(tab){
     const rods = heartsNow(), rmax = heartMax(), owned = allChars().filter(f => !f.cost || fishers.own.includes(f.id)), sk = SKINS.filter(k => skins.own.includes(k.id) || k.id === 'def');
     const TABS = [['dex', 'pf_dex', 'book'], ['caps', 'pf_caps', 'crown'], ['skins', 'pf_skins', 'power'], ['badges', 'lb_badges', 'trophy'], ['quests', 'lb_quests', 'income'], ['events', 'lb_events', 'speed']];
     const TB = TABS.find(x => x[0] === pfTab) || TABS[0], tabName = T(TB[1]), tabIc = svg(TB[2]);
-    sh.innerHTML = `<div class="pfhead"><button type="button" class="pfav" aria-label="${T('av_edit')}"><img alt="" src="${qa(avatarSrc())}"><i class="pfed" aria-hidden="true">✎</i></button><div class="pfwho"><div class="pfname"><h2></h2><button type="button" class="pfnedit" aria-label="${T('nm_edit')}">✎</button></div>
+    sh.innerHTML = `<div class="pfhead"><button type="button" class="lbback" id="pfClose" aria-label="${T('go_back')}">${svg('back')}</button><button type="button" class="pfav" aria-label="${T('av_edit')}"><img alt="" src="${qa(avatarSrc())}"><i class="pfed" aria-hidden="true">✎</i></button><div class="pfwho"><div class="pfname"><h2></h2><button type="button" class="pfnedit" aria-label="${T('nm_edit')}">✎</button></div>
       <div class="pfstats"><span><b>${fmtN(bestOf('all'))}</b>${T('pf_best')}</span><span><b>${fmtN(taOf('all'))}</b>${T('pf_ta')}</span><span><b>${fmtN(stats.catch)}</b>${T('pf_catch')}</span><span><b>${fmtN(ls.get('sekme-bosses', 0))}</b>${T('pf_boss')}</span></div></div></div>
       <button type="button" class="pfrods" id="pfRods"><span class="prw">${Array.from({ length:rmax }, (_, i) => rodSVG(i < rods ? '' : 'off')).join('')}</span><span class="prt"><b>${T('pf_rods', { n:rods, m:rmax })}</b><small id="pfRodT">${rods >= rmax ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) })}</small></span></button>
       <div class="tabs pftabs" role="group">${TABS.map(([k, t, ic]) => `<button type="button" data-tab="${k}" aria-pressed="${pfTab === k}">${svg(ic)}<span>${T(t)}</span></button>`).join('')}</div>
-      <div class="pfbody"></div>
-      <div class="acts"><button class="ctl" type="button" id="pfClose">${svg('close')}${T('close')}</button></div>`;
+      <div class="pfbody"></div>`;
     sh.querySelector('.pfwho h2').textContent = pname();
     sh.querySelector('.pfnedit').addEventListener('click', () => { const box = sh.querySelector('.pfname'), inp = document.createElement('input'); inp.className = 'pfnin'; inp.maxLength = 20; inp.value = ls.get('sekme-pname', '') || pname(); inp.setAttribute('aria-label', T('nm_edit')); inp.autocomplete = 'off';
       box.replaceChildren(inp); inp.focus(); inp.select(); let done = false;
