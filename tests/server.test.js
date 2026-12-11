@@ -19,7 +19,16 @@ const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg); process.exitC
     const back = await (await fetch(U + '/api/save/' + code)).json();
     check(back.data['sekme-best'] === '31' && !('baska-anahtar' in back.data), 'yedek kodu ve yalnızca oyun anahtarları');
     check((await fetch(U + '/api/save/ZZZZZZZZ')).status === 404, 'olmayan kod 404');
-    await duelFlow(U, post, 'bellek');
+    // every name is unique: a second player with the same name (any case or spacing) gets a tag, and can rename to a free name
+    const D1 = 'd1'.repeat(10), D2 = 'e2'.repeat(10);
+    check((await (await fetch(U + '/api/name?id=' + D2 + '&n=' + encodeURIComponent(' ayşe '))).json()).free === false, 'başkasının adı dolu görünür');
+    check((await (await fetch(U + '/api/name?id=' + 'aa'.repeat(10) + '&n=Ay%C5%9Fe')).json()).free === true, 'kendi adı boş görünür');
+    const tk = await (await post('/api/score', { id:D2, name:'AYŞE', row:{ best:5 } })).json();
+    let all = await (await fetch(U + '/api/scores?order=best')).json();
+    check(tk.taken === true && all.find(r => r.id === D2).name === 'AYŞE E2E2', 'aynı adı alan ikinci oyuncuya etiket eklenir');
+    await post('/api/score', { id:D1, name:'Zeynep', row:{ best:3 } }); await post('/api/score', { id:D1, name:'Zehra', row:{ best:3 } });
+    check((await (await fetch(U + '/api/name?id=' + D2 + '&n=Zeynep')).json()).free === true, 'ad değişince eski ad boşa çıkar');
+        await duelFlow(U, post, 'bellek');
   } finally { srv.kill(); setTimeout(() => { try{ fs.unlinkSync(DATA); }catch(e){} }, 300); }
   // the same room flow against PostgreSQL when a test database is given (HOOOK_TEST_PG=postgres://...)
   if (process.env.HOOOK_TEST_PG){

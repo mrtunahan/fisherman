@@ -18,7 +18,7 @@ const { chromium } = require('playwright');
   await p.click('#mapBtn'); await p.evaluate(() => document.getElementById('mapBtn').click()); await p.waitForTimeout(150);
   out.dbl_mapBtn = [await p.evaluate(() => document.querySelectorAll('#atlas').length), true]; await p.evaluate(() => window.__sk.closeAtlas()); await p.waitForTimeout(100);
   // switching from one bottom sheet to another and closing leaves nothing behind
-  await p.click('#shopBtn'); await p.click('#lbBtn'); await p.waitForTimeout(100); await p.click('#lbClose'); await p.waitForTimeout(100); out.swap = await p.evaluate(() => document.getElementById('layer').hidden);
+  await p.click('#shopBtn'); await p.click('#lbBtn'); await p.waitForTimeout(100); await p.click('#lbBack'); await p.waitForTimeout(100); out.swap = await p.evaluate(() => document.getElementById('layer').hidden);
   // 2. maps: locks, buying with diamonds, weekly event
   await p.click('#mapBtn'); await p.waitForTimeout(300);
   const lockedPlayed = () => p.evaluate(() => [...document.querySelectorAll('.rn.lock:not(.soon) .rb')].map(x => x.dataset.w));

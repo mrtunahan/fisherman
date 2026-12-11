@@ -18,7 +18,7 @@ const { chromium } = require('playwright');
   await p.evaluate(() => window.__sk.worlds()); await p.waitForTimeout(300); await p.click('.rb[data-w="sea"]'); await p.waitForTimeout(400); await p.click('.mc-go'); await p.waitForTimeout(600);
   console.log('back to sea', await p.evaluate(() => [window.__sk.state().world, window.__sk.state().turn]));
   await p.evaluate(() => window.__sk.board()); await p.waitForTimeout(400); await p.screenshot({ path:'g_lb.png' });
-  await p.click('#lbClose'); await p.click('#profBtn'); await p.click('.pftabs button[data-tab="badges"]'); await p.waitForTimeout(300); await p.screenshot({ path:'g_badges.png' });
+  await p.click('#lbBack'); await p.click('#profBtn'); await p.click('.pftabs button[data-tab="badges"]'); await p.waitForTimeout(300); await p.screenshot({ path:'g_badges.png' });
   console.log('badges', await p.evaluate(() => window.__sk.badges()), 'coins', await p.evaluate(() => localStorage.getItem('sekme-coins')));
   await p.click('#pfClose'); await p.evaluate(() => window.__sk.celebrate('Zirvedesin!')); await p.waitForTimeout(350); await p.screenshot({ path:'g_cele.png' });
   console.log('hscroll', await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), 'errors', JSON.stringify(errs)); await b.close(); })();

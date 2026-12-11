@@ -12,7 +12,7 @@ const PORT = +process.env.PORT || 8787;
 const DATA = process.env.DATA || path.join(__dirname, 'data.json');
 const MAX_BODY = 256 * 1024;
 
-let db = { scores:{}, saves:{}, reports:{} };
+let db = { scores:{}, saves:{}, reports:{}, names:{} };
 try { db = Object.assign(db, JSON.parse(fs.readFileSync(DATA, 'utf8'))); } catch (e) {}
 let dirty = false;
 setInterval(() => {
@@ -116,6 +116,11 @@ const body = req => new Promise((ok, bad) => {
 const ID = /^[0-9a-f]{16,40}$/;
 const int = v => (Number.isInteger(v) && v >= 0 && v < 1e7) ? v : 0;
 const clean = s => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 20);
+// every player name is unique: the key ignores case, spaces and punctuation, so "Tunahan" and "tunahan " are the same name
+const nameKey = s => { const k = clean(s).normalize('NFKC').toLocaleLowerCase('tr-TR').replace(/[^\p{L}\p{N}]+/gu, ''); return k === 'player' ? '' : k; };
+const nameOwner = n => { const k = nameKey(n), o = k && db.names[k]; return o && db.scores[o] ? o : ''; };
+// names given before this rule: when two players share one, the one with the better record keeps it
+if (!Object.keys(db.names).length) Object.entries(db.scores).sort((a, b) => int(b[1].best) - int(a[1].best)).forEach(([id, r]) => { const k = nameKey(r.name); if (k && !db.names[k]) db.names[k] = id; });
 const MAPF = ['Sea', 'Arc', 'Space', 'Dino', 'Candy', 'Arena', 'Samurai', 'Viking', 'Egypt', 'Castle'];
 const FIELDS = ['best', 'ta', 'dayTurn', 'day', 'species', ...MAPF.map(m => 'best' + m), ...MAPF.map(m => 'day' + m)];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -132,13 +137,21 @@ http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/duel'){ const [c, o] = await duelGet(url.searchParams.get('room'), url.searchParams.get('id')); return send(res, c, o); }
     if (req.method === 'POST' && url.pathname === '/api/score'){
       const b = await body(req); if (!ID.test(b.id || '')) return send(res, 400, { error:'id' });
-      const row = { name:clean(b.name) || 'Player', at:Date.now() };
+      const row = { name:clean(b.name) || 'Player', at:Date.now() }, own = nameOwner(row.name), old0 = db.scores[b.id];
+      // a name another player already has gets this player's tag, and the game is told so it can ask for a new one
+      const taken = !!own && own !== b.id; if (taken) row.name = (row.name.slice(0, 14) + ' ' + b.id.slice(0, 4).toUpperCase());
+      else { const k = nameKey(row.name), ok = old0 && nameKey(old0.name); if (ok && ok !== k && db.names[ok] === b.id) delete db.names[ok]; if (k) db.names[k] = b.id; }
       FIELDS.forEach(k => { row[k] = int(b.row && b.row[k]); });
       row.cap = b.row && typeof b.row.cap === 'string' && /^[a-z0-9_-]{1,16}$/.test(b.row.cap) ? b.row.cap : '';
       // a record never goes down
       const old = db.scores[b.id] || {};
       FIELDS.filter(k => k.startsWith('best') || k === 'ta').forEach(k => { row[k] = Math.max(row[k], int(old[k])); });
-      db.scores[b.id] = row; dirty = true; return send(res, 200, { ok:true });
+      db.scores[b.id] = row; dirty = true; return send(res, 200, taken ? { ok:true, taken:true } : { ok:true });
+    }
+    // is this name free for this player?
+    if (req.method === 'GET' && url.pathname === '/api/name'){
+      const id = url.searchParams.get('id') || '', n = clean(url.searchParams.get('n')); if (!ID.test(id) || !nameKey(n)) return send(res, 400, { error:'name' });
+      const own = nameOwner(n); return send(res, 200, { free:!own || own === id });
     }
     // a player reports another one's name (App Store guideline 1.2); after 3 different reporters the name is no longer shown
     if (req.method === 'POST' && url.pathname === '/api/report'){
