@@ -483,12 +483,12 @@ body.atlas-open .homeb{visibility:hidden}header > .purse{justify-self:end;grid-c
 .atl{box-sizing:border-box}
 .atl-round{width:44px;height:44px;flex:none;border-radius:50%;border:2.5px solid #fff;background:rgba(5,12,24,.45);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .atl-round svg{width:20px;height:20px}
-.atl-scroll{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:560px;margin:0 auto;padding:0 0 12px;box-sizing:border-box;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.atl-scroll{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;width:100%;margin:0 auto;padding:0 0 12px;box-sizing:border-box;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent)}
 .atl-scroll::-webkit-scrollbar{display:none}
 .atl-note{margin:6px auto 0;max-width:420px;text-align:center;font:700 .8rem/1.35 var(--display);background:#0e4a50;border:2px solid rgba(255,255,255,.5);border-radius:14px;padding:8px 12px}
-.road{position:relative;flex:none;margin:4px 0 8px;overflow:hidden}
+.road{position:relative;flex:none;margin:4px auto 8px;max-width:560px;overflow:visible}
 /* the two living layers sit inside the road and scroll with it, so they never lag behind the islands */
-.atl-sea,.atl-sky{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none;display:block;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+.atl-sea,.atl-sky{position:absolute;left:0;top:0;width:100%;max-width:none;height:0;pointer-events:none;display:block;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
 .atl-sea{z-index:0}.atl-sky{z-index:60}
 .decos{position:absolute;inset:0;pointer-events:none}
 .dc{position:absolute;display:block;pointer-events:none}
@@ -1475,10 +1475,11 @@ html.ios .app{padding-top:max(8px, env(safe-area-inset-top, 0px));padding-bottom
 html.ios .atl-scroll{-webkit-mask-image:none;mask-image:none}
 html.ios body.atlas-open .homerods,html.ios body.atlas-open .app > header > .purse{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#0b4652}
 /* the map card: the picture without its printed tag and close button, plain buttons */
-html.ios .mc-tag,html.ios .mc-ic,html.ios .mc-buy svg{display:none}
-html.ios .mc-art{aspect-ratio:560/250;overflow:hidden}
-html.ios .mc-art img{position:absolute;left:0;top:-40%;width:100%;height:auto}
-html.ios .mc-x{top:9%;right:3.2%;width:40px;box-shadow:0 3px 0 rgba(14,32,51,.45)}
+.mc-tag{display:none!important}
+html.ios .mc-ic,html.ios .mc-buy svg{display:none}
+.mc-art{aspect-ratio:560/250;overflow:hidden}
+.mc-art img{position:absolute;left:0;top:-40%;width:100%;height:auto}
+.mc-x{top:9%;right:3.2%;width:40px;box-shadow:0 3px 0 rgba(14,32,51,.45)}
 @media (max-width:899px){
   /* the game's two top rows share one grid: left edge, centre line and right edge line up */
   html.ios .app > header,html.ios .stats{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;column-gap:10px!important}
@@ -3756,8 +3757,9 @@ function atlasLife(el, road, IW, cx, cy){
   // the layers live inside the road and scroll with it natively (drawing them over the scroller from script lagged a frame behind on phones,
   // so the animals jumped against the islands). Each layer is twice the view tall and moves only when the view nears its edge.
   // 1.25x is sharp enough for soft waves, birds and clouds and costs far less to fill each frame than 2x
-  const size = () => { dpr = Math.min(1.25, devicePixelRatio || 1); cw = road.clientWidth; vh = sc.clientHeight || el.clientHeight; ch = Math.min(road.clientHeight, Math.round(vh * 2));
-    for (const c of [sea, sky]){ c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); c.style.height = ch + 'px'; } at = -1e9; };
+  let bl = 0, fw = 0;
+  const size = () => { dpr = Math.min(1.25, devicePixelRatio || 1); cw = road.clientWidth; bl = road.offsetLeft; fw = sc.clientWidth || cw; vh = sc.clientHeight || el.clientHeight; ch = Math.min(road.clientHeight, Math.round(vh * 2));
+    for (const c of [sea, sky]){ c.width = Math.round(fw * dpr); c.height = Math.round(ch * dpr); c.style.height = ch + 'px'; c.style.width = fw + 'px'; c.style.left = -bl + 'px'; } at = -1e9; };
   size(); addEventListener('resize', size);
   const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const acts = []; ATLAS.forEach((m, i) => { (LIFE[m.id] || []).forEach((k, j) => acts.push({ k, i, r:rnd(i * 7 + j * 3 + 1), r2:rnd(i * 11 + j * 5 + 2), sea:LIFE_SEA.has(k) })); if (i % 3 === 2 && !(LIFE[m.id] || []).includes('gull')) acts.push({ k:'gull', i, r:rnd(i * 5), r2:rnd(i * 9), sea:false }); });
@@ -3775,10 +3777,10 @@ function atlasLife(el, road, IW, cx, cy){
     const t = now / 1000, W = cw, vy = sc.scrollTop - road.offsetTop;
     if (vy < at + 60 || vy + vh > at + ch - 60){ at = Math.max(0, Math.min(road.clientHeight - ch, Math.round(vy - (ch - vh) / 2))); sea.style.transform = sky.style.transform = `translateY(${at}px)`; }
     const y0 = Math.max(at, vy - 120) - 40, y1 = Math.min(at + ch, vy + vh + 120) + 40;
-    for (const g of [a, b]){ g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cw, ch); g.translate(0, -at); }
+    for (const g of [a, b]){ g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, fw, ch); g.translate(bl, -at); }
     // sea: drifting wave marks and twinkles
     a.lineCap = 'round'; const cs = 64, r0 = Math.floor(y0 / cs);
-    for (let r = r0; r * cs < y1; r++) for (let c = -1; c * cs < W + cs; c++){ const sd = rnd(r * 97 + c * 13), x = c * cs + sd * cs + Math.sin(t * .6 + sd * 9) * 7, y = r * cs + rnd(r * 7 + c * 31) * cs;
+    for (let r = r0; r * cs < y1; r++) for (let c = Math.floor(-bl / cs) - 1; c * cs < W + bl + cs; c++){ const sd = rnd(r * 97 + c * 13), x = c * cs + sd * cs + Math.sin(t * .6 + sd * 9) * 7, y = r * cs + rnd(r * 7 + c * 31) * cs;
       a.strokeStyle = `rgba(255,255,255,${.22 + .12 * Math.sin(t + sd * 6)})`; a.lineWidth = 2; a.beginPath(); a.moveTo(x - 9, y); a.quadraticCurveTo(x - 4.5, y - 4, x, y); a.quadraticCurveTo(x + 4.5, y + 4, x + 9, y); a.stroke();
       const tw = Math.pow(Math.max(0, Math.sin(t * 1.7 + sd * 40)), 12); if (tw > .05) star4(a, x + 20, y + 22, 2 + tw * 4, `rgba(255,255,255,${tw})`); }
     // foam rings around the islands in view
@@ -3862,7 +3864,8 @@ function openAtlas(){
     // on iOS the road runs under the header and the tabs (no cut edge); elsewhere it sits between them
     if (document.documentElement.classList.contains('ios')){ el.style.paddingTop = el.style.paddingBottom = '0px'; sc.style.paddingTop = top + 'px'; sc.style.paddingBottom = bot + 'px'; }
     else { el.style.paddingTop = top + 'px'; el.style.paddingBottom = bot + 'px'; }
-    el.style.paddingLeft = Math.round(st.left) + 'px'; el.style.paddingRight = Math.round(innerWidth - st.right) + 'px'; };
+    // the scroller spans the screen (so waves, birds and clouds reach its edges); the road itself sits over the game area
+    el.style.paddingLeft = el.style.paddingRight = '0px'; const rw = Math.min(560, Math.round(st.width)); road.style.width = rw + 'px'; road.style.marginLeft = Math.round(st.left + (st.width - rw) / 2) + 'px'; road.style.marginRight = '0px'; };
   place(); addEventListener('resize', place);
   const warm = id => { if (!warmed.has(id)){ warmed.add(id); const im = new Image(); im.decoding = 'async'; im.src = atArt(id); } };
   // the current map's card first, then the others one by one so no single frame decodes them all
