@@ -6,7 +6,10 @@ const root = path.resolve(__dirname, '..');
 const src = fs.readFileSync(path.join(root, 'src/hooook.html'), 'utf8');
 const styleStart = src.indexOf('<style>'), styleEnd = src.indexOf('</style>') + '</style>'.length;
 if (styleStart < 0 || styleEnd < styleStart) throw new Error('src/hooook.html: no <style> block found');
-const style = src.slice(styleStart, styleEnd), body = src.slice(styleEnd).replace(/^\n+/, '');
+// the friends/teams/weekly rules are shared with the server (server/social.js) and go into the page as they are
+const social = fs.readFileSync(path.join(root, 'server/social.js'), 'utf8');
+if (!src.includes('<!--SOCIAL-->')) throw new Error('src/hooook.html: no <!--SOCIAL--> marker');
+const style = src.slice(styleStart, styleEnd), body = src.slice(styleEnd).replace(/^\n+/, '').replace('<!--SOCIAL-->', () => '<script>\n' + social + '</script>');
 const base = `<style>
 html{box-sizing:border-box;height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);-webkit-text-size-adjust:100%}
 body{margin:0;font-size:14px;overscroll-behavior:none}

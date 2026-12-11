@@ -25,9 +25,18 @@ const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg); process.exitC
     check((await (await fetch(U + '/api/name?id=' + 'aa'.repeat(10) + '&n=Ay%C5%9Fe')).json()).free === true, 'kendi adı boş görünür');
     const tk = await (await post('/api/score', { id:D2, name:'AYŞE', row:{ best:5 } })).json();
     let all = await (await fetch(U + '/api/scores?order=best')).json();
-    check(tk.taken === true && all.find(r => r.id === D2).name === 'AYŞE E2E2', 'aynı adı alan ikinci oyuncuya etiket eklenir');
+    check(tk.taken === true && all.some(r => r.name === 'AYŞE E2E2') && !all.some(r => /^[0-9a-f]{16,}$/.test(r.id)), 'aynı adı alan ikinci oyuncuya etiket eklenir');
     await post('/api/score', { id:D1, name:'Zeynep', row:{ best:3 } }); await post('/api/score', { id:D1, name:'Zehra', row:{ best:3 } });
     check((await (await fetch(U + '/api/name?id=' + D2 + '&n=Zeynep')).json()).free === true, 'ad değişince eski ad boşa çıkar');
+    // friends, teams and the weekly board travel through the same server
+    const wk = require('../server/social.js').weekOf(Date.now()), F1 = 'f1'.repeat(10), F2 = 'f2'.repeat(10);
+    await post('/api/score', { id:F1, name:'Haftalık', row:{ best:50, wk, wbest:50, wxp:120 } });
+    const m1 = await (await fetch(U + '/api/me?id=' + F1 + '&n=Haftal%C4%B1k')).json(), m2 = await (await fetch(U + '/api/me?id=' + F2 + '&n=Arkadas')).json();
+    const wkb = await (await fetch(U + '/api/week?id=' + F1)).json();
+    check(wkb.rows[0].name === 'Haftalık' && wkb.rows[0].me && wkb.prize[0] === 100, 'haftalık sıralama sunucudan gelir');
+    await post('/api/friend', { id:F2, op:'add', code:m1.code }); await post('/api/friend', { id:F1, op:'accept', code:m2.code });
+    const tm = await (await post('/api/team', { id:F1, op:'create', name:'Test Takımı', logo:[1, 1] })).json();
+    check(tm.team && tm.team.n === 1 && (await (await fetch(U + '/api/me?id=' + F2)).json()).fr[0].name === 'Haftalık', 'arkadaşlık ve takım kurma sunucuda çalışır');
         await duelFlow(U, post, 'bellek');
   } finally { srv.kill(); setTimeout(() => { try{ fs.unlinkSync(DATA); }catch(e){} }, 300); }
   // the same room flow against PostgreSQL when a test database is given (HOOOK_TEST_PG=postgres://...)

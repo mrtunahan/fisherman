@@ -206,7 +206,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   .chip .nm{display:inline}
   .bar .ctl{width:auto;align-self:flex-start;padding:0 14px}
 }
-.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .nb{border:2px solid var(--ink);background:var(--sheet);color:var(--ink);border-radius:3px;box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px 5px;min-height:48px;min-width:0;cursor:pointer;font:700 .6rem var(--mono);text-transform:uppercase;letter-spacing:.04em;transition:transform .06s,box-shadow .06s}
 .nb i{display:grid;place-items:center}.nb svg{width:19px;height:19px}
 .nb span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -778,6 +778,74 @@ button.pfc{cursor:pointer}button.pfc:active{transform:translateY(2px)}
 [dir="rtl"] .lbback svg{transform:scaleX(-1)}
 .lbback:active{transform:translateY(2px);box-shadow:0 0 0 2px #14243a,0 1px 0 2px #0b1526}
 .lbtaken{margin:0;padding:8px 10px;border:1.5px dashed #b4442a;border-radius:12px;background:#fff1e8;font:700 .78rem/1.35 var(--display);color:#7a2a17;text-align:center}
+/* ---------- weekly board and the team sheet ---------- */
+.lbprize{margin:0;padding:8px 10px;border:2px solid var(--ink);border-radius:14px;background:linear-gradient(#fff6cf,#ffe58a);box-shadow:0 2px 0 var(--ink);font:800 .8rem/1.35 var(--display);color:var(--ink);text-align:center}
+.lbprize b{display:block;font:900 .86rem var(--display)}.lbprize small{display:block;font:700 .72rem var(--display);opacity:.75}
+.lbprize .pz{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:5px 0}.lbprize .pz i{font-style:normal;white-space:nowrap;padding:2px 8px;border-radius:999px;background:#fffaf0;border:1.5px solid rgba(31,29,26,.4);font:800 .76rem var(--display)}
+.lbs .tabs button.dot{position:relative}.lbs .tabs button.dot::after{content:"";position:absolute;top:4px;inset-inline-end:6px;width:9px;height:9px;border-radius:50%;background:#ff3d8b;border:2px solid #fbf5e6}
+.tms .tmbody{display:flex;flex-direction:column;gap:8px;padding-bottom:6px}
+.tmdemo{margin:0;padding:6px 10px;border:1.5px dashed #0b6e8a;border-radius:12px;background:#e6f7fb;font:700 .72rem/1.3 var(--display);color:#0b4a5e;text-align:center}
+.tmcard{border:2px solid var(--ink);border-radius:16px;background:#fffaf0;box-shadow:0 3px 0 var(--ink);padding:12px;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.tmcard h3{margin:0;font:900 1.15rem/1.15 var(--display);overflow-wrap:anywhere}
+.tmcard p{margin:0;font:600 .8rem/1.4 var(--display)}
+.tmnone{align-items:center;text-align:center}.tmbig{font-size:2.4rem;line-height:1}
+.tmhead{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px}
+.tmhead .tmdesc,.tmhead .tmstats{grid-column:1 / -1}
+.tmdesc{font-style:italic;opacity:.85}
+.tmstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tmstats div{border:1.5px solid rgba(31,29,26,.35);border-radius:12px;padding:6px 4px;text-align:center;background:#fff}
+.tmstats small{display:block;font:700 .64rem/1.1 var(--display);opacity:.7}.tmstats b{font:900 1.05rem var(--display)}
+.tmlogo{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border:2px solid var(--ink);background:var(--tc);font-size:1.25rem;line-height:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.tmlogo.big{width:58px;height:58px;border-radius:16px;font-size:1.9rem}
+.tmchip{align-self:flex-start;display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;border:1.5px solid var(--ink);font:800 .68rem var(--display)}
+.tmchip.open{background:#d9f7e4}.tmchip.shut{background:#ffe8cf}
+.tmsub{margin:6px 2px 0;font:900 .8rem var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.tmhint{margin:0 2px;font:700 .74rem/1.35 var(--display);color:var(--ink);opacity:.8;text-align:center}
+.tmwarn{margin:0;padding:6px 8px;border-radius:10px;background:#fff1e8;border:1.5px dashed #b4442a;font:700 .74rem/1.35 var(--display);color:#7a2a17;text-align:center}
+.tmlist{display:flex;flex-direction:column;gap:6px}
+.tmrow{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 8px;border:1.5px solid rgba(31,29,26,.4);border-radius:14px;background:#fffdf7;color:var(--ink);text-align:start;font:inherit;width:100%;box-sizing:border-box}
+button.tmrow{cursor:pointer}button.tmrow:active{transform:scale(.99)}
+.tmrow.me{background:#fff2b8;border-color:var(--ink)}
+.tmrow.top1{background:#fff2b8}.tmrow.top2{background:#eef0f3}.tmrow.top3{background:#f8e1cc}
+.tmn{flex:none;min-width:1.7em;font:900 .95rem var(--display);font-style:normal;text-align:center}
+.tmwho{flex:1;min-width:0;display:flex;flex-direction:column}
+.tmwho b{font:800 .92rem/1.2 var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmwho small{font:600 .7rem/1.2 var(--display);opacity:.72;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:360px){.lbs.tms .tabs:not(.wtabs){grid-auto-flow:column!important;grid-template-columns:none!important}}
+.tmrow em{flex:none;font:800 .78rem var(--display);font-style:normal;white-space:nowrap}
+.tmbtns{flex:none;display:flex;gap:6px}
+.mini{min-height:40px;min-width:40px;padding:0 12px;border:2px solid var(--ink);border-radius:999px;background:#fbf5e6;color:var(--ink);font:800 .78rem var(--display);box-shadow:0 2px 0 var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.mini.ok{background:#bff0d0}.mini.bad{background:#ffd9cf;color:#7a2a17}.mini.more{padding:0;width:40px;font-size:1.1rem}
+.mini:disabled{opacity:.5}
+.tmmore{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:-2px}
+.tmmore[hidden]{display:none}
+.tmacts{display:flex;flex-wrap:wrap;gap:8px}
+.tmacts .ctl{flex:1 1 140px;border-radius:999px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#fbf5e6;font:800 .9rem var(--display);text-transform:none;letter-spacing:0;padding:10px;justify-content:center;min-height:44px;color:var(--ink)}
+.tmacts .ctl.primary,.tmrew .ctl.primary{background:linear-gradient(#ffe36b,#ffc21a)}
+.tmacts .ctl.bad{background:#ffd9cf;color:#7a2a17}
+.tmacts .ctl:disabled{background:#e2dfd8;color:#4f4c45}
+.tmacts .ctl svg,.tmrew svg,.tmrow em svg{width:16px;height:16px;vertical-align:-3px}
+.tmrew{border:2px solid var(--ink);border-radius:16px;background:linear-gradient(#e6fbff,#bdeefa);box-shadow:0 3px 0 var(--ink);padding:12px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.tmrew > b{font:900 1.05rem var(--display);text-align:center}
+.tmrew p{margin:0;display:flex;justify-content:space-between;gap:8px;font:700 .82rem/1.3 var(--display)}
+.tmrew em{font-style:normal;font-weight:900;white-space:nowrap}
+.tmrew .ctl{border-radius:999px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);font:900 .95rem var(--display);text-transform:none;padding:10px;justify-content:center;min-height:44px;color:var(--ink)}
+.tmsearch{display:flex;gap:6px;margin:0}
+.tmsearch input{flex:1;min-width:0;min-height:42px;box-sizing:border-box;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:0 12px;font:700 .9rem var(--display);color:var(--ink)}
+.tmcode{flex-direction:row;align-items:center;flex-wrap:wrap}.tmcode small{flex-basis:100%;font:700 .72rem var(--display);opacity:.7}
+.tmcode b{flex:1;font:900 1.4rem var(--mono);letter-spacing:.12em;user-select:all}
+.tmform label{display:flex;flex-direction:column;gap:4px;font:800 .78rem var(--display)}
+.tmform input,.tmform textarea{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:9px 11px;font:700 .95rem var(--display);color:var(--ink);resize:none;min-height:42px;box-sizing:border-box}
+.tmprev{display:flex;justify-content:center}
+.tmlbl{font:800 .78rem var(--display)!important;margin-top:2px!important}
+.tmembs{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px}
+.tmembs .emb{min-height:40px;border:1.5px solid rgba(31,29,26,.35);border-radius:10px;background:#fff;font-size:1.25rem;cursor:pointer;padding:0}
+.tmembs .emb[aria-pressed="true"]{border:2.5px solid var(--ink);background:#fff2b8}
+.tmcols{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tmcols .col{width:40px;height:40px;border-radius:50%;border:2px solid rgba(31,29,26,.35);background:var(--tc);cursor:pointer;padding:0}
+.tmcols .col[aria-pressed="true"]{border:3px solid var(--ink);box-shadow:0 0 0 3px #fff inset}
+.tmtype{display:grid!important;grid-template-columns:1fr 1fr;align-self:stretch}
+.tmtype button{min-height:42px}
 .lbs .lb .rwgap{text-align:center;font:900 1.1rem/1 var(--display);letter-spacing:.2em;color:var(--ink);opacity:.55;padding:4px 0}
 .lbs .top .tools svg{display:block;width:92px;height:62px;margin-inline-start:-8px}
 .lbs .top .ttl{text-align:center;min-width:0}
@@ -1520,11 +1588,13 @@ html.ios .mc-ic,html.ios .mc-buy svg{display:none}
   <nav class="nav">
     <button class="nb" type="button" id="shopBtn"><i></i><span data-t="nav_shop">Atölye</span></button>
     <button class="nb" type="button" id="lbBtn"><i></i><span data-t="nav_lb">Sıralama</span></button>
+    <button class="nb" type="button" id="teamBtn"><i></i><span data-t="nav_team">Takım</span></button>
     <button class="nb" type="button" id="profBtn"><i></i><span data-t="nav_prof">Profil</span></button>
     <button class="nb" type="button" id="setBtn"><i></i><span data-t="nav_set">Ayarlar</span></button>
   </nav>
 </div>
 
+<!--SOCIAL-->
 <script>
 // iOS (App Store build): a class on <html> so the iOS-only layout fixes below apply there and nowhere else
 try{ if (window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === 'ios') document.documentElement.classList.add('ios'); }catch(e){}
@@ -2442,6 +2512,7 @@ const IC = {
   book:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/>',
   close:'<path d="M6 6l12 12M18 6 6 18"/>',
   back:'<path d="M15 5l-7 7 7 7"/>',
+  team:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.2 5 2.3 5 5.3"/>',
   gem:'<path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3 7.5 9 12 21l4.5-12L15 3"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.820l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
   sound:'<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
@@ -2901,6 +2972,7 @@ function bestKey(){ const D = MAPDEF[S.world || WORLD]; return S.mode === 'time'
 function gameOver(){
   S.phase = 'over'; chargeRod(S); saveWallet(); dropRun(S.mode, true); ls.set('sekme-runs', ls.get('sekme-runs', 0) + 1);
   if (S.mode === 'duel'){ lvEnd(); return; }
+  if (S.mode === 'free' && scoreOf() > wkCur().best){ wkCur().best = scoreOf(); wkSave(); }
   const prev = ls.get(bestKey(), 0), rec = S.mode !== 'duel' && scoreOf() > prev; if (rec){ ls.set(bestKey(), scoreOf()); setTimeout(() => Logo.play(), 400); }
   const order = S.order.filter(k => k !== 'reinforce');
   let streak = ls.get('sekme-streak', { last:0, n:0 });
@@ -3703,24 +3775,27 @@ const myBest = () => bestOf('all'), myDaily = () => dailyOf('all');
 let lastSubmit = '';
 function submitScore(){
   if (Board.kind === 'local') return;
-  const row = { cap:selId(), best:bestOf('all'), ta:taOf('all'), day:today(), dayTurn:dailyOf('all'), species:seen.size, at:Date.now() }; MAPS.forEach(m => { row['best' + MAPDEF[m].fld] = bestOf(m); row['day' + MAPDEF[m].fld] = dailyOf(m); }); const key = JSON.stringify(Object.assign({}, row, { at:0 }));
+  const row = { cap:selId(), best:bestOf('all'), ta:taOf('all'), day:today(), dayTurn:dailyOf('all'), species:seen.size, wk:wkCur().w, wbest:wkCur().best, wxp:Math.round(wkCur().xp), at:Date.now() }; MAPS.forEach(m => { row['best' + MAPDEF[m].fld] = bestOf(m); row['day' + MAPDEF[m].fld] = dailyOf(m); }); const key = JSON.stringify(Object.assign({}, row, { at:0 }));
   if (key === lastSubmit || (!row.best && !row.ta)) return; lastSubmit = key;
   if (Board.kind === 'api'){ api('/api/score', { id:pid, name:pname(), row }).then(r => { ls.set('sekme-ntaken', !!(r && r.taken)); }).catch(() => { lastSubmit = ''; }); return; }
   Board.db.doc('scores/' + Board.me).set(row).catch(() => { lastSubmit = ''; });
 }
 async function loadBoard(tab, w){
   w = w || 'all';
-  const ord = tab === 'time' ? 'ta' : 'best'; let rows; if (Board.kind === 'api') rows = await api('/api/scores?order=' + ord);
+  // the week: everybody's best single round since Monday, from the social rules (the server, or sample data without one)
+  if (tab === 'week'){ const r = await sapi('/api/week?id=' + pid), hid = hidden();
+    return r.rows.filter(x => x.me || !hid.has(x.code)).map(x => ({ rank:x.rank, id:x.code, v:x.v, cap:x.cap, pic:'', me:x.me, gap:x.gap, name:x.me ? pname() : nickShow(x.name) || T('lb_anon') })); }
+  const ord = tab === 'time' ? 'ta' : 'best'; let rows; if (Board.kind === 'api') rows = await api('/api/scores?order=' + ord + '&id=' + pid);
   else { const snap = await Board.db.collection('scores').orderBy(ord, 'desc').limit(200).get(); rows = snap.docs.map(d => ({ id:d.id, ...(d.data() || {}) })); }
   const apiNames = {}; if (Board.kind === 'api') rows.forEach(r => { apiNames[r.id] = { name:r.name }; });
   // older rows only had one record, which was always the sea
   const val = r => { if (tab === 'time') return r.ta || 0; const p = tab === 'today' ? 'day' : 'best', all = tab === 'today' ? r.dayTurn : r.best; if (w === 'all') return all; const v = r[p + MAPDEF[w].fld]; if (v != null) return v; return w === 'sea' && r[p + 'Arc'] == null ? all : 0; };
-  rows = rows.map(r => ({ id:r.id, cap:typeof r.cap === 'string' ? r.cap : '', v:+val(r) || 0 })).filter(r => r.v > 0);
+  rows = rows.map(r => ({ id:r.id, me:!!r.me || r.id === Board.me, cap:typeof r.cap === 'string' ? r.cap : '', v:+val(r) || 0 })).filter(r => r.v > 0);
   rows.sort((a, b) => b.v - a.v);
   let names = apiNames; if (Board.kind !== 'api') try{ names = await Board.user.profiles(rows.map(r => r.id)); }catch(e){}
   const picOf = n => { const u = n && (n.avatar || n.avatarUrl || n.picture || n.image || n.photo); return typeof u === 'string' && /^(https:|data:image\/)/.test(u) ? u : ''; };
-  const hid = hidden(); rows = rows.filter(r => r.id === Board.me || !hid.has(r.id));
-  const all = rows.map((r, i) => ({ rank:i + 1, id:r.id, v:r.v, cap:r.cap, pic:picOf(names[r.id]), me:r.id === Board.me, name:nickShow((names[r.id] && names[r.id].name) || '') || T('lb_anon') }));
+  const hid = hidden(); rows = rows.filter(r => r.me || !hid.has(r.id));
+  const all = rows.map((r, i) => ({ rank:i + 1, id:r.id, v:r.v, cap:r.cap, pic:picOf(names[r.id]), me:r.me, name:nickShow((names[r.id] && names[r.id].name) || '') || T('lb_anon') }));
   // the top 60, and the player's own place below them when they are further down
   const top = all.slice(0, 60), mine = all.slice(60).find(r => r.me);
   if (!mine && tab !== 'time' && w === 'all' && Board.me && myBest() > 0 && all.length >= 200) top.push({ rank:201, id:Board.me, v:myBest(), cap:'', pic:'', me:true, name:pname(), gap:true });
@@ -4659,6 +4734,211 @@ async function cloudRestore(code){
   if (!r || !r.data) throw new Error('none');
   Object.keys(r.data).forEach(k => { if (k.startsWith('sekme-')) localStorage.setItem(k, r.data[k]); });
 }
+Object.assign(I18N.tr, {"nav_team": "Takım", "wk_tab": "Haftalık", "wk_prize": "🏆 Haftanın ödülleri: 1. {a} 💎 · 2. {b} 💎 · 3. {c} 💎 · 4–10. {d} 💎", "wk_left": "Sıfırlanmaya {t}", "wk_dh": "{d} g {h} sa", "wk_hm": "{h} sa {m} dk", "tm_h": "Takım", "tm_mine": "Takımım", "tm_teams": "Takımlar", "tm_friends": "Arkadaşlar", "tm_demo": "Önizleme: örnek oyuncular ve takımlar. Gerçek oyunda herkes burada.", "wr_h": "Haftalık ödülün hazır!", "wr_solo": "Haftalık sıralamada {n}. oldun", "wr_team": "{t} takımın {n}. oldu", "wr_take": "{n} elmasını al", "tm_lead": "Lider", "tm_dep": "Yardımcı", "tm_newbie": "yeni üye", "tm_inv_by": "{n} seni davet etti", "tm_join": "Katıl", "tm_decline": "Reddet", "tm_none_h": "Henüz bir takımın yok", "tm_prize": "Her hafta en çok XP kazanan 3 takımın üyeleri {a}, {b} ve {c} elmas kazanır. Ödül için takımda en az 3 gün olmalı ve o hafta oynamış olmalısın.", "tm_prize_s": "Haftanın ilk 3 takımının üyelerine: {a} / {b} / {c} 💎", "tm_cool": "Takımdan ayrıldın. {h} saat sonra yeni bir takıma girebilirsin.", "tm_create": "Takım kur", "tm_find": "Ara", "tm_invites": "Takım davetleri", "tm_open": "Herkese açık", "tm_closed": "Onaylı", "tm_xp": "Bu hafta XP", "tm_rank": "Sıra", "tm_members": "Üyeler", "tm_reqs": "Katılma istekleri", "tm_manage": "{n} için seçenekler", "tm_undep": "Yardımcılığı al", "tm_mkdep": "Yardımcı yap", "tm_mklead": "Lider yap", "tm_kick": "Takımdan çıkar", "tm_other": "Zaten bir takımdasın. Önce takımından ayrılmalısın.", "tm_pending": "İstek gönderildi · geri al", "tm_full": "Takım dolu", "tm_ask": "Katılma isteği gönder", "tm_invite": "Arkadaş davet et", "tm_edit": "Düzenle", "tm_leave": "Takımdan ayrıl", "tm_report": "Şikâyet et", "tm_n": "{n}/{m} üye", "tm_search": "Takım adı ara", "tm_noteams": "Takım bulunamadı. İlk takımı sen kur!", "tm_inv1": "Davet et", "tm_copy": "Kopyala", "fr_accept": "Kabul et", "fr_remove": "Arkadaşlıktan çıkar", "fr_block": "Engelle", "fr_waiting": "Yanıt bekleniyor", "fr_code": "Arkadaş kodun", "fr_add_ph": "Arkadaş kodu (8 harf)", "fr_add": "Ekle", "fr_in": "Arkadaşlık istekleri", "fr_list": "Arkadaşların ({n}/{m})", "fr_none": "Henüz arkadaşın yok. Kodunu paylaş ya da bir arkadaşının kodunu ekle.", "fr_out": "Gönderdiğin istekler", "tm_f_name": "Takım adı", "tm_f_desc": "Açıklama", "tm_f_logo": "Logo", "tm_f_color": "Renk", "tm_f_type": "Takım tipi", "tm_open_d": "Herkes doğrudan katılabilir.", "tm_closed_d": "Katılmak isteyenleri lider ya da yardımcı onaylar.", "tm_save": "Kaydet", "tm_nogems": "Takım kurmak için {n} elmas gerekir.", "tm_made": "Takımın kuruldu!", "tm_saved": "Kaydedildi.", "tm_asked": "İsteğin gönderildi. Lider onaylayınca takıma gireceksin.", "tm_joined": "Takıma katıldın!", "tm_kick_q": "Bu üyeyi takımdan çıkarmak istiyor musun?", "tm_lead_q": "Liderliği bu üyeye devretmek istiyor musun? Sen yardımcı olacaksın.", "tm_leave_q": "Takımdan ayrılmak istiyor musun? 24 saat boyunca yeni bir takıma giremezsin.", "tm_left": "Takımdan ayrıldın.", "tm_report_q": "Bu takımın adını ya da açıklamasını uygunsuz olarak bildirmek istiyor musun?", "tm_invited": "Davet gönderildi.", "fr_sent": "İstek gönderildi.", "fr_added": "Artık arkadaşsınız!", "fr_remove_q": "Bu kişiyi arkadaşlarından çıkarmak istiyor musun?", "fr_block_q": "Bu kişiyi engellemek istiyor musun? Sana istek ve davet gönderemez.", "fr_blocked": "Engellendi.", "tm_e_short": "Takım adı en az 3 harf olmalı.", "tm_e_rude": "Bu ad ya da açıklama kullanılamaz.", "tm_e_nocode": "Bu kodla bir oyuncu bulunamadı.", "tm_e_taken": "Bu takım adı alınmış. Başka bir ad dene.", "tm_e_cool": "Takımdan yeni ayrıldın. 24 saat dolunca yeni bir takıma girebilirsin.", "tm_e_full": "Yer kalmadı.", "tm_e_busy": "Şu an çok fazla bekleyen istek var. Biraz sonra dene.", "tm_e_inteam": "Bu oyuncu zaten bir takımda.", "tm_e_blocked": "Bu oyuncuya istek gönderilemiyor.", "tm_e_self": "Kendi kodunu ekleyemezsin.", "tm_e_nofriend": "Yalnızca arkadaşlarını davet edebilirsin.", "tm_e_role": "Bunu yalnızca lider ya da yardımcı yapabilir.", "tm_e_noteam": "Bir takımda değilsin."});
+Object.assign(I18N.en, {"nav_team": "Team", "wk_tab": "Weekly", "wk_prize": "🏆 Prizes of the week: 1st {a} 💎 · 2nd {b} 💎 · 3rd {c} 💎 · 4th–10th {d} 💎", "wk_left": "Resets in {t}", "wk_dh": "{d}d {h}h", "wk_hm": "{h}h {m}m", "tm_h": "Team", "tm_mine": "My team", "tm_teams": "Teams", "tm_friends": "Friends", "tm_demo": "Preview: sample players and teams. In the real game everybody is here.", "wr_h": "Your weekly prize is ready!", "wr_solo": "You finished #{n} on the weekly board", "wr_team": "Your team {t} finished #{n}", "wr_take": "Take {n} gems", "tm_lead": "Leader", "tm_dep": "Deputy", "tm_newbie": "new member", "tm_inv_by": "{n} invited you", "tm_join": "Join", "tm_decline": "Decline", "tm_none_h": "You are not in a team yet", "tm_prize": "Every week the members of the 3 teams with the most XP win {a}, {b} and {c} gems. To get the prize you need to be in the team for at least 3 days and play that week.", "tm_prize_s": "Members of the week's top 3 teams: {a} / {b} / {c} 💎", "tm_cool": "You left your team. You can join a new team in {h} hours.", "tm_create": "Create team", "tm_find": "Search", "tm_invites": "Team invites", "tm_open": "Open", "tm_closed": "Approval", "tm_xp": "XP this week", "tm_rank": "Rank", "tm_members": "Members", "tm_reqs": "Join requests", "tm_manage": "Options for {n}", "tm_undep": "Remove deputy", "tm_mkdep": "Make deputy", "tm_mklead": "Make leader", "tm_kick": "Remove from team", "tm_other": "You are already in a team. Leave it first.", "tm_pending": "Request sent · cancel", "tm_full": "Team is full", "tm_ask": "Ask to join", "tm_invite": "Invite friends", "tm_edit": "Edit", "tm_leave": "Leave team", "tm_report": "Report", "tm_n": "{n}/{m} members", "tm_search": "Search team name", "tm_noteams": "No team found. Be the first to create one!", "tm_inv1": "Invite", "tm_copy": "Copy", "fr_accept": "Accept", "fr_remove": "Remove friend", "fr_block": "Block", "fr_waiting": "Waiting for an answer", "fr_code": "Your friend code", "fr_add_ph": "Friend code (8 letters)", "fr_add": "Add", "fr_in": "Friend requests", "fr_list": "Your friends ({n}/{m})", "fr_none": "No friends yet. Share your code or add a friend's code.", "fr_out": "Requests you sent", "tm_f_name": "Team name", "tm_f_desc": "Description", "tm_f_logo": "Logo", "tm_f_color": "Colour", "tm_f_type": "Team type", "tm_open_d": "Anyone can join right away.", "tm_closed_d": "The leader or deputy approves who joins.", "tm_save": "Save", "tm_nogems": "You need {n} gems to create a team.", "tm_made": "Your team is ready!", "tm_saved": "Saved.", "tm_asked": "Request sent. You will join once the leader approves.", "tm_joined": "You joined the team!", "tm_kick_q": "Remove this member from the team?", "tm_lead_q": "Hand the leadership to this member? You will become the deputy.", "tm_leave_q": "Leave the team? You cannot join a new team for 24 hours.", "tm_left": "You left the team.", "tm_report_q": "Report this team's name or description as inappropriate?", "tm_invited": "Invite sent.", "fr_sent": "Request sent.", "fr_added": "You are friends now!", "fr_remove_q": "Remove this person from your friends?", "fr_block_q": "Block this person? They will not be able to send you requests or invites.", "fr_blocked": "Blocked.", "tm_e_short": "The team name needs at least 3 letters.", "tm_e_rude": "This name or description cannot be used.", "tm_e_nocode": "No player has this code.", "tm_e_taken": "This team name is taken. Try another one.", "tm_e_cool": "You just left a team. You can join a new one after 24 hours.", "tm_e_full": "There is no room left.", "tm_e_busy": "Too many requests are waiting right now. Try again later.", "tm_e_inteam": "This player is already in a team.", "tm_e_blocked": "You cannot send a request to this player.", "tm_e_self": "You cannot add your own code.", "tm_e_nofriend": "You can only invite your friends.", "tm_e_role": "Only the leader or deputy can do this.", "tm_e_noteam": "You are not in a team."});
+Object.assign(I18N.es, {"nav_team": "Equipo", "wk_tab": "Semanal", "wk_prize": "🏆 Premios de la semana: 1.º {a} 💎 · 2.º {b} 💎 · 3.º {c} 💎 · 4.º–10.º {d} 💎", "wk_left": "Se reinicia en {t}", "wk_dh": "{d} d {h} h", "wk_hm": "{h} h {m} min", "tm_h": "Equipo", "tm_mine": "Mi equipo", "tm_teams": "Equipos", "tm_friends": "Amigos", "tm_demo": "Vista previa: jugadores y equipos de ejemplo. En el juego real están todos aquí.", "wr_h": "¡Tu premio semanal está listo!", "wr_solo": "Quedaste en el puesto {n} de la clasificación semanal", "wr_team": "Tu equipo {t} quedó en el puesto {n}", "wr_take": "Recoger {n} gemas", "tm_lead": "Líder", "tm_dep": "Ayudante", "tm_newbie": "nuevo miembro", "tm_inv_by": "{n} te invitó", "tm_join": "Unirse", "tm_decline": "Rechazar", "tm_none_h": "Todavía no tienes equipo", "tm_prize": "Cada semana los miembros de los 3 equipos con más XP ganan {a}, {b} y {c} gemas. Para el premio debes estar en el equipo al menos 3 días y haber jugado esa semana.", "tm_prize_s": "Miembros de los 3 mejores equipos de la semana: {a} / {b} / {c} 💎", "tm_cool": "Dejaste tu equipo. Podrás unirte a otro dentro de {h} horas.", "tm_create": "Crear equipo", "tm_find": "Buscar", "tm_invites": "Invitaciones de equipo", "tm_open": "Abierto", "tm_closed": "Con aprobación", "tm_xp": "XP esta semana", "tm_rank": "Puesto", "tm_members": "Miembros", "tm_reqs": "Solicitudes", "tm_manage": "Opciones para {n}", "tm_undep": "Quitar ayudante", "tm_mkdep": "Hacer ayudante", "tm_mklead": "Hacer líder", "tm_kick": "Expulsar del equipo", "tm_other": "Ya estás en un equipo. Primero debes salir.", "tm_pending": "Solicitud enviada · cancelar", "tm_full": "Equipo lleno", "tm_ask": "Pedir unirse", "tm_invite": "Invitar amigos", "tm_edit": "Editar", "tm_leave": "Salir del equipo", "tm_report": "Denunciar", "tm_n": "{n}/{m} miembros", "tm_search": "Buscar nombre de equipo", "tm_noteams": "No se encontró ningún equipo. ¡Crea el primero!", "tm_inv1": "Invitar", "tm_copy": "Copiar", "fr_accept": "Aceptar", "fr_remove": "Quitar amigo", "fr_block": "Bloquear", "fr_waiting": "Esperando respuesta", "fr_code": "Tu código de amigo", "fr_add_ph": "Código de amigo (8 letras)", "fr_add": "Añadir", "fr_in": "Solicitudes de amistad", "fr_list": "Tus amigos ({n}/{m})", "fr_none": "Aún no tienes amigos. Comparte tu código o añade el de un amigo.", "fr_out": "Solicitudes enviadas", "tm_f_name": "Nombre del equipo", "tm_f_desc": "Descripción", "tm_f_logo": "Logo", "tm_f_color": "Color", "tm_f_type": "Tipo de equipo", "tm_open_d": "Cualquiera puede unirse al momento.", "tm_closed_d": "El líder o el ayudante aprueban quién entra.", "tm_save": "Guardar", "tm_nogems": "Necesitas {n} gemas para crear un equipo.", "tm_made": "¡Tu equipo está listo!", "tm_saved": "Guardado.", "tm_asked": "Solicitud enviada. Entrarás cuando el líder la apruebe.", "tm_joined": "¡Te uniste al equipo!", "tm_kick_q": "¿Expulsar a este miembro del equipo?", "tm_lead_q": "¿Ceder el liderazgo a este miembro? Tú serás el ayudante.", "tm_leave_q": "¿Salir del equipo? No podrás unirte a otro durante 24 horas.", "tm_left": "Saliste del equipo.", "tm_report_q": "¿Denunciar el nombre o la descripción de este equipo como inapropiados?", "tm_invited": "Invitación enviada.", "fr_sent": "Solicitud enviada.", "fr_added": "¡Ya sois amigos!", "fr_remove_q": "¿Quitar a esta persona de tus amigos?", "fr_block_q": "¿Bloquear a esta persona? No podrá enviarte solicitudes ni invitaciones.", "fr_blocked": "Bloqueado.", "tm_e_short": "El nombre del equipo necesita al menos 3 letras.", "tm_e_rude": "Este nombre o descripción no se puede usar.", "tm_e_nocode": "Ningún jugador tiene este código.", "tm_e_taken": "Este nombre de equipo ya existe. Prueba otro.", "tm_e_cool": "Acabas de salir de un equipo. Podrás unirte a otro en 24 horas.", "tm_e_full": "No queda sitio.", "tm_e_busy": "Hay demasiadas solicitudes pendientes. Inténtalo más tarde.", "tm_e_inteam": "Este jugador ya está en un equipo.", "tm_e_blocked": "No puedes enviar una solicitud a este jugador.", "tm_e_self": "No puedes añadir tu propio código.", "tm_e_nofriend": "Solo puedes invitar a tus amigos.", "tm_e_role": "Solo el líder o el ayudante pueden hacerlo.", "tm_e_noteam": "No estás en ningún equipo."});
+Object.assign(I18N.pt, {"nav_team": "Equipe", "wk_tab": "Semanal", "wk_prize": "🏆 Prêmios da semana: 1º {a} 💎 · 2º {b} 💎 · 3º {c} 💎 · 4º–10º {d} 💎", "wk_left": "Reinicia em {t}", "wk_dh": "{d} d {h} h", "wk_hm": "{h} h {m} min", "tm_h": "Equipe", "tm_mine": "Minha equipe", "tm_teams": "Equipes", "tm_friends": "Amigos", "tm_demo": "Prévia: jogadores e equipes de exemplo. No jogo real, todos estão aqui.", "wr_h": "Seu prêmio semanal está pronto!", "wr_solo": "Você ficou em {n}º no ranking semanal", "wr_team": "Sua equipe {t} ficou em {n}º", "wr_take": "Pegar {n} gemas", "tm_lead": "Líder", "tm_dep": "Vice", "tm_newbie": "novo membro", "tm_inv_by": "{n} convidou você", "tm_join": "Entrar", "tm_decline": "Recusar", "tm_none_h": "Você ainda não tem equipe", "tm_prize": "Toda semana os membros das 3 equipes com mais XP ganham {a}, {b} e {c} gemas. Para o prêmio, é preciso estar na equipe há pelo menos 3 dias e ter jogado na semana.", "tm_prize_s": "Membros das 3 melhores equipes da semana: {a} / {b} / {c} 💎", "tm_cool": "Você saiu da sua equipe. Poderá entrar em outra em {h} horas.", "tm_create": "Criar equipe", "tm_find": "Buscar", "tm_invites": "Convites de equipe", "tm_open": "Aberta", "tm_closed": "Com aprovação", "tm_xp": "XP na semana", "tm_rank": "Posição", "tm_members": "Membros", "tm_reqs": "Pedidos para entrar", "tm_manage": "Opções para {n}", "tm_undep": "Tirar vice", "tm_mkdep": "Tornar vice", "tm_mklead": "Tornar líder", "tm_kick": "Remover da equipe", "tm_other": "Você já está em uma equipe. Saia dela primeiro.", "tm_pending": "Pedido enviado · cancelar", "tm_full": "Equipe cheia", "tm_ask": "Pedir para entrar", "tm_invite": "Convidar amigos", "tm_edit": "Editar", "tm_leave": "Sair da equipe", "tm_report": "Denunciar", "tm_n": "{n}/{m} membros", "tm_search": "Buscar nome da equipe", "tm_noteams": "Nenhuma equipe encontrada. Crie a primeira!", "tm_inv1": "Convidar", "tm_copy": "Copiar", "fr_accept": "Aceitar", "fr_remove": "Remover amigo", "fr_block": "Bloquear", "fr_waiting": "Aguardando resposta", "fr_code": "Seu código de amigo", "fr_add_ph": "Código de amigo (8 letras)", "fr_add": "Adicionar", "fr_in": "Pedidos de amizade", "fr_list": "Seus amigos ({n}/{m})", "fr_none": "Você ainda não tem amigos. Compartilhe seu código ou adicione o de um amigo.", "fr_out": "Pedidos enviados", "tm_f_name": "Nome da equipe", "tm_f_desc": "Descrição", "tm_f_logo": "Logo", "tm_f_color": "Cor", "tm_f_type": "Tipo de equipe", "tm_open_d": "Qualquer um pode entrar na hora.", "tm_closed_d": "O líder ou o vice aprova quem entra.", "tm_save": "Salvar", "tm_nogems": "Você precisa de {n} gemas para criar uma equipe.", "tm_made": "Sua equipe está pronta!", "tm_saved": "Salvo.", "tm_asked": "Pedido enviado. Você entra quando o líder aprovar.", "tm_joined": "Você entrou na equipe!", "tm_kick_q": "Remover este membro da equipe?", "tm_lead_q": "Passar a liderança para este membro? Você será o vice.", "tm_leave_q": "Sair da equipe? Você não poderá entrar em outra por 24 horas.", "tm_left": "Você saiu da equipe.", "tm_report_q": "Denunciar o nome ou a descrição desta equipe como inadequados?", "tm_invited": "Convite enviado.", "fr_sent": "Pedido enviado.", "fr_added": "Agora vocês são amigos!", "fr_remove_q": "Remover esta pessoa dos seus amigos?", "fr_block_q": "Bloquear esta pessoa? Ela não poderá enviar pedidos nem convites.", "fr_blocked": "Bloqueado.", "tm_e_short": "O nome da equipe precisa de pelo menos 3 letras.", "tm_e_rude": "Este nome ou descrição não pode ser usado.", "tm_e_nocode": "Nenhum jogador tem este código.", "tm_e_taken": "Este nome de equipe já existe. Tente outro.", "tm_e_cool": "Você acabou de sair de uma equipe. Poderá entrar em outra após 24 horas.", "tm_e_full": "Não há mais vagas.", "tm_e_busy": "Há pedidos demais esperando agora. Tente mais tarde.", "tm_e_inteam": "Este jogador já está em uma equipe.", "tm_e_blocked": "Não é possível enviar pedido a este jogador.", "tm_e_self": "Você não pode adicionar o seu próprio código.", "tm_e_nofriend": "Você só pode convidar seus amigos.", "tm_e_role": "Só o líder ou o vice pode fazer isso.", "tm_e_noteam": "Você não está em uma equipe."});
+Object.assign(I18N.de, {"nav_team": "Team", "wk_tab": "Woche", "wk_prize": "🏆 Preise der Woche: 1. {a} 💎 · 2. {b} 💎 · 3. {c} 💎 · 4.–10. {d} 💎", "wk_left": "Neustart in {t}", "wk_dh": "{d} T {h} Std", "wk_hm": "{h} Std {m} Min", "tm_h": "Team", "tm_mine": "Mein Team", "tm_teams": "Teams", "tm_friends": "Freunde", "tm_demo": "Vorschau: Beispielspieler und -teams. Im echten Spiel sind alle hier.", "wr_h": "Dein Wochenpreis ist da!", "wr_solo": "Du bist auf Platz {n} der Wochenwertung", "wr_team": "Dein Team {t} ist auf Platz {n}", "wr_take": "{n} Diamanten nehmen", "tm_lead": "Leitung", "tm_dep": "Stellvertretung", "tm_newbie": "neues Mitglied", "tm_inv_by": "{n} hat dich eingeladen", "tm_join": "Beitreten", "tm_decline": "Ablehnen", "tm_none_h": "Du bist noch in keinem Team", "tm_prize": "Jede Woche gewinnen die Mitglieder der 3 Teams mit den meisten EP {a}, {b} und {c} Diamanten. Für den Preis musst du mindestens 3 Tage im Team sein und in der Woche gespielt haben.", "tm_prize_s": "Mitglieder der 3 besten Teams der Woche: {a} / {b} / {c} 💎", "tm_cool": "Du hast dein Team verlassen. In {h} Stunden kannst du einem neuen beitreten.", "tm_create": "Team gründen", "tm_find": "Suchen", "tm_invites": "Team-Einladungen", "tm_open": "Offen", "tm_closed": "Mit Freigabe", "tm_xp": "EP diese Woche", "tm_rank": "Platz", "tm_members": "Mitglieder", "tm_reqs": "Beitrittsanfragen", "tm_manage": "Optionen für {n}", "tm_undep": "Stellvertretung entziehen", "tm_mkdep": "Zur Stellvertretung machen", "tm_mklead": "Zur Leitung machen", "tm_kick": "Aus dem Team entfernen", "tm_other": "Du bist schon in einem Team. Verlasse es zuerst.", "tm_pending": "Anfrage gesendet · zurückziehen", "tm_full": "Team ist voll", "tm_ask": "Beitritt anfragen", "tm_invite": "Freunde einladen", "tm_edit": "Bearbeiten", "tm_leave": "Team verlassen", "tm_report": "Melden", "tm_n": "{n}/{m} Mitglieder", "tm_search": "Teamname suchen", "tm_noteams": "Kein Team gefunden. Gründe das erste!", "tm_inv1": "Einladen", "tm_copy": "Kopieren", "fr_accept": "Annehmen", "fr_remove": "Freund entfernen", "fr_block": "Blockieren", "fr_waiting": "Wartet auf Antwort", "fr_code": "Dein Freundescode", "fr_add_ph": "Freundescode (8 Zeichen)", "fr_add": "Hinzufügen", "fr_in": "Freundschaftsanfragen", "fr_list": "Deine Freunde ({n}/{m})", "fr_none": "Noch keine Freunde. Teile deinen Code oder füge den Code eines Freundes hinzu.", "fr_out": "Gesendete Anfragen", "tm_f_name": "Teamname", "tm_f_desc": "Beschreibung", "tm_f_logo": "Logo", "tm_f_color": "Farbe", "tm_f_type": "Teamart", "tm_open_d": "Alle können sofort beitreten.", "tm_closed_d": "Leitung oder Stellvertretung geben Beitritte frei.", "tm_save": "Speichern", "tm_nogems": "Du brauchst {n} Diamanten, um ein Team zu gründen.", "tm_made": "Dein Team ist bereit!", "tm_saved": "Gespeichert.", "tm_asked": "Anfrage gesendet. Du trittst bei, sobald die Leitung zustimmt.", "tm_joined": "Du bist dem Team beigetreten!", "tm_kick_q": "Dieses Mitglied aus dem Team entfernen?", "tm_lead_q": "Die Leitung an dieses Mitglied übergeben? Du wirst Stellvertretung.", "tm_leave_q": "Team verlassen? 24 Stunden lang kannst du keinem neuen Team beitreten.", "tm_left": "Du hast das Team verlassen.", "tm_report_q": "Name oder Beschreibung dieses Teams als unangemessen melden?", "tm_invited": "Einladung gesendet.", "fr_sent": "Anfrage gesendet.", "fr_added": "Ihr seid jetzt Freunde!", "fr_remove_q": "Diese Person aus deinen Freunden entfernen?", "fr_block_q": "Diese Person blockieren? Sie kann dir keine Anfragen oder Einladungen mehr senden.", "fr_blocked": "Blockiert.", "tm_e_short": "Der Teamname braucht mindestens 3 Buchstaben.", "tm_e_rude": "Dieser Name oder diese Beschreibung ist nicht erlaubt.", "tm_e_nocode": "Kein Spieler hat diesen Code.", "tm_e_taken": "Diesen Teamnamen gibt es schon. Versuche einen anderen.", "tm_e_cool": "Du hast gerade ein Team verlassen. Nach 24 Stunden kannst du einem neuen beitreten.", "tm_e_full": "Kein Platz mehr frei.", "tm_e_busy": "Gerade warten zu viele Anfragen. Versuche es später.", "tm_e_inteam": "Dieser Spieler ist schon in einem Team.", "tm_e_blocked": "Diesem Spieler kannst du keine Anfrage senden.", "tm_e_self": "Du kannst deinen eigenen Code nicht hinzufügen.", "tm_e_nofriend": "Du kannst nur Freunde einladen.", "tm_e_role": "Das kann nur die Leitung oder Stellvertretung.", "tm_e_noteam": "Du bist in keinem Team."});
+Object.assign(I18N.ar, {"nav_team": "الفريق", "wk_tab": "أسبوعي", "wk_prize": "🏆 جوائز الأسبوع: الأول {a} 💎 · الثاني {b} 💎 · الثالث {c} 💎 · من 4 إلى 10: {d} 💎", "wk_left": "يُعاد الترتيب بعد {t}", "wk_dh": "{d} يوم {h} ساعة", "wk_hm": "{h} ساعة {m} دقيقة", "tm_h": "الفريق", "tm_mine": "فريقي", "tm_teams": "الفرق", "tm_friends": "الأصدقاء", "tm_demo": "معاينة: لاعبون وفرق تجريبية. في اللعبة الحقيقية يجتمع الجميع هنا.", "wr_h": "جائزتك الأسبوعية جاهزة!", "wr_solo": "حللت في المركز {n} في الترتيب الأسبوعي", "wr_team": "فريقك {t} حلّ في المركز {n}", "wr_take": "خذ {n} ماسة", "tm_lead": "القائد", "tm_dep": "النائب", "tm_newbie": "عضو جديد", "tm_inv_by": "دعاك {n}", "tm_join": "انضم", "tm_decline": "رفض", "tm_none_h": "لست في فريق بعد", "tm_prize": "كل أسبوع يفوز أعضاء الفرق الثلاثة الأكثر خبرة بـ {a} و{b} و{c} ماسة. للحصول على الجائزة يجب أن تكون في الفريق 3 أيام على الأقل وأن تلعب في ذلك الأسبوع.", "tm_prize_s": "لأعضاء أفضل 3 فرق في الأسبوع: {a} / {b} / {c} 💎", "tm_cool": "غادرت فريقك. يمكنك الانضمام إلى فريق جديد بعد {h} ساعة.", "tm_create": "أنشئ فريقًا", "tm_find": "بحث", "tm_invites": "دعوات الفرق", "tm_open": "مفتوح", "tm_closed": "بموافقة", "tm_xp": "خبرة هذا الأسبوع", "tm_rank": "المركز", "tm_members": "الأعضاء", "tm_reqs": "طلبات الانضمام", "tm_manage": "خيارات {n}", "tm_undep": "إلغاء النيابة", "tm_mkdep": "اجعله نائبًا", "tm_mklead": "اجعله قائدًا", "tm_kick": "إخراج من الفريق", "tm_other": "أنت في فريق بالفعل. غادره أولًا.", "tm_pending": "أُرسل الطلب · إلغاء", "tm_full": "الفريق ممتلئ", "tm_ask": "اطلب الانضمام", "tm_invite": "ادعُ أصدقاءك", "tm_edit": "تعديل", "tm_leave": "مغادرة الفريق", "tm_report": "إبلاغ", "tm_n": "{n}/{m} عضو", "tm_search": "ابحث عن اسم فريق", "tm_noteams": "لم يُعثر على فريق. كن أول من ينشئ فريقًا!", "tm_inv1": "ادعُ", "tm_copy": "نسخ", "fr_accept": "قبول", "fr_remove": "إزالة الصديق", "fr_block": "حظر", "fr_waiting": "بانتظار الرد", "fr_code": "رمز صداقتك", "fr_add_ph": "رمز الصديق (8 أحرف)", "fr_add": "إضافة", "fr_in": "طلبات الصداقة", "fr_list": "أصدقاؤك ({n}/{m})", "fr_none": "لا أصدقاء بعد. شارك رمزك أو أضف رمز صديق.", "fr_out": "الطلبات التي أرسلتها", "tm_f_name": "اسم الفريق", "tm_f_desc": "الوصف", "tm_f_logo": "الشعار", "tm_f_color": "اللون", "tm_f_type": "نوع الفريق", "tm_open_d": "يمكن لأي أحد الانضمام فورًا.", "tm_closed_d": "يوافق القائد أو النائب على من ينضم.", "tm_save": "حفظ", "tm_nogems": "تحتاج إلى {n} ماسة لإنشاء فريق.", "tm_made": "فريقك جاهز!", "tm_saved": "تم الحفظ.", "tm_asked": "أُرسل طلبك. ستنضم بعد موافقة القائد.", "tm_joined": "انضممت إلى الفريق!", "tm_kick_q": "هل تريد إخراج هذا العضو من الفريق؟", "tm_lead_q": "هل تريد تسليم القيادة لهذا العضو؟ ستصبح أنت النائب.", "tm_leave_q": "هل تريد مغادرة الفريق؟ لن تتمكن من الانضمام إلى فريق جديد لمدة 24 ساعة.", "tm_left": "غادرت الفريق.", "tm_report_q": "هل تريد الإبلاغ عن اسم هذا الفريق أو وصفه كمحتوى غير لائق؟", "tm_invited": "أُرسلت الدعوة.", "fr_sent": "أُرسل الطلب.", "fr_added": "أصبحتما صديقين!", "fr_remove_q": "هل تريد إزالة هذا الشخص من أصدقائك؟", "fr_block_q": "هل تريد حظر هذا الشخص؟ لن يتمكن من إرسال طلبات أو دعوات إليك.", "fr_blocked": "تم الحظر.", "tm_e_short": "يجب أن يتكون اسم الفريق من 3 أحرف على الأقل.", "tm_e_rude": "لا يمكن استخدام هذا الاسم أو الوصف.", "tm_e_nocode": "لا يوجد لاعب بهذا الرمز.", "tm_e_taken": "اسم الفريق هذا مستخدم. جرّب اسمًا آخر.", "tm_e_cool": "غادرت فريقًا للتو. يمكنك الانضمام إلى فريق جديد بعد 24 ساعة.", "tm_e_full": "لا توجد أماكن متبقية.", "tm_e_busy": "هناك طلبات كثيرة بالانتظار الآن. حاول لاحقًا.", "tm_e_inteam": "هذا اللاعب في فريق بالفعل.", "tm_e_blocked": "لا يمكنك إرسال طلب إلى هذا اللاعب.", "tm_e_self": "لا يمكنك إضافة رمزك.", "tm_e_nofriend": "يمكنك دعوة أصدقائك فقط.", "tm_e_role": "لا يقوم بهذا إلا القائد أو النائب.", "tm_e_noteam": "لست في فريق."});
+Object.assign(I18N.tr, {"lb_t_all": "Genel", "lb_t_time": "Zaman", "wk_prize_h": "🏆 Haftanın ödülleri", "wk_rest": "4–10.", "tm_prize_h": "🏆 Haftanın ilk 3 takımına (her üyeye)"});
+Object.assign(I18N.en, {"lb_t_all": "All time", "lb_t_time": "Timed", "wk_prize_h": "🏆 Prizes of the week", "wk_rest": "4th–10th", "tm_prize_h": "🏆 Top 3 teams of the week (each member)"});
+Object.assign(I18N.es, {"lb_t_all": "Histórico", "lb_t_time": "Tiempo", "wk_prize_h": "🏆 Premios de la semana", "wk_rest": "4.º–10.º", "tm_prize_h": "🏆 Los 3 mejores equipos (cada miembro)"});
+Object.assign(I18N.pt, {"lb_t_all": "Geral", "lb_t_time": "Tempo", "wk_prize_h": "🏆 Prêmios da semana", "wk_rest": "4º–10º", "tm_prize_h": "🏆 As 3 melhores equipes (cada membro)"});
+Object.assign(I18N.de, {"lb_t_all": "Gesamt", "lb_t_time": "Zeit", "wk_prize_h": "🏆 Preise der Woche", "wk_rest": "4.–10.", "tm_prize_h": "🏆 Top 3 Teams der Woche (jedes Mitglied)"});
+Object.assign(I18N.ar, {"lb_t_all": "الكل", "lb_t_time": "الوقت", "wk_prize_h": "🏆 جوائز الأسبوع", "wk_rest": "4–10", "tm_prize_h": "🏆 أفضل 3 فرق في الأسبوع (لكل عضو)"});
+/* ---------- The week, friends and teams (rules in server/social.js; the same rules run here on sample data when there is no server) ---------- */
+const SOC = window.HooklySocial;
+const weekNow = () => SOC.weekOf(Date.now());
+let wkRec = ls.get('sekme-wk', { w:0, best:0, xp:0 });
+const wkCur = () => { if (wkRec.w !== weekNow()) wkRec = { w:weekNow(), best:0, xp:0 }; return wkRec; };
+const wkSave = () => ls.set('sekme-wk', wkCur());
+const Soc = { demo:null, me:null };
+const socDemo = () => Board.kind !== 'api';
+// sample players and teams, so the screens can be tried without the server (the Claude viewer, tests)
+function seedDemo(db, S2){
+  const now = Date.now(), w = SOC.weekOf(now), names = ['Deniz Kurdu', 'Mavi Yunus', 'KaptanAda', 'Olta Ustası', 'Lagün', 'Poyraz', 'Martı Selin', 'Mercan', 'Rüzgar', 'Kıyı Reisi', 'Fırtına', 'Sakin Göl', 'Pusula', 'Gece Avcısı', 'Dalga', 'Usta Ahmet', 'Elif', 'Çapa', 'Yelken', 'Mehtap',
+    'Kerem 07', 'Zeynep', 'Lodos', 'Okyanus', 'Balina Bey', 'İnci', 'Fener', 'Turna', 'Kum Saati', 'Ayaz', 'Sırma', 'Koral', 'Burak', 'Ece', 'Atlas', 'Nehir', 'Toprak', 'Melis', 'Kuzey', 'Derin'];
+  db.week = { cur:w, last:{ wk:w - 1, solo:[{ name:names[0], v:312 }, { name:names[3], v:280 }, { name:names[1], v:251 }], team:[{ name:'Kral Balıkçılar', logo:[17, 2], xp:52400 }, { name:'Derin Sular', logo:[12, 5], xp:48100 }, { name:'Mavi Yelken', logo:[14, 4], xp:39900 }] } };
+  const ids = names.map((n, i) => 'b0' + i.toString(16).padStart(2, '0') + 'c0ffee'.repeat(3));
+  ids.forEach((id, i) => { const wb = Math.round(260 * Math.pow(.94, i)) + (i * 7) % 11; db.scores[id] = { name:names[i], at:now - i * 36e5, best:wb + 40, wk:w, wbest:wb, wat:now - i * 6e4, wxp:Math.round(4200 * Math.pow(.93, i)) }; S2.player(id, names[i]); });
+  [['Kral Balıkçılar', 'Her gün en az bir tur!', [17, 2], true], ['Mavi Yelken', 'Rahat oynuyoruz, herkes gelsin.', [14, 4], true], ['Derin Sular', 'Sadece aktif oyuncular.', [12, 5], false],
+    ['Fırtına Ekibi', '', [20, 0], true], ['Gece Avcıları', 'Gece oynayanlar burada.', [21, 6], false], ['Lagün Dostları', 'Yeni başlayanlara açığız.', [9, 3], true]].forEach(([name, desc, logo, open], j) => {
+    const mem = ids.filter((_, i) => i % 6 === j && i < 36), r = S2.handle('POST', '/api/team', {}, { id:mem[0], op:'create', name, desc, logo, open }, now), t = db.teams[r[1].team.id];
+    t.made = now - 9 * 864e5; t.dep = mem[1];
+    mem.forEach((m, k) => { t.mem[m] = { at:now - (k ? 6 : 9) * 864e5, xp:db.scores[m].wxp }; db.players[m].team = t.id; t.xp += db.scores[m].wxp; });
+  });
+  const me = S2.player(pid, pname());
+  [2, 7, 13].forEach(i => { me.fr.push(ids[i]); db.players[ids[i]].fr.push(pid); });
+  [20, 25].forEach(i => { me.rin.push(ids[i]); db.players[ids[i]].rout.push(pid); });
+  me.inv.push({ t:db.players[ids[2]].team, by:ids[2], at:now });
+  db.rewards[pid] = [{ wk:w - 1, k:'solo', rank:6, g:20 }];
+}
+// one call to the social part of the server; on sample data the same rules answer here
+async function sapi(path, body){
+  if (!socDemo()){
+    const r = await fetch(API_URL + path, body ? { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) } : {}), j = await r.json().catch(() => ({}));
+    if (!r.ok){ const e = new Error('http ' + r.status); e.body = j; throw e; } return j;
+  }
+  if (!Soc.demo){ let db = ls.get('sekme-sdemo', null); const fresh = !db || db.v !== 1; if (fresh) db = { v:1, scores:{} }; const S2 = SOC(db); if (fresh) seedDemo(db, S2); Soc.demo = { db, S:S2 }; }
+  const d = Soc.demo, now = Date.now(), w = wkCur(), old = d.db.scores[pid], row = Object.assign({}, old || {}, { name:pname(), at:now });
+  d.S.player(pid, pname()); d.S.onScore(pid, row, old, { wk:w.w, wbest:w.best, wxp:Math.round(w.xp) }, now); d.db.scores[pid] = row;
+  const u = new URL(path, 'http://x'), r = d.S.handle(body ? 'POST' : 'GET', u.pathname, Object.fromEntries(u.searchParams), body ? JSON.parse(JSON.stringify(body)) : null, now);
+  ls.set('sekme-sdemo', d.db);
+  if (!r || r[0] !== 200){ const e = new Error('http ' + (r ? r[0] : 404)); e.body = r && r[1]; throw e; }
+  return JSON.parse(JSON.stringify(r[1]));
+}
+const socErr = e => { const k = 'tm_e_' + ((e && e.body && e.body.error) || ''); return I18N.tr[k] ? T(k) : T('lb_fail'); };
+async function socRefresh(){ try{ Soc.me = await sapi('/api/me?id=' + pid + '&n=' + encodeURIComponent(pname())); }catch(e){ return null; } socDot(); return Soc.me; }
+function socDot(){ const m = Soc.me, b = $('teamBtn'); if (b) b.classList.toggle('dot', !!m && m.rin.length + m.inv.length + m.rew.length + (m.treq || 0) > 0); }
+const TM_EMB = ['🐟', '🐠', '🐡', '🦈', '🐙', '🦑', '🐬', '🐳', '🦀', '🐢', '⚓', '🧭', '🔱', '🌊', '⛵', '🚤', '🪝', '👑', '⭐', '🔥', '⚡', '🌙', '💎', '🏆', '🛡️', '🐉', '🦅', '🐺', '🦁', '🍀'];
+const TM_COL = ['#ff5d5d', '#ff9f1c', '#ffd23f', '#3ddc84', '#09baca', '#3a86ff', '#8e6cff', '#ff48b0'];
+const tmLogo = (l, cls) => { l = Array.isArray(l) ? l : [0, 0]; return `<span class="tmlogo${cls ? ' ' + cls : ''}" style="--tc:${TM_COL[l[1] % TM_COL.length]}" aria-hidden="true">${TM_EMB[l[0] % TM_EMB.length]}</span>`; };
+const wkLeft = ends => { const ms = Math.max(0, ends - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms / 3.6e6) % 24, m = Math.floor(ms / 6e4) % 60; return d ? T('wk_dh', { d, h }) : T('wk_hm', { h, m }); };
+const roleTxt = r => r === 'lead' ? T('tm_lead') : r === 'dep' ? T('tm_dep') : '';
+/* the prize of the week: a box to take, then the gems go in the purse */
+function rewardBox(m, after){
+  if (!m || !m.rew.length) return '';
+  const tot = m.rew.reduce((s, x) => s + x.g, 0);
+  return `<div class="tmrew"><b>${T('wr_h')}</b>${m.rew.map(x => `<p>${x.k === 'solo' ? T('wr_solo', { n:x.rank }) : T('wr_team', { n:x.rank, t:escH(x.team || '') })}<em>${svg('gem')} +${x.g}</em></p>`).join('')}<button class="ctl primary" type="button" data-act="claim">${svg('gem')}<span>${T('wr_take', { n:tot })}</span></button></div>`;
+}
+async function claimRewards(btn){
+  if (btn) btn.disabled = true;
+  try{ const r = await sapi('/api/claim', { id:pid }); if (r.gems){ gems += r.gems; saveGems(); celebrate('+' + fmtN(r.gems) + ' 💎'); } if (Soc.me) Soc.me.rew = []; socDot(); return true; }
+  catch(e){ toast(socErr(e)); if (btn) btn.disabled = false; return false; }
+}
+
+/* ---------- The team sheet: my team, all teams of the week, friends ---------- */
+let tmTab = 'mine', tmView = null;
+function openTeam(tab){
+  if (S.phase === 'fire' || S.phase === 'settle') return;
+  if (tab){ tmTab = tab; tmView = null; }
+  const L = openLayer('team'); if (!L) return;
+  const sh = document.createElement('div'); sh.dataset.nav = 'team'; sh.className = 'sheet shop lbs parch main tms';
+  const tabs = [['mine', T('tm_mine')], ['teams', T('tm_teams')], ['friends', T('tm_friends')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${tmTab === k}">${n}</button>`).join('');
+  sh.innerHTML = `<div class="top"><button type="button" class="lbback" id="tmBack" aria-label="${T('go_back')}">${svg('back')}</button><div class="ttl"><h2>${T('tm_h')}</h2></div></div>
+    <div class="tabs" role="group">${tabs}</div><div class="lbscroll"><div class="tmbody" id="tmBody" aria-live="polite"><p class="lbhead">${T('lb_loading')}</p></div></div>`;
+  sh.querySelector('#tmBack').addEventListener('click', () => { if (tmView){ tmView = null; tmRender(sh); } else closeShop(); });
+  sh.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { tmTab = b.dataset.tab; tmView = null; sh.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); tmRender(sh); }));
+  sh.querySelector('#tmBody').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) tmAct(sh, b); });
+  L.appendChild(sh); sh.querySelector('#tmBack').focus({ preventScroll:true }); tmRender(sh);
+}
+async function tmRender(sh, keepScroll){
+  const body = sh.querySelector('#tmBody'), sc = sh.querySelector('.lbscroll'), top = sc.scrollTop;
+  const m = await socRefresh(); if (!sh.isConnected) return;
+  if (!m){ body.innerHTML = `<p class="lbhead">${T('lb_fail')}</p>`; return; }
+  let h = socDemo() ? `<p class="tmdemo">${T('tm_demo')}</p>` : '';
+  try{
+    if (tmView === 'create' || tmView === 'edit') h += tmForm(m, tmView === 'edit' ? await sapi('/api/team?id=' + pid + '&t=' + m.team) : null);
+    else if (tmView && tmView.t) h += tmTeam(m, await sapi('/api/team?id=' + pid + '&t=' + tmView.t));
+    else if (tmTab === 'mine') h += rewardBox(m) + (m.team ? tmTeam(m, await sapi('/api/team?id=' + pid + '&t=' + m.team)) : tmNone(m));
+    else if (tmTab === 'teams') h += tmList(m, await sapi('/api/teams?id=' + pid + (tmView && tmView.q ? '&q=' + encodeURIComponent(tmView.q) : '')));
+    else h += tmFriends(m);
+  }catch(e){ if (e && e.body && e.body.error === 'none' && tmView){ tmView = null; return tmRender(sh); } h += `<p class="lbhead">${T('lb_fail')}</p>`; }
+  body.innerHTML = h; sc.scrollTop = keepScroll ? top : 0;
+  const tabDot = { mine:m.inv.length + m.rew.length + (m.treq || 0), friends:m.rin.length }; sh.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('dot', !!tabDot[b.dataset.tab]));
+  const f = body.querySelector('#tmName'); if (f) f.focus({ preventScroll:true });
+}
+function tmNone(m){
+  const inv = m.inv.map(t => `<div class="tmrow">${tmLogo(t.logo)}<div class="tmwho"><b>${escH(t.name)}</b><small>${T('tm_inv_by', { n:escH(t.by) })}</small></div><div class="tmbtns"><button class="mini ok" type="button" data-act="accept" data-t="${t.id}">${T('tm_join')}</button><button class="mini" type="button" data-act="decline" data-t="${t.id}" aria-label="${T('tm_decline')}">✕</button></div></div>`).join('');
+  return `<div class="tmcard tmnone"><div class="tmbig">🏆</div><h3>${T('tm_none_h')}</h3><p>${T('tm_prize', { a:SOC.TEAMR[0], b:SOC.TEAMR[1], c:SOC.TEAMR[2] })}</p>
+    ${m.cool ? `<p class="tmwarn">${T('tm_cool', { h:Math.ceil(m.cool / 3.6e6) })}</p>` : ''}
+    <div class="tmacts"><button class="ctl primary" type="button" data-act="new" ${m.cool ? 'disabled' : ''}>${T('tm_create')} · ${svg('gem')} ${m.cost}</button><button class="ctl" type="button" data-act="find">${T('tm_find')}</button></div></div>
+    ${inv ? `<h4 class="tmsub">${T('tm_invites')}</h4>${inv}` : ''}`;
+}
+function tmHead(t){
+  return `<div class="tmcard tmhead">${tmLogo(t.logo, 'big')}<div class="tmwho"><h3>${escH(t.name)}</h3><span class="tmchip ${t.open ? 'open' : 'shut'}">${t.open ? T('tm_open') : '🔒 ' + T('tm_closed')}</span></div>
+    ${t.desc ? `<p class="tmdesc">${escH(t.desc)}</p>` : ''}
+    <div class="tmstats"><div><small>${T('tm_xp')}</small><b>${fmtN(t.xp)}</b></div><div><small>${T('tm_rank')}</small><b>${t.rank || '–'}</b></div><div><small>${T('tm_members')}</small><b>${t.n}/${t.max}</b></div></div></div>`;
+}
+function tmTeam(m, t){
+  const boss = t.role === 'lead' || t.role === 'dep';
+  const req = boss && t.req.length ? `<h4 class="tmsub">${T('tm_reqs')}</h4>${t.req.map(r => `<div class="tmrow"><div class="tmwho"><b>${escH(r.name)}</b></div><div class="tmbtns"><button class="mini ok" type="button" data-act="approve" data-code="${r.code}">${T('fr_accept')}</button><button class="mini" type="button" data-act="reject" data-code="${r.code}" aria-label="${T('tm_decline')}">✕</button></div></div>`).join('')}` : '';
+  const mem = t.mem.map((x, i) => { const can = !x.me && (t.role === 'lead' || (t.role === 'dep' && x.role === 'mem'));
+    return `<div class="tmrow mem${x.me ? ' me' : ''}"><i class="tmn">${i + 1}</i><div class="tmwho"><b>${escH(x.name)}${x.me ? ` (${T('lb_you')})` : ''}</b><small>${[roleTxt(x.role), x.new ? T('tm_newbie') : ''].filter(Boolean).join(' · ') || '&nbsp;'}</small></div><em>${fmtN(x.xp)} XP</em>${can ? `<button class="mini more" type="button" data-act="more" data-code="${x.code}" aria-label="${T('tm_manage', { n:escH(x.name) })}">⋯</button>` : ''}</div>
+      ${can ? `<div class="tmmore" data-for="${x.code}" hidden>${t.role === 'lead' ? `<button class="mini" type="button" data-act="deputy" data-code="${x.code}">${x.role === 'dep' ? T('tm_undep') : T('tm_mkdep')}</button><button class="mini" type="button" data-act="lead" data-code="${x.code}">${T('tm_mklead')}</button>` : ''}<button class="mini bad" type="button" data-act="kick" data-code="${x.code}">${T('tm_kick')}</button></div>` : ''}`; }).join('');
+  const join = t.mine ? '' : m.team ? `<p class="tmwarn">${T('tm_other')}</p>` : t.pend ? `<button class="ctl" type="button" data-act="cancelreq" data-t="${t.id}">${T('tm_pending')}</button>`
+    : `<button class="ctl primary" type="button" data-act="join" data-t="${t.id}" ${t.n >= t.max || m.cool ? 'disabled' : ''}>${t.n >= t.max ? T('tm_full') : t.open ? T('tm_join') : T('tm_ask')}</button>`;
+  return tmHead(t) + (t.mine ? `<p class="tmhint">${T('tm_prize_s', { a:SOC.TEAMR[0], b:SOC.TEAMR[1], c:SOC.TEAMR[2] })} · ${wkLeft(m.week.ends)}</p>` : '') + req
+    + `<h4 class="tmsub">${T('tm_members')}</h4><div class="tmlist">${mem}</div>`
+    + `<div class="tmacts">${join}${t.mine ? `<button class="ctl primary" type="button" data-act="tofriends">${T('tm_invite')}</button>${t.role === 'lead' ? `<button class="ctl" type="button" data-act="edit">${T('tm_edit')}</button>` : ''}<button class="ctl bad" type="button" data-act="leave">${T('tm_leave')}</button>`
+      : `<button class="ctl" type="button" data-act="report" data-t="${t.id}">${T('tm_report')}</button>`}</div>`;
+}
+function tmList(m, r){
+  const rows = r.rows.map(t => `<button type="button" class="tmrow tmteam${t.id === m.team ? ' me' : ''}${t.rank && t.rank <= 3 ? ' top' + t.rank : ''}" data-act="open" data-t="${t.id}"><i class="tmn">${t.rank || '–'}</i>${tmLogo(t.logo)}<div class="tmwho"><b>${escH(t.name)}${t.open ? '' : ' 🔒'}</b><small>${T('tm_n', { n:t.n, m:t.max })}</small></div><em>${fmtN(t.xp)} XP</em></button>`).join('');
+  return `<p class="lbprize"><b>${T('tm_prize_h')}</b><span class="pz"><i>🥇 ${r.prize[0]} 💎</i><i>🥈 ${r.prize[1]} 💎</i><i>🥉 ${r.prize[2]} 💎</i></span><small>${T('wk_left', { t:wkLeft(r.week.ends) })}</small></p>
+    <form class="tmsearch" data-act-form="search"><input id="tmQ" type="search" maxlength="20" placeholder="${T('tm_search')}" aria-label="${T('tm_search')}" value="${escH((tmView && tmView.q) || '')}"><button class="mini" type="button" data-act="search">${T('tm_find')}</button></form>
+    <div class="tmlist">${rows || `<p class="lbhead">${T('tm_noteams')}</p>`}</div>`;
+}
+function tmFriends(m){
+  const inTeam = !!m.team, canInv = inTeam && (m.topen || m.role !== 'mem');
+  const fr = m.fr.map(f => `<div class="tmrow"><div class="tmwho"><b>${escH(f.name)}</b><small>${[f.team ? escH(f.team) : '', f.wb ? T('lb_turn', { n:fmtN(f.wb) }) : ''].filter(Boolean).join(' · ') || '&nbsp;'}</small></div><div class="tmbtns">${canInv ? `<button class="mini ok" type="button" data-act="invite" data-code="${f.code}">${T('tm_inv1')}</button>` : ''}<button class="mini more" type="button" data-act="more" data-code="${f.code}" aria-label="${T('tm_manage', { n:escH(f.name) })}">⋯</button></div></div>
+    <div class="tmmore" data-for="${f.code}" hidden><button class="mini" type="button" data-act="unfriend" data-code="${f.code}">${T('fr_remove')}</button><button class="mini bad" type="button" data-act="block" data-code="${f.code}">${T('fr_block')}</button></div>`).join('');
+  const rin = m.rin.map(f => `<div class="tmrow"><div class="tmwho"><b>${escH(f.name)}</b><small>${f.code}</small></div><div class="tmbtns"><button class="mini ok" type="button" data-act="faccept" data-code="${f.code}">${T('fr_accept')}</button><button class="mini" type="button" data-act="fdecline" data-code="${f.code}" aria-label="${T('tm_decline')}">✕</button><button class="mini bad more" type="button" data-act="block" data-code="${f.code}" aria-label="${T('fr_block')}" title="${T('fr_block')}">🚫</button></div></div>`).join('');
+  const rout = m.rout.map(f => `<div class="tmrow"><div class="tmwho"><b>${escH(f.name)}</b><small>${T('fr_waiting')}</small></div><div class="tmbtns"><button class="mini" type="button" data-act="fcancel" data-code="${f.code}">${T('cancel')}</button></div></div>`).join('');
+  return `<div class="tmcard tmcode"><small>${T('fr_code')}</small><b id="frCode">${m.code}</b><button class="mini" type="button" data-act="copycode">${T('tm_copy')}</button></div>
+    <form class="tmsearch" data-act-form="add"><input id="frIn" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="${T('fr_add_ph')}" aria-label="${T('fr_add_ph')}"><button class="mini ok" type="button" data-act="fadd">${T('fr_add')}</button></form>
+    ${rin ? `<h4 class="tmsub">${T('fr_in')}</h4>${rin}` : ''}
+    <h4 class="tmsub">${T('fr_list', { n:m.fr.length, m:m.fmax })}</h4>${fr || `<p class="tmhint">${T('fr_none')}</p>`}
+    ${rout ? `<h4 class="tmsub">${T('fr_out')}</h4>${rout}` : ''}`;
+}
+let tmDraft = null;
+function tmForm(m, t){
+  const d = tmDraft || (tmDraft = t ? { name:t.name, desc:t.desc, logo:t.logo.slice(), open:t.open } : { name:'', desc:'', logo:[Math.floor(Math.random() * TM_EMB.length), Math.floor(Math.random() * TM_COL.length)], open:true });
+  return `<div class="tmcard tmform"><div class="tmprev">${tmLogo(d.logo, 'big')}</div>
+    <label>${T('tm_f_name')}<input id="tmName" maxlength="20" value="${escH(d.name)}" autocomplete="off"></label>
+    <label>${T('tm_f_desc')}<textarea id="tmDesc" maxlength="120" rows="2">${escH(d.desc)}</textarea></label>
+    <p class="tmlbl">${T('tm_f_logo')}</p><div class="tmembs" role="group" aria-label="${T('tm_f_logo')}">${TM_EMB.map((e, i) => `<button type="button" class="emb" data-act="emb" data-i="${i}" aria-pressed="${d.logo[0] === i}">${e}</button>`).join('')}</div>
+    <div class="tmcols" role="group" aria-label="${T('tm_f_color')}">${TM_COL.map((c, i) => `<button type="button" class="col" data-act="col" data-i="${i}" style="--tc:${c}" aria-pressed="${d.logo[1] === i}" aria-label="${T('tm_f_color')} ${i + 1}"></button>`).join('')}</div>
+    <p class="tmlbl">${T('tm_f_type')}</p><div class="tabs wtabs tmtype" role="group"><button type="button" data-act="type" data-v="1" aria-pressed="${d.open}">${T('tm_open')}</button><button type="button" data-act="type" data-v="0" aria-pressed="${!d.open}">🔒 ${T('tm_closed')}</button></div>
+    <p class="tmhint">${d.open ? T('tm_open_d') : T('tm_closed_d')}</p>
+    <div class="tmacts"><button class="ctl primary" type="button" data-act="${t ? 'save' : 'create'}" ${!t && gems < m.cost ? 'disabled' : ''}>${t ? T('tm_save') : `${T('tm_create')} · ${svg('gem')} ${m.cost}`}</button><button class="ctl" type="button" data-act="back">${T('cancel')}</button></div>
+    ${!t && gems < m.cost ? `<p class="tmwarn">${T('tm_nogems', { n:m.cost })}</p>` : ''}</div>`;
+}
+const tmCode = b => b.dataset.code, tmT = b => b.dataset.t;
+async function tmAct(sh, b){
+  const a = b.dataset.act, body = sh.querySelector('#tmBody'), m = Soc.me;
+  const keep = () => { const n = body.querySelector('#tmName'), dd = body.querySelector('#tmDesc'); if (tmDraft && n){ tmDraft.name = n.value; tmDraft.desc = dd.value; } };
+  const go = async (path, data, after, msg) => { b.disabled = true; try{ const r = await sapi(path, Object.assign({ id:pid }, data)), was = tmTab + JSON.stringify(tmView) + (Soc.me && Soc.me.team); if (msg) toast(T(msg), 2200); if (after) after(r); await tmRender(sh, was === tmTab + JSON.stringify(tmView) + (Soc.me && Soc.me.team)); return r; }catch(e){ toast(socErr(e), 2800); b.disabled = false; return null; } };
+  const team = (op, data, after, msg) => go('/api/team', Object.assign({ op }, data), after, msg), friend = (op, code, msg) => go('/api/friend', { op, code }, null, msg);
+  switch (a){
+    case 'claim': if (await claimRewards(b)) tmRender(sh, true); return;
+    case 'new': tmDraft = null; tmView = 'create'; return tmRender(sh);
+    case 'edit': tmDraft = null; tmView = 'edit'; return tmRender(sh);
+    case 'back': tmDraft = null; tmView = null; return tmRender(sh);
+    case 'find': tmTab = 'teams'; tmView = null; sh.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.tab === 'teams'))); return tmRender(sh);
+    case 'tofriends': tmTab = 'friends'; tmView = null; sh.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.tab === 'friends'))); return tmRender(sh);
+    case 'open': tmView = { t:tmT(b), q:tmView && tmView.q }; return tmRender(sh);
+    case 'search': { const q = body.querySelector('#tmQ').value.trim(); tmView = q ? { q } : null; return tmRender(sh); }
+    case 'more': { const box = body.querySelector(`.tmmore[data-for="${tmCode(b)}"]`); if (box){ box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); } return; }
+    case 'emb': case 'col': keep(); tmDraft.logo[a === 'emb' ? 0 : 1] = +b.dataset.i; return tmRender(sh, true);
+    case 'type': keep(); tmDraft.open = b.dataset.v === '1'; return tmRender(sh, true);
+    case 'create': case 'save': {
+      keep(); const d = tmDraft, name = d.name.replace(/\s+/g, ' ').trim();
+      if (name.length < 3){ toast(T('tm_e_short'), 2600); return; } if (isRude(name) || isRude(d.desc)){ toast(T('tm_e_rude'), 2600); return; }
+      if (a === 'create' && gems < m.cost){ toast(T('tm_nogems', { n:m.cost }), 2600); return; }
+      return team(a === 'create' ? 'create' : 'edit', { name, desc:d.desc, logo:d.logo, open:d.open }, () => { if (a === 'create'){ gems -= m.cost; saveGems(); celebrate(T('tm_made')); } tmDraft = null; tmView = null; tmTab = 'mine'; }, a === 'save' ? 'tm_saved' : '');
+    }
+    case 'join': return team('join', { t:tmT(b) }, r => { if (r.pending) toast(T('tm_asked'), 2400); else { tmView = null; tmTab = 'mine'; toast(T('tm_joined'), 2200); } });
+    case 'accept': return team('accept', { t:tmT(b) }, () => { tmView = null; tmTab = 'mine'; }, 'tm_joined');
+    case 'decline': return team('decline', { t:tmT(b) });
+    case 'cancelreq': return team('cancel', { t:tmT(b) });
+    case 'approve': case 'reject': return team(a, { code:tmCode(b) });
+    case 'kick': if (!confirm(T('tm_kick_q'))) return; return team('kick', { code:tmCode(b) });
+    case 'deputy': return team('deputy', { code:tmCode(b) });
+    case 'lead': if (!confirm(T('tm_lead_q'))) return; return team('lead', { code:tmCode(b) });
+    case 'leave': if (!confirm(T('tm_leave_q'))) return; return team('leave', {}, () => { tmView = null; }, 'tm_left');
+    case 'report': if (!confirm(T('tm_report_q'))) return; return team('report', { t:tmT(b) }, null, 'rp_ok');
+    case 'invite': return team('invite', { code:tmCode(b) }, null, 'tm_invited');
+    case 'copycode': { const ok = await copyText(m.code); toast(ok ? T('copied') : m.code, 2000); return; }
+    case 'fadd': { const c = body.querySelector('#frIn').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!SOC.CODE.test(c)){ toast(T('tm_e_nocode'), 2400); return; } return friend('add', c, 'fr_sent'); }
+    case 'faccept': return friend('accept', tmCode(b), 'fr_added');
+    case 'fdecline': return friend('decline', tmCode(b));
+    case 'fcancel': return friend('cancel', tmCode(b));
+    case 'unfriend': if (!confirm(T('fr_remove_q'))) return; return friend('remove', tmCode(b));
+    case 'block': if (!confirm(T('fr_block_q'))) return; return friend('block', tmCode(b), 'fr_blocked');
+  }
+}
+document.addEventListener('submit', e => { const f = e.target.closest('.tms form[data-act-form]'); if (!f) return; e.preventDefault(); const b = f.querySelector('[data-act]'); if (b) b.click(); }, true);
 /* ---------- Photo sharing: a flash, then a result card with the board as a polaroid ---------- */
 function resultCard(){
   const c = document.createElement('canvas'), CW = 1080, CH = 1350; c.width = CW; c.height = CH; const g = c.getContext('2d');
@@ -4723,6 +5003,8 @@ function snapShare(text){
   }, 260);
 }
 if (API_URL && !(window.claude && window.claude.use)){ Board.kind = 'api'; Board.me = pid; setTimeout(submitScore, 800); }
+// friend requests, invites and the prize of the week light the team button; a prize waiting opens its box once the game is idle
+setTimeout(async () => { const m = await socRefresh(); if (m && m.rew.length && !location.hash.startsWith('#debug') && $('layer').hidden) openTeam('mine'); }, 2500);
 /* ---------- Deeper play: bosses, special creatures, obstacles ---------- */
 const BOSS_EVERY = 25;
 const sizeOf = o => o.sz || 1;
@@ -5071,10 +5353,10 @@ const levelOf = xp => { let l = 1; while (l < LV_XP.length && xp >= LV_XP[l]) l+
 const charLevel = id => levelOf(xpMap[id] || 0);
 const levelBonus = id => (charLevel(id) - 1) * .02;
 function gainXp(n){
-  if (!S || !S.fisher) return; if (evOn('xp')) n *= 2; n *= 1 + upv('xp'); const id = S.fisher, before = charLevel(id); xpMap[id] = (xpMap[id] || 0) + n; xpDirty = true;
+  if (!S || !S.fisher) return; if (evOn('xp')) n *= 2; n *= 1 + upv('xp'); const id = S.fisher, before = charLevel(id); xpMap[id] = (xpMap[id] || 0) + n; xpDirty = true; wkCur().xp += n;
   const after = charLevel(id); if (after > before){ syncPower(); bq.push('⭐ ' + T('lv_up', { s:T('fn_' + id), n:after, d:Math.round(levelBonus(id) * 100) })); setTimeout(pumpBadges, 300); }
 }
-const saveXp = () => { if (xpDirty){ ls.set('sekme-xp', xpMap); xpDirty = false; } };
+const saveXp = () => { if (xpDirty){ ls.set('sekme-xp', xpMap); xpDirty = false; wkSave(); } };
 function levelLine(id){ const xp = xpMap[id] || 0, l = levelOf(xp), next = LV_XP[l]; return { l, xp, next, pct:next ? Math.min(100, (xp - LV_XP[l - 1]) / (next - LV_XP[l - 1]) * 100) : 100 }; }
 
 Object.assign(I18N.tr, {"pw_h": "Yem gücü", "pw_crit": "Kritik vuruş", "pw_pierce": "Delici yem", "pw_chain": "Zincir", "pw_burn": "Alev", "pw_blast": "Patlama", "pw_crit_d": "%{p} şansla çift hasar", "pw_pierce_d": "Topların %{p} kadarı ilk hedefin içinden geçip arkasındakine de vurur", "pw_chain_d": "%{p} şansla duvara en yakın yaratığa {n} kat hasarla sıçrar", "pw_burn_d": "%{p} şansla hedefi tutuşturur (her tur {n} kat yanık)", "pw_blast_d": "%{p} şansla patlar, yandaki hedeflere {n} kat hasar", "pw_up": "Güçlendir", "pw_upd": "{s}: yem gücü Sv. {n}!", "sk_info": "Görünümler topu, izini ve yem gücü efektlerini kendi rengine boyar. Oyuna avantaj vermez.", "sk_fx": "Güç rengi", "sk_sakura": "Kiraz", "sk_emerald": "Zümrüt", "sk_royal": "Kraliyet", "sk_shadow": "Gölge", "sk_lava": "Lav"});
@@ -5400,7 +5682,7 @@ async function shareText(text, btn){
   try{ if (navigator.share){ await navigator.share({ text }); return; } }catch(e){ if (e && e.name === 'AbortError') return; }
   try{ await navigator.clipboard.writeText(text); toast(T('copied')); if (btn) btn.lastChild.textContent = T('copied'); }catch(e){ toast(T('copy_sel')); }
 }
-let lbTab = 'all', lbWorld = null;
+let lbTab = 'week', lbWorld = null;
 const DM_IC = { far:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>', rounds:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8v4l2.5 1.5"/></svg>', time:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>' };
 function duelBox(){
   const box = document.createElement('div'); box.className = 'duel dlink'; let dw = isOpen(WORLD) ? WORLD : 'sea';
@@ -5600,14 +5882,15 @@ function openBoard(){
   if (S.phase === 'fire' || S.phase === 'settle') return;
   const L = openLayer('board'); if (!L) return;
   const sh = document.createElement('div'); sh.dataset.nav = 'board'; sh.className = 'sheet shop lbs parch';
-  if (['badges', 'quests', 'today', 'events'].includes(lbTab)) lbTab = 'all';
-  const w = lbWorld || WORLD, duelTab = lbTab === 'duel', evTab = lbTab === 'events' || duelTab, questTab = lbTab === 'quests', badgeTab = lbTab === 'badges' || questTab || evTab, timeTab = lbTab === 'time', mine = timeTab ? taOf('all') : bestOf(w);
+  if (['badges', 'quests', 'today', 'events'].includes(lbTab)) lbTab = 'week';
+  const weekTab = lbTab === 'week', lc = Board.kind === 'local' && !weekTab;
+  const w = weekTab ? 'all' : lbWorld || WORLD, duelTab = lbTab === 'duel', evTab = lbTab === 'events' || duelTab, questTab = lbTab === 'quests', badgeTab = lbTab === 'badges' || questTab || evTab, timeTab = lbTab === 'time', mine = weekTab ? wkCur().best : timeTab ? taOf('all') : bestOf(w);
   const tw = MAPS.includes(w) && !timeTab ? w : WORLD, tm = ATLAS.find(m => m.id === tw);
   sh.style.setProperty('--lbc', (tm && tm.color) || '#09baca'); if (!badgeTab || duelTab) sh.classList.add('main');
-  const tabs = [['all', T('lb_all')], ['time', T('mode_time')], ['duel', T('duel_tab')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${lbTab === k}">${n}</button>`).join('');
+  const tabs = [['week', T('wk_tab')], ['all', T('lb_t_all')], ['time', T('lb_t_time')], ['duel', T('duel_tab')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${lbTab === k}">${n}</button>`).join('');
   const wName = w === 'all' ? T('lb_w_all') : T(MAPDEF[w].name), wPic = w === 'all' ? '' : atThumb(w);
   const ddItem = m => { const play = MAPS.includes(m.id), on = w === m.id; return `<button type="button" role="option" class="lbopt${on ? ' on' : ''}" data-w="${m.id}" aria-selected="${on}"${play ? '' : ' disabled aria-disabled="true"'}><img alt="" src="${atThumb(m.id)}" loading="lazy"><span>${atName(m)}</span>${play ? (bestOf(m.id) ? `<em>${fmtN(bestOf(m.id))}</em>` : '') : `<small>${T('at_soon')}</small>`}</button>`; };
-  const pickW = badgeTab || timeTab ? '' : `<div class="lbpick"><span id="lbWl">${T('lb_map')}</span><div class="lbdd"><button type="button" class="lbsel" id="lbW" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbWl lbW">${wPic ? `<img alt="" src="${wPic}">` : `<i class="lball">${svg('trophy')}</i>`}<b>${wName}</b><i class="lbchev" aria-hidden="true"></i></button>
+  const pickW = weekTab ? `<p class="lbprize"><b>${T('wk_prize_h')}</b><span class="pz"><i>🥇 ${SOC.SOLO[0]} 💎</i><i>🥈 ${SOC.SOLO[1]} 💎</i><i>🥉 ${SOC.SOLO[2]} 💎</i><i>${T('wk_rest')} ${SOC.SOLO[3]} 💎</i></span><small>${T('wk_left', { t:wkLeft(SOC.weekStart(weekNow() + 1)) })}</small></p>` : badgeTab || timeTab ? '' : `<div class="lbpick"><span id="lbWl">${T('lb_map')}</span><div class="lbdd"><button type="button" class="lbsel" id="lbW" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbWl lbW">${wPic ? `<img alt="" src="${wPic}">` : `<i class="lball">${svg('trophy')}</i>`}<b>${wName}</b><i class="lbchev" aria-hidden="true"></i></button>
       <div class="lbmenu" role="listbox" aria-label="${T('lb_map')}" hidden><button type="button" role="option" class="lbopt${w === 'all' ? ' on' : ''}" data-w="all" aria-selected="${w === 'all'}"><i class="lball">${svg('trophy')}</i><span>${T('lb_w_all')}</span>${bestOf('all') ? `<em>${fmtN(bestOf('all'))}</em>` : ''}</button>${ATLAS.map(ddItem).join('')}</div></div></div>`;
   const BL = duelTab ? duelBox() : evTab ? eventList() : questTab ? questList() : badgeTab ? badgeList() : null;
   const pill = n => timeTab ? T('ta_score', { n:fmtN(n) }) : T('lb_pill', { n:fmtN(n) });
@@ -5615,9 +5898,9 @@ function openBoard(){
     <div class="tabs" role="group">${tabs}</div>
     <div class="lbscroll">${badgeTab ? '<div id="bdBox"></div>' : `<div class="lbpanel">${pickW}${Board.kind === 'api' && ls.get('sekme-ntaken', false) ? `<p class="lbtaken">${T('nm_tag')}</p>` : ''}
       <div class="podium" style="background-image:url(${atPic(tw)})"><div class="pods">${[2, 1, 3].map(k => `<div class="pod p${k}"><div class="who"><span class="av">${lbAvatar(null)}</span><small></small></div><div class="box"><b>${k}</b></div></div>`).join('')}</div></div>
-      <p class="lbhead${Board.kind === 'local' ? ' long' : ''}" id="lbHead">${Board.kind !== 'local' ? T('lb_loading') : T('lb_local')}</p>
+      <p class="lbhead${lc ? ' long' : ''}" id="lbHead">${!lc ? T('lb_loading') : T('lb_local')}</p>
       <div class="lb" id="lbList"></div>
-      ${Board.kind === 'local' ? `<div class="lbme">${MEDAL}<span>${timeTab ? T('lb_mine_t') : T('lb_mine')}</span><em>${pill(mine)}</em></div>` : ''}</div>`}</div>
+      ${lc ? `<div class="lbme">${MEDAL}<span>${timeTab ? T('lb_mine_t') : T('lb_mine')}</span><em>${pill(mine)}</em></div>` : ''}</div>`}</div>
     ${badgeTab ? '' : `<div class="acts"><button class="ctl primary" type="button" id="lbShare" ${mine ? '' : 'disabled'}>${svg('share')}<span>${T('share')}</span></button></div>`}`;
   const again = () => { const back = shopBack; closeShop(); shopBack = back; openBoard(); };
   sh.querySelectorAll('.tabs button[data-tab]').forEach(b => b.addEventListener('click', () => { lbTab = b.dataset.tab; again(); }));
@@ -5634,7 +5917,7 @@ function openBoard(){
   sh.querySelector('#lbShare')?.addEventListener('click', e => shareText(brag(mine), e.currentTarget));
   if (badgeTab) sh.querySelector('#bdBox').replaceWith(BL.box);
   L.appendChild(sh); sh.querySelector('#lbBack').focus({ preventScroll:true }); sh.querySelector('.lbscroll').scrollTop = 0;
-  if (badgeTab || Board.kind === 'local') return;
+  if (badgeTab || lc) return;
   const head = sh.querySelector('#lbHead'), box = sh.querySelector('#lbList'), timer = setTimeout(() => { head.textContent = T('lb_fail'); }, 10000);
   submitScore();
   loadBoard(lbTab, w).then(rows => {
@@ -7634,7 +7917,7 @@ function renderDeck(){
 function renderControls(){
   $('fastBtn').innerHTML = svg('fast'); $('fastBtn').setAttribute('aria-label', T('fast')); $('fastBtn').title = T('fast'); $('fastBtn').setAttribute('aria-pressed', S && S.fast ? 'true' : 'false');
   $('recallBtn').innerHTML = svg('recall'); $('recallBtn').setAttribute('aria-label', T('recall')); $('recallBtn').title = T('recall');
-  [['mapBtn', 'map'], ['shopBtn', 'hammer'], ['lbBtn', 'trophy'], ['profBtn', 'user'], ['setBtn', 'gear']].forEach(([id, ic]) => { $(id).querySelector('i').innerHTML = svg(ic); });
+  [['mapBtn', 'map'], ['shopBtn', 'hammer'], ['lbBtn', 'trophy'], ['teamBtn', 'team'], ['profBtn', 'user'], ['setBtn', 'gear']].forEach(([id, ic]) => { $(id).querySelector('i').innerHTML = svg(ic); });
   const firing = !!S && S.phase === 'fire'; $('fastBtn').hidden = !firing; $('recallBtn').hidden = !firing;
 }
 
@@ -7662,6 +7945,7 @@ function renderRodPills(){ const n = heartsNow(), mx = heartMax(), tm = n < mx ?
 renderRodPills(); setInterval(renderRodPills, 1000);
 warmChars(WORLD);
 $('lbBtn').addEventListener('click', openBoard);
+$('teamBtn').addEventListener('click', () => openTeam());
 $('mapBtn').addEventListener('click', openAtlas);
 $('pauseBtn').addEventListener('click', openPause);
 $('shopBtn').addEventListener('click', () => openShop('up'));
@@ -7691,7 +7975,7 @@ if (location.hash === '#debug') window.__sk = { showOffer: (p) => showOffer(p), 
 
 
 /* ---------- Closing sheets the expected ways: Android back, Esc, a tap outside; the open sheet's button is marked ---------- */
-const CLOSERS = '#pfClose,#shopClose,#lbBack,#wClose,#sClose,#guideClose,#hClose,#lgClose,#aqClose,#snapClose';
+const CLOSERS = '#tmBack,#pfClose,#shopClose,#lbBack,#wClose,#sClose,#guideClose,#hClose,#lgClose,#aqClose,#snapClose';
 function closeTop(){
   const L = $('layer'); if (L.hidden) return false;
   const cur = L.querySelector(':scope > [data-nav]'); if (!cur) return false;

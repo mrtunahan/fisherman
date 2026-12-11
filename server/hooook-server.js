@@ -14,6 +14,9 @@ const MAX_BODY = 256 * 1024;
 
 let db = { scores:{}, saves:{}, reports:{}, names:{} };
 try { db = Object.assign(db, JSON.parse(fs.readFileSync(DATA, 'utf8'))); } catch (e) {}
+// friends, teams and the weekly rewards (social.js); the week turns over even when nobody asks
+const social = require('./social.js')(db, { rnd:() => crypto.randomBytes(6).toString('base64').replace(/[^a-z0-9]/gi, '').toLowerCase().padEnd(8, '0').slice(0, 8) });
+setInterval(() => { if (social.tick(Date.now())) dirty = true; }, 60000).unref();
 let dirty = false;
 setInterval(() => {
   if (!dirty) return; dirty = false;
@@ -146,6 +149,7 @@ http.createServer(async (req, res) => {
       // a record never goes down
       const old = db.scores[b.id] || {};
       FIELDS.filter(k => k.startsWith('best') || k === 'ta').forEach(k => { row[k] = Math.max(row[k], int(old[k])); });
+      social.player(b.id); social.onScore(b.id, row, db.scores[b.id], b.row, Date.now());
       db.scores[b.id] = row; dirty = true; return send(res, 200, taken ? { ok:true, taken:true } : { ok:true });
     }
     // is this name free for this player?
@@ -155,7 +159,7 @@ http.createServer(async (req, res) => {
     }
     // a player reports another one's name (App Store guideline 1.2); after 3 different reporters the name is no longer shown
     if (req.method === 'POST' && url.pathname === '/api/report'){
-      const b = await body(req); if (!ID.test(b.id || '') || !ID.test(b.who || '') || b.id === b.who) return send(res, 400, { error:'id' });
+      const b = await body(req); if (/^[A-Z2-9]{8}$/.test(b.who || '')) b.who = (db.codes || {})[b.who] || ''; if (!ID.test(b.id || '') || !ID.test(b.who || '') || b.id === b.who) return send(res, 400, { error:'id' });
       const r = db.reports[b.who] || (db.reports[b.who] = { by:[], name:'', at:0 }); if (!r.by.includes(b.id)) r.by.push(b.id); r.by = r.by.slice(-50); r.name = clean(b.name); r.at = Date.now();
       dirty = true; console.log('report', b.who, JSON.stringify(r.name), r.by.length); return send(res, 200, { ok:true });
     }
@@ -163,8 +167,13 @@ http.createServer(async (req, res) => {
       const order = ['dayTurn', 'ta'].includes(url.searchParams.get('order')) ? url.searchParams.get('order') : 'best';
       const rows = Object.entries(db.scores).map(([id, r]) => Object.assign({ id }, r)).filter(r => r[order] > 0).sort((a, b) => b[order] - a[order]).slice(0, 200);
       rows.forEach(r => { const rp = db.reports && db.reports[r.id]; if (rp && rp.by.length >= 3) r.name = 'Player'; });
-      return send(res, 200, rows);
+      // the secret player id stays on the server: rows carry the public friend code, and the asking player's own row is marked
+      const asker = url.searchParams.get('id') || '';
+      return send(res, 200, rows.map(r => Object.assign(r, { me:r.id === asker, id:social.player(r.id).code })));
     }
+    { const sb = req.method === 'POST' && /^\/api\/(friend|team|claim)$/.test(url.pathname) ? await body(req) : null;
+      const r = social.handle(req.method, url.pathname, Object.fromEntries(url.searchParams), sb, Date.now());
+      if (r){ dirty = true; return send(res, r[0], r[1]); } }
     if (req.method === 'POST' && url.pathname === '/api/save'){
       const b = await body(req); if (!ID.test(b.id || '') || !b.data || typeof b.data !== 'object') return send(res, 400, { error:'bad' });
       const data = {}; Object.keys(b.data).slice(0, 400).forEach(k => { if (/^sekme-[\w-]{1,60}$/.test(k) && typeof b.data[k] === 'string') data[k] = b.data[k].slice(0, 20000); });

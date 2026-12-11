@@ -17,6 +17,20 @@ Bu özellikler oyundaki `API_URL` boş olduğu sürece kapalıdır. Kapalıyken 
 
 Odalar 24 saat sonra veritabanından kendiliğinden silinir.
 
+## Haftalık sıralama, arkadaşlar ve takımlar
+
+Kurallar `server/social.js` dosyasında; sunucu ve oyunun önizleme modu (sunucusuz, örnek verilerle) aynı dosyayı kullanır. Veriler aynı `data.json` dosyasında tutulur.
+
+- **Hafta** pazartesi 00:00 Türkiye saatinde başlar. Sunucu her dakika haftanın dönüp dönmediğine bakar; dönünce ödülleri dağıtır, takım XP'lerini sıfırlar.
+- **Haftalık bireysel sıralama:** haftanın en iyi tek tur skoru (Serbest mod). Ödül: 1. 100, 2. 75, 3. 50, 4–10. 20 elmas.
+- **Haftalık takım sıralaması:** üyelerin o hafta takımdayken kazandığı XP toplamı. İlk 3 takımın her üyesine 50 / 35 / 20 elmas. Ödül için hafta bitiminde en az 3 gündür takımda olmak ve o hafta en az 50 XP katkı yapmak gerekir.
+- **Takım:** kurmak 100 elmas, en fazla 30 üye, ad benzersiz ve küfür filtresinden geçer, logo hazır setten (30 amblem × 8 renk), açık ya da onaylı. Lider ve isteğe bağlı yardımcı; kapalı takımda istekleri ikisi onaylar. Lider ayrılınca yardımcı, yoksa en eski üye lider olur; son üye çıkınca takım kapanır. Takımdan ayrılan 24 saat yeni takıma giremez. Takım adı 3 kişi tarafından şikâyet edilirse gizlenir.
+- **Arkadaşlar:** her oyuncunun 8 haneli açık bir arkadaş kodu vardır (gizli oyuncu kimliği hiçbir listede görünmez). Koda istek gönderilir, en fazla 100 arkadaş. Engellenen kişi istek ve davet gönderemez.
+- **Hile koruması:** haftalık tur skoru en fazla 3000; haftalık XP, son gönderimden bu yana geçen süreye göre sınırlıdır.
+- Ödüller oyuncu oyuna girince "Haftalık ödülün hazır" kutusunda çıkar; "Al" denince elmas eklenir (bir kez).
+
+Uç noktalar: `GET /api/me`, `GET /api/week`, `GET /api/teams`, `GET /api/team`, `POST /api/friend`, `POST /api/team`, `POST /api/claim`.
+
 ## Neden bir alan adı gerekiyor?
 
 Android uygulamaları yalnızca **HTTPS** adreslerine bağlanır. HTTPS sertifikası almak için bir alan adı gerekir; çıplak IP adresiyle (84.46.241.81) olmaz. Şu an ücretsiz `84-46-241-81.sslip.io` adresi kullanılıyor (kayıt gerekmez, IP'ye kendiliğinden gider). Diğer seçenekler:
@@ -165,7 +179,7 @@ Sonra yeni sürüm derle. Oyunda:
 
 ## 5. Gizlilik ve Play Console
 
-Bu özellik açıldığında oyun şu verileri senin sunucuna gönderir: rastgele bir oyuncu kimliği, oyuncunun yazdığı takma ad, rekorlar, düello sırasında anlık skor ve (yedek alındığında) oyun ilerlemesi. Yayına almadan önce:
+Bu özellik açıldığında oyun şu verileri senin sunucuna gönderir: rastgele bir oyuncu kimliği, oyuncunun yazdığı takma ad, rekorlar, haftalık skor ve XP, arkadaş listesi, takım adı/açıklaması, düello sırasında anlık skor ve (yedek alındığında) oyun ilerlemesi. Yayına almadan önce:
 
 - Gizlilik politikasına (`privacy/index.html`) bu bölümü ekle.
 - Play Console → **Veri güvenliği** formunda "Uygulama etkinliği / oyun ilerlemesi" ve "Kullanıcı kimlikleri (takma ad)" verilerinin toplandığını, şifreli aktarıldığını ve silme isteği yapılabileceğini işaretle.
