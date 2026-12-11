@@ -5664,7 +5664,7 @@ async function buyPack(pk){
 /* ---------- Ad breaks: only between runs (see adDue); real ads in the Android app, a placeholder elsewhere ---------- */
 // Google's test units per platform; replace with the real units of each AdMob app before release
 const ADMOB = PLATFORM === 'ios' ? { interstitial:'ca-app-pub-7694350832593138/2998153567', reward:'ca-app-pub-7694350832593138/8964796119', testing:false }
-  : { interstitial:'ca-app-pub-3940256099942544/1033173712', reward:'ca-app-pub-3940256099942544/5224354917', testing:true };
+  : { interstitial:'ca-app-pub-7694350832593138/2908959583', reward:'ca-app-pub-7694350832593138/5655763611', testing:false };
 /* the only interstitial comes between runs: never in a player's first day or first 3 runs, at most once every 3 minutes, never with "remove ads" */
 const AD_GAP = 3 * 60 * 1000, AD_FREE_RUNS = 3, AD_FREE_MS = 24 * 3600 * 1000;
 if (!ls.get('sekme-born', 0)) ls.set('sekme-born', Date.now());
