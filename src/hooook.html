@@ -479,8 +479,9 @@ body.atlas-open .homeb{visibility:hidden}header > .purse{justify-self:end;grid-c
 .atl-scroll::-webkit-scrollbar{display:none}
 .atl-note{margin:6px auto 0;max-width:420px;text-align:center;font:700 .8rem/1.35 var(--display);background:#0e4a50;border:2px solid rgba(255,255,255,.5);border-radius:14px;padding:8px 12px}
 .road{position:relative;flex:none;margin:4px 0 8px;overflow:hidden}
-.atl-sea,.atl-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
-.atl-sea{z-index:0}.atl-sky{z-index:2}
+/* the two living layers sit inside the road and scroll with it, so they never lag behind the islands */
+.atl-sea,.atl-sky{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none;display:block;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+.atl-sea{z-index:0}.atl-sky{z-index:60}
 .decos{position:absolute;inset:0;pointer-events:none}
 .dc{position:absolute;display:block;pointer-events:none}
 .dc-isle{width:calc(var(--iw) * .34 * var(--s));aspect-ratio:80/64;transform:translate(-50%,-50%)}.dc-isle svg{width:100%;height:100%;display:block}
@@ -542,6 +543,8 @@ header > .purse span{color:#fff}
 .gamerods{position:absolute;inset-inline-start:50px;top:50%;transform:translateY(-50%);z-index:2;height:36px;min-height:36px;min-width:72px;padding:0 10px 0 7px;font-size:.92rem}
 .gamerods:active{transform:translateY(-50%) scale(.95)}
 body.atlas-open .gamerods{display:none}
+/* the rods pill is not shown during a run on any platform: the hearts already say how the rod is doing */
+.gamerods{display:none!important}
 @media (max-width:899px){.stats{grid-template-columns:minmax(126px,1fr) auto minmax(0,1fr)!important;column-gap:6px!important}.stats .mapnm{font-size:.94rem;padding-inline:10px}}
 @media (max-width:380px){.stats{grid-template-columns:122px minmax(0,1fr) auto!important;column-gap:4px!important}.stats .mapnm{font-size:.84rem;padding-inline:8px;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}.stats .hearts{gap:1px!important}.stats .hearts svg:not(.rod){width:19px!important;height:19px!important}}
 @media (min-width:900px){.gamerods{top:0;transform:none}}
@@ -672,6 +675,9 @@ button.pfc{cursor:pointer}button.pfc:active{transform:translateY(2px)}
 .buy{box-shadow:var(--sh2);font-family:var(--display);font-weight:700}
 .card{box-shadow:var(--sh)}
 .toast{font-family:var(--display);font-weight:700;border-radius:12px}
+.midhint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;width:max-content;max-width:calc(100% - 48px);text-align:center;padding:10px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--yellow);box-shadow:3px 3px 0 var(--ink);font:800 .95rem/1.25 var(--display);color:var(--ink);opacity:0}
+.midhint.go{animation:midHint 3s ease forwards}
+@keyframes midHint{0%{opacity:0;transform:translate(-50%,-40%) scale(.92)}10%,78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-58%) scale(1)}}
 .shop h2,.sheet h2,.over h2,.up b,.card b{font-family:var(--display);font-weight:700;font-stretch:normal}
 
 /* five tabs (ranks, today, badges, quests, events): separate rounded buttons in three columns */
@@ -1501,6 +1507,7 @@ html.ios .mc-x{top:9%;right:3.2%;width:40px;box-shadow:0 3px 0 rgba(14,32,51,.45
     <canvas id="cv" dir="ltr" aria-label="Oyun alanı" data-ta="canvas"></canvas>
     <div class="vsbar" id="vsBar" aria-live="polite" hidden></div>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="midhint" id="midHint" role="status" aria-live="polite" hidden></div>
     <div class="layer" id="layer" hidden></div>
   </div>
   <div class="bar">
@@ -2593,7 +2600,7 @@ function newGame(m, fresh, opt){
   attachRng(S); parts.length = 0; floats.length = 0; fx.length = 0; $('layer').hidden = true; shownLives = -1;
   S.lives = 1; S.hearts = HEARTS_PER_ROD; S.paid = false;
   { const sh = upv('shield'); if (sh){ S.shield = sh; S.cards.shield = sh; } }
-  nextTurn(true); refreshRivals(); renderHud(); renderDeck(); renderControls();
+  nextTurn(true); refreshRivals(); renderHud(); renderDeck(); renderControls(); midHint(T('deck_empty'));
 }
 function hpFor(t){ return Math.round(t * Math.pow(1.03, t) * (t > 40 ? Math.pow(1.045, t - 40) : 1)); }
 /* After round 40 creature health gets an extra growth on top of the early curve, and that used to be a wall.
@@ -3735,9 +3742,12 @@ const SPR = {}, spr = k => { let im = SPR[k]; if (!im){ im = SPR[k] = new Image(
 /* the living sea of the map screen: waves, sparkles and splashes under the islands; birds, dragons, balloons and clouds over them */
 function atlasLife(el, road, IW, cx, cy){
   if (SET.calm) return;
-  const sea = el.querySelector('.atl-sea'), sky = el.querySelector('.atl-sky'), a = sea.getContext('2d'), b = sky.getContext('2d'); let cw = 0, ch = 0, dpr = 1;
-  // soft waves, birds and clouds: 1.25x is sharp enough and the two full-screen layers cost far less to fill each frame than 2x
-  const size = () => { dpr = Math.min(1.25, devicePixelRatio || 1); cw = el.clientWidth; ch = el.clientHeight; for (const c of [sea, sky]){ c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); } };
+  const sea = road.querySelector('.atl-sea'), sky = road.querySelector('.atl-sky'), sc = el.querySelector('.atl-scroll'), a = sea.getContext('2d'), b = sky.getContext('2d'); let cw = 0, ch = 0, vh = 0, dpr = 1, at = -1e9;
+  // the layers live inside the road and scroll with it natively (drawing them over the scroller from script lagged a frame behind on phones,
+  // so the animals jumped against the islands). Each layer is twice the view tall and moves only when the view nears its edge.
+  // 1.25x is sharp enough for soft waves, birds and clouds and costs far less to fill each frame than 2x
+  const size = () => { dpr = Math.min(1.25, devicePixelRatio || 1); cw = road.clientWidth; vh = sc.clientHeight || el.clientHeight; ch = Math.min(road.clientHeight, Math.round(vh * 2));
+    for (const c of [sea, sky]){ c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); c.style.height = ch + 'px'; } at = -1e9; };
   size(); addEventListener('resize', size);
   const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const acts = []; ATLAS.forEach((m, i) => { (LIFE[m.id] || []).forEach((k, j) => acts.push({ k, i, r:rnd(i * 7 + j * 3 + 1), r2:rnd(i * 11 + j * 5 + 2), sea:LIFE_SEA.has(k) })); if (i % 3 === 2 && !(LIFE[m.id] || []).includes('gull')) acts.push({ k:'gull', i, r:rnd(i * 5), r2:rnd(i * 9), sea:false }); });
@@ -3752,8 +3762,10 @@ function atlasLife(el, road, IW, cx, cy){
     g.fillStyle = '#dcefff'; g.fillRect(x - w * .45, y + w * .12, w * .9, w * .1); g.restore(); };
   const frame = now => {
     if (!el.isConnected){ removeEventListener('resize', size); return; } requestAnimationFrame(frame);
-    const t = now / 1000, er = el.getBoundingClientRect(), rr = road.getBoundingClientRect(), ox = rr.left - er.left, oy = rr.top - er.top, W = rr.width, y0 = -oy - 120, y1 = -oy + ch + 120;
-    for (const g of [a, b]){ g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cw, ch); g.translate(ox, oy); }
+    const t = now / 1000, W = cw, vy = sc.scrollTop - road.offsetTop;
+    if (vy < at + 60 || vy + vh > at + ch - 60){ at = Math.max(0, Math.min(road.clientHeight - ch, Math.round(vy - (ch - vh) / 2))); sea.style.transform = sky.style.transform = `translateY(${at}px)`; }
+    const y0 = Math.max(at, vy - 120) - 40, y1 = Math.min(at + ch, vy + vh + 120) + 40;
+    for (const g of [a, b]){ g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cw, ch); g.translate(0, -at); }
     // sea: drifting wave marks and twinkles
     a.lineCap = 'round'; const cs = 64, r0 = Math.floor(y0 / cs);
     for (let r = r0; r * cs < y1; r++) for (let c = -1; c * cs < W + cs; c++){ const sd = rnd(r * 97 + c * 13), x = c * cs + sd * cs + Math.sin(t * .6 + sd * 9) * 7, y = r * cs + rnd(r * 7 + c * 31) * cs;
@@ -3824,13 +3836,13 @@ function openAtlas(){
   const deco = Array.from({ length:N }, (_, i) => { const r = i % 2, y = ys(i) + GAP * .25, k = (i * 7 + 3) % 4;
     return `<i class="dc dc-isle" style="left:${r ? 3 : 97}%;top:${Math.round(y)}px;--s:${(.6 + ((i * 37) % 5) / 12).toFixed(2)}">${ISLET[k]}</i>`; }).join('');
   const el = document.createElement('div'); el.id = 'atlas'; el.className = 'atl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('at_h'));
-  el.innerHTML = `<canvas class="atl-sea" aria-hidden="true"></canvas><div class="atl-scroll"><p class="atl-note">${T('rm_note')}</p><div class="road" style="height:${H}px;--iw:${IW}px;--ih:${IH}px"><div class="decos" aria-hidden="true">${deco}</div><svg class="rpath" aria-hidden="true"><path class="rp1"/><g class="bridges"></g></svg>${ATLAS.map(node).join('')}</div></div><canvas class="atl-sky" aria-hidden="true"></canvas>`;
+  el.innerHTML = `<div class="atl-scroll"><p class="atl-note">${T('rm_note')}</p><div class="road" style="height:${H}px;--iw:${IW}px;--ih:${IH}px"><canvas class="atl-sea" aria-hidden="true"></canvas><div class="decos" aria-hidden="true">${deco}</div><svg class="rpath" aria-hidden="true"><path class="rp1"/><g class="bridges"></g></svg>${ATLAS.map(node).join('')}<canvas class="atl-sky" aria-hidden="true"></canvas></div></div>`;
   document.body.appendChild(el); document.body.classList.add('atlas-open'); homeNav();
   const sc = el.querySelector('.atl-scroll'), road = el.querySelector('.road'); let shown = '';
   // the map in view colours the top bar and the tabs
   const theme = i => { const m = ATLAS[i]; if (!m || m.id === shown) return; shown = m.id; el.style.setProperty('--c', m.color); document.body.style.setProperty('--mc', m.color); };
-  const nearest = () => { const r = sc.getBoundingClientRect(), mid = r.top + r.height * .5; let best = 0, bd = 1e9;
-    el.querySelectorAll('.rn').forEach(n => { const b = n.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - mid); if (d < bd){ bd = d; best = +n.dataset.i; } }); return best; };
+  const nearest = () => { const mid = sc.scrollTop + sc.clientHeight / 2 - road.offsetTop; let best = 0, bd = 1e9;
+    for (let i = 0; i < N; i++){ const d = Math.abs(ys(i) + IH / 2 - mid); if (d < bd){ bd = d; best = i; } } return best; };
   let raf = 0; sc.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; theme(nearest()); }); }, { passive:true });
   const close = closeAtlas;
   // the home screen sits between the app's own header and tabs; the road takes the game area's width
@@ -5873,6 +5885,9 @@ function landSplash(x){ if (SET.calm || LITE || parts.length > 200) return; cons
 function hitSpark(ball){ if (SET.calm || LITE || parts.length > 220) return; const now = performance.now(); if (now - sparkT < 16) return; sparkT = now; const hot = HOT_MAPS.has(WORLD);
   for (let i = 0; i < 3; i++){ const a = Math.atan2(ball.vy, ball.vx) + (Math.random() - .5) * 1.4, s = 160 + Math.random() * 200; parts.push({ x:ball.x, y:ball.y, vx:Math.cos(a) * s, vy:Math.sin(a) * s, life:.16 + Math.random() * .12, c:hot ? '#ffd23f' : '#fffbe8', sz:1.6 + Math.random() * 1.4, dr:5, st:1 }); } }
 let toastT = 0;
+// a one-off hint in the middle of the board when a run starts; it fades away by itself
+let midT = 0;
+function midHint(t){ const el = $('midHint'); if (!el) return; el.textContent = t; el.hidden = false; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); clearTimeout(midT); midT = setTimeout(() => { el.hidden = true; el.classList.remove('go'); }, 3000); }
 function toast(t, ms){ const el = $('toast'); el.textContent = t; el.hidden = false; el.style.opacity = '1'; clearTimeout(toastT); toastT = setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.hidden = true, 300); }, ms || 1600); }
 
 /* ---------- Colors: block value ramp, cool to hot ---------- */
@@ -7610,7 +7625,7 @@ function renderDeck(){
   if (S.mode === 'free' && S.ev && ls.get('sekme-runs', 0) >= 2) for (const id of [].concat(S.ev)){ const E = EVENTS.find(e => e.id === id); if (E){ const c = document.createElement('button'); c.type = 'button'; c.className = 'chip evchip'; c.innerHTML = `<i>${svg(E.ic)}</i><span class="nm">${T('ev_' + E.id)}</span>`; c.addEventListener('click', () => toast(`${T('ev_' + E.id)}: ${T('ev_' + E.id + '_d')}`, 2600)); d.appendChild(c); } }
   if (S.fb && S.fb.pw){ const pw = S.fb.pw, f = fisherOf(S.fisher || selId()), c = document.createElement('button'); c.type = 'button'; c.className = 'chip capchip'; c.style.setProperty('--cc', PW[pw.k].col);
     c.setAttribute('aria-label', `${T('pi_cap')}: ${T('pw_' + PW[pw.k].id)} · ${pwTxt(pw.k, pw.l)}`); c.innerHTML = `<i><img alt="" src="${charThumb(f)}" draggable="false"></i><span class="nm">${T('pw_' + PW[pw.k].id)}</span>`; c.addEventListener('click', openPowers); d.appendChild(c); }
-  if (!ks.length){ const e = document.createElement('span'); e.className = 'empty'; e.textContent = T('deck_empty'); d.appendChild(e); return; }
+  if (!ks.length) return;
   ks.forEach(k => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.setAttribute('aria-label', `${CARDS[k].name}: ${CARDS[k].desc(S.cards[k])}`); c.innerHTML = `<i>${svg(k)}</i><span class="nm">${CARDS[k].name}</span>${CARDS[k].max > 1 ? `<b>${S.cards[k]}</b>` : ''}`; c.style.setProperty('--cc', CARDS[k].color); c.addEventListener('click', openPowers); d.appendChild(c); });
 }
 function renderControls(){
