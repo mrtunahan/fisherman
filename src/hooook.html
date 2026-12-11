@@ -1321,6 +1321,12 @@ html[data-world="space"] .mapnm.low{background-color:var(--pink);background-imag
 .dmap.soon img{filter:grayscale(1) brightness(.85)}
 .dmap.soon span{color:#4f4a40}
 .dmap small{position:absolute;top:4px;inset-inline-end:4px;padding:2px 6px;border-radius:999px;background:#1d2a44;color:#fff;font:800 10px/1.2 var(--display);text-transform:uppercase}
+/* duel maps: one row that slides left and right, the next card peeking in at the edge */
+.dmaps{display:flex!important;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:4px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;padding:4px 4px 8px;margin-inline:-4px;scrollbar-width:none}
+.dmaps::-webkit-scrollbar{display:none}
+.dmaps .dmap{flex:0 0 42%;max-width:170px;scroll-snap-align:start}
+@media (min-width:600px){.dmaps .dmap{flex-basis:30%}}
+.dmaps .dmap span{min-height:2.3em;display:grid;place-items:center}
 @media (max-width:360px){.dmode{grid-template-columns:minmax(0,1fr)}.dmb{flex-direction:row;min-height:42px}}
 /* event badges: drawn like the game, with a tag saying what each does */
 .evlist .evcard > i{position:relative;overflow:visible!important;background-color:#fdf3dc!important;background-image:radial-gradient(circle at 50% 38%,#fffaf0,#f3e2b8)!important;box-shadow:inset 0 0 0 4px var(--ea),0 3px 0 var(--ink)!important}
@@ -5701,6 +5707,8 @@ function duelBox(){
     <div class="dopts" id="dPl"><label for="dMax">${T('dm_max_p')}</label><div class="dstep"><button type="button" data-d="-1" aria-label="−">−</button><input id="dMax" type="number" inputmode="numeric" min="${DR_P.lo}" max="${DR_P.hi}" step="1" value="${cfg.max}" dir="ltr"><button type="button" data-d="1" aria-label="+">+</button></div><span class="dunit">${T('lv_u_players')}</span></div>
     <p class="dlab">${T('lb_map')}</p><div class="dmaps" role="group" aria-label="${T('lb_map')}">${ATLAS.map(mapBtn).join('')}</div>
     <button type="button" class="ctl primary dsend" id="duelNew">${DM_IC.far}<span>${T('lv_create')}</span></button>${recH}`;
+  // the chosen map slides into view in the row of maps
+  requestAnimationFrame(() => { const row = box.querySelector('.dmaps'), on = row && row.querySelector('.dmap[aria-pressed="true"]'); if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - 4; });
   const live = () => ({ w:dw, max:cfg.max, dm:cfg.dm, n:cfg.dm === 'rounds' ? cfg.n : 0, secs:cfg.dm === 'time' ? Math.round(cfg.min * 60) : 0 });
   const desc = () => { box.querySelector('#dmD').textContent = dmDesc(live()); ls.set('sekme-duelcfg2', cfg); };
   const draw = () => {
@@ -5714,7 +5722,7 @@ function duelBox(){
     desc();
   };
   box.querySelectorAll('.dmb').forEach(b => b.addEventListener('click', () => { cfg.dm = b.dataset.m; draw(); }));
-  box.querySelectorAll('.dmap').forEach(b => b.addEventListener('click', () => { if (b.disabled) return; dw = b.dataset.w; box.querySelectorAll('.dmap').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); }));
+  box.querySelectorAll('.dmap').forEach(b => b.addEventListener('click', () => { if (b.disabled) return; dw = b.dataset.w; box.querySelectorAll('.dmap').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); b.scrollIntoView({ behavior:SET.calm ? 'auto' : 'smooth', block:'nearest', inline:'center' }); }));
   { const pl = box.querySelector('#dMax'), setP = v => { cfg.max = clampP(v); pl.value = cfg.max; ls.set('sekme-duelcfg2', cfg); };
     box.querySelectorAll('#dPl .dstep button').forEach(b => b.addEventListener('click', () => setP(cfg.max + +b.dataset.d)));
     pl.addEventListener('change', () => setP(pl.value)); }
