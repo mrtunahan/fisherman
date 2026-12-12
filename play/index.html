@@ -6347,7 +6347,13 @@ function openBoard(){
     // tab labels too: one line, a little smaller when a long word would spill out of its box
     document.querySelectorAll('#layer .tabs > button').forEach(b => { b.style.fontSize = ''; b.style.whiteSpace = 'nowrap'; b.style.overflowWrap = 'normal'; let f = parseFloat(getComputedStyle(b).fontSize); while (b.scrollWidth > b.clientWidth + 1 && f > 10){ f -= .5; b.style.fontSize = f + 'px'; } if (b.scrollWidth > b.clientWidth + 1){ b.style.whiteSpace = 'normal'; b.style.overflowWrap = 'anywhere'; } }); };
   /* the close X lives outside the card: lift it out of the sheet into the layer */
-  const xOut = () => { const L = $('layer'), x = L.querySelector('.sheet .xclose'); if (x){ L.querySelectorAll(':scope > .xclose').forEach(o => o.remove()); L.appendChild(x); } const on = !L.hidden && !!L.querySelector(':scope > .xclose'); L.classList.toggle('xl', on); document.body.classList.toggle('xopen', on); };
+  const xOut = () => { const L = $('layer'), x = L.querySelector('.sheet .xclose'); if (x){ L.querySelectorAll(':scope > .xclose').forEach(o => o.remove()); L.appendChild(x); } const on = !L.hidden && !!L.querySelector(':scope > .xclose'); L.classList.toggle('xl', on); document.body.classList.toggle('xopen', on); if (on){ xPlace(); setTimeout(xPlace, 280); } };
+  /* pinned just above the card's top corner, wherever the card sits (a short card is centred, a tall one fills the screen) */
+  const xPlace = () => { const L = $('layer'), x = L.querySelector(':scope > .xclose'), sh = L.querySelector(':scope > .sheet'); if (!x || !sh || L.hidden) return;
+    const lr = L.getBoundingClientRect(), r = sh.getBoundingClientRect(), rtl = document.documentElement.dir === 'rtl';
+    x.style.top = Math.max(4, r.top - lr.top + L.scrollTop - 48) + 'px'; x.style.insetInlineEnd = 'auto'; x.style.insetInlineStart = 'auto';
+    x.style.left = Math.round((rtl ? r.left : r.right - 40) - lr.left) + 'px'; };
+  addEventListener('resize', () => requestAnimationFrame(xPlace));
   new MutationObserver(() => { xOut(); if (!q) q = requestAnimationFrame(fit); }).observe($('layer'), { childList:true, subtree:true, attributes:true, attributeFilter:['hidden'] }); addEventListener('resize', () => { if (!q) q = requestAnimationFrame(fit); }); }
 /* ---------- Diamonds: bought with real money in the Android app (Google Play Billing via RevenueCat), exchanged for gold ---------- */
 // RevenueCat public keys, one per store (docs/ANDROID.md, docs/IOS.md)
