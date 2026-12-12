@@ -1559,6 +1559,88 @@ html.ios .mc-ic,html.ios .mc-buy svg{display:none}
   html.ios .bossbrand .bturn{height:34px;padding-inline:16px 12px}
   html.ios .bossbrand .bturn b{font-size:1.35rem}
 }
+/* ---------- Headers with a back button: back on the left, everything else flows to its right ---------- */
+#layer .top.bk{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important}
+#layer .top.bk > .lbback{flex:none;align-self:center}
+#layer .top.bk .ttl{flex:1 1 auto;min-width:0;text-align:start!important}
+#layer .top.bk h2{text-align:start}
+#layer .top.bk h2::after{margin-inline:0!important;width:56px!important}
+#layer .top.bk .note{justify-content:flex-start!important}
+#layer .top.bk .note::before,#layer .top.bk .note::after{display:none}
+#layer .top.bk .wallet{flex:none;margin-inline-start:auto}
+/* ---------- Profile header: back, picture and name in one row ---------- */
+#layer .profile .pfhead{display:flex!important;align-items:center!important;gap:10px}
+#layer .profile .pfhead > .lbback{align-self:center!important;flex:none}
+#layer .profile .pfav{flex:none;width:72px;height:72px}
+#layer .profile .pfwho{flex:1 1 auto;min-width:0;display:flex;flex-direction:row;align-items:center}
+#layer .profile .pfname{flex:1;min-width:0;justify-content:flex-start;gap:8px;padding:6px 6px 6px 14px;border-radius:14px;background-color:#1d2a44;background-image:linear-gradient(#25406e,#14243a);border:2px solid #d9a93a;box-shadow:0 0 0 2px #14243a,0 4px 0 2px #0b1526;position:relative;overflow:hidden}
+[dir="rtl"] #layer .profile .pfname{padding:6px 14px 6px 6px}
+#layer .profile .pfname::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);background-size:250% 100%;animation:pbsh 4.5s linear infinite;pointer-events:none}
+#layer .profile .pfwho h2{flex:1;min-width:0;text-align:start;color:#fff;font:900 1.3rem/1.1 var(--display);text-shadow:0 2px 0 rgba(0,0,0,.35);letter-spacing:.02em}
+#layer .profile .pfnedit{width:40px;height:40px;flex:none;border-radius:50%;border:2px solid #d9a93a;background:#fff3c4;color:var(--navy);position:relative;z-index:1}
+#layer .profile .pfnin{flex:1;min-width:0;width:100%;font:800 1rem var(--display);padding:6px 10px;border-radius:10px;border:2px solid #d9a93a}
+#layer .profile .pfwho h2{white-space:nowrap!important;overflow-wrap:normal!important;hyphens:none;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:360px){#layer .profile .pfhead{gap:7px}#layer .profile .pfav{width:56px;height:56px}#layer .profile .pfwho h2{font-size:1.05rem}#layer .profile .pfname{padding-inline-start:10px;gap:4px}#layer .quests .qst{grid-template-columns:36px minmax(0,1fr) auto;gap:6px 8px;padding:8px}.qring{width:36px;height:36px}.qring b{width:26px;height:26px}#layer .quests .qst > em{min-width:44px;padding:4px}}
+@media (max-width:340px){#layer .profile .pfav{width:48px;height:48px}#layer .profile .pfav .pfed{display:none}#layer .profile .pfhead{gap:6px}#layer .profile .pfname{padding:3px 3px 3px 8px}#layer .profile .pfnedit{width:40px;height:36px;border-radius:12px}}
+/* ---------- Progress bar: gold fill that grows in, a moving shine, a glowing tip and the count on top ---------- */
+.pb{position:relative;height:18px;border-radius:999px;background:linear-gradient(#e6d6b4,#f8f0de);border:2px solid var(--brown);box-shadow:inset 0 2px 3px rgba(80,50,20,.28);overflow:hidden;min-width:0}
+.pb > i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--p);border-radius:999px;overflow:hidden;background:linear-gradient(180deg,#ffe98f,#f2b82c 55%,#d4870f);box-shadow:inset 0 -2px 0 rgba(140,80,0,.35),inset 0 2px 0 rgba(255,255,255,.65);animation:pbfill 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 90ms + 120ms)}
+.pb > i::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);background-size:220% 100%;animation:pbsh 2.4s linear infinite}
+.pb.on::after{content:"";position:absolute;top:50%;inset-inline-start:calc(var(--p) - 7px);width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff;box-shadow:0 0 6px 3px rgba(255,236,150,.95);animation:pbtip 1.6s ease-in-out infinite,pbin .3s both;animation-delay:0s,calc(var(--i,0) * 90ms + 1s)}
+.pb > s{position:relative;z-index:1;display:block;text-align:center;text-decoration:none;font:900 .66rem/14px var(--display);color:var(--navy);text-shadow:0 0 3px #fff,0 0 3px #fff,0 1px 0 #fff;letter-spacing:.02em;white-space:nowrap}
+.pb.ok > i{background:linear-gradient(180deg,#8be596,#22a344 60%,#15803d)}
+.pb.ok > s{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4),0 0 3px rgba(0,0,0,.3)}
+@keyframes pbfill{from{width:0}}
+@keyframes pbsh{from{background-position:160% 0}to{background-position:-60% 0}}
+@keyframes pbtip{50%{transform:scale(1.5);opacity:.7}}
+@keyframes pbin{from{opacity:0}}
+/* ---------- Quests: navy ribbons, a ring per quest, reward tokens and a bonus chest ---------- */
+#layer .quests{gap:10px}
+#layer .quests .qhd,#layer .quests .qsec h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 0;padding:7px 12px;border-radius:12px;background-color:#1d2a44;background-image:linear-gradient(#25406e,#14243a);border:2px solid #d9a93a;box-shadow:0 0 0 2px #14243a,0 4px 0 2px #0b1526;color:#fff;font:900 .9rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+#layer .quests .qhd small,#layer .quests .qsec h3 small{background-color:#33466b!important;display:inline-flex;align-items:center;gap:4px;flex:none;padding:3px 9px;border-radius:999px;background:rgba(255,233,168,.16);border:1px solid rgba(255,233,168,.4);color:#ffe9a8;font:800 .64rem/1 var(--display);text-transform:none;letter-spacing:0}
+#layer .quests .qhd small svg,#layer .quests .qsec h3 small svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4}
+#layer .quests .qsec{gap:10px;margin-top:8px;padding-top:6px;border-top:0}
+#layer .quests .qst{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:6px 10px;align-items:center;padding:9px 10px;border:2px solid var(--brown);border-radius:14px;background:linear-gradient(#fffaf0,#f8ecd0);box-shadow:0 3px 0 var(--brown);overflow:hidden;animation:qin .45s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0) * 70ms)}
+#layer .quests .qst::before{content:none!important;display:none!important}
+#layer .quests .qst > b{grid-column:2;grid-row:1;font:800 .8rem/1.2 var(--display);color:var(--navy);min-width:0;overflow:visible;white-space:normal;text-overflow:clip;overflow-wrap:anywhere;hyphens:auto}
+#layer .quests .qst > .pb{grid-column:2;grid-row:2}
+#layer .quests .qst > em{grid-column:3;grid-row:1/3;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:50px;padding:5px 6px;border:2px solid var(--brown);border-left-width:2px!important;border-inline-start:2px solid var(--brown)!important;border-radius:12px;background:radial-gradient(circle at 50% 30%,#fffaf0,#f3dca6);box-shadow:0 2px 0 var(--brown);font:900 .8rem/1 var(--display);font-style:normal;color:var(--navy)}
+#layer .quests .qst > em svg{width:20px;height:20px}#layer .quests .qst > em svg.coin3{width:22px;height:22px}
+.qring{grid-column:1;grid-row:1/3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;text-decoration:none;background:conic-gradient(#f2b82c calc(var(--p) * 1%),#e3d3ae 0);border:2px solid var(--brown);box-shadow:0 2px 0 var(--brown)}
+.qring b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fffaf0;box-shadow:inset 0 1px 2px rgba(80,50,20,.3);font:900 .64rem/1 var(--display)!important;color:var(--navy)!important}
+.qring.ok{background:radial-gradient(circle at 40% 35%,#8be596,#1f9a3a);border-color:#14632a;box-shadow:0 2px 0 #14632a,0 0 0 0 rgba(34,163,68,.5);animation:qpop .5s cubic-bezier(.2,1.6,.4,1) both,qglow 2.2s ease-out 3}
+.qring.ok b{background:none;box-shadow:none;color:#fff!important;font-size:1.15rem!important;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+#layer .quests .qst.got{background:linear-gradient(#f3fbef,#dff2d6);border-color:#2f6b34;box-shadow:0 3px 0 #2f6b34}
+#layer .quests .qst.got::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);background-size:250% 100%;animation:pbsh 1.4s ease-out .4s 1 both;pointer-events:none}
+#layer .quests .qst.got > b{color:#1d5a26}
+#layer .quests > .note,#layer .quests .qsec > .note{display:none}
+.qchest{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px dashed #b88a3a;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(242,184,44,.08) 0 8px,transparent 8px 16px),#fff6dd;animation:qin .45s cubic-bezier(.2,.9,.3,1.2) .25s both}
+.qchest > i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fffbe8,#f2b82c);border:2px solid var(--brown);box-shadow:0 2px 0 var(--brown)}
+.qchest > i svg{width:22px;height:22px;color:#1aa3e8}
+.qchest > span{flex:1;min-width:0;display:grid;gap:5px}
+.qchest b{font:800 .74rem/1.2 var(--display);color:var(--navy)}
+.qchest em{display:flex;gap:4px}
+.qchest em u{flex:1;max-width:44px;height:7px;border-radius:999px;background:#e3d3ae;border:1.5px solid #b88a3a}
+.qchest em u.on{background:linear-gradient(#ffe98f,#f2b82c);border-color:var(--brown);box-shadow:0 0 6px rgba(242,184,44,.8)}
+.qchest.ok{border-style:solid;border-color:#2f6b34;background:#eaf7e4}
+.qchest.ok > i{background:radial-gradient(circle at 40% 35%,#8be596,#1f9a3a);border-color:#14632a;animation:qbob 1.8s ease-in-out infinite}
+.qchest.ok > i svg{color:#fff}
+.qchest.ok em u{background:linear-gradient(#8be596,#22a344);border-color:#14632a;box-shadow:none}
+/* ---------- Events: tinted cards in the event's colours, the same bar in those colours ---------- */
+#layer .evlist .evcard{background-image:linear-gradient(170deg,color-mix(in srgb,var(--ea) 18%,#fffaf0),#fdf6e3 55%)!important;animation:qin .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0) * 90ms)}
+#layer .evlist .evcard > i{animation:qbob 3s ease-in-out infinite;animation-delay:calc(var(--i,0) * -1s)}
+#layer .evlist .evp{gap:8px;margin-top:8px}
+#layer .evlist .evp .pb{flex:1;border-color:color-mix(in srgb,var(--eb) 70%,#000)}
+#layer .evlist .evp .pb > i{background:linear-gradient(180deg,color-mix(in srgb,var(--ea) 55%,#fff),var(--ea) 50%,var(--eb))}
+#layer .evlist .evp .pb.ok > i{background:linear-gradient(180deg,#8be596,#22a344 60%,#15803d)}
+#layer .evlist .evp .pb.on::after{box-shadow:0 0 6px 3px color-mix(in srgb,var(--ea) 70%,#fff)}
+#layer .evlist .evcard.got::after{animation:qpop .5s cubic-bezier(.2,1.6,.4,1) .4s both}
+@keyframes qin{from{opacity:0;transform:translateY(12px) scale(.97)}}
+@keyframes qpop{from{transform:scale(.3);opacity:0}}
+@keyframes qglow{0%{box-shadow:0 2px 0 #14632a,0 0 0 0 rgba(34,163,68,.55)}100%{box-shadow:0 2px 0 #14632a,0 0 0 12px rgba(34,163,68,0)}}
+@keyframes qbob{50%{transform:translateY(-3px)}}
+.nomo .pb *,.nomo .pb::after,.nomo .qring,.nomo #layer .quests .qst,.nomo #layer .quests .qst::after,.nomo .qchest,.nomo .qchest *,.nomo #layer .evlist .evcard,.nomo #layer .evlist .evcard > i,.nomo #layer .evlist .evcard::after,.nomo #layer .profile .pfname::after{animation:none!important}
+@media (prefers-reduced-motion:reduce){.pb *,.pb::after,.qring,#layer .quests .qst,#layer .quests .qst::after,.qchest,.qchest *,#layer .evlist .evcard,#layer .evlist .evcard > i,#layer .evlist .evcard::after,#layer .profile .pfname::after{animation:none!important}}
 </style>
 
 <div class="app">
@@ -2635,7 +2717,8 @@ const todayLabel = () => new Date().toLocaleDateString(LOCALE[LANG], { day:'nume
 /* ---------- Sound: small synth, started on first touch ---------- */
 const PENTA = [0, 2, 4, 7, 9];
 const SET = Object.assign({ snd:ls.get('sekme-sound', true), vib:true, calm:!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), auto:true, music:true }, ls.get('sekme-set', {}));
-const saveSet = () => ls.set('sekme-set', SET);
+const motionSync = () => document.documentElement.classList.toggle('nomo', !!SET.calm); motionSync();
+const saveSet = () => { ls.set('sekme-set', SET); motionSync(); };
 const buzz = p => { if (SET.vib && navigator.vibrate) try{ navigator.vibrate(p); }catch(e){} };
 let actx = null, soundOn = SET.snd, lastHit = 0;
 function audio(){ if (!soundOn) return null; try{ if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); }catch(e){ return null; } return actx; }
@@ -3018,7 +3101,7 @@ function openShop(tab){
   const sh = document.createElement('div'); sh.dataset.nav = 'shop'; sh.className = 'sheet shop ws parch';
   const draw = () => {
     const tabs = [['up', T('tab_up')], ['fish', T('tab_fish')], ['skin', T('tab_skin')], ['gems', T('tab_gems')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${shopTab === k}">${n}</button>`).join('');
-    sh.innerHTML = `<div class="top"><button type="button" class="lbback" id="shopClose" aria-label="${T('go_back')}">${svg('back')}</button><div class="ttl"><h2>${T('shop_h')}</h2><p class="note">${T('shop_note')}</p></div><div class="wallet"><span class="wv">${COIN}<span>${fmtN(wallet)}</span></span><span class="wv gemv">${svg('gem')}<span>${fmtN(gems)}</span></span></div></div>
+    sh.innerHTML = `<div class="top bk"><button type="button" class="lbback" id="shopClose" aria-label="${T('go_back')}">${svg('back')}</button><div class="ttl"><h2>${T('shop_h')}</h2><p class="note">${T('shop_note')}</p></div><div class="wallet"><span class="wv">${COIN}<span>${fmtN(wallet)}</span></span><span class="wv gemv">${svg('gem')}<span>${fmtN(gems)}</span></span></div></div>
       <div class="tabs" role="group">${tabs}</div><div class="ups"></div><p class="note" id="shopInfo"></p>
       ${S.phase === 'over' || S.turn <= 1 ? `<div class="acts"><button class="ctl primary" type="button" id="shopPlay">${T('new_game')}</button></div>` : ''}`;
     sh.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { shopTab = b.dataset.tab; draw(); }));
@@ -4610,12 +4693,15 @@ function evProg(id, v, max){
 const qSaveT = {};
 function qSaveSoon(per){ clearTimeout(qSaveT[per]); qSaveT[per] = setTimeout(() => { if (per === 'e') ls.set('sekme-evg', EVG); else ls.set(QP[per].key, QPS[per]); }, 400); }
 const leftTxt = ms => T('q_left', { d:Math.floor(ms / 864e5), h:Math.floor(ms / 3.6e6) % 24 });
+const pbar = (p, n, done) => { const f = Math.min(100, n ? p / n * 100 : 0); return `<div class="pb${done ? ' ok' : ''}${f > 0 && !done ? ' on' : ''}" style="--p:${f.toFixed(1)}%" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${Math.min(p, n)}"><i></i><s>${done ? '✓ ' : ''}${fmtN(Math.min(p, n))} / ${fmtN(n)}</s></div>`; };
+const qRing = (p, n, done) => `<u class="qring${done ? ' ok' : ''}" style="--p:${Math.min(100, n ? p / n * 100 : 0).toFixed(1)}"><b>${done ? '✓' : Math.floor(Math.min(1, n ? p / n : 0) * 100) + '%'}</b></u>`;
+const qChest = (got, of, bonus, done) => `<div class="qchest${done ? ' ok' : ''}"><i>${svg('gem')}</i><span><b>${done ? T('q_bonus_got') : T('q_bonus', { n:bonus })}</b><em>${Array.from({ length:of }, (_, k) => `<u class="${k < got ? 'on' : ''}"></u>`).join('')}</em></span></div>`;
 function qSection(title, Q, rw, bonus, left){
-  const sec = document.createElement('div'); sec.className = 'qsec'; sec.innerHTML = `<h3>${title}<small>${left}</small></h3>`;
+  const sec = document.createElement('div'); sec.className = 'qsec'; sec.innerHTML = `<h3><span>${title}</span><small>${svg('time')}${left}</small></h3>`;
   Q.q.forEach((q, i) => { const d = document.createElement('div'); d.className = 'qst' + (q.done ? ' got' : '');
-    d.innerHTML = `<b></b><div class="bar2"><i style="width:${Math.min(100, q.p / q.n * 100)}%"></i></div><span>${q.done ? '✓' : fmtN(Math.min(q.p, q.n)) + ' / ' + fmtN(q.n)}</span><em>${rw[i].gems ? svg('gem') + rw[i].gems : COIN + fmtN(rw[i].g)}</em>`;
-    d.children[0].textContent = T('q_' + q.id, { n:fmtN(q.n) }); sec.appendChild(d); });
-  const f = document.createElement('p'); f.className = 'note'; f.innerHTML = `${svg('gem')} ${Q.bonus ? T('q_bonus_got') : T('q_bonus', { n:bonus })}`; sec.appendChild(f);
+    d.style.setProperty('--i', i); d.innerHTML = `${qRing(q.p, q.n, q.done)}<b></b>${pbar(q.p, q.n, q.done)}<em>${rw[i].gems ? svg('gem') + rw[i].gems : COIN + fmtN(rw[i].g)}</em>`;
+    d.querySelector('b:not(u b)').textContent = T('q_' + q.id, { n:fmtN(q.n) }); sec.appendChild(d); });
+  sec.insertAdjacentHTML('beforeend', qChest(Q.q.filter(q => q.done).length, Q.q.length, bonus, Q.bonus));
   return sec;
 }
 /* weekly events: a colour and a drawn badge each */
@@ -4632,9 +4718,9 @@ const EV_LOOK = {
 const evArt = id => { const L = EV_LOOK[id] || EV_LOOK.gold; return `<svg viewBox="0 0 64 64" aria-hidden="true">${L[2]}</svg>`; };
 function eventList(){
   if (EVG.id !== weekNo()) EVG = evGoals(); const box = document.createElement('div'); box.className = 'quests evlist';
-  eventsNow().forEach(E => { const [k, n] = EV_GOAL[E.id], p = Math.min(n, EVG.p[E.id] || 0), done = EVG.done.includes(E.id), d = document.createElement('div'); d.className = 'evcard' + (done ? ' got' : '');
+  eventsNow().forEach(E => { const [k, n] = EV_GOAL[E.id], p = Math.min(n, EVG.p[E.id] || 0), done = EVG.done.includes(E.id), d = document.createElement('div'); d.className = 'evcard' + (done ? ' got' : ''); d.style.setProperty('--i', eventsNow().indexOf(E));
     const L = EV_LOOK[E.id] || EV_LOOK.gold; d.style.setProperty('--ea', L[0]); d.style.setProperty('--eb', L[1]);
-    d.innerHTML = `<i>${evArt(E.id)}<u class="evtag">${T('ev_' + E.id + '_t')}</u></i><div><b>${T('ev_' + E.id)}</b><span>${T('ev_' + E.id + '_d')}</span><small>${T('ev_goal')}: ${T('q_' + k, { n:fmtN(n) })}</small><div class="evp"><div class="bar2"><i style="width:${p / n * 100}%"></i></div><em class="evr">${svg('gem')}${EV_REWARD}</em></div><em class="evn">${done ? '✓ ' + fmtN(n) + ' / ' + fmtN(n) : fmtN(p) + ' / ' + fmtN(n)}</em></div>`;
+    d.innerHTML = `<i>${evArt(E.id)}<u class="evtag">${T('ev_' + E.id + '_t')}</u></i><div><b>${T('ev_' + E.id)}</b><span>${T('ev_' + E.id + '_d')}</span><small>${T('ev_goal')}: ${T('q_' + k, { n:fmtN(n) })}</small><div class="evp">${pbar(done ? n : p, n, done)}<em class="evr">${svg('gem')}${EV_REWARD}</em></div></div>`;
     box.appendChild(d); });
   const f = document.createElement('p'); f.className = 'note'; f.textContent = T('ev_free'); box.appendChild(f);
   return { box, n:EVG.done.length, of:3 };
@@ -4643,11 +4729,11 @@ function questList(){
   Qs = questsToday();
   const box = document.createElement('div'); box.className = 'quests';
   Qs.q.forEach((q, i) => { const d = document.createElement('div'); d.className = 'qst' + (q.done ? ' got' : '');
-    d.innerHTML = `<b></b><div class="bar2"><i style="width:${Math.min(100, q.p / q.n * 100)}%"></i></div><span>${q.done ? '✓' : fmtN(Math.min(q.p, q.n)) + ' / ' + fmtN(q.n)}</span><em>${COIN}${Q_REWARD[i]}</em>`;
-    d.children[0].textContent = T('q_' + q.id, { n:fmtN(q.n) }); box.appendChild(d); });
+    d.style.setProperty('--i', i); d.innerHTML = `${qRing(q.p, q.n, q.done)}<b></b>${pbar(q.p, q.n, q.done)}<em>${COIN}${Q_REWARD[i]}</em>`;
+    d.querySelector('b:not(u b)').textContent = T('q_' + q.id, { n:fmtN(q.n) }); box.appendChild(d); });
   const left = new Date(); left.setHours(24, 0, 0, 0); const ms = left - new Date();
-  const foot = document.createElement('p'); foot.className = 'note'; foot.innerHTML = `${svg('gem')} ${Qs.bonus ? T('q_bonus_got') : T('q_bonus', { n:Q_BONUS })} · ${T('q_new', { h:Math.floor(ms / 3.6e6), m:Math.floor(ms / 6e4) % 60 })}`; box.appendChild(foot);
-  box.insertAdjacentHTML('afterbegin', `<h3 class="qhd">${T('q_h_d')}</h3>`);
+  box.insertAdjacentHTML('beforeend', qChest(Qs.q.filter(q => q.done).length, Qs.q.length, Q_BONUS, Qs.bonus));
+  box.insertAdjacentHTML('afterbegin', `<h3 class="qhd"><span>${T('q_h_d')}</span><small>${svg('time')}${T('q_new', { h:Math.floor(ms / 3.6e6), m:Math.floor(ms / 6e4) % 60 })}</small></h3>`);
   const wEnd = (weekNo() + 1) * 7 - 3, mNow = new Date(), mEnd = new Date(mNow.getFullYear(), mNow.getMonth() + 1, 1);
   box.appendChild(qSection(T('q_h_w'), qPer('w'), QP.w.rw, QP.w.bonus, leftTxt(wEnd * 864e5 - Date.now())));
   box.appendChild(qSection(T('q_h_m'), qPer('m'), QP.m.rw, QP.m.bonus, leftTxt(mEnd - mNow)));
@@ -4827,7 +4913,7 @@ function openTeam(tab){
   const L = openLayer('team'); if (!L) return;
   const sh = document.createElement('div'); sh.dataset.nav = 'team'; sh.className = 'sheet shop lbs parch main tms';
   const tabs = [['mine', T('tm_mine')], ['teams', T('tm_teams')], ['friends', T('tm_friends')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${tmTab === k}">${n}</button>`).join('');
-  sh.innerHTML = `<div class="top"><button type="button" class="lbback" id="tmBack" aria-label="${T('go_back')}">${svg('back')}</button><div class="ttl"><h2>${T('tm_h')}</h2></div></div>
+  sh.innerHTML = `<div class="top bk"><button type="button" class="lbback" id="tmBack" aria-label="${T('go_back')}">${svg('back')}</button><div class="ttl"><h2>${T('tm_h')}</h2></div></div>
     <div class="tabs" role="group">${tabs}</div><div class="lbscroll"><div class="tmbody" id="tmBody" aria-live="polite"><p class="lbhead">${T('lb_loading')}</p></div></div>`;
   sh.querySelector('#tmBack').addEventListener('click', () => { if (tmView){ tmView = null; tmRender(sh); } else closeShop(); });
   sh.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { tmTab = b.dataset.tab; tmView = null; sh.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); tmRender(sh); }));
@@ -5844,7 +5930,7 @@ function openProfile(tab){
     const TABS = [['dex', 'pf_dex', 'book'], ['caps', 'pf_caps', 'crown'], ['skins', 'pf_skins', 'power'], ['badges', 'lb_badges', 'trophy'], ['quests', 'lb_quests', 'income'], ['events', 'lb_events', 'speed']];
     const TB = TABS.find(x => x[0] === pfTab) || TABS[0], tabName = T(TB[1]), tabIc = svg(TB[2]);
     sh.innerHTML = `<div class="pfhead"><button type="button" class="lbback" id="pfClose" aria-label="${T('go_back')}">${svg('back')}</button><button type="button" class="pfav" aria-label="${T('av_edit')}"><img alt="" src="${qa(avatarSrc())}"><i class="pfed" aria-hidden="true">✎</i></button><div class="pfwho"><div class="pfname"><h2></h2><button type="button" class="pfnedit" aria-label="${T('nm_edit')}">✎</button></div>
-      <div class="pfstats"><span><b>${fmtN(bestOf('all'))}</b>${T('pf_best')}</span><span><b>${fmtN(taOf('all'))}</b>${T('pf_ta')}</span><span><b>${fmtN(stats.catch)}</b>${T('pf_catch')}</span><span><b>${fmtN(ls.get('sekme-bosses', 0))}</b>${T('pf_boss')}</span></div></div></div>
+      </div></div>
       <button type="button" class="pfrods" id="pfRods"><span class="prw">${Array.from({ length:rmax }, (_, i) => rodSVG(i < rods ? '' : 'off')).join('')}</span><span class="prt"><b>${T('pf_rods', { n:rods, m:rmax })}</b><small id="pfRodT">${rods >= rmax ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) })}</small></span></button>
       <div class="tabs pftabs" role="group">${TABS.map(([k, t, ic]) => `<button type="button" data-tab="${k}" aria-pressed="${pfTab === k}">${svg(ic)}<span>${T(t)}</span></button>`).join('')}</div>
       <div class="pfbody"></div>`;
@@ -5908,7 +5994,7 @@ function openBoard(){
       <div class="lbmenu" role="listbox" aria-label="${T('lb_map')}" hidden><button type="button" role="option" class="lbopt${w === 'all' ? ' on' : ''}" data-w="all" aria-selected="${w === 'all'}"><i class="lball">${svg('trophy')}</i><span>${T('lb_w_all')}</span>${bestOf('all') ? `<em>${fmtN(bestOf('all'))}</em>` : ''}</button>${ATLAS.map(ddItem).join('')}</div></div></div>`;
   const BL = duelTab ? duelBox() : evTab ? eventList() : questTab ? questList() : badgeTab ? badgeList() : null;
   const pill = n => timeTab ? T('ta_score', { n:fmtN(n) }) : T('lb_pill', { n:fmtN(n) });
-  sh.innerHTML = `<div class="top"><button type="button" class="lbback" id="lbBack" aria-label="${T('go_back')}">${svg('back')}</button><div class="ttl"><h2>${duelTab ? T('duel_h') : evTab ? T('ev_h2') : questTab ? T('q_h') : badgeTab ? T('lb_badges') : T('lb_h')}</h2><p class="note">${duelTab ? T('duel_p') : evTab ? T('ev_note', { n:eventDaysLeft() }) : questTab ? T('q_note') : badgeTab ? T('b_note', { a:BL.n, b:BL.of }) : T('lb_note')}</p></div></div>
+  sh.innerHTML = `<div class="top bk"><button type="button" class="lbback" id="lbBack" aria-label="${T('go_back')}">${svg('back')}</button><div class="ttl"><h2>${duelTab ? T('duel_h') : evTab ? T('ev_h2') : questTab ? T('q_h') : badgeTab ? T('lb_badges') : T('lb_h')}</h2><p class="note">${duelTab ? T('duel_p') : evTab ? T('ev_note', { n:eventDaysLeft() }) : questTab ? T('q_note') : badgeTab ? T('b_note', { a:BL.n, b:BL.of }) : T('lb_note')}</p></div></div>
     <div class="tabs" role="group">${tabs}</div>
     <div class="lbscroll">${badgeTab ? '<div id="bdBox"></div>' : `<div class="lbpanel">${pickW}${Board.kind === 'api' && ls.get('sekme-ntaken', false) ? `<p class="lbtaken">${T('nm_tag')}</p>` : ''}
       <div class="podium" style="background-image:url(${atPic(tw)})"><div class="pods">${[2, 1, 3].map(k => `<div class="pod p${k}"><div class="who"><span class="av">${lbAvatar(null)}</span><small></small></div><div class="box"><b>${k}</b></div></div>`).join('')}</div></div>
