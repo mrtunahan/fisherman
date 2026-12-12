@@ -1680,16 +1680,19 @@ body.atlas-open .app > header > .gempill:active{transform:scale(.95)}
 #layer .evlist .evcard.got{background-image:linear-gradient(#f3fbef,#dff2d6)!important;border-color:#2f6b34!important;box-shadow:0 3px 0 #2f6b34!important}
 #layer .evlist .evcard.got::after{background:radial-gradient(circle at 40% 35%,#8be596,#1f9a3a)!important;border:2px solid #14632a}
 #layer .evlist > .note{text-align:center;font:700 .68rem/1.35 var(--display)!important;text-transform:none!important;color:#5a4a30!important;border:0!important;background:none!important;padding:2px 6px!important}
-/* ---------- Close: an X on the card's top-right corner instead of a back arrow ---------- */
-#layer .sheet.shop{position:relative}
-#layer .xclose{position:absolute!important;top:6px;inset-inline-end:6px;z-index:6;width:40px!important;height:40px!important;margin:0!important;order:0!important}
-#layer .xclose svg{width:20px;height:20px;stroke-width:3.2}
-#layer .top.bk{padding-inline:46px}
+/* ---------- Close: a see-through X outside the card, above its top-right corner ---------- */
+#layer.xl{padding-top:58px}
+body.atlas-open #layer.xl{padding-top:calc(max(14px, env(safe-area-inset-top, 0px)) + 44px)}
+body.atlas-open.xopen .app > header > .purse,body.atlas-open.xopen .app > header > .gempill,body.atlas-open.xopen .homerods{visibility:hidden}
+#layer > .xclose{position:absolute;z-index:8;top:10px;inset-inline-end:calc((100% - min(440px, 100% - 28px)) / 2);width:40px;height:40px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:#fff;background:rgba(20,36,58,.45);border:1.5px solid rgba(255,255,255,.55);box-shadow:0 2px 8px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.atlas-open #layer > .xclose{top:calc(max(14px, env(safe-area-inset-top, 0px)) - 4px)}
+#layer > .xclose svg{width:20px;height:20px;stroke-width:3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+#layer > .xclose:active{transform:scale(.92);background:rgba(20,36,58,.6)}
+#layer .top.bk{padding-inline:0}
 #layer .top.bk .ttl{text-align:center!important}
 #layer .top.bk h2{text-align:center}
 #layer .top.bk h2::after{margin-inline:auto!important}
 #layer .top.bk .note{justify-content:center!important}
-#layer .profile .pfhead{padding-inline-end:46px}
 </style>
 
 <div class="app">
@@ -6114,7 +6117,9 @@ function openBoard(){
 { let q = 0; const fit = () => { q = 0; document.querySelectorAll('#layer .top h2, #layer .pfwho h2').forEach(h => { h.style.fontSize = ''; let f = parseFloat(getComputedStyle(h).fontSize); h.style.whiteSpace = ''; while (h.scrollWidth > h.clientWidth + 1 && f > 17){ f -= 1; h.style.fontSize = f + 'px'; } if (h.scrollWidth > h.clientWidth + 1){ h.style.whiteSpace = 'normal'; h.style.overflowWrap = 'anywhere'; } });
     // tab labels too: one line, a little smaller when a long word would spill out of its box
     document.querySelectorAll('#layer .tabs > button').forEach(b => { b.style.fontSize = ''; b.style.whiteSpace = 'nowrap'; b.style.overflowWrap = 'normal'; let f = parseFloat(getComputedStyle(b).fontSize); while (b.scrollWidth > b.clientWidth + 1 && f > 10){ f -= .5; b.style.fontSize = f + 'px'; } if (b.scrollWidth > b.clientWidth + 1){ b.style.whiteSpace = 'normal'; b.style.overflowWrap = 'anywhere'; } }); };
-  new MutationObserver(() => { if (!q) q = requestAnimationFrame(fit); }).observe($('layer'), { childList:true, subtree:true }); addEventListener('resize', () => { if (!q) q = requestAnimationFrame(fit); }); }
+  /* the close X lives outside the card: lift it out of the sheet into the layer */
+  const xOut = () => { const L = $('layer'), x = L.querySelector('.sheet .xclose'); if (x){ L.querySelectorAll(':scope > .xclose').forEach(o => o.remove()); L.appendChild(x); } const on = !L.hidden && !!L.querySelector(':scope > .xclose'); L.classList.toggle('xl', on); document.body.classList.toggle('xopen', on); };
+  new MutationObserver(() => { xOut(); if (!q) q = requestAnimationFrame(fit); }).observe($('layer'), { childList:true, subtree:true, attributes:true, attributeFilter:['hidden'] }); addEventListener('resize', () => { if (!q) q = requestAnimationFrame(fit); }); }
 /* ---------- Diamonds: bought with real money in the Android app (Google Play Billing via RevenueCat), exchanged for gold ---------- */
 // RevenueCat public keys, one per store (docs/ANDROID.md, docs/IOS.md)
 const RC_KEY = PLATFORM === 'ios' ? 'appl_fOQYXSmxAdWBZloVjbWRHsNfHoW' : 'goog_BPZZhSkrYTRxINLyQynHLGQJrss';
