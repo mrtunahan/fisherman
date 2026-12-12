@@ -1581,7 +1581,7 @@ html.ios .mc-ic,html.ios .mc-buy svg{display:none}
 #layer .profile .pfnin{flex:1;min-width:0;width:100%;font:800 1rem var(--display);padding:6px 10px;border-radius:10px;border:2px solid #d9a93a}
 #layer .profile .pfwho h2{overflow:visible;text-overflow:clip;line-height:1.1}
 @media (max-width:360px){#layer .profile .pfhead{gap:7px}#layer .profile .pfav{width:56px;height:56px}#layer .profile .pfwho h2{font-size:1.05rem}#layer .profile .pfname{padding-inline-start:10px;gap:4px}#layer .quests .qst{grid-template-columns:36px minmax(0,1fr) auto;gap:6px 8px;padding:8px}.qring{width:36px;height:36px}.qring b{width:26px;height:26px}#layer .quests .qst > em{min-width:44px;padding:4px}}
-@media (max-width:340px){#layer .profile .pfav{width:48px;height:48px}#layer .profile .pfav .pfed{display:none}#layer .profile .pfhead{gap:6px}#layer .profile .pfname{padding:3px 3px 3px 8px}#layer .profile .pfnedit{width:40px;height:36px;border-radius:12px}}
+@media (max-width:340px){#layer .profile .pfav{width:48px;height:48px}#layer .profile .pfhead{gap:6px}#layer .profile .pfname{padding:3px 3px 3px 8px}#layer .profile .pfnedit{width:40px;height:36px;border-radius:12px}}
 /* ---------- Progress bar: gold fill that grows in, a moving shine, a glowing tip and the count on top ---------- */
 .pb{position:relative;height:18px;border-radius:999px;background:linear-gradient(#e6d6b4,#f8f0de);border:2px solid var(--brown);box-shadow:inset 0 2px 3px rgba(80,50,20,.28);overflow:hidden;min-width:0}
 .pb > i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--p);border-radius:999px;overflow:hidden;background:linear-gradient(180deg,#ffe98f,#f2b82c 55%,#d4870f);box-shadow:inset 0 -2px 0 rgba(140,80,0,.35),inset 0 2px 0 rgba(255,255,255,.65);animation:pbfill 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 90ms + 120ms)}
@@ -1641,6 +1641,21 @@ html.ios .mc-ic,html.ios .mc-buy svg{display:none}
 @keyframes qbob{50%{transform:translateY(-3px)}}
 .nomo .pb *,.nomo .pb::after,.nomo .qring,.nomo #layer .quests .qst,.nomo #layer .quests .qst::after,.nomo .qchest,.nomo .qchest *,.nomo #layer .evlist .evcard,.nomo #layer .evlist .evcard > i,.nomo #layer .evlist .evcard::after,.nomo #layer .profile .pfname::after{animation:none!important}
 @media (prefers-reduced-motion:reduce){.pb *,.pb::after,.qring,#layer .quests .qst,#layer .quests .qst::after,.qchest,.qchest *,#layer .evlist .evcard,#layer .evlist .evcard > i,#layer .evlist .evcard::after,#layer .profile .pfname::after{animation:none!important}}
+/* ---------- Gems on the map screen: under the gold, the same size ---------- */
+.gempill{display:none}
+body.atlas-open header{position:relative}
+body.atlas-open .app > header > .gempill{display:inline-flex;position:absolute;inset-inline-end:var(--gpx,0px);top:calc(100% + 8px);z-index:5;align-items:center;justify-content:center;gap:7px;height:36px;min-height:36px;padding:0 13px 0 9px;box-sizing:border-box;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;background-color:rgba(7,58,68,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 6px rgba(0,0,0,.25);color:#fff;font:700 .95rem var(--display);cursor:pointer;font-variant-numeric:tabular-nums}
+html.ios body.atlas-open .app > header > .gempill{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#0b4652}
+body.atlas-open .app > header > .gempill svg{width:20px;height:20px;color:#5cd0ff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+body.atlas-open .app > header > .gempill:active{transform:scale(.95)}
+/* ---------- Profile: one pencil for picture and name; a smaller name plate ---------- */
+#layer .profile .pfwho{flex:0 1 auto}
+#layer .profile .pfname{flex:0 1 auto;padding:5px 14px!important;border-radius:12px}
+#layer .profile .pfwho h2{font-size:1.02rem;line-height:1.15}
+#layer .profile .pfed{width:28px;height:28px;font-size:.9rem}
+.avname{display:grid;gap:6px}
+.avname .pfnin{width:100%;box-sizing:border-box;font:800 1rem var(--display);padding:9px 12px;border-radius:12px;border:2px solid #6b4420;background:#fffaf0;color:#1d2a44}
+.avname .avh{margin:0}
 </style>
 
 <div class="app">
@@ -1649,6 +1664,7 @@ html.ios .mc-ic,html.ios .mc-buy svg{display:none}
     <button type="button" class="homerods" id="homeRods"></button>
     <button type="button" class="homeb" id="mapBtn"><i></i><span data-t="at_h">Haritalar</span></button>
     <button class="purse" type="button" id="purse" aria-label="Atölye" data-ta="purse"></button>
+    <button class="gempill" type="button" id="gemPill" data-ta="tab_gems" aria-label="Elmas"></button>
   </header>
   <div class="stats">
     <button type="button" class="pauseb" id="pauseBtn" data-ta="pz_btn" aria-label="Ara ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v10M15 7v10"/></svg></button>
@@ -2686,7 +2702,7 @@ const saveFishers = () => { try{ localStorage.setItem('sekme-fishers', JSON.stri
   if (moved){ try{ localStorage.setItem('sekme-fishers', JSON.stringify(fishers)); if (refund) localStorage.setItem('sekme-coins', String((+localStorage.getItem('sekme-coins') || 0) + refund)); }catch(e){} }
 }
 let gems = 0; try{ gems = +localStorage.getItem('sekme-gems') || 0; }catch(e){}
-const saveGems = () => { try{ localStorage.setItem('sekme-gems', String(gems)); }catch(e){} };
+const saveGems = () => { try{ localStorage.setItem('sekme-gems', String(gems)); }catch(e){} if (typeof renderGems === 'function') renderGems(); };
 let ups = {}, wallet = 0;
 try{ ups = JSON.parse(localStorage.getItem('sekme-ups')) || {}; wallet = +localStorage.getItem('sekme-coins') || 0; }catch(e){}
 const upv = k => SHOP[k].val[S.up[k] || 0];
@@ -3101,7 +3117,7 @@ function openShop(tab){
   const sh = document.createElement('div'); sh.dataset.nav = 'shop'; sh.className = 'sheet shop ws parch';
   const draw = () => {
     const tabs = [['up', T('tab_up')], ['fish', T('tab_fish')], ['skin', T('tab_skin')], ['gems', T('tab_gems')]].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${shopTab === k}">${n}</button>`).join('');
-    sh.innerHTML = `<div class="top bk"><button type="button" class="lbback" id="shopClose" aria-label="${T('go_back')}">${svg('back')}</button><div class="ttl"><h2>${T('shop_h')}</h2><p class="note">${T('shop_note')}</p></div><div class="wallet"><span class="wv">${COIN}<span>${fmtN(wallet)}</span></span><span class="wv gemv">${svg('gem')}<span>${fmtN(gems)}</span></span></div></div>
+    sh.innerHTML = `<div class="top bk"><button type="button" class="lbback" id="shopClose" aria-label="${T('go_back')}">${svg('back')}</button><div class="ttl"><h2>${T('shop_h')}</h2><p class="note">${T('shop_note')}</p></div></div>
       <div class="tabs" role="group">${tabs}</div><div class="ups"></div><p class="note" id="shopInfo"></p>
       ${S.phase === 'over' || S.turn <= 1 ? `<div class="acts"><button class="ctl primary" type="button" id="shopPlay">${T('new_game')}</button></div>` : ''}`;
     sh.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { shopTab = b.dataset.tab; draw(); }));
@@ -3176,7 +3192,10 @@ function openLayer(kind){
 function closeShop(){ const L = $('layer'); L.replaceChildren(); L.classList.remove('pick'); if (shopBack && shopBack.length){ shopBack.forEach(n => L.appendChild(n)); } else L.hidden = true; shopBack = null; }
 const WS_ART = '<svg viewBox="0 0 96 72"><g stroke="#1f1d1a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="34" cy="58" rx="27" ry="9" fill="#c99a5b"/><ellipse cx="34" cy="55" rx="21" ry="6.5" fill="#dcb174"/><ellipse cx="34" cy="53" rx="13" ry="4" fill="#c99a5b"/><path d="M14 55c6 4 34 4 40 0M20 59c8 3 22 3 28 0" fill="none" stroke-width="1.4"/><path d="M30 60L60 16" stroke="#7a4a22" stroke-width="7"/><path d="M30 60L60 16" stroke="#b9773f" stroke-width="3.4"/><path d="M44 8l25 13-5 9-25-13z" fill="#9aa3ab"/><path d="M45 9l23 12" stroke="#e5ebef" stroke-width="1.4"/><path d="M62 30l4-8 12 6c6 3 7 9 3 12" fill="#9aa3ab"/><path d="M80 10v34c0 10-9 15-17 12-6-2-8-8-8-8l6-4" fill="none" stroke="#5d666e" stroke-width="5"/><path d="M80 10v34c0 10-9 15-17 12-6-2-8-8-8-8l6-4" fill="none" stroke="#b8c1c8" stroke-width="2"/><circle cx="80" cy="7" r="4" fill="#9aa3ab"/></g></svg>';
 const COIN = '<svg class="coin3" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="cg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".45" stop-color="#ffd21f"/><stop offset="1" stop-color="#f08a00"/></linearGradient><linearGradient id="cg4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e98a00"/><stop offset=".5" stop-color="#ffc21a"/><stop offset="1" stop-color="#c86a00"/></linearGradient></defs><g stroke="#5a3000" stroke-width="1.4"><path d="M2 24.5v3c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-3" fill="url(#cg4)"/><ellipse cx="9.5" cy="24.5" rx="7.5" ry="3" fill="#ffd84a"/><path d="M2 20v3c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-3" fill="url(#cg4)"/><ellipse cx="9.5" cy="20" rx="7.5" ry="3" fill="#ffe46b"/></g><circle cx="19.5" cy="15" r="11.3" fill="#b35f00" stroke="#5a3000" stroke-width="1.6"/><circle cx="18.6" cy="14.2" r="10.2" fill="url(#cg3)"/><circle cx="18.6" cy="14.2" r="7.1" fill="none" stroke="#c26f00" stroke-width="1.3"/><path d="M18.6 8.6l1.75 3.55 3.9.57-2.83 2.75.67 3.88-3.49-1.83-3.49 1.83.67-3.88-2.83-2.75 3.9-.57z" fill="#fff1a8" stroke="#a85800" stroke-width="1" stroke-linejoin="round"/><path d="M10.8 10.5a8.6 8.6 0 0 1 5.4-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".9"/><path d="M28 2.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="#fff" stroke="#fff" stroke-width=".4" stroke-linejoin="round"/></svg>';
-function renderPurse(){ $('purse').innerHTML = `${COIN}<span>${fmtN(wallet)}</span>`; updateDots(); }
+function renderPurse(){ $('purse').innerHTML = `${COIN}<span>${fmtN(wallet)}</span>`; renderGems(); updateDots(); }
+function renderGems(){ const g = $('gemPill'); if (!g) return; g.innerHTML = `${svg('gem')}<span>${fmtN(gems)}</span>`; requestAnimationFrame(gemSize); }
+/* the gem box matches the gold box above it: both take the wider of the two */
+function gemSize(){ const g = $('gemPill'), p = $('purse'); if (!g || !p || !g.offsetWidth) return; g.style.minWidth = p.style.minWidth = ''; const w = Math.max(g.offsetWidth, p.offsetWidth); g.style.minWidth = p.style.minWidth = w + 'px'; }
 let bumpT = 0;
 function updateDots(){
   const runs = ls.get('sekme-runs', 0), seenNav = ls.get('sekme-navseen', []);
@@ -4005,7 +4024,7 @@ function openAtlas(){
     return `<i class="dc dc-isle" style="left:${r ? 3 : 97}%;top:${Math.round(y)}px;--s:${(.6 + ((i * 37) % 5) / 12).toFixed(2)}">${ISLET[k]}</i>`; }).join('');
   const el = document.createElement('div'); el.id = 'atlas'; el.className = 'atl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('at_h'));
   el.innerHTML = `<div class="atl-scroll"><p class="atl-note">${T('rm_note')}</p><div class="road" style="height:${H}px;--iw:${IW}px;--ih:${IH}px"><canvas class="atl-sea" aria-hidden="true"></canvas><div class="decos" aria-hidden="true">${deco}</div><svg class="rpath" aria-hidden="true"><path class="rp1"/><g class="bridges"></g></svg>${ATLAS.map(node).join('')}<canvas class="atl-sky" aria-hidden="true"></canvas></div></div>`;
-  document.body.appendChild(el); document.body.classList.add('atlas-open'); homeNav();
+  document.body.appendChild(el); document.body.classList.add('atlas-open'); homeNav(); renderGems();
   const sc = el.querySelector('.atl-scroll'), road = el.querySelector('.road'); let shown = '';
   // the map in view colours the top bar and the tabs
   const theme = i => { const m = ATLAS[i]; if (!m || m.id === shown) return; shown = m.id; el.style.setProperty('--c', m.color); document.body.style.setProperty('--mc', m.color); };
@@ -4095,7 +4114,7 @@ function openMapCard(m, closeAtlas){
 // the old entry point opens the map screen
 function openWorlds(){ openAtlas(); }
 // the map screen is the home screen: leaving it (a map's card, time attack) shows the game; the Map tab is marked while it is up
-function closeAtlas(){ $('atlas')?.remove(); document.body.classList.remove('atlas-open'); homeNav(); }
+function closeAtlas(){ $('atlas')?.remove(); document.body.classList.remove('atlas-open'); homeNav(); const p = $('purse'); if (p) p.style.minWidth = ''; }
 function homeNav(){}
 function switchWorld(w){
   if (S && S.phase !== 'over' && S.phase !== 'nohearts' && S.phase !== 'fire' && S.phase !== 'settle') saveRun();
@@ -4740,6 +4759,12 @@ function questList(){
   return { box, n:Qs.q.filter(q => q.done).length };
 }
 
+Object.assign(I18N.tr, { pf_edit:'Profili düzenle', nm_h:'İsim' });
+Object.assign(I18N.en, { pf_edit:'Edit profile', nm_h:'Name' });
+Object.assign(I18N.es, { pf_edit:'Editar perfil', nm_h:'Nombre' });
+Object.assign(I18N.pt, { pf_edit:'Editar perfil', nm_h:'Nome' });
+Object.assign(I18N.de, { pf_edit:'Profil bearbeiten', nm_h:'Name' });
+Object.assign(I18N.ar, { pf_edit:'تعديل الملف الشخصي', nm_h:'الاسم' });
 /* ---------- Rewarded ads: a heart, or one more chance at the end of a run ---------- */
 Object.assign(I18N.tr, { rw_x2:'Reklam izle: altınını 2 katına çıkar', lg_x2:'Reklam izle: 2 katını al' });
 Object.assign(I18N.en, { rw_x2:'Watch an ad: double your gold', lg_x2:'Watch an ad: take it twice' });
@@ -5893,18 +5918,20 @@ function headCrop(src){
     const pad = side * .06; q.drawImage(c, sx - pad, sy - pad, side + pad * 2, side + pad * 2, 0, 0, N, N);
     ok(o.toDataURL('image/jpeg', .88)); }catch(e){ bad(e); } }; im.onerror = bad; im.src = src; });
 }
-function openAvatarPick(done){
+function openAvatarPick(done, withName){
   document.querySelector('.avpick')?.remove();
-  const z = document.createElement('div'); z.className = 'avpick'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', T('av_h'));
+  const z = document.createElement('div'); z.className = 'avpick'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', withName ? T('pf_edit') : T('av_h'));
   const caps = allChars().filter(f => !f.cost || fishers.own.includes(f.id)), sps = MAPS.flatMap(m => MAPDEF[m].list.filter(sp => sp.img && seen.has(sp.n)));
   const cell = (src, lab) => `<button type="button" class="avc" data-src="${qa(src)}" aria-label="${qa(lab)}"><img alt="" src="${qa(src)}" loading="lazy"></button>`;
-  z.innerHTML = `<div class="avbox"><h3>${T('av_h')}</h3>
+  z.innerHTML = `<div class="avbox"><h3>${withName ? T('pf_edit') : T('av_h')}</h3>${withName ? `<label class="avname"><span class="avh">${T('nm_h')}</span><input class="pfnin" maxlength="20" autocomplete="off" aria-label="${T('nm_edit')}"></label><p class="avh">${T('av_h')}</p>` : ''}
     <div class="avtop"><label class="avup" tabindex="0">${svg('share')}<span>${T('av_up')}</span><input type="file" accept="image/*" hidden></label><button type="button" class="avdef">${T('av_def')}</button></div>
     <p class="avh">${T('av_caps')}</p><div class="avgrid">${caps.map(f => cell(charThumb(f), T('fn_' + f.id))).join('')}</div>
     ${sps.length ? `<p class="avh">${T('av_sp')}</p><div class="avgrid">${sps.map(sp => cell(sp.img, spName(sp)).replace('class="avc"', 'class="avc sp" data-sp="1"')).join('')}</div>` : ''}
-    <button type="button" class="ctl avx">${svg('close')}${T('close')}</button></div>`;
-  const shut = () => { z.remove(); document.removeEventListener('keydown', key); }, key = e => { if (e.key === 'Escape') shut(); };
-  const pick = v => { try{ ls.set('sekme-avatar', v); }catch(e){ toast(T('av_full')); return; } sCard(); shut(); if (done) done(); };
+    <button type="button" class="ctl avx">${withName ? '✓ ' + T('snap_save') : svg('close') + T('close')}</button></div>`;
+  const nin = z.querySelector('.avname input'), nm0 = ls.get('sekme-pname', '') || pname(); if (nin) nin.value = nm0;
+  const saveNm = async () => { if (!nin) return; const v = nin.value.trim(); if (v && v !== nm0) await setName(v); };
+  const shut = async () => { z.remove(); document.removeEventListener('keydown', key); if (nin){ await saveNm(); if (done) done(); } }, key = e => { if (e.key === 'Escape') shut(); };
+  const pick = v => { try{ ls.set('sekme-avatar', v); }catch(e){ toast(T('av_full')); return; } sCard(); shut(); if (done && !nin) done(); };
   z.addEventListener('click', e => { if (e.target === z) shut(); }); document.addEventListener('keydown', key);
   z.querySelector('.avx').addEventListener('click', shut);
   z.querySelector('.avdef').addEventListener('click', () => pick(''));
@@ -5929,17 +5956,13 @@ function openProfile(tab){
     const rods = heartsNow(), rmax = heartMax(), owned = allChars().filter(f => !f.cost || fishers.own.includes(f.id)), sk = SKINS.filter(k => skins.own.includes(k.id) || k.id === 'def');
     const TABS = [['dex', 'pf_dex', 'book'], ['caps', 'pf_caps', 'crown'], ['skins', 'pf_skins', 'power'], ['badges', 'lb_badges', 'trophy'], ['quests', 'lb_quests', 'income'], ['events', 'lb_events', 'speed']];
     const TB = TABS.find(x => x[0] === pfTab) || TABS[0], tabName = T(TB[1]), tabIc = svg(TB[2]);
-    sh.innerHTML = `<div class="pfhead"><button type="button" class="lbback" id="pfClose" aria-label="${T('go_back')}">${svg('back')}</button><button type="button" class="pfav" aria-label="${T('av_edit')}"><img alt="" src="${qa(avatarSrc())}"><i class="pfed" aria-hidden="true">✎</i></button><div class="pfwho"><div class="pfname"><h2></h2><button type="button" class="pfnedit" aria-label="${T('nm_edit')}">✎</button></div>
+    sh.innerHTML = `<div class="pfhead"><button type="button" class="lbback" id="pfClose" aria-label="${T('go_back')}">${svg('back')}</button><button type="button" class="pfav" aria-label="${T('pf_edit')}"><img alt="" src="${qa(avatarSrc())}"><i class="pfed" aria-hidden="true">✎</i></button><div class="pfwho"><div class="pfname"><h2></h2></div>
       </div></div>
       <button type="button" class="pfrods" id="pfRods"><span class="prw">${Array.from({ length:rmax }, (_, i) => rodSVG(i < rods ? '' : 'off')).join('')}</span><span class="prt"><b>${T('pf_rods', { n:rods, m:rmax })}</b><small id="pfRodT">${rods >= rmax ? T('h_full') : T('h_next', { t:mmss(nextHeartIn()) })}</small></span></button>
       <div class="tabs pftabs" role="group">${TABS.map(([k, t, ic]) => `<button type="button" data-tab="${k}" aria-pressed="${pfTab === k}">${svg(ic)}<span>${T(t)}</span></button>`).join('')}</div>
       <div class="pfbody"></div>`;
     sh.querySelector('.pfwho h2').textContent = pname();
-    sh.querySelector('.pfnedit').addEventListener('click', () => { const box = sh.querySelector('.pfname'), inp = document.createElement('input'); inp.className = 'pfnin'; inp.maxLength = 20; inp.value = ls.get('sekme-pname', '') || pname(); inp.setAttribute('aria-label', T('nm_edit')); inp.autocomplete = 'off';
-      box.replaceChildren(inp); inp.focus(); inp.select(); let done = false;
-      const save = async ok => { if (done) return; done = true; if (ok) await setName(inp.value); draw(); };
-      inp.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); save(true); } else if (e.key === 'Escape'){ e.preventDefault(); save(false); } }); inp.addEventListener('blur', () => save(true)); });
-    sh.querySelector('.pfav').addEventListener('click', () => openAvatarPick(draw));
+    sh.querySelector('.pfav').addEventListener('click', () => openAvatarPick(draw, true));
     const body = sh.querySelector('.pfbody'), sec = right => { if (right) body.insertAdjacentHTML('beforeend', `<h3 class="pfsec c"><small>${right}</small></h3>`); };
     if (pfTab === 'dex'){ const g = document.createElement('div'); g.className = 'pfgrid maps';
       MAPS.forEach((m, i) => { const all = dexOf(m), got = all.filter(sp => seen.has(sp.n)).length, open = isOpen(m), c = document.createElement('button'); c.type = 'button'; c.className = 'pfc pfmap' + (got === all.length ? ' full' : '') + (open ? '' : ' lock'); c.style.setProperty('--i', i);
@@ -8037,7 +8060,7 @@ cv.addEventListener('pointerup', () => { if (!aiming) return; aiming = false; if
 cv.addEventListener('pointercancel', () => { aiming = false; if (S){ S.aim = null; S.pull = null; } });
 $('fastBtn').addEventListener('click', () => { if (S.phase !== 'fire') return; S.fast = !S.fast; renderControls(); });
 $('recallBtn').addEventListener('click', recall);
-$('purse').addEventListener('click', openShop); $('homeRods').addEventListener('click', openHearts); $('gameRods').addEventListener('click', openHearts);
+$('purse').addEventListener('click', openShop); $('gemPill').addEventListener('click', () => openShop('gems')); $('homeRods').addEventListener('click', openHearts); $('gameRods').addEventListener('click', openHearts);
 /* the rods pill (map screen and game): one rod icon, how many are left, and the time to the next one */
 function renderRodPills(){ const n = heartsNow(), mx = heartMax(), tm = n < mx ? mmss(nextHeartIn()) : '', key = n + '/' + mx + tm;
   for (const id of ['homeRods', 'gameRods']){ const r = $(id); if (!r || r.dataset.k === key) continue; r.dataset.k = key; r.classList.toggle('low', n === 0);
