@@ -73,7 +73,7 @@ Keyifli atışlar!
 
 ### Keywords
 ```
-sektirme,zeka,internetsiz,tuğla,kırma,nişan,balık,düello,macera,boss,arcade,strateji,rahatlatıcı
+sektirme,zeka,internetsiz,tuğla,nişan,balık,düello,çevrimiçi,rakip,macera,boss,strateji,rahatlatıcı
 ```
 
 ---
@@ -144,6 +144,11 @@ What's new in this version?
 Happy shooting!
 ```
 
+### Keywords
+```
+ball,bouncer,brick,breaker,shooter,offline,fishing,monster,duel,multiplayer,arcade,boss,adventure
+```
+
 ---
 
 ## Spanish (Spain)
@@ -210,6 +215,11 @@ Si te gustan los juegos de rebotar bolas, romper ladrillos, apuntar y pensar, Ho
 🛠️ Juego más fluido y corrección de errores.
 
 ¡Buenos tiros!
+```
+
+### Keywords
+```
+bola,rebote,ladrillos,rompecabezas,sin,internet,pesca,monstruos,duelo,multijugador,arcade,jefes
 ```
 
 ---
@@ -280,6 +290,11 @@ O que há de novo?
 Bons tiros!
 ```
 
+### Keywords
+```
+bola,quicar,tijolos,quebra-cabeça,offline,pesca,monstros,duelo,multijogador,arcade,chefes,aventura
+```
+
 ---
 
 ## German
@@ -348,6 +363,11 @@ Was ist neu?
 Viel Spaß beim Werfen!
 ```
 
+### Keywords
+```
+ball,steine,rätsel,puzzle,offline,angeln,monster,duell,mehrspieler,arcade,denkspiel,bosse,abenteuer
+```
+
 ---
 
 ## Arabic
@@ -414,4 +434,9 @@ Viel Spaß beim Werfen!
 🛠️ لعب أكثر سلاسة وإصلاح أخطاء.
 
 رميات موفقة!
+```
+
+### Keywords
+```
+كرة,ارتداد,طوب,كسر,ألغاز,ذكاء,بدون,إنترنت,صيد,وحوش,مبارزة,أركيد,مغامرة,زعماء,أونلاين
 ```
