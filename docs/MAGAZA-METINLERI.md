@@ -34,9 +34,9 @@ Her dil için `store/<dil>/` klasöründe:
 | `feature-graphic.png` | 1024 × 500 | Öne çıkan grafik |
 | `store/icon-512.png` | 512 × 512 | Uygulama simgesi (yeni Hookly simgesi; köşeleri Play kendisi yuvarlar) |
 
-Ekran görüntüsü başlıkları: 1) Nişan al, sektir, hepsini yakala · 2) Bossları yen, yeni haritayı aç · 3) 25 harita, tek macera yolu · 4) 2. Kaptan atışını aynen tekrarlar · 5) Arkadaşlarınla canlı düello · 6) Kürsüye çık, rövanş iste · 7) Kaptanını seç, yem gücünü büyüt · 8) 180 saniye, dünya sıralaması.
+Ekran görüntüsü başlıkları: 1) Nişan al, sektir, hepsini yakala · 2) Bossları yen, yeni haritayı aç · 3) 25 harita, tek macera yolu · 4) 2. Kaptan atışını aynen tekrarlar · 5) Arkadaşlarınla canlı düello · 6) 3 günlük etkinlik, elmas ödülleri · 7) Kaptanını seç, yem gücünü büyüt · 8) Rastgele rakip, tek dokunuşla düello.
 
-İlk iki ekran görüntüsü en önemlisi: arama sonuçlarında çoğu zaman sadece onlar görünür. Bu yüzden ilk ikisi oyunun kendisini (nişan alma ve boss) gösteriyor. Canlı düello ekranları (5 ve 6) yerel sunucu açılarak 4 oyunculu gerçek bir odada çekilir (`tools/store-duel-shots.js`).
+İlk iki ekran görüntüsü en önemlisi: arama sonuçlarında çoğu zaman sadece onlar görünür. Bu yüzden ilk ikisi oyunun kendisini (nişan alma ve boss) gösteriyor. Canlı düello ekranı (5) yerel sunucu açılarak 4 oyunculu gerçek bir odada çekilir (`tools/store-duel-shots.js`).
 
 Görselleri yeniden üretmek için: `npm run store-images` (ya da tek dil için `node tools/store-images.js tr`).
 

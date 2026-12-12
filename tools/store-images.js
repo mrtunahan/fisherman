@@ -7,12 +7,12 @@ const ROOT = path.resolve(__dirname, '..'), PAGE = 'file://' + path.join(ROOT, '
 
 // headline per screenshot and language; keep them short (two lines at most)
 const CAP = {
-  tr:['Nişan al, sektir,\nhepsini yakala!', 'Bossları yen,\nyeni haritayı aç', '25 harita,\ntek macera yolu', '2. Kaptan atışını\naynen tekrarlar!', 'Arkadaşlarınla\ncanlı düello', 'Kürsüye çık,\nrövanş iste!', 'Kaptanını seç,\nyem gücünü büyüt', '180 saniye,\ndünya sıralaması'],
-  en:['Aim, bounce,\ncatch them all!', 'Beat the bosses,\nopen the next map', '25 maps,\none adventure road', 'A second captain\nrepeats your throws!', 'Live duels\nwith your friends', 'Climb the podium,\ncall a rematch!', 'Pick a captain,\npower up your bait', '180 seconds,\nworld ranking'],
-  es:['¡Apunta, rebota\ny atrápalos!', 'Vence a los jefes,\nabre el mapa', '25 mapas,\nuna gran aventura', '¡Un 2.º capitán\nrepite tus tiros!', 'Duelos en vivo\ncon tus amigos', '¡Sube al podio,\npide la revancha!', 'Elige capitán,\nmejora tu cebo', '180 segundos,\nranking mundial'],
-  pt:['Mire, quique e\npegue todos!', 'Vença os chefes,\nabra o mapa', '25 mapas,\numa grande aventura', 'Um 2º capitão\nrepete seus lances!', 'Duelos ao vivo\ncom seus amigos', 'Suba ao pódio,\npeça revanche!', 'Escolha o capitão,\nfortaleça a isca', '180 segundos,\nranking mundial'],
-  de:['Zielen, abprallen,\nalle fangen!', 'Bosse besiegen,\nneue Karte öffnen', '25 Karten,\nein Abenteuerweg', 'Ein 2. Kapitän\nwiederholt deine Würfe!', 'Live-Duelle\nmit Freunden', 'Aufs Podest,\nRevanche fordern!', 'Kapitän wählen,\nKöder verstärken', '180 Sekunden,\nWeltrangliste'],
-  ar:['صوّب وارتدّ\nواصطدها كلها!', 'اهزم الزعماء\nوافتح الخريطة', '25 خريطة\nفي طريق مغامرة واحد', 'قبطان ثانٍ\nيكرر رمياتك!', 'مبارزات مباشرة\nمع أصدقائك', 'اصعد إلى المنصة\nواطلب الثأر!', 'اختر قبطانك\nوقوِّ طُعمك', '180 ثانية\nوترتيب عالمي'],
+  tr:['Nişan al, sektir,\nhepsini yakala!', 'Bossları yen,\nyeni haritayı aç', '25 harita,\ntek macera yolu', '2. Kaptan atışını\naynen tekrarlar!', 'Arkadaşlarınla\ncanlı düello', '3 günlük etkinlik,\nelmas ödülleri', 'Kaptanını seç,\nyem gücünü büyüt', 'Rastgele rakip,\ntek dokunuşla düello'],
+  en:['Aim, bounce,\ncatch them all!', 'Beat the bosses,\nopen the next map', '25 maps,\none adventure road', 'A second captain\nrepeats your throws!', 'Live duels\nwith your friends', '3-day events,\ndiamond prizes', 'Pick a captain,\npower up your bait', 'Random rival,\none-tap duel'],
+  es:['¡Apunta, rebota\ny atrápalos!', 'Vence a los jefes,\nabre el mapa', '25 mapas,\nuna gran aventura', '¡Un 2.º capitán\nrepite tus tiros!', 'Duelos en vivo\ncon tus amigos', 'Eventos de 3 días,\npremios en diamantes', 'Elige capitán,\nmejora tu cebo', 'Rival al azar,\nduelo con un toque'],
+  pt:['Mire, quique e\npegue todos!', 'Vença os chefes,\nabra o mapa', '25 mapas,\numa grande aventura', 'Um 2º capitão\nrepete seus lances!', 'Duelos ao vivo\ncom seus amigos', 'Eventos de 3 dias,\nprêmios em diamantes', 'Escolha o capitão,\nfortaleça a isca', 'Rival aleatório,\nduelo com um toque'],
+  de:['Zielen, abprallen,\nalle fangen!', 'Bosse besiegen,\nneue Karte öffnen', '25 Karten,\nein Abenteuerweg', 'Ein 2. Kapitän\nwiederholt deine Würfe!', 'Live-Duelle\nmit Freunden', '3-Tage-Events,\nDiamanten gewinnen', 'Kapitän wählen,\nKöder verstärken', 'Zufallsgegner,\nDuell per Tipp'],
+  ar:['صوّب وارتدّ\nواصطدها كلها!', 'اهزم الزعماء\nوافتح الخريطة', '25 خريطة\nفي طريق مغامرة واحد', 'قبطان ثانٍ\nيكرر رمياتك!', 'مبارزات مباشرة\nمع أصدقائك', 'فعاليات لـ3 أيام\nوجوائز ألماس', 'اختر قبطانك\nوقوِّ طُعمك', 'خصم عشوائي\nمبارزة بلمسة'],
 };
 const TAG = { tr:'Topu fırlat · sektir · yakala', en:'Throw · bounce · catch', es:'Lanza · rebota · atrapa', pt:'Lance · quique · pegue', de:'Werfen · abprallen · fangen', ar:'ارمِ · ارتدّ · اصطد' };
 const SUB = { tr:'At ve Kır', en:'Cast & Break', es:'Lanza y Rompe', pt:'Lança e Quebra', de:'Werfen & Brechen', ar:'ارمِ واكسر' };
@@ -64,12 +64,17 @@ const BG = ['#d9edf2', '#e6e9f3', '#f3e6cc', '#fbeccb', '#e4eef3', '#efe7f6', '#
           rows.forEach(([c, r, h, mod]) => S.blocks.push({ c, r, hp:Math.round(h * .8), max:h, type:'n', burn:0, flash:0, yo:0, xo:0, dead:false, dir:c % 2 ? 1 : -1, ph:c * 1.7 + r, v:(c + r) % 3 === 1 ? 1 : 0, mod, armor:mod === 'armor' })); S.phase = 'aim'; },
           [[[0, 0, 70], [1, 0, 95], [3, 0, 60, 'armor'], [4, 0, 120], [6, 0, 85], [0, 1, 40], [2, 1, 55], [3, 1, 30], [5, 1, 75, 'split'], [1, 2, 25], [4, 2, 35], [6, 2, 20], [2, 3, 15]]]);
         const box = await H.locator('canvas').boundingBox(); await H.mouse.move(box.x + box.width * .5, box.y + box.height * .45); await H.mouse.down(); await H.mouse.move(box.x + box.width * .62, box.y + box.height * .74, { steps:6 }); await H.waitForTimeout(250); });
-      raw.push(d.play, d.podium); }
+      raw.push(d.play); }
+    // 6. the 3-day events: three goals in progress, each with its diamond prize and the countdown
+    await setup('sea'); await p.evaluate(() => { const A = window.__sk.audit(); A.eventsNow().forEach((e, i) => { const [k, n] = A.EV_GOAL[e.id]; A.evProg(k, Math.max(1, Math.round(n * [.72, .4, .88][i])), false); }); document.getElementById('layer').hidden = true; window.__sk.profile('events'); });
+    await p.waitForTimeout(900); await p.evaluate(() => { const c = document.querySelector('.profile .evclock'); if (c) c.scrollIntoView({ block:'start' }); }); await p.waitForTimeout(400); raw.push(await p.screenshot());
     // 7. captains and bait powers
     await setup('arena'); await p.evaluate(() => window.__sk.shopTab('fish')); await p.waitForTimeout(500); raw.push(await p.screenshot());
-    // 8. time attack: the clock in the middle, a +5 s clock on the board
-    await setup('viking'); await p.evaluate(() => window.__sk.mode('time')); await p.waitForTimeout(300); await board([[0, 0, 60], [2, 0, 80], [3, 0, 45], [5, 0, 70], [1, 1, 40], [4, 1, 55, 'armor'], [6, 1, 30], [0, 2, 25], [3, 2, 35], [5, 3, 20]], { turn:14, balls:18, obs:[{ c:2, r:4, kind:'clock', id:7, yo:0 }] });
-    await p.evaluate(() => { const S = window.__sk.state(); S.timeLeft = 97.4; S.broken = 42; S.paid = true; window.__sk.tick(.01); }); await p.waitForTimeout(300); raw.push(await p.screenshot());
+    // 8. random opponent: one tap and the game looks for a live rival (the address is a dead one, so it keeps looking)
+    await setup('viking'); await p.evaluate(() => { localStorage.setItem('sekme-apiurl', '"http://127.0.0.1:9"'); }); await p.reload(); await p.waitForTimeout(1200); await p.addStyleTag({ content:'#toast,#midHint{display:none!important}' });
+    await p.evaluate(() => { const L = document.getElementById('layer'); L.replaceChildren(); L.hidden = true; window.__sk.setHp(5, Date.now()); window.__sk.board(); document.querySelector('[data-tab=duel]').click(); });
+    await p.waitForTimeout(700); await p.click('#dQuick'); await p.waitForTimeout(2600);
+    raw.push(await p.screenshot());
     await p.close();
     // compose each screenshot: headline on a coloured ground, the game in a rounded phone frame
     const c = await b.newPage({ viewport:{ width:SHOT.W, height:SHOT.H } }); const phH = Math.round(SHOT.phW * SHOT.vh / SHOT.vw);
