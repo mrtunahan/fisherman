@@ -1559,18 +1559,18 @@ html.ios .mc-ic,html.ios .mc-buy svg{display:none}
   html.ios .bossbrand .bturn{height:34px;padding-inline:16px 12px}
   html.ios .bossbrand .bturn b{font-size:1.35rem}
 }
-/* ---------- Headers with a back button: back on the left, everything else flows to its right ---------- */
+/* ---------- Headers with a back button: title on the left, back button on the right in the same row ---------- */
 #layer .top.bk{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important}
-#layer .top.bk > .lbback{flex:none;align-self:center}
+#layer .top.bk > .lbback{flex:none;align-self:center;order:9;margin-inline-start:auto}
 #layer .top.bk .ttl{flex:1 1 auto;min-width:0;text-align:start!important}
 #layer .top.bk h2{text-align:start}
 #layer .top.bk h2::after{margin-inline:0!important;width:56px!important}
 #layer .top.bk .note{justify-content:flex-start!important}
 #layer .top.bk .note::before,#layer .top.bk .note::after{display:none}
-#layer .top.bk .wallet{flex:none;margin-inline-start:auto}
+#layer .top.bk .wallet{flex:none;order:8}
 /* ---------- Profile header: back, picture and name in one row ---------- */
 #layer .profile .pfhead{display:flex!important;align-items:center!important;gap:10px}
-#layer .profile .pfhead > .lbback{align-self:center!important;flex:none}
+#layer .profile .pfhead > .lbback{align-self:center!important;flex:none;order:9}
 #layer .profile .pfav{flex:none;width:72px;height:72px}
 #layer .profile .pfwho{flex:1 1 auto;min-width:0;display:flex;flex-direction:row;align-items:center}
 #layer .profile .pfname{flex:1;min-width:0;justify-content:flex-start;gap:8px;padding:6px 6px 6px 14px;border-radius:14px;background-color:#1d2a44;background-image:linear-gradient(#25406e,#14243a);border:2px solid #d9a93a;box-shadow:0 0 0 2px #14243a,0 4px 0 2px #0b1526;position:relative;overflow:hidden}
