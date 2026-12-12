@@ -3,7 +3,7 @@ const { spawn } = require('child_process'); const path = require('path'), os = r
 const PORT = 18000 + Math.floor(Math.random() * 1000), DATA = path.join(os.tmpdir(), 'hooook-test-' + PORT + '.json');
 const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg); process.exitCode = 1; } else console.log('ok   ' + msg); };
 (async () => {
-  const srv = spawn(process.execPath, [path.resolve(__dirname, '../server/hooook-server.js')], { env:{ ...process.env, PORT:String(PORT), DATA } });
+  const srv = spawn(process.execPath, [path.resolve(__dirname, '../server/hooook-server.js')], { env:{ ...process.env, PORT:String(PORT), DATA, ADMIN_KEY:'test-admin-key-123' } });
   await new Promise(r => setTimeout(r, 700)); const U = 'http://127.0.0.1:' + PORT;
   const post = (p, b) => fetch(U + p, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(b) });
   try{
@@ -37,6 +37,7 @@ const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg); process.exitC
     await post('/api/friend', { id:F2, op:'add', code:m1.code }); await post('/api/friend', { id:F1, op:'accept', code:m2.code });
     const tm = await (await post('/api/team', { id:F1, op:'create', name:'Test Takımı', logo:[1, 1] })).json();
     check(tm.team && tm.team.n === 1 && (await (await fetch(U + '/api/me?id=' + F2)).json()).fr[0].name === 'Haftalık', 'arkadaşlık ve takım kurma sunucuda çalışır');
+    await safety(U);
         await duelFlow(U, post, 'bellek');
   } finally { srv.kill(); setTimeout(() => { try{ fs.unlinkSync(DATA); }catch(e){} }, 300); }
   // the same room flow against PostgreSQL when a test database is given (HOOOK_TEST_PG=postgres://...)
@@ -79,4 +80,61 @@ async function duelFlow(U, post, tag){
   check(r.rows.length === 5 && r.rows.filter(x => x.role === 'guest').length === 4, tag + ': herkes odadaki 5 oyuncuyu görür');
   await put5(ids[0], 'guest', { st:'left' });
   check((await put5(ids[4], 'guest', { st:'wait' })).status === 409, tag + ': oyun başladıktan sonra katılınmaz');
+}
+// anti-cheat, versions, anonymous counters, error reports, random duel opponents and the admin endpoints
+async function safety(U){
+  // another address, so these requests have their own rate budget
+  const H = { 'Content-Type':'application/json', 'X-Forwarded-For':'10.9.8.7' }, A = Object.assign({ 'X-Admin-Key':'test-admin-key-123' }, H);
+  const post = (p, b, h) => fetch(U + p, { method:'POST', headers:h || H, body:JSON.stringify(b) }), get = (p, h) => fetch(U + p, { headers:h || H });
+  const wk = require('../server/social.js').weekOf(Date.now()), C = '9c'.repeat(10), O = '9d'.repeat(10);
+  await post('/api/score', { id:C, name:'Hileci', row:{ best:20, bestSea:20, wk, wbest:20 } });
+  await post('/api/score', { id:O, name:'Dürüst', row:{ best:30, bestSea:30, wk, wbest:30 } });
+  // a jump no one could play in a second is not taken
+  await post('/api/score', { id:C, name:'Hileci', row:{ best:2500, bestSea:2500, wk, wbest:2500 } });
+  let rows = await (await get('/api/scores?order=best')).json();
+  check(rows.find(r => r.name === 'Hileci').best === 20, 'oynanamayacak kadar hızlı rekor alınmaz');
+  // a run with more rounds than its seconds allow is not taken either; a normal run is
+  await post('/api/score', { id:O, name:'Dürüst', row:{ best:35, bestSea:35, wk, wbest:35, run:{ t:35, d:4 } } });
+  rows = await (await get('/api/scores?order=best')).json();
+  check(rows.find(r => r.name === 'Dürüst').best === 30, 'tur sayısı süresine sığmayan el alınmaz');
+  await post('/api/score', { id:O, name:'Dürüst', row:{ best:34, bestSea:34, wk, wbest:34, run:{ t:34, d:60 } } });
+  rows = await (await get('/api/scores?order=best')).json();
+  check(rows.find(r => r.name === 'Dürüst').best === 34, 'normal el rekor olur');
+  check((await (await post('/api/score', { id:'9e'.repeat(10), name:'Yeni', row:{ best:9999 } })).json()).ok && !(await (await get('/api/scores?order=best')).json()).some(r => r.name === 'Yeni'), 'ilk skorda bile sınırın üstü alınmaz');
+  // three strikes: hidden from others and from the weekly prizes, still visible to themselves
+  await post('/api/score', { id:C, name:'Hileci', row:{ best:2500 } }); await post('/api/score', { id:C, name:'Hileci', row:{ best:2600 } });
+  rows = await (await get('/api/scores?order=best')).json();
+  const own = await (await get('/api/scores?order=best&id=' + C)).json(), wkOther = await (await get('/api/week?id=' + O)).json(), wkOwn = await (await get('/api/week?id=' + C)).json();
+  check(!rows.some(r => r.name === 'Hileci') && own.some(r => r.name === 'Hileci' && r.me), 'üç uyarıdan sonra başkalarına görünmez, kendisi görür');
+  check(!wkOther.rows.some(r => r.name === 'Hileci') && wkOwn.rows.some(r => r.me), 'haftalık listede de gizlenir');
+  // admin: only with the key
+  check((await get('/api/admin/flags')).status === 403, 'yönetici uçları anahtarsız kapalı');
+  const flags = await (await get('/api/admin/flags', A)).json(), fl = flags.find(f => f.name === 'Hileci');
+  check(fl && fl.n >= 3 && fl.hidden && fl.why.length, 'yönetici işaretli oyuncuları görür');
+  await post('/api/admin', { op:'clear', who:fl.code }, A);
+  check((await (await get('/api/scores?order=best')).json()).some(r => r.name === 'Hileci'), 'yönetici uyarıyı silince oyuncu geri görünür');
+  await post('/api/admin', { op:'ban', who:fl.code }, A);
+  check(!(await (await get('/api/scores?order=best')).json()).some(r => r.name === 'Hileci'), 'yasaklanan oyuncu gizlenir');
+  // versions
+  let v = await (await get('/api/version')).json();
+  check(v.ios.min === '0' && /apps\.apple\.com/.test(v.ios.url) && /play\.google\.com/.test(v.android.url), 'sürüm bilgisi ve mağaza adresleri');
+  check((await post('/api/admin', { op:'version', platform:'ios', min:'x' }, A)).status === 400, 'geçersiz sürüm reddedilir');
+  await post('/api/admin', { op:'version', platform:'ios', min:'1.1.0', latest:'1.1.1' }, A);
+  v = await (await get('/api/version')).json();
+  check(v.ios.min === '1.1.0' && v.ios.latest === '1.1.1' && v.android.min === '0', 'yönetici en düşük ve en yeni sürümü ayarlar');
+  // anonymous counters and errors
+  await post('/api/ev', { ev:{ open:1, run_free:2, 'bad key':5, huge:1e9 }, p:'ios', v:'1.1.1', l:'tr' });
+  await post('/api/err', { m:'TypeError: x is undefined', s:'at draw (index.html:1:2)\nat loop', p:'android', v:'1.1.1' });
+  await post('/api/err', { m:'TypeError: x is undefined', s:'at draw (index.html:1:2)\nat loop', p:'android', v:'1.1.1' });
+  const st = await (await get('/api/admin/stats', A)).json(), today = Object.values(st).pop() || {};
+  check(today['open@ios|1.1.1|tr'] === 1 && today['run_free@ios|1.1.1|tr'] === 2 && !Object.keys(today).some(k => /bad|huge/.test(k)), 'sayaçlar gün gün toplanır, bozuk anahtar ve aşırı sayı alınmaz');
+  const errs = await (await get('/api/admin/errors', A)).json();
+  check(errs.length === 1 && errs[0].n === 2 && errs[0].v['android 1.1.1'] === 2, 'aynı hata gruplanır');
+  // random opponents: the first waits, the second gets a room as guest, the first learns it is the host of the same room
+  const M1 = '7a'.repeat(10), M2 = '7b'.repeat(10);
+  const w1 = await (await post('/api/match', { id:M1, w:'dino' })).json(), g = await (await post('/api/match', { id:M2, w:'sea' })).json(), h = await (await post('/api/match', { id:M1, w:'dino' })).json();
+  check(w1.wait && g.role === 'guest' && h.role === 'host' && g.room === h.room && /^[A-Z2-9]{6}$/.test(g.room) && g.cfg.w === 'dino' && g.cfg.dm === 'far', 'rastgele rakip: iki oyuncu aynı odaya düşer');
+  const w3 = await (await post('/api/match', { id:M2, w:'sea' })).json(); await post('/api/match', { id:M2, op:'cancel' });
+  const w4 = await (await post('/api/match', { id:M1, w:'sea' })).json();
+  check(w3.wait && w4.wait, 'vazgeçen oyuncu kuyruktan çıkar');
 }

@@ -28,9 +28,11 @@ const codeFrom = (id, salt) => { let [a, b] = hash(salt + ':' + id), s = ''; for
 function Social(db, opts){
   opts = opts || {};
   const rnd = opts.rnd || (() => Math.random().toString(36).slice(2, 10).padEnd(8, '0'));
-  for (const k of ['players', 'teams', 'codes', 'tnames', 'rewards', 'scores']) db[k] = db[k] || {};
+  for (const k of ['players', 'teams', 'codes', 'tnames', 'rewards', 'scores', 'flags']) db[k] = db[k] || {};
   db.week = db.week || { cur:0, last:null };
   const P = id => db.players[id];
+  // a player whose scores failed the server's checks too often (or whom the admin banned) is left out of public lists and prizes
+  const sus = id => { const f = db.flags[id]; return !!f && !f.ok && (!!f.ban || f.n >= 3); };
   const nameOf = id => { const s = db.scores[id], p = P(id), rp = db.reports && db.reports[id]; if (rp && rp.by.length >= 3) return 'Player'; return (s && s.name) || (p && p.name) || 'Player'; };
   function player(id, name){
     let p = P(id);
@@ -69,10 +71,10 @@ function Social(db, opts){
   function give(id, r){ (db.rewards[id] = db.rewards[id] || []).push(r); }
   function finish(w){
     const end = weekStart(w + 1);
-    const solo = Object.entries(db.scores).filter(([, s]) => s.wk === w && s.wbest > 0).sort((a, b) => b[1].wbest - a[1].wbest || (a[1].wat || 0) - (b[1].wat || 0)).slice(0, SOLO.length);
+    const solo = Object.entries(db.scores).filter(([id, s]) => s.wk === w && s.wbest > 0 && !sus(id)).sort((a, b) => b[1].wbest - a[1].wbest || (a[1].wat || 0) - (b[1].wat || 0)).slice(0, SOLO.length);
     solo.forEach(([id, s], i) => give(id, { wk:w, k:'solo', rank:i + 1, g:SOLO[i] }));
     const teams = ranked().filter(t => t.xp > 0).slice(0, TEAMR.length);
-    teams.forEach((t, i) => Object.entries(t.mem).forEach(([id, m]) => { if (m.at <= end - MIN_STAY && m.xp >= MIN_XP) give(id, { wk:w, k:'team', rank:i + 1, g:TEAMR[i], team:t.name }); }));
+    teams.forEach((t, i) => Object.entries(t.mem).forEach(([id, m]) => { if (!sus(id) && m.at <= end - MIN_STAY && m.xp >= MIN_XP) give(id, { wk:w, k:'team', rank:i + 1, g:TEAMR[i], team:t.name }); }));
     db.week.last = { wk:w, solo:solo.slice(0, 3).map(([id, s]) => ({ name:nameOf(id), v:s.wbest })), team:teams.map(t => ({ name:teamOut(t).name, logo:t.logo, xp:t.xp })) };
     Object.values(db.teams).forEach(t => { t.xp = 0; Object.values(t.mem).forEach(m => { m.xp = 0; }); });
   }
@@ -84,7 +86,7 @@ function Social(db, opts){
     const wb = Math.min(int(b.wbest), WBEST_MAX); if (wb > row.wbest){ row.wbest = wb; row.wat = now; }
     const mins = Math.max(1, (now - ((old && old.at) || now - 6e4)) / 6e4), cap = Math.min(20000, Math.round(500 + 300 * mins));
     const d = Math.max(0, Math.min(cap, int(b.wxp) - row.wxp)); row.wxp += d;
-    const p = P(id), t = p && p.team && team(p.team); if (t && d){ t.xp += d; t.mem[id].xp += d; }
+    const p = P(id), t = p && p.team && team(p.team); if (t && d && !sus(id)){ t.xp += d; t.mem[id].xp += d; }
   }
 
   /* ---------- views ---------- */
@@ -205,14 +207,14 @@ function Social(db, opts){
       return [200, { rows, week:{ wk:weekOf(now), ends:weekStart(weekOf(now) + 1) }, prize:TEAMR }];
     }
     if (method === 'GET' && path === '/api/week'){
-      const w = weekOf(now), all = Object.entries(db.scores).filter(([, s]) => s.wk === w && s.wbest > 0).sort((a, b) => b[1].wbest - a[1].wbest || (a[1].wat || 0) - (b[1].wat || 0));
+      const w = weekOf(now), all = Object.entries(db.scores).filter(([x, s]) => s.wk === w && s.wbest > 0 && (x === id || !sus(x))).sort((a, b) => b[1].wbest - a[1].wbest || (a[1].wat || 0) - (b[1].wat || 0));
       const rows = all.map(([x, s], i) => ({ rank:i + 1, code:(P(x) || player(x)).code, name:nameOf(x), v:s.wbest, cap:s.cap || '', me:x === id }));
       const top = rows.slice(0, 60), mine = rows.slice(60).find(r => r.me); if (mine) top.push(Object.assign(mine, { gap:true }));
       return [200, { rows:top, week:{ wk:w, ends:weekStart(w + 1) }, prize:SOLO }];
     }
     return [404, { error:'not found' }];
   }
-  return { handle, onScore, tick, player, finish, weekOf };
+  return { handle, onScore, tick, player, finish, weekOf, sus };
 }
 Object.assign(Social, { weekOf, weekStart, isRude, SOLO, TEAMR, TEAM_MAX, FRIEND_MAX, LOGOS, COLORS, CODE, codeFrom });
 if (typeof module === 'object' && module.exports) module.exports = Social; else root.HooklySocial = Social;

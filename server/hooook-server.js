@@ -12,7 +12,7 @@ const PORT = +process.env.PORT || 8787;
 const DATA = process.env.DATA || path.join(__dirname, 'data.json');
 const MAX_BODY = 256 * 1024;
 
-let db = { scores:{}, saves:{}, reports:{}, names:{} };
+let db = { scores:{}, saves:{}, reports:{}, names:{}, flags:{}, stats:{}, errs:{}, version:{} };
 try { db = Object.assign(db, JSON.parse(fs.readFileSync(DATA, 'utf8'))); } catch (e) {}
 // friends, teams and the weekly rewards (social.js); the week turns over even when nobody asks
 const social = require('./social.js')(db, { rnd:() => crypto.randomBytes(6).toString('base64').replace(/[^a-z0-9]/gi, '').toLowerCase().padEnd(8, '0').slice(0, 8) });
@@ -23,6 +23,9 @@ setInterval(() => {
   const tmp = DATA + '.tmp'; fs.mkdirSync(path.dirname(DATA), { recursive:true });
   fs.writeFileSync(tmp, JSON.stringify(db)); fs.renameSync(tmp, DATA);
 }, 2000).unref();
+
+const ADMIN_KEY = process.env.ADMIN_KEY || '';
+const isAdmin = (req, url) => { const k = String(req.headers['x-admin-key'] || url.searchParams.get('key') || ''); return ADMIN_KEY.length >= 12 && k.length === ADMIN_KEY.length && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(ADMIN_KEY)); };
 
 // at most 60 requests a minute from one address; a live duel polls about once a second, so it has its own, larger budget
 const hits = new Map();
@@ -108,7 +111,7 @@ async function duelGet(room, pid){
 }
 
 const send = (res, code, obj) => {
-  res.writeHead(code, { 'Content-Type':'application/json', 'Access-Control-Allow-Origin':'*', 'Access-Control-Allow-Headers':'Content-Type', 'Access-Control-Allow-Methods':'GET, POST, OPTIONS', 'Cache-Control':'no-store' });
+  res.writeHead(code, { 'Content-Type':'application/json', 'Access-Control-Allow-Origin':'*', 'Access-Control-Allow-Headers':'Content-Type, X-Admin-Key', 'Access-Control-Allow-Methods':'GET, POST, OPTIONS', 'Cache-Control':'no-store' });
   res.end(JSON.stringify(obj));
 };
 const body = req => new Promise((ok, bad) => {
@@ -127,13 +130,108 @@ if (!Object.keys(db.names).length) Object.entries(db.scores).sort((a, b) => int(
 const MAPF = ['Sea', 'Arc', 'Space', 'Dino', 'Candy', 'Arena', 'Samurai', 'Viking', 'Egypt', 'Castle'];
 const FIELDS = ['best', 'ta', 'dayTurn', 'day', 'species', ...MAPF.map(m => 'best' + m), ...MAPF.map(m => 'day' + m)];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+/* ---------- Plausibility of a score ----------
+   The game runs on the phone, so a score can never be fully proven. These checks only stop records that no one could have played:
+   a round takes at least about half a second even at double speed, so a record cannot grow faster than the time since the last
+   score allows, a single run cannot have more rounds than its own length allows, and nothing passes BEST_MAX.
+   A score that fails is not taken and counts as a strike; after STRIKES strikes the player is left out of public lists and prizes
+   (they still see themselves), until the admin clears it. */
+const BEST_MAX = 3000, SEC_PER_TURN = .4, SLACK = 40, FIRST_MAX = 400, STRIKES = 3;
+const RECS = k => k.startsWith('best') || k === 'ta' || k === 'dayTurn';
+function plausible(r, old, now){
+  const why = [], recs = FIELDS.filter(RECS).concat('wbest');
+  recs.forEach(k => { if (int(r[k]) > BEST_MAX) why.push(k + '>max'); });
+  const top = Math.max(...recs.map(k => int(r[k])));
+  if (old){ const secs = Math.max(0, (now - (old.at || now)) / 1000), room = secs / SEC_PER_TURN + SLACK;
+    recs.forEach(k => { const was = k === 'wbest' ? (old.wk === r.wk ? int(old.wbest) : 0) : k === 'dayTurn' ? (old.day === r.day ? int(old.dayTurn) : 0) : int(old[k]); if (int(r[k]) - was > room) why.push(k + ' +' + (int(r[k]) - was) + '/' + Math.round(secs) + 's'); }); }
+  else if (top > FIRST_MAX) why.push('first ' + top);
+  // the run that just ended, when the game sends it: rounds against its length in seconds
+  const run = r.run && typeof r.run === 'object' ? r.run : null;
+  if (run && Number.isFinite(run.t) && Number.isFinite(run.d) && run.t > run.d / SEC_PER_TURN + 10) why.push('run ' + run.t + '/' + Math.round(run.d) + 's');
+  return why.slice(0, 4);
+}
+function strike(id, why){
+  const f = db.flags[id] || (db.flags[id] = { n:0, why:[], at:0 }); f.n++; f.at = Date.now(); f.why = f.why.concat(why).slice(-10);
+  dirty = true; console.log('strike', id.slice(0, 6), f.n, why.join(', '));
+}
+
+/* ---------- Versions ---------- */
+const STORE = { ios:'https://apps.apple.com/app/id6843939746', android:'https://play.google.com/store/apps/details?id=com.mrtunahan.fisherman' };
+const VER = /^\d{1,3}(\.\d{1,3}){0,3}$/;
+const versionOut = () => Object.fromEntries(['ios', 'android'].map(p => { const v = db.version[p] || {}; return [p, { min:v.min || '0', latest:v.latest || '0', url:STORE[p] }]; }));
+
+/* ---------- Anonymous counters and error reports ---------- */
+const EVN = /^[a-z][a-z0-9_]{1,31}$/, EVV = /^[a-z0-9_.-]{1,24}$/i, STATS_DAYS = 120, ERR_MAX = 300;
+const dayKey = t => new Date(t + 3 * 3.6e6).toISOString().slice(0, 10);
+function countEvents(b){
+  if (!b || typeof b !== 'object' || !b.ev || typeof b.ev !== 'object') return;
+  const d = dayKey(Date.now()), day = db.stats[d] || (db.stats[d] = {});
+  // a few plain labels split each counter: platform, version, language, days since install (bucketed by the game)
+  const tag = ['p', 'v', 'l'].map(k => typeof b[k] === 'string' && EVV.test(b[k]) ? b[k] : '-').join('|');
+  Object.entries(b.ev).slice(0, 60).forEach(([k, n]) => { n = Math.min(int(n), 500); if (!EVN.test(k) || !n) return; const key = k + '@' + tag; day[key] = (day[key] || 0) + n; });
+  const keys = Object.keys(db.stats).sort(); while (keys.length > STATS_DAYS) delete db.stats[keys.shift()];
+  dirty = true;
+}
+function keepError(b){
+  if (!b || typeof b !== 'object') return;
+  const m = String(b.m || '').replace(/[\u0000-\u001f]/g, ' ').slice(0, 200), s = String(b.s || '').replace(/[\u0000-\u0008]/g, '').slice(0, 600); if (!m) return;
+  const k = crypto.createHash('sha1').update(m + '|' + s.split('\n')[0]).digest('hex').slice(0, 12), now = Date.now();
+  const e = db.errs[k] || (db.errs[k] = { m, s, n:0, first:now, v:{} }); e.n++; e.last = now;
+  const tag = ['p', 'v'].map(x => typeof b[x] === 'string' && EVV.test(b[x]) ? b[x] : '-').join(' '); e.v[tag] = (e.v[tag] || 0) + 1;
+  const all = Object.entries(db.errs); if (all.length > ERR_MAX) all.sort((a, c) => a[1].last - c[1].last).slice(0, all.length - ERR_MAX).forEach(([x]) => delete db.errs[x]);
+  dirty = true;
+}
+
+/* ---------- Random duel opponents ----------
+   A player asks every second or two while they wait. The first one waits; the next one who asks gets a fresh room code as guest,
+   and the waiting one learns on their next ask that they are its host. Waits that stop asking are forgotten after QUEUE_STALE. */
+const queue = new Map(), QUEUE_STALE = 6000, MATCH_TTL = 30000;
+const ROOMCH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newRoom = () => Array.from(crypto.randomBytes(6), x => ROOMCH[x % ROOMCH.length]).join('');
+function match(b, now){
+  if (!b || !ID.test(b.id || '')) return [400, { error:'id' }];
+  for (const [k, q] of queue) if (!q.room && now - q.at > QUEUE_STALE || q.room && now - q.at > MATCH_TTL) queue.delete(k);
+  if (b.op === 'cancel'){ const q = queue.get(b.id); if (q && !q.room) queue.delete(b.id); return [200, { ok:true }]; }
+  const mine = queue.get(b.id);
+  if (mine && mine.room){ queue.delete(b.id); return [200, { room:mine.room, role:mine.role, cfg:mine.cfg }]; }
+  const other = [...queue.entries()].find(([k, q]) => k !== b.id && !q.room);
+  if (other){
+    const [oid, q] = other, room = newRoom(), cfg = { w:q.w, seed:crypto.randomBytes(4).readUInt32BE(0) >>> 1, dm:'far', n:0, secs:0, max:2 };
+    Object.assign(q, { room, role:'host', cfg, at:now }); queue.delete(b.id);
+    return [200, { room, role:'guest', cfg }];
+  }
+  queue.set(b.id, { at:now, w:/^[a-z]{2,12}$/.test(b.w || '') ? b.w : 'sea' });
+  return [200, { wait:true, n:queue.size }];
+}
+
+/* ---------- Admin (needs ADMIN_KEY; see server/admin.js) ---------- */
+const idOf = v => ID.test(v || '') ? v : (db.codes || {})[String(v || '').toUpperCase()] || '';
+function admin(method, url, b){
+  const p = url.pathname;
+  if (method === 'GET' && p === '/api/admin/flags') return [200, Object.entries(db.flags).sort((a, c) => c[1].at - a[1].at).map(([id, f]) => Object.assign({ code:social.player(id).code, name:(db.scores[id] || {}).name || '', best:(db.scores[id] || {}).best || 0, hidden:social.sus(id) }, f))];
+  if (method === 'GET' && p === '/api/admin/stats'){ const days = Math.min(int(+url.searchParams.get('days')) || 14, STATS_DAYS); return [200, Object.fromEntries(Object.keys(db.stats).sort().slice(-days).map(d => [d, db.stats[d]]))]; }
+  if (method === 'GET' && p === '/api/admin/errors') return [200, Object.values(db.errs).sort((a, c) => c.last - a.last)];
+  if (method === 'POST' && p === '/api/admin'){
+    if (b.op === 'version'){ const pl = b.platform; if (!['ios', 'android'].includes(pl)) return [400, { error:'platform' }];
+      const v = db.version[pl] = db.version[pl] || {}; for (const k of ['min', 'latest']) if (b[k] != null){ if (!VER.test(String(b[k]))) return [400, { error:k }]; v[k] = String(b[k]); } dirty = true; return [200, versionOut()]; }
+    if (b.op === 'clearerrors'){ db.errs = {}; dirty = true; return [200, { ok:true }]; }
+    const id = idOf(b.who); if (!id) return [404, { error:'who' }];
+    const f = db.flags[id] || (db.flags[id] = { n:0, why:[], at:Date.now() });
+    if (b.op === 'clear'){ delete db.flags[id]; dirty = true; return [200, { ok:true }]; }
+    if (b.op === 'ban'){ f.ban = true; f.ok = false; dirty = true; return [200, { ok:true }]; }
+    if (b.op === 'trust'){ f.ok = true; f.ban = false; dirty = true; return [200, { ok:true }]; }
+    return [400, { error:'op' }];
+  }
+  return [404, { error:'not found' }];
+}
 const newCode = () => { let c; do { c = Array.from(crypto.randomBytes(8), b => CODE_CHARS[b % CODE_CHARS.length]).join(''); } while (db.saves[c]); return c; };
 
 http.createServer(async (req, res) => {
   const ip = req.headers['x-forwarded-for'] ? String(req.headers['x-forwarded-for']).split(',')[0].trim() : req.socket.remoteAddress;
   if (req.method === 'OPTIONS') return send(res, 204, {});
   const url = new URL(req.url, 'http://x');
-  if (limited(ip, url.pathname.startsWith('/api/duel'))) return send(res, 429, { error:'slow down' });
+  if (limited(ip, url.pathname.startsWith('/api/duel') || url.pathname === '/api/match')) return send(res, 429, { error:'slow down' });
   try {
     if (req.method === 'GET' && url.pathname === '/api/health'){ let duels = Rooms.kind; try{ await Rooms.ping(); }catch(e){ duels += ':down'; } return send(res, 200, { ok:true, players:Object.keys(db.scores).length, duels }); }
     if (req.method === 'POST' && url.pathname === '/api/duel'){ const [c, o] = await duelPut(await body(req)); return send(res, c, o); }
@@ -146,9 +244,11 @@ http.createServer(async (req, res) => {
       else { const k = nameKey(row.name), ok = old0 && nameKey(old0.name); if (ok && ok !== k && db.names[ok] === b.id) delete db.names[ok]; if (k) db.names[k] = b.id; }
       FIELDS.forEach(k => { row[k] = int(b.row && b.row[k]); });
       row.cap = b.row && typeof b.row.cap === 'string' && /^[a-z0-9_-]{1,16}$/.test(b.row.cap) ? b.row.cap : '';
-      // a record never goes down
-      const old = db.scores[b.id] || {};
-      FIELDS.filter(k => k.startsWith('best') || k === 'ta').forEach(k => { row[k] = Math.max(row[k], int(old[k])); });
+      if (b.row && typeof b.row.v === 'string' && /^[\w.-]{1,16}$/.test(b.row.v)) row.v = b.row.v;
+      // a record never goes down, and one that could not have been played is not taken (see plausible)
+      const old = db.scores[b.id] || {}, why = plausible(b.row || {}, old0, Date.now());
+      if (why.length){ strike(b.id, why); FIELDS.filter(k => RECS(k)).forEach(k => { row[k] = int(old[k]); }); b.row = Object.assign({}, b.row, { wbest:0, wxp:0 }); }
+      FIELDS.filter(k => RECS(k)).forEach(k => { row[k] = Math.max(row[k], int(old[k])); });
       social.player(b.id); social.onScore(b.id, row, db.scores[b.id], b.row, Date.now());
       db.scores[b.id] = row; dirty = true; return send(res, 200, taken ? { ok:true, taken:true } : { ok:true });
     }
@@ -165,12 +265,22 @@ http.createServer(async (req, res) => {
     }
     if (req.method === 'GET' && url.pathname === '/api/scores'){
       const order = ['dayTurn', 'ta'].includes(url.searchParams.get('order')) ? url.searchParams.get('order') : 'best';
-      const rows = Object.entries(db.scores).map(([id, r]) => Object.assign({ id }, r)).filter(r => r[order] > 0).sort((a, b) => b[order] - a[order]).slice(0, 200);
+      const asker0 = url.searchParams.get('id') || '';
+      const rows = Object.entries(db.scores).map(([id, r]) => Object.assign({ id }, r)).filter(r => r[order] > 0 && (r.id === asker0 || !social.sus(r.id))).sort((a, b) => b[order] - a[order]).slice(0, 200);
       rows.forEach(r => { const rp = db.reports && db.reports[r.id]; if (rp && rp.by.length >= 3) r.name = 'Player'; });
       // the secret player id stays on the server: rows carry the public friend code, and the asking player's own row is marked
       const asker = url.searchParams.get('id') || '';
       return send(res, 200, rows.map(r => Object.assign(r, { me:r.id === asker, id:social.player(r.id).code })));
     }
+    // the lowest and newest build per platform: below min the game asks for an update before playing, below latest it suggests one
+    if (req.method === 'GET' && url.pathname === '/api/version') return send(res, 200, versionOut());
+    // anonymous counters: no player id, no address; only known names and small numbers are kept, per day
+    if (req.method === 'POST' && url.pathname === '/api/ev'){ countEvents(await body(req)); return send(res, 200, { ok:true }); }
+    // script errors from the game, grouped by message; nothing that says who sent them
+    if (req.method === 'POST' && url.pathname === '/api/err'){ keepError(await body(req)); return send(res, 200, { ok:true }); }
+    // random duel opponents: two players who ask at about the same time get one room
+    if (req.method === 'POST' && url.pathname === '/api/match'){ const [c, o] = match(await body(req), Date.now()); return send(res, c, o); }
+    if (url.pathname.startsWith('/api/admin')){ if (!isAdmin(req, url)) return send(res, 403, { error:'key' }); const [c, o] = admin(req.method, url, req.method === 'POST' ? await body(req) : null); return send(res, c, o); }
     { const sb = req.method === 'POST' && /^\/api\/(friend|team|claim)$/.test(url.pathname) ? await body(req) : null;
       const r = social.handle(req.method, url.pathname, Object.fromEntries(url.searchParams), sb, Date.now());
       if (r){ dirty = true; return send(res, r[0], r[1]); } }

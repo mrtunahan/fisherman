@@ -40,6 +40,17 @@ Ekran görüntüsü başlıkları: 1) Nişan al, sektir, hepsini yakala · 2) Bo
 
 Görselleri yeniden üretmek için: `npm run store-images` (ya da tek dil için `node tools/store-images.js tr`).
 
+App Store ekran görüntüleri `store/<dil>/ios-1320/` (1320 × 2868, iPhone 6.9"), `store/<dil>/ios/` (1290 × 2796) ve `store/<dil>/ios-6.3/` (1206 × 2622) klasörlerindedir; `APPLE=1 npm run store-images` ile üretilir.
+
+### Tanıtım videosu
+
+Oyun oynanırken ekranda yazı olmadığı için tek video bütün dillerde kullanılır. `node tools/store-video.js` (ffmpeg gerekir) şunları yazar:
+
+| Dosya | Nereye |
+|---|---|
+| `store/video/app-preview-886x1920.mp4` | App Store Connect → sürüm → iPhone 6.9" ekranı → **Uygulama Önizlemesi** (15–30 sn, 30 fps, H.264, sessiz stereo ses). Her dile aynı dosya yüklenebilir. |
+| `store/video/promo-1080x1920.mp4` | YouTube'a "Liste dışı" olarak yükle, bağlantısını Play Console → Ana mağaza girişi → **Video** alanına yapıştır. Play yalnızca YouTube bağlantısı kabul eder. |
+
 ---
 
 ## Türkçe (tr-TR)

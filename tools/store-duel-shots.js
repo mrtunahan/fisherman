@@ -16,7 +16,7 @@ module.exports = async function duelShots(b, lang, world, shot, decorate){
         localStorage.setItem('sekme-pname', JSON.stringify(n)); localStorage.setItem('sekme-apiurl', JSON.stringify(a)); localStorage.setItem('sekme-coins', '12400'); localStorage.setItem('sekme-gems', '85');
         if (i === 1) localStorage.setItem('sekme-avatar', JSON.stringify('maps/sea.webp'));
         const d = new Date(); localStorage.setItem('sekme-login', JSON.stringify({ last:Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), n:0 })); }, [name, API, lang, world, i]);
-      await p.reload(); await p.waitForTimeout(800); await p.addStyleTag({ content:'#toast{display:none!important}' }); return p; };
+      await p.reload(); await p.waitForTimeout(800); await p.addStyleTag({ content:'#toast,#midHint{display:none!important}' }); return p; };
     const N = NAMES[lang] || NAMES.en, P = []; for (let i = 0; i < 4; i++) P.push(await mk(N[i], i));
     const [H] = P, st = p => p.evaluate(() => { const L = window.__sk.live(); return { stage:L.stage, room:L.room, n:L.opps.length }; });
     const until = async (p, f, ms = 12000) => { const t0 = Date.now(); while (Date.now() - t0 < ms){ const s = await st(p); if (f(s)) return s; await wait(200); } return st(p); };

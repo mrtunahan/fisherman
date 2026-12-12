@@ -104,6 +104,7 @@ After=network.target postgresql.service
 Environment=PORT=8787
 Environment=DATA=/var/lib/hooook/data.json
 Environment=DATABASE_URL=postgres://hooook:SIFRE@127.0.0.1:5432/hooook
+Environment=ADMIN_KEY=EN-AZ-12-KARAKTERLIK-GIZLI-ANAHTAR
 ExecStart=/usr/bin/node /root/fisherman/server/hooook-server.js
 Restart=always
 
@@ -132,6 +133,36 @@ Servis dosyasını değiştirdikten sonra:
 ```bash
 sudo systemctl daemon-reload && sudo systemctl restart hooook
 ```
+
+## 2b. Yönetim: hile işaretleri, sürüm, istatistik, hatalar
+
+`ADMIN_KEY` en az 12 karakterlik, yalnızca senin bildiğin bir anahtardır (ör. `openssl rand -hex 16` çıktısı). Servis dosyasına `Environment=ADMIN_KEY=...` satırı eklendikten sonra:
+
+```bash
+sudo systemctl daemon-reload && sudo systemctl restart hooook
+```
+
+Komutlar sunucunun kendisinde, proje klasöründe çalışır; anahtarı servisten kendisi okur:
+
+```bash
+cd ~/fisherman/server && sudo node admin.js flags
+```
+
+| Komut | Ne yapar |
+|---|---|
+| `node admin.js flags` | Skoru sunucu kontrollerine takılan oyuncular (kod, ad, rekor, uyarı sayısı, neden) |
+| `node admin.js clear KOD` | Oyuncunun uyarılarını siler, tekrar görünür |
+| `node admin.js trust KOD` | Oyuncuyu bir daha gizlemez |
+| `node admin.js ban KOD` | Oyuncuyu sıralamalardan ve ödüllerden çıkarır |
+| `node admin.js version ios min=1.1.0 latest=1.1.1` | iOS için en düşük ve en yeni sürüm (Android için `android`) |
+| `node admin.js stats 14` | Son 14 günün anonim sayaçları |
+| `node admin.js errors` | Oyundan gelen hata raporları, gruplanmış |
+
+**Hile koruması nasıl çalışır?** Oyun telefonda çalıştığı için bir skor hiçbir zaman tam kanıtlanamaz; sunucu yalnızca oynanması imkânsız skorları ayıklar: bir tur en az ~0,4 saniye sürdüğü için rekor, son skordan bu yana geçen süreden hızlı büyüyemez; yeni sürümler elin süresini de gönderir; hiçbir skor 3000'i geçemez. Takılan skor alınmaz ve bir uyarı sayılır; 3 uyarıdan sonra oyuncu başkalarının listelerinde ve haftalık ödüllerde görünmez (kendisi görmeye devam eder).
+
+**Sürüm kontrolü:** `latest`, yüklü sürümden yeniyse oyun bir kez "Yeni sürüm var" der; `min`, yüklü sürümden yeniyse oyun güncellemeden açılmaz. Yeni sürüm mağazada **yayınlandıktan sonra** ayarla. Yalnızca 1.1.1 ve sonrası bu kontrolü yapar.
+
+**Rastgele rakip:** Düello sekmesindeki "Rastgele rakip bul" `/api/match` ile çalışır; kuyruk bellekte tutulur, sunucu yeniden başlayınca boşalır (sorun değil).
 
 ## 3. HTTPS ile dışarı aç (nginx + Let's Encrypt)
 
@@ -183,5 +214,6 @@ Bu özellik açıldığında oyun şu verileri senin sunucuna gönderir: rastgel
 
 - Gizlilik politikasına (`privacy/index.html`) bu bölümü ekle.
 - Play Console → **Veri güvenliği** formunda "Uygulama etkinliği / oyun ilerlemesi" ve "Kullanıcı kimlikleri (takma ad)" verilerinin toplandığını, şifreli aktarıldığını ve silme isteği yapılabileceğini işaretle.
+- 1.1.1 ile gelen **anonim sayaçlar ve hata raporları** için: Play Console → Veri güvenliği'nde "Uygulama etkinliği → Uygulama etkileşimleri" ve "Uygulama bilgileri ve performansı → Kilitlenme günlükleri / Tanılama" (amaç: Analiz; kullanıcıyla ilişkilendirilmez; isteğe bağlı, oyuncu Ayarlar'dan kapatabilir). App Store Connect → Uygulama Gizliliği'nde "Kullanım Verileri → Ürün Etkileşimi" ve "Tanılama → Kilitlenme Verileri / Diğer Tanılama Verileri" (Analiz, **kimliğinize bağlı değil**, izleme için değil).
 
 Skorlar ve yedekler `/var/lib/hooook/data.json` dosyasındadır, düello odaları 24 saat sonra kendiliğinden silinir; bir oyuncunun verisini silmek için o dosyadan kaydını çıkarıp servisi yeniden başlatman yeterli.
