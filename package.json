@@ -1,6 +1,6 @@
 {
   "name": "hooook",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "description": "Hooook: oltayla yem fırlatıp balıkları denize kaçmadan yakaladığın bir bulmaca oyunu.",
   "scripts": {

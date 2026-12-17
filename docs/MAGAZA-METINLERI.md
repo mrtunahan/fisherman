@@ -439,9 +439,9 @@ Sınırlar: ad ve alt başlık 30, tanıtım metni 170, anahtar kelimeler 100 ka
 
 Her dilde ortak:
 
-- **Support URL:** `https://mrtunahan.github.io/fisherman/support/`
-- **Marketing URL:** boş
-- **Privacy Policy URL** (App Privacy): `https://mrtunahan.github.io/fisherman/privacy/`
+- **Support URL:** `https://fisherman.dolcefarniente.com.tr/support/`
+- **Marketing URL:** `https://fisherman.dolcefarniente.com.tr/`
+- **Privacy Policy URL** (App Privacy): `https://fisherman.dolcefarniente.com.tr/privacy/`
 - **Copyright:** `2026 Ahmet Tunahan Korkmaz`
 
 ### Turkish
