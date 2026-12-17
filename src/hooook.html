@@ -3151,7 +3151,7 @@ function gameOver(){
   sh.querySelector('#againBtn').addEventListener('click', () => { if (heartsNow() < 1) openHearts(); else { const dopt = S.mode === 'duel' ? Object.assign({}, S.duelOpt) : null; betweenRuns(() => newGame(mode, true, dopt)); } });
   sh.querySelector('#duelBtn')?.addEventListener('click', () => { lbTab = 'duel'; openBoard(); });
   sh.querySelector('#x2Btn')?.addEventListener('click', async e => { const btn = e.currentTarget; btn.disabled = true; const ok = await rewardAd(); if (!ok){ toast(T('rw_fail')); btn.disabled = false; return; } rwUse(); S.doubled = true; const g = S.coins; wallet += g; S.coins += g; saveWallet(); renderPurse(); purseBump(); celebrate('+' + fmtN(g)); sCard(); btn.remove(); });
-  sh.querySelector('#contBtn')?.addEventListener('click', async e => { e.currentTarget.disabled = true; const ok = await rewardAd(); if (ok){ rwUse(); continueRun(); } else { toast(T('rw_fail')); e.currentTarget.disabled = false; } });
+  sh.querySelector('#contBtn')?.addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; const ok = await rewardAd(); if (ok){ rwUse(); continueRun(); } else { toast(T('rw_fail')); b.disabled = false; } });
   sh.querySelector('#shopGo').addEventListener('click', openShop);
   sh.querySelector('#copyBtn').addEventListener('click', () => snapShare(share));
   saveStats(); saveQuests(); saveXp(); checkBadges(); submitScore(); setTimeout(askNotes, 1500); setTimeout(autoBackup, 4000);
@@ -3210,7 +3210,7 @@ function openShop(tab){
         const owned = o.k === 'noads' && noAds(), prod = IAP.products[o.id], row = document.createElement('div'); row.className = 'up offer';
         row.innerHTML = `<i class="gemi">${svg(o.k === 'noads' ? 'close' : 'gem')}</i><div><b>${T('of_' + o.k)}</b><span>${T('of_' + o.k + '_d')}${o.k === 'start' ? ' · ' + T('of_left', { h:Math.floor(left / 3.6e6), m:Math.floor(left / 6e4) % 60 }) : ''}</span></div><button class="buy" type="button" ${owned || !prod ? 'disabled' : ''}></button>`;
         row.querySelector('.buy').textContent = owned ? T('of_owned') : prod ? prod.priceString : T('g_price');
-        row.querySelector('.buy').addEventListener('click', async e => { e.currentTarget.disabled = true; await buyOffer(o); draw(); });
+        row.querySelector('.buy').addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; await buyOffer(o); draw(); });
         list.appendChild(row);
       });
       const h = document.createElement('p'); h.className = 'note'; h.textContent = T('g_packs'); list.appendChild(h);
@@ -3218,7 +3218,7 @@ function openShop(tab){
         const prod = IAP.products[pk.id], row = document.createElement('div'); row.className = 'up';
         row.innerHTML = `<i class="gemi">${svg('gem')}</i><div><b>${T(pk.k)}</b><span>${svg('gem')} ${fmtN(pk.gems)}</span></div><button class="buy" type="button" ${prod ? '' : 'disabled'}></button>`;
         row.querySelector('.buy').textContent = prod ? prod.priceString : T('g_price');
-        row.querySelector('.buy').addEventListener('click', async e => { e.currentTarget.disabled = true; await buyPack(pk); draw(); });
+        row.querySelector('.buy').addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; await buyPack(pk); draw(); });
         list.appendChild(row);
       });
       if (IAP.ready){ const rb = document.createElement('button'); rb.type = 'button'; rb.className = 'ctl restore'; rb.textContent = T('of_restore'); rb.addEventListener('click', async () => { await restoreBuys(); draw(); }); list.appendChild(rb); }
@@ -3295,7 +3295,7 @@ function openHearts(){
     const buy = (k, cost) => { if (gems < cost) return; gems -= cost; saveGems(); setHearts(Math.min(heartMax(), hp.n + k)); hudKey = ''; renderHud(); toast(T('h_bought', { n:k })); sCard(); draw(); };
     sh.querySelector('#hOne').addEventListener('click', () => buy(1, HEART_GEMS));
     sh.querySelector('#hAll').addEventListener('click', () => buy(miss, fill));
-    sh.querySelector('#hAd').addEventListener('click', async e => { e.currentTarget.disabled = true; const ok = await rewardAd(); if (ok){ rwUse(); buy(1, 0); } else { toast(T('rw_fail')); draw(); } });
+    sh.querySelector('#hAd').addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; const ok = await rewardAd(); if (ok){ rwUse(); buy(1, 0); } else { toast(T('rw_fail')); draw(); } });
     sh.querySelector('#hClose').addEventListener('click', () => { clearInterval(iv); closeShop(); });
     sh.querySelector('#hPlay')?.addEventListener('click', () => { clearInterval(iv); if (S.phase === 'nohearts' || (S.phase === 'aim' && !S.paid)){ S.phase = 'aim'; closeShop(); $('layer').hidden = true; hudKey = ''; renderHud(); } else newGame(mode, true); });
   };
@@ -5281,7 +5281,7 @@ function snapShare(text){
     const close = () => { L.replaceChildren(); back.forEach(n => L.appendChild(n)); };
     sh.querySelector('#snapClose').addEventListener('click', close);
     sh.querySelector('#snapSave')?.addEventListener('click', () => saveImage(c));
-    sh.querySelector('#snapGo').addEventListener('click', async e => { const ok = await shareImage(c, text); if (!ok){ if (canSave) saveImage(c); shareText(text + (isApp() ? '' : '\n' + STORE_URL), e.currentTarget); } });
+    sh.querySelector('#snapGo').addEventListener('click', async e => { const b = e.currentTarget; const ok = await shareImage(c, text); if (!ok){ if (canSave) saveImage(c); shareText(text + (isApp() ? '' : '\n' + STORE_URL), b); } });
     L.appendChild(sh); sh.querySelector('#snapGo').focus();
   }, 260);
 }
@@ -5932,10 +5932,10 @@ function openLogin(force){
   sh.querySelector('#lgClose').addEventListener('click', closeShop);
   const claim = (k) => { const r = LOGIN[Ls.n]; if (r.gems){ gems += r.gems * k; saveGems(); } else { wallet += r.g * k; saveWallet(); renderPurse(); } ls.set('sekme-login', { last:dayNum(), n:Ls.n }); celebrate(r.gems ? '+' + r.gems * k + ' 💎' : '+' + r.g * k); closeShop(); openLogin(true); };
   sh.querySelector('#lgClaim')?.addEventListener('click', () => claim(1));
-  sh.querySelector('#lgX2')?.addEventListener('click', async e => { e.currentTarget.disabled = true; if (await rewardAd()){ rwUse(); claim(2); } else { toast(T('rw_fail')); e.currentTarget.disabled = false; } });
+  sh.querySelector('#lgX2')?.addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; if (await rewardAd()){ rwUse(); claim(2); } else { toast(T('rw_fail')); b.disabled = false; } });
   const rescue = () => { const st = ls.get('sekme-streak', { last:0, n:0 }); st.last = ymd(dayNum() - 1); ls.set('sekme-streak', st); ls.set('sekme-saved', st.last); toast(T('st_ok', { n:st.n })); sCard(); closeShop(); openLogin(true); };
   sh.querySelector('#stGem')?.addEventListener('click', () => { if (gems < 15) return; gems -= 15; saveGems(); rescue(); });
-  sh.querySelector('#stAd')?.addEventListener('click', async e => { e.currentTarget.disabled = true; if (await rewardAd()) rescue(); else toast(T('rw_fail')); });
+  sh.querySelector('#stAd')?.addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; if (await rewardAd()) rescue(); else toast(T('rw_fail')); });
   L.appendChild(sh);
 }
 
