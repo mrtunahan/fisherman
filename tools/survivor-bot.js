@@ -1,12 +1,15 @@
-// Survivor prototype auto-play check: serve survivor/ on :8811 (python3 -m http.server 8811), then node tools/survivor-bot.js [caps=0,1,2,3,4]
+// Auto-play balance check: plays full runs on the built page (www/) with each captain slot and prints how they ended.
+// node tools/build.js && node tools/survivor-bot.js [captain slots, e.g. 0,2,4]   (map: add #all and pick it in the menu by hand, or edit MAP below)
 const { chromium } = require('playwright');
 const S = require('path').join(__dirname, '../tests/out/');
 (async () => {
+  const site = await require('../tests/serve.js')(require('path').resolve(__dirname, '../www'));
   const b = await chromium.launch();
   for (const cap of (process.argv[2]||'0,1,2,3,4').split(',').map(Number)) {
   const p = await b.newPage({ viewport:{ width:390, height:844 }, deviceScaleFactor:1, hasTouch:true, isMobile:true });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto('http://localhost:8811/'); await p.waitForTimeout(1200);
+  await p.addInitScript(() => { localStorage.setItem('sekme-fishers', JSON.stringify({ own:['ali', 'kolomb', 'marti', 'karasakal', 'kanca'], sel:'ali' })); localStorage.setItem('sekme-lang', '"tr"'); });
+  await p.goto(site.url + 'index.html#debug'); await p.waitForTimeout(1200);
   await p.evaluate(c => { document.querySelectorAll('.capc')[c].click(); }, cap); await p.waitForTimeout(300);
   await p.evaluate(()=>document.getElementById('playBtn').click());
   await p.evaluate(() => { __surv.speed(4); let a=0; setInterval(()=>{ const s=__surv.state(); if(!s) return; if(document.querySelector('#lvup.on')) { const cs=[...document.querySelectorAll('#cards .card')]; const i=cs.findIndex(c=>/YENİ/.test(c.textContent)&&!/Kalın|Hafif|Mıknatıs|Güçlü|Çevik|Şifalı/.test(c.textContent)); __surv.pick(i>=0?i:0); }
@@ -17,5 +20,5 @@ const S = require('path').join(__dirname, '../tests/out/');
   let r; for (let i=0;i<150;i++){ await p.waitForTimeout(1000); r = await p.evaluate(()=>{const s=__surv.state(); return s && {t:s.t|0,lv:s.lv,k:s.kills,hp:s.hero.hp|0,over:s.over,boss:s.boss?Math.round(s.boss.hp):null,w:s.weps,ps:s.pass,title:document.getElementById('overTitle').textContent, on:document.getElementById('over').classList.contains('on')}}); if (r.on) break; if(i===30) await p.screenshot({path:S+'f'+cap+'-'+i+'.png'}); }
   console.log('cap',cap, JSON.stringify(r), errs);
   await p.close(); }
-  await b.close();
+  await b.close(); site.close();
 })();
