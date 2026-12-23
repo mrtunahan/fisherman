@@ -40,11 +40,20 @@ console.log('wrote', path.relative(root, out), page.length, 'bytes');
 const copyMaps = dir => { for (const [from, to] of [['assets/maps', 'maps'], ['assets/badges', 'badges'], ['assets/ui', 'ui']]){ const src = path.join(root, from), dst = path.join(dir, to); if (!fs.existsSync(src)) continue; fs.mkdirSync(dst, { recursive:true });
   for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(dst, f)); } };
 copyMaps(path.dirname(out));
+// Swarm Hunt (survivor/) goes next to the page in sv/: it reads the game's maps/ and fonts/ from one folder up
+const copySurvivor = dir => { const from = path.join(root, 'survivor'), to = path.join(dir, 'sv'); if (!fs.existsSync(path.join(from, 'index.html'))) return;
+  fs.mkdirSync(path.join(to, 'art'), { recursive:true });
+  const page = fs.readFileSync(path.join(from, 'index.html'), 'utf8').replace(/url\(fonts\//g, 'url(../fonts/').replace(/(['"(])maps\//g, '$1../maps/');
+  fs.writeFileSync(path.join(to, 'index.html'), page);
+  for (const f of ['data.js', 'i18n.js']) fs.copyFileSync(path.join(from, f), path.join(to, f));
+  for (const f of fs.readdirSync(path.join(from, 'art'))) if (f.endsWith('.webp')) fs.copyFileSync(path.join(from, 'art', f), path.join(to, 'art', f)); };
+copySurvivor(path.dirname(out));
 // the same page is the web version on GitHub Pages (mrtunahan.github.io/fisherman/play/): duel links open it
 if (!process.argv[2]){
   const play = path.join(root, 'play'); fs.mkdirSync(path.join(play, 'fonts'), { recursive:true });
   fs.writeFileSync(path.join(play, 'index.html'), page);
   for (const f of fs.readdirSync(path.join(root, 'www/fonts'))) fs.copyFileSync(path.join(root, 'www/fonts', f), path.join(play, 'fonts', f));
   copyMaps(play);
+  copySurvivor(play);
   console.log('wrote play/index.html');
 }

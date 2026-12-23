@@ -80,6 +80,11 @@ h1.big{ font-size:44px; margin:0; color:var(--gold); text-shadow:0 4px 0 #8a3b00
 #mapInfo b{ color:var(--gold); }
 .lab small{ opacity:.7; font-weight:600; text-transform:none; letter-spacing:0; }
 #ups .card[disabled]{ opacity:.55 !important; }
+#exitBtn{ position:absolute; top:calc(env(safe-area-inset-top) + 12px); left:14px; width:40px; height:40px; border-radius:50%; border:3px solid #000; background:#fff8e6; font:700 18px Fredoka, sans-serif; color:#3b2a1a; box-shadow:0 3px 0 #000; }
+[dir=rtl] .card{ text-align:right; }
+[dir=rtl] #exitBtn{ left:auto; right:14px; }
+.capc.lock{ filter:grayscale(.9) brightness(.7); }
+#playBtn.buy{ background:#7ce07a; }
 #shop{ justify-content:flex-start; overflow-y:auto; padding-top:calc(env(safe-area-inset-top) + 18px); }
 #ups{ gap:8px; }
 #ups .card{ padding:8px 12px; }
@@ -114,7 +119,7 @@ h1.big{ font-size:44px; margin:0; color:var(--gold); text-shadow:0 4px 0 #8a3b00
   <div id="hrow">
     <div><canvas id="mini" width="96" height="96"></canvas><div id="where"></div></div>
     <div id="timer">0:00</div>
-    <div class="rcol"><button id="pauseBtn" aria-label="Duraklat">❚❚</button><div class="pill">💀 <span id="kills">0</span></div><div class="pill">🪙 <span id="gold">0</span></div></div>
+    <div class="rcol"><button id="pauseBtn" aria-label="Duraklat" data-tl="pause">❚❚</button><div class="pill">💀 <span id="kills">0</span></div><div class="pill">🪙 <span id="gold">0</span></div></div>
   </div>
   <div id="buffs"></div>
   <div id="weps"></div>
@@ -124,37 +129,38 @@ h1.big{ font-size:44px; margin:0; color:var(--gold); text-shadow:0 4px 0 #8a3b00
 
 <div id="menu" class="ov on">
   <h1 class="big">Hookly</h1>
-  <div class="tag">SÜRÜ AVI</div>
+  <div class="tag" data-t="mode">SÜRÜ AVI</div>
+  <button id="exitBtn" aria-label="Çık" data-tl="exit">✕</button>
   <div id="purse">🪙 <span id="purseN">0</span></div>
-  <div class="lab">Harita <small id="mapCount"></small></div>
+  <div class="lab"><span data-t="map">Harita</span> <small id="mapCount"></small></div>
   <div class="maps" id="maps"></div>
   <div id="mapInfo"></div>
-  <div class="lab">Kaptan</div>
+  <div class="lab" data-t="cap">Kaptan</div>
   <div class="caps" id="caps"></div>
   <div id="capInfo"></div>
   <button class="btn" id="playBtn">OYNA</button>
-  <button class="btn alt" id="shopBtn" style="margin-top:12px">⬆️ Geliştir</button>
+  <button class="btn alt" id="shopBtn" style="margin-top:12px" data-t="upg">⬆️ Geliştir</button>
   <div id="best"></div>
 </div>
 
 <div id="shop" class="ov">
-  <h1 class="big" style="font-size:36px">Geliştir</h1>
-  <div class="sub">Kalıcı güçler · her turda geçerli · 🪙 <b id="shopGold">0</b></div>
+  <h1 class="big" style="font-size:36px" data-t="shop_h">Geliştir</h1>
+  <div class="sub"><span data-t="shop_sub">Kalıcı güçler · her turda geçerli · 🪙 </span><b id="shopGold">0</b></div>
   <div class="cards" id="ups"></div>
-  <div class="stack"><button class="btn alt" id="shopClose">Kapat</button></div>
+  <div class="stack"><button class="btn alt" id="shopClose" data-t="close">Kapat</button></div>
 </div>
 
 <div id="lvup" class="ov">
-  <h1 class="big" style="font-size:38px">SEVİYE ATLADIN!</h1>
-  <div class="sub">Bir güç seç</div>
+  <h1 class="big" style="font-size:38px" data-t="lvup">SEVİYE ATLADIN!</h1>
+  <div class="sub" data-t="pick">Bir güç seç</div>
   <div class="cards" id="cards"></div>
 </div>
 
 <div id="pause" class="ov">
-  <h1 class="big">Duraklatıldı</h1>
+  <h1 class="big" data-t="paused">Duraklatıldı</h1>
   <div class="stack">
-    <button class="btn" id="resumeBtn">Devam</button>
-    <button class="btn alt" id="quitBtn">Ana menü</button>
+    <button class="btn" id="resumeBtn" data-t="resume">Devam</button>
+    <button class="btn alt" id="quitBtn" data-t="menu">Ana menü</button>
   </div>
 </div>
 
@@ -163,14 +169,16 @@ h1.big{ font-size:44px; margin:0; color:var(--gold); text-shadow:0 4px 0 #8a3b00
   <div class="sub" id="overSub"></div>
   <div class="stats" id="overStats"></div>
   <div class="stack">
-    <button class="btn ad" id="reviveBtn">▶ Reklam izle, canlan</button>
-    <button class="btn" id="againBtn">Tekrar oyna</button>
-    <button class="btn alt" id="homeBtn">Ana menü</button>
+    <button class="btn ad" id="reviveBtn" data-t="revive">▶ Reklam izle, canlan</button>
+    <button class="btn" id="againBtn" data-t="again">Tekrar oyna</button>
+    <button class="btn alt" id="homeBtn" data-t="menu">Ana menü</button>
   </div>
 </div>
 
-<div id="loading">Yükleniyor…</div>
+<div id="loading" data-t="loading">Yükleniyor…</div>
 
+<script src="data.js"></script>
+<script src="i18n.js"></script>
 <script>
 (() => {
 'use strict';
@@ -203,6 +211,23 @@ const MAPS = [
   { id:'portal', name:"Yıldız Kapısı", col:'#f3c773', caps:["Vega", "Arya", "Kaan", "Mira", "Nova"], boss:"Tekillik Leviathanı", pack:'maps/pack-portal.webp', ground:['#272148','#1a1533'], rock:['#f3d79a','#6a5a99'], vein:'#9fe8ff', pool:'void', strike:'☄️', strikeCol:'#ffd38a' }
 ];
 MAPS.forEach((m, i) => m.idx = i);
+/* ================= inside the Hookly app (an iframe the main game opens) or on its own ================= */
+// the main game gives: lang(), coins(), addCoins(n), owns(id), buyCap(id, cost), ad() (real rewarded ad, or null), sound(), close()
+const HOST = (() => { try { return window.parent !== window && window.parent.hooklyHost || null; } catch (e) { return null; } })();
+const I18 = window.SURV_I18N || {}, SD = window.SURV_DATA || { maps:{} };
+const LANG = (() => { const h = HOST && HOST.lang && HOST.lang(); if (I18[h]) return h; const n = (new URLSearchParams(location.search).get('lang') || navigator.language || 'tr').slice(0, 2).toLowerCase(); return I18[n] ? n : 'en'; })();
+const LT = I18[LANG] || I18.tr, U = LT.ui;
+const TX = (k, v) => String(U[k] == null ? k : U[k]).replace(/\{(\w+)\}/g, (_, x) => v && v[x] != null ? v[x] : '');
+document.documentElement.lang = LANG; if (LANG === 'ar') document.documentElement.dir = 'rtl';
+MAPS.forEach(m => { const d = SD.maps[m.id]; if (!d) return; m.name = d.name[LANG] || d.name.tr; m.boss = m.id === 'castle' ? U.castle_boss : (d.boss[LANG] || d.boss.tr);
+  m.capIds = d.caps.map(c => c.id); m.capCost = d.caps.map(c => c.cost); m.caps = d.caps.map(c => c.name[LANG] || c.name.tr); });
+if (!SD.maps.castle) MAPS[9].boss = U.castle_boss;
+// gold: the app's own wallet inside Hookly, a local one on its own
+const gold = { get: () => HOST ? HOST.coins() : store.get('gold', 0), add: n => { if (HOST) HOST.addCoins(n); else store.set('gold', store.get('gold', 0) + n); } };
+document.querySelectorAll('[data-t]').forEach(e => { e.textContent = TX(e.dataset.t); });
+document.querySelectorAll('[data-tl]').forEach(e => { e.setAttribute('aria-label', TX(e.dataset.tl)); });
+if (!HOST) document.getElementById('exitBtn').remove();
+const capOwned = (m, i) => !HOST || !m.capIds || HOST.owns(m.capIds[i]);
 // each captain slot starts with a different weapon
 const START_WEP = ['bait', 'zap', 'orbit', 'bomb', 'harpoon'];
 const WEPS = {
@@ -222,6 +247,8 @@ const PASS = {
   regen:  { ic:'🌿', name:'Şifalı Yosun', col:'#7dffb2', d:'Saniyede can yeniler' },
 };
 const MAX_WEPS = 4, MAX_LV = 6, PASS_MAX = 5;
+for (const k in WEPS){ const a = LT.weps && LT.weps[k]; if (a){ WEPS[k].name = a[0]; WEPS[k].d = a[1]; WEPS[k].lv = a.slice(2); } }
+for (const k in PASS){ const a = LT.pass && LT.pass[k]; if (a){ PASS[k].name = a[0]; PASS[k].d = a[1]; } }
 const ROUND = 300;          // seconds: boss arrives at the end
 const BOSS_AT = ROUND - 30; // warning, then boss
 
@@ -283,7 +310,7 @@ function heroTok(A, i, ring){ const c = A.caps[i]; return token(A.pack, c.sx + 2
 
 /* ================= audio (tiny, throttled) ================= */
 let AC = null; const lastSnd = {};
-function snd(kind){ try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime; if (lastSnd[kind] && t - lastSnd[kind] < .05) return; lastSnd[kind] = t;
+function snd(kind){ if (HOST && HOST.sound && !HOST.sound()) return; try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime; if (lastSnd[kind] && t - lastSnd[kind] < .05) return; lastSnd[kind] = t;
   const o = AC.createOscillator(), g = AC.createGain(); o.connect(g); g.connect(AC.destination);
   const P = { hit:[220, 110, .05, .04, 'square'], pick:[880, 1320, .06, .05, 'sine'], lvl:[523, 1046, .35, .12, 'triangle'], boom:[120, 40, .25, .14, 'sawtooth'], hurt:[200, 80, .15, .1, 'sawtooth'], zap:[1400, 600, .08, .04, 'square'] }[kind];
   o.type = P[4]; o.frequency.setValueAtTime(P[0], t); o.frequency.exponentialRampToValueAtTime(P[1], t + P[2]); g.gain.setValueAtTime(P[3], t); g.gain.exponentialRampToValueAtTime(.0001, t + P[2]); o.start(t); o.stop(t + P[2] + .02); } catch (e) {} }
@@ -299,6 +326,7 @@ const UPS = [
   { k:'xp',    ic:'✨', name:'Hızlı Öğrenme', d:'+%8 deneyim', max:5 },
   { k:'armor', ic:'🛡️', name:'Zırh',          d:'Gelen hasar -1', max:5 },
 ];
+UPS.forEach(u => { const a = LT.ups && LT.ups[u.k]; if (a){ u.name = a[0]; u.d = a[1]; } });
 const upLv = k => (store.get('ups', {})[k] || 0);
 const upCost = (u, l) => Math.round(60 * Math.pow(1.7, l) * (u.k === 'gold' ? 1.3 : 1));
 const doneSet = () => new Set(store.get('done', []));
@@ -342,6 +370,8 @@ const POWERS = {
   magnet: { ic:'🧲', name:'Büyük mıknatıs', d:'Tüm incileri çeker', col:'#c7a6ff' },
   heal:   { ic:'💚', name:'Şifa', d:'Canı doldurur', col:'#5be37a' },
 };
+for (const k in POOLS) if (LT.pools && LT.pools[k]) POOLS[k].name = LT.pools[k];
+for (const k in POWERS){ const a = LT.powers && LT.powers[k]; if (a){ POWERS[k].name = a[0]; POWERS[k].d = a[1]; } }
 const POWER_KEYS = Object.keys(POWERS);
 const rndPower = () => POWER_KEYS[Math.random() * POWER_KEYS.length | 0];
 const OCELL = 220; let ogrid = new Map();
@@ -402,7 +432,7 @@ function miniBase(W){
   g.globalAlpha = 1; g.fillStyle = '#8c7f74'; W.obs.forEach(o => { g.beginPath(); g.arc(mm(o.x), mm(o.y), Math.max(1.2, o.r * MS), 0, 7); g.fill(); });
   return c;
 }
-const AREA = [['Kuzeybatı', 'Kuzey', 'Kuzeydoğu'], ['Batı', 'Merkez', 'Doğu'], ['Güneybatı', 'Güney', 'Güneydoğu']];
+const AREA = [U.areas.slice(0, 3), U.areas.slice(3, 6), U.areas.slice(6, 9)];
 const mini = document.getElementById('mini'), mg = mini.getContext('2d');
 function drawMini(){
   const W = G.world, h = G.hero; mini.width = mini.height = 192; mg.setTransform(2, 0, 0, 2, 0, 0); mg.drawImage(W.miniBase, 0, 0, 96, 96);
@@ -470,7 +500,7 @@ function drawWorldUnder(P, vis){
     cx.strokeStyle = ready ? P2.col : '#555'; cx.lineWidth = 4; cx.globalAlpha = ready ? .6 + Math.sin(G.t * 4) * .3 : .6; cx.beginPath(); cx.arc(s.x, s.y, s.r - 7, 0, 7); cx.stroke(); cx.globalAlpha = 1;
     if (s.charge > 0){ cx.strokeStyle = '#fff'; cx.lineWidth = 6; cx.beginPath(); cx.arc(s.x, s.y, s.r + 4, -1.57, -1.57 + s.charge / 1.4 * 6.283); cx.stroke(); }
     cx.font = '700 26px serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.globalAlpha = ready ? 1 : .35; cx.fillText(P2.ic, s.x, s.y - (ready ? Math.abs(Math.sin(G.t * 3)) * 4 : 0)); cx.globalAlpha = 1;
-    cx.font = '700 12px Fredoka, sans-serif'; cx.lineWidth = 3; cx.strokeStyle = '#000'; cx.fillStyle = '#fff'; const lab = ready ? P2.name : Math.ceil(s.cd) + ' sn'; cx.strokeText(lab, s.x, s.y + s.r + 12); cx.fillText(lab, s.x, s.y + s.r + 12); }
+    cx.font = '700 12px Fredoka, sans-serif'; cx.lineWidth = 3; cx.strokeStyle = '#000'; cx.fillStyle = '#fff'; const lab = ready ? P2.name : Math.ceil(s.cd) + 's'; cx.strokeText(lab, s.x, s.y + s.r + 12); cx.fillText(lab, s.x, s.y + s.r + 12); }
   // strike warnings
   for (const s of W.strikes){ const k = 1 - s.t / s.max; cx.fillStyle = 'rgba(255,40,40,' + (.12 + k * .2) + ')'; cx.strokeStyle = 'rgba(255,60,60,.9)'; cx.lineWidth = 2; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill(); cx.stroke();
     cx.fillStyle = 'rgba(255,80,60,.45)'; cx.beginPath(); cx.arc(s.x, s.y, s.r * k, 0, 7); cx.fill();
@@ -540,7 +570,7 @@ function killEnemy(e){
   if (Math.random() < (e.elite ? 1 : .04)) dropGem(e.x + rnd(-12, 12), e.y + rnd(-12, 12), 0, 'coin', e.elite ? 25 : 1);
   if (e.elite) G.chests.push({ x:e.x, y:e.y, t:0 });
   else if (!e.boss && Math.random() < .006) dropGem(e.x, e.y, 0, 'power', 1);
-  if (e.boss){ G.bossOn = false; G.boss = null; $('bossbar').style.display = 'none'; G.slow = .25; G.shake = 26; snd('boom'); banner('🏆 ' + map.boss + ' yenildi!'); G.wonT = 2.6; G.hero.inv = 99; for (const o of G.en) if (!o.dead && o !== e){ o.dead = true; burst(o.x, o.y, 3, map.col, 120); dropGem(o.x, o.y, o.xp); } for (let i = 0; i < 30; i++) dropGem(e.x + rnd(-80, 80), e.y + rnd(-80, 80), 0, 'coin', 3); }
+  if (e.boss){ G.bossOn = false; G.boss = null; $('bossbar').style.display = 'none'; G.slow = .25; G.shake = 26; snd('boom'); banner(TX('boss_down', { b:map.boss })); G.wonT = 2.6; G.hero.inv = 99; for (const o of G.en) if (!o.dead && o !== e){ o.dead = true; burst(o.x, o.y, 3, map.col, 120); dropGem(o.x, o.y, o.xp); } for (let i = 0; i < 30; i++) dropGem(e.x + rnd(-80, 80), e.y + rnd(-80, 80), 0, 'coin', 3); }
 }
 
 /* ================= pickups ================= */
@@ -600,10 +630,10 @@ function update(dt){
     if (G.spawnT <= 0){ G.spawnT = 1 / rate; const r = Math.random(); const tier = t < 40 ? 0 : t < 90 ? (r < .75 ? 0 : 1) : t < 160 ? (r < .5 ? 0 : r < .85 ? 1 : 2) : (r < .35 ? 0 : r < .65 ? 1 : r < .9 ? 2 : 3); spawnEnemy(tier); }
     if (t > 20 && Math.floor(t) % 30 === 0 && Math.floor(t - dt) % 30 !== 0){ // ring wave
       const n = 10 + Math.floor(t / 10); for (let i = 0; i < n; i++){ const e = spawnEnemy(t < 120 ? 0 : 1); if (e){ const a = i / n * 6.283, d = Math.hypot(VW, VH) * .55; const q = spawnPoint(a, d); e.x = q[0]; e.y = q[1]; solid(e, e.r); } }
-      banner('Sürü geliyor!'); }
+      banner(TX('swarm')); }
     G.eliteT -= dt; if (G.eliteT <= 0){ G.eliteT = 45; spawnEnemy(Math.min(3, 1 + Math.floor(t / 100)), { elite:true }); }
   }
-  if (!G.bossWarned && t >= BOSS_AT){ G.bossWarned = true; banner('⚠️ BOSS GELİYOR'); G.shake = 8; }
+  if (!G.bossWarned && t >= BOSS_AT){ G.bossWarned = true; banner(TX('boss_warn')); G.shake = 8; }
   if (!G.bossOn && !G.boss && G.bossWarned && t >= BOSS_AT + 4 && !G.bossDone){ G.bossDone = true; spawnBoss(); }
 
   gridBuild();
@@ -626,7 +656,7 @@ function update(dt){
   // enemies
   for (const e of G.en){ if (e.dead) continue; e.wob += dt * 8; if (e.flash > 0) e.flash -= dt;
     let dx = h.x - e.x, dy = h.y - e.y; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
-    if (e.boss && G.buff.freeze <= 0){ e.dashT -= dt; if (e.dashT <= 0 && !e.dash){ e.dash = .7; e.dashT = 5; e.ddx = dx; e.ddy = dy; banner('Saldırıya geçti!'); } if (e.dash > 0){ e.dash -= dt; e.x += e.ddx * 380 * dt; e.y += e.ddy * 380 * dt; if (e.dash <= 0) e.dash = 0; } }
+    if (e.boss && G.buff.freeze <= 0){ e.dashT -= dt; if (e.dashT <= 0 && !e.dash){ e.dash = .7; e.dashT = 5; e.ddx = dx; e.ddy = dy; banner(TX('dash')); } if (e.dash > 0){ e.dash -= dt; e.x += e.ddx * 380 * dt; e.y += e.ddy * 380 * dt; if (e.dash <= 0) e.dash = 0; } }
     const frozen = G.buff.freeze > 0 && !e.boss; if (e.slowT > 0) e.slowT -= dt; const sp = e.spd * (e.slowT > 0 ? .5 : 1);
     if (e.kb > 0){ e.kb -= dt; e.x += e.kx * dt; e.y += e.ky * dt; } else if (!frozen){ e.x += dx * sp * dt; e.y += dy * sp * dt; }
     // push apart from neighbours (cheap, few checks)
@@ -651,7 +681,7 @@ function update(dt){
     let sum = 0; const keep = []; for (const g of G.gem){ if (g.kind === 'xp' && !g.pull && keep.length > 300){ sum += g.xp; pools.gem.push(g); } else keep.push(g); } G.gem = keep; if (sum) dropGem(h.x + rnd(-200, 200), h.y + rnd(-200, 200), sum); }
 
   // chests from elites: walk over to open → instant level-up
-  for (const c of G.chests){ c.t += dt; if (!c.dead && Math.hypot(c.x - h.x, c.y - h.y) < h.r + 22){ c.dead = true; G.gold += 10; burst(c.x, c.y, 30, '#ffd84a', 260); banner('🎁 Sandık!'); levelUp(true); } }
+  for (const c of G.chests){ c.t += dt; if (!c.dead && Math.hypot(c.x - h.x, c.y - h.y) < h.r + 22){ c.dead = true; G.gold += 10; burst(c.x, c.y, 30, '#ffd84a', 260); banner(TX('chest')); levelUp(true); } }
   G.chests = G.chests.filter(c => !c.dead);
 
   // effects
@@ -720,7 +750,7 @@ function draw(){
   if (G.boss){ const b = G.boss, dx = b.x - G.cam.x, dy = b.y - G.cam.y; if (Math.abs(dx) > VW / 2 || Math.abs(dy) > VH / 2){ const a = Math.atan2(dy, dx), k = Math.min((VW / 2 - 30) / Math.abs(Math.cos(a) || .001), (VH / 2 - 40) / Math.abs(Math.sin(a) || .001)); cx.save(); cx.translate(VW / 2 + Math.cos(a) * k, VH / 2 + Math.sin(a) * k); cx.rotate(a); cx.fillStyle = '#ff3d6e'; cx.strokeStyle = '#000'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(16, 0); cx.lineTo(-10, -12); cx.lineTo(-10, 12); cx.closePath(); cx.fill(); cx.stroke(); cx.restore(); } }
   // joystick ghost
   if (joy.on){ cx.strokeStyle = 'rgba(255,255,255,.35)'; cx.lineWidth = 3; cx.beginPath(); cx.arc(joy.ox, joy.oy, 50, 0, 7); cx.stroke(); cx.fillStyle = 'rgba(255,255,255,.45)'; const dx = joy.x - joy.ox, dy = joy.y - joy.oy, d = Math.hypot(dx, dy), k = d > 50 ? 50 / d : 1; cx.beginPath(); cx.arc(joy.ox + dx * k, joy.oy + dy * k, 22, 0, 7); cx.fill(); }
-  else if (G.t < 6){ cx.fillStyle = 'rgba(255,255,255,' + (.7 + Math.sin(G.t * 5) * .3) + ')'; cx.font = '700 18px Fredoka, sans-serif'; cx.textAlign = 'center'; cx.lineWidth = 4; cx.strokeStyle = '#000'; const s = G.t < 3 ? 'Parmağını kaydırıp yürü, kaptan kendi ateş eder' : 'Renkli sunağın üstünde dur: özel güç!'; cx.strokeText(s, VW / 2, VH - 90); cx.fillText(s, VW / 2, VH - 90); }
+  else if (G.t < 6){ cx.fillStyle = 'rgba(255,255,255,' + (.7 + Math.sin(G.t * 5) * .3) + ')'; cx.font = '700 18px Fredoka, sans-serif'; cx.textAlign = 'center'; cx.lineWidth = 4; cx.strokeStyle = '#000'; const s = G.t < 3 ? TX('tip1') : TX('tip2'); const fw = cx.measureText(s).width; if (fw > VW - 24) cx.font = '700 ' + Math.floor(18 * (VW - 24) / fw) + 'px Fredoka, sans-serif'; cx.strokeText(s, VW / 2, VH - 90); cx.fillText(s, VW / 2, VH - 90); }
   // low hp vignette
   if (h.hp / h.max < .3){ cx.globalAlpha = .75 + Math.sin(G.t * 6) * .25; cx.drawImage(P.vig, -VW * .1, -VH * .1, VW * 1.2, VH * 1.2); cx.globalAlpha = 1; }
 }
@@ -744,7 +774,7 @@ function sprites(){ if (SPR && SPR.dpr === DPR) return SPR; SPR = { dpr:DPR };
 const blit = (c, x, y) => { const w = c.width / DPR, h = c.height / DPR; cx.drawImage(c, x - w / 2, y - h / 2, w, h); };
 /* ================= HUD ================= */
 let hudT = 0;
-function updHud(){ $('xpfill').style.width = (G.xp / G.need * 100) + '%'; $('lvl').textContent = 'Sv ' + G.lv; $('kills').textContent = G.kills; $('gold').textContent = G.gold;
+function updHud(){ $('xpfill').style.width = (G.xp / G.need * 100) + '%'; $('lvl').textContent = U.lv + ' ' + G.lv; $('kills').textContent = G.kills; $('gold').textContent = G.gold;
   const s = Math.max(0, Math.floor(G.t)); $('timer').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   if (G.boss) $('bossFill').style.width = Math.max(0, G.boss.hp / G.boss.max * 100) + '%'; }
 function drawWeps(){ $('weps').innerHTML = Object.keys(G.weps).map(k => '<span>' + WEPS[k].ic + '<i>' + G.weps[k] + '</i></span>').join('') + Object.keys(G.pass).map(k => '<span style="opacity:.85">' + PASS[k].ic + '<i>' + G.pass[k] + '</i></span>').join(''); }
@@ -764,7 +794,7 @@ function showCards(){
   if (!ops.length){ G.gold += 20; lvQueue = 0; G.paused = false; return; }
   ops.forEach((op, i) => { const D = op.w ? WEPS[op.k] : PASS[op.k], b = document.createElement('button'); b.className = 'card' + (op.L ? '' : ' new'); b.style.animationDelay = (i * .07) + 's';
     const desc = op.w ? (op.L ? D.lv[op.L - 1] : D.d) : D.d;
-    b.innerHTML = '<div class="ic" style="background:' + D.col + '">' + D.ic + '</div><div><b>' + D.name + '<em>' + (op.L ? 'Sv ' + (op.L + 1) : 'YENİ') + '</em></b><small>' + desc + '</small></div>';
+    b.innerHTML = '<div class="ic" style="background:' + D.col + '">' + D.ic + '</div><div><b>' + D.name + '<em>' + (op.L ? U.lv + ' ' + (op.L + 1) : U.new) + '</em></b><small>' + desc + '</small></div>';
     b.onclick = () => { op.w ? addWep(op.k) : addPass(op.k); lvQueue--; if (lvQueue > 0) showCards(); else { $('lvup').classList.remove('on'); G.paused = false; last = performance.now(); } };
     box.appendChild(b); });
   $('lvup').classList.add('on');
@@ -776,19 +806,23 @@ function gameOver(won){
   const s = Math.floor(G.t), best = store.get('best-' + map.id, { t:0, k:0 });
   const nb = { t:Math.max(best.t, won ? ROUND : s), k:Math.max(best.k, G.kills) }; store.set('best-' + map.id, nb);
   const bonus = won ? 80 + map.idx * 20 : 0, earned = Math.round((G.gold + Math.floor(G.kills / 25) + bonus) * (G.mul.gold || 1)); G.earned = earned;
-  store.set('gold', store.get('gold', 0) + earned);
-  let unlocked = null; if (won){ const dn = doneSet(); if (!dn.has(map.id)){ dn.add(map.id); store.set('done', [...dn]); if (MAPS[map.idx + 1]) unlocked = MAPS[map.idx + 1]; } }
-  $('overTitle').textContent = won ? 'Bölüm tamamlandı!' : 'Yenildin!';
-  $('overSub').textContent = won ? map.boss + ' devrildi 🎉' + (unlocked ? ' · Yeni harita açıldı: ' + unlocked.name : '') : 'Sürü seni yakaladı';
-  $('overStats').innerHTML = [['Süre', Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')], ['Avlanan', G.kills], ['Seviye', G.lv], ['Kazanılan altın', '🪙 ' + earned]].map(x => '<div>' + x[0] + '<b>' + x[1] + '</b></div>').join('');
+  gold.add(earned);
+  let unlocked = null; if (won){ const dn = doneSet(); if (!dn.has(map.id)){ dn.add(map.id); store.set('done', [...dn]); if (HOST && HOST.stat) HOST.stat('map' + (map.idx + 1)); if (MAPS[map.idx + 1]) unlocked = MAPS[map.idx + 1]; } }
+  $('overTitle').textContent = won ? TX('win') : TX('lose');
+  $('overSub').textContent = won ? TX('win_sub', { b:map.boss }) + (unlocked ? TX('new_map', { m:unlocked.name }) : '') : TX('lose_sub');
+  $('overStats').innerHTML = [[TX('st_time'), Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')], [TX('st_kills'), G.kills], [TX('st_lv'), G.lv], [TX('st_gold'), '🪙 ' + earned]].map(x => '<div>' + x[0] + '<b>' + x[1] + '</b></div>').join('');
   $('reviveBtn').style.display = (!won && !G.revived) ? '' : 'none';
   $('over').classList.add('on');
 }
-$('reviveBtn').onclick = () => { const b = $('reviveBtn'); b.disabled = true; b.textContent = 'Reklam oynuyor…';
-  setTimeout(() => { b.disabled = false; b.textContent = '▶ Reklam izle, canlan'; G.revived = true; G.over = false; G.paused = false; store.set('gold', store.get('gold', 0) - G.earned); const h = G.hero; h.hp = h.max; h.inv = 2.5;
-    near(h.x, h.y, 260, e => { if (!e.boss){ const d = Math.hypot(e.x - h.x, e.y - h.y) || 1; e.kb = .4; e.kx = (e.x - h.x) / d * 600; e.ky = (e.y - h.y) / d * 600; } }); G.fx.push({ x:h.x, y:h.y, vx:0, vy:0, t:.5, max:.5, col:'ring', s:260 });
-    $('over').classList.remove('on'); last = performance.now(); banner('Tekrar ayaktasın!'); }, 1500); };
-function start(){ $('shop').classList.remove('on'); $('menu').classList.remove('on'); $('over').classList.remove('on'); $('pause').classList.remove('on'); newRun(); last = performance.now(); }
+$('reviveBtn').onclick = async () => { const b = $('reviveBtn'); b.disabled = true; b.textContent = TX('ad_play');
+  const ok = HOST && HOST.ad ? await HOST.ad() : await new Promise(r => setTimeout(() => r(true), 1500));
+  b.disabled = false; b.textContent = TX('revive');
+  if (!ok){ b.textContent = TX('ad_fail'); setTimeout(() => { b.textContent = TX('revive'); }, 2200); return; }
+  if (!G || !G.over) return;
+  G.revived = true; G.over = false; G.paused = false; gold.add(-G.earned); const h = G.hero; h.hp = h.max; h.inv = 2.5;
+  near(h.x, h.y, 260, e => { if (!e.boss){ const d = Math.hypot(e.x - h.x, e.y - h.y) || 1; e.kb = .4; e.kx = (e.x - h.x) / d * 600; e.ky = (e.y - h.y) / d * 600; } }); G.fx.push({ x:h.x, y:h.y, vx:0, vy:0, t:.5, max:.5, col:'ring', s:260 });
+  $('over').classList.remove('on'); last = performance.now(); banner(TX('revived')); };
+function start(){ if (HOST && HOST.stat) HOST.stat('run'); $('shop').classList.remove('on'); $('menu').classList.remove('on'); $('over').classList.remove('on'); $('pause').classList.remove('on'); newRun(); last = performance.now(); }
 function toMenu(){ G = null; $('hud').style.display = 'none'; ['over', 'pause', 'lvup'].forEach(id => $(id).classList.remove('on')); $('menu').classList.add('on'); renderMenu(); }
 function togglePause(){ if (!G || G.over || $('lvup').classList.contains('on')) return; G.paused = !G.paused; $('pause').classList.toggle('on', G.paused); last = performance.now(); }
 $('againBtn').onclick = start; $('homeBtn').onclick = toMenu; $('quitBtn').onclick = toMenu; $('resumeBtn').onclick = togglePause; $('pauseBtn').onclick = togglePause;
@@ -796,28 +830,30 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && G &
 
 /* ================= menu ================= */
 async function renderMenu(){
-  const dn = doneSet(); $('purseN').textContent = store.get('gold', 0); $('mapCount').textContent = '· ' + dn.size + ' / ' + MAPS.length + ' tamamlandı';
+  const dn = doneSet(); $('purseN').textContent = gold.get(); $('mapCount').textContent = '· ' + TX('done', { a:dn.size, b:MAPS.length });
   const sc = $('maps').scrollLeft;
-  $('maps').innerHTML = MAPS.map((m, i) => { const open = isOpen(m); return '<button class="mapc' + (m === map ? ' on' : '') + (open ? '' : ' lock') + '" data-i="' + i + '" style="background-image:url(maps/card-' + m.id + '.webp)"><b>' + (i + 1) + '</b>' + (dn.has(m.id) ? '<i>🏆</i>' : open ? '' : '<i>🔒</i>') + '<span>' + m.name + '</span></button>'; }).join('');
+  $('maps').innerHTML = MAPS.map((m, i) => { const open = isOpen(m); return '<button class="mapc' + (m === map ? ' on' : '') + (open ? '' : ' lock') + '" data-i="' + i + '" style="background-image:url(maps/card-' + m.id + '.webp)">' + (dn.has(m.id) ? '<i>🏆</i>' : open ? '' : '<i>🔒</i>') + '<span>' + m.name + '</span></button>'; }).join('');
   $('maps').scrollLeft = sc;
   $('maps').querySelectorAll('.mapc').forEach(b => b.onclick = async () => { map = MAPS[+b.dataset.i]; store.set('map', map.idx); await prep(); renderMenu(); });
-  if (!renderMenu.did){ renderMenu.did = true; requestAnimationFrame(() => { const on = $('maps').querySelector('.on'); if (on) $('maps').scrollLeft = on.offsetLeft - 8; }); }
+  if (!renderMenu.did){ renderMenu.did = true; requestAnimationFrame(() => { const on = $('maps').querySelector('.on'); if (on) $('maps').scrollLeft = on.offsetLeft - $('maps').firstElementChild.offsetLeft; }); }
   const open = isOpen(map), P = POOLS[map.pool];
-  $('mapInfo').innerHTML = '<b>' + (map.idx + 1) + '. ' + map.name + '</b> · Boss: ' + map.boss + ' · Tuzak: ' + P.name + ' ' + map.strike + ' · Zorluk ' + '★'.repeat(1 + Math.floor(map.idx / 5));
+  $('mapInfo').innerHTML = '<b>' + (map.idx + 1) + '. ' + map.name + '</b> · ' + U.i_boss + ': ' + map.boss + ' · ' + U.i_trap + ': ' + P.name + ' ' + map.strike + ' · ' + U.i_diff + ' ' + '★'.repeat(1 + Math.floor(map.idx / 5));
   const caps = await capUrls(map);
-  $('caps').innerHTML = map.caps.map((n, i) => '<button class="capc' + (i === capI ? ' on' : '') + '" data-i="' + i + '" style="background-image:url(' + caps[i] + ')"><i>' + WEPS[START_WEP[i]].ic + '</i></button>').join('');
+  $('caps').innerHTML = map.caps.map((n, i) => '<button class="capc' + (i === capI ? ' on' : '') + (capOwned(map, i) ? '' : ' lock') + '" data-i="' + i + '" style="background-image:url(' + caps[i] + ')"><i>' + (capOwned(map, i) ? WEPS[START_WEP[i]].ic : '🔒') + '</i></button>').join('');
   $('caps').querySelectorAll('.capc').forEach(b => b.onclick = () => { capI = +b.dataset.i; store.set('cap', capI); renderMenu(); });
-  const W = WEPS[START_WEP[capI]]; $('capInfo').innerHTML = '<b>' + map.caps[capI] + '</b> · ' + W.ic + ' ' + W.name + ': ' + W.d;
-  $('playBtn').disabled = !open; $('playBtn').textContent = open ? 'OYNA' : '🔒 Önce ' + MAPS[map.idx - 1].name + ' boss’unu yen';
-  $('playBtn').style.fontSize = open ? '' : '16px';
-  const best = store.get('best-' + map.id, null); $('best').textContent = best ? 'En iyi: ' + Math.floor(best.t / 60) + ':' + String(best.t % 60).padStart(2, '0') + ' · ' + best.k + ' av' : '';
+  const W = WEPS[START_WEP[capI]], own = capOwned(map, capI); $('capInfo').innerHTML = '<b>' + map.caps[capI] + '</b> · ' + W.ic + ' ' + W.name + ': ' + W.d;
+  const cost = own ? 0 : map.capCost[capI], rich = gold.get() >= cost;
+  $('playBtn').disabled = !open || (!own && !rich); $('playBtn').classList.toggle('buy', open && !own);
+  $('playBtn').textContent = !open ? TX('locked', { m:MAPS[map.idx - 1].name }) : own ? TX('play') : rich ? TX('cap_buy', { n:cost }) : TX('cap_poor') + ' · 🪙 ' + cost;
+  $('playBtn').style.fontSize = open && own ? '' : '16px';
+  const best = store.get('best-' + map.id, null); $('best').textContent = best ? TX('best', { t:Math.floor(best.t / 60) + ':' + String(best.t % 60).padStart(2, '0'), k:best.k }) : '';
 }
 function renderShop(){
-  const g = store.get('gold', 0); $('shopGold').textContent = g;
+  const g = gold.get(); $('shopGold').textContent = g;
   $('ups').innerHTML = UPS.map(u => { const l = upLv(u.k), maxed = l >= u.max, c = upCost(u, l);
-    return '<button class="card" data-k="' + u.k + '"' + (maxed || g < c ? ' disabled' : '') + ' style="opacity:1;transform:none;animation:none"><div class="ic" style="background:#ffd84a">' + u.ic + '</div><div><b>' + u.name + '<em>' + l + ' / ' + u.max + '</em></b><small>' + u.d + '</small></div><span class="cost">' + (maxed ? 'TAMAM' : '🪙 ' + c) + '</span></button>'; }).join('');
-  $('ups').querySelectorAll('.card').forEach(b => b.onclick = () => { const u = UPS.find(x => x.k === b.dataset.k), l = upLv(u.k), c = upCost(u, l), g2 = store.get('gold', 0); if (l >= u.max || g2 < c) return;
-    store.set('gold', g2 - c); const ups = store.get('ups', {}); ups[u.k] = l + 1; store.set('ups', ups); snd('lvl'); renderShop(); });
+    return '<button class="card" data-k="' + u.k + '"' + (maxed || g < c ? ' disabled' : '') + ' style="opacity:1;transform:none;animation:none"><div class="ic" style="background:#ffd84a">' + u.ic + '</div><div><b>' + u.name + '<em>' + l + ' / ' + u.max + '</em></b><small>' + u.d + '</small></div><span class="cost">' + (maxed ? U.maxed : '🪙 ' + c) + '</span></button>'; }).join('');
+  $('ups').querySelectorAll('.card').forEach(b => b.onclick = () => { const u = UPS.find(x => x.k === b.dataset.k), l = upLv(u.k), c = upCost(u, l), g2 = gold.get(); if (l >= u.max || g2 < c) return;
+    gold.add(-c); const ups = store.get('ups', {}); ups[u.k] = l + 1; store.set('ups', ups); snd('lvl'); renderShop(); });
 }
 $('shopBtn').onclick = () => { renderShop(); $('shop').classList.add('on'); };
 $('shopClose').onclick = () => { $('shop').classList.remove('on'); renderMenu(); };
@@ -826,7 +862,14 @@ async function capUrls(m){ if (CAPURL[m.id]) return CAPURL[m.id]; const a = ART[
   for (let i = 0; i < 5; i++){ const c = document.createElement('canvas'); c.width = 230; c.height = 250; c.getContext('2d').drawImage(a.pack, i * 230, 768, 230, 250, 0, 0, 230, 250); out.push(c.toDataURL('image/jpeg', .8)); }
   return CAPURL[m.id] = out; }
 async function prep(){ A = await prepMap(map); }
-$('playBtn').onclick = () => { snd('pick'); start(); };
+$('playBtn').onclick = () => { if (!capOwned(map, capI)){ const id = map.capIds[capI], c = map.capCost[capI]; if (HOST && HOST.buyCap(id, c)){ snd('lvl'); renderMenu(); } return; } snd('pick'); start(); };
+if ($('exitBtn')) $('exitBtn').onclick = () => { if (HOST) HOST.close(); };
+// the phone's back button inside the app: true when the mode handled it, false to leave the mode
+window.survBack = () => {
+  if ($('shop').classList.contains('on')){ $('shopClose').click(); return true; }
+  if (G && !G.over){ if ($('lvup').classList.contains('on')) return true; if (!G.paused){ togglePause(); return true; } toMenu(); return true; }
+  if (G && G.over){ toMenu(); return true; }
+  return false; };
 
 /* ================= loop ================= */
 let last = performance.now(), menuT = 0, SPEED = 1;
@@ -845,10 +888,10 @@ function drawMenuBg(dt){ menuT += dt; cx.setTransform(DPR, 0, 0, DPR, 0, 0); if 
   cx.globalAlpha = 1; for (let i = drift.length - 1; i >= 0; i--) if (drift[i].y < -60) drift.splice(i, 1);
   cx.fillStyle = 'rgba(10,5,2,.45)'; cx.fillRect(0, 0, VW, VH); }
 
-(async () => { try { await prep(); await renderMenu(); } catch (e) { $('loading').textContent = 'Görseller yüklenemedi'; return; } $('loading').remove(); requestAnimationFrame(frame); })();
+(async () => { try { await prep(); await renderMenu(); } catch (e) { $('loading').textContent = TX('load_fail'); return; } $('loading').remove(); requestAnimationFrame(frame); })();
 
 // hooks for automated checks
-window.__surv = { state:() => G, start, levelUp, setT:t => { G.t = t; }, god:() => { G.hero.max = G.hero.hp = 1e6; }, pick:i => document.querySelectorAll('#cards .card')[i || 0].click(), joy, speed:n => { SPEED = n; } };
+window.__surv = { state:() => G, start, end:w => gameOver(!!w), levelUp, setT:t => { G.t = t; }, god:() => { G.hero.max = G.hero.hp = 1e6; }, pick:i => document.querySelectorAll('#cards .card')[i || 0].click(), joy, speed:n => { SPEED = n; } };
 })();
 </script>
 </body>

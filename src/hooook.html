@@ -477,6 +477,17 @@ body.atlas-open .homeb{visibility:hidden}header > .purse{justify-self:end;grid-c
 .atl-round svg{width:20px;height:20px}
 .atl-scroll{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;width:100%;margin:0 auto;padding:0 0 12px;box-sizing:border-box;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent)}
 .atl-scroll::-webkit-scrollbar{display:none}
+.sv-entry{position:absolute;right:12px;bottom:14px;z-index:5;display:flex;align-items:center;gap:7px;padding:7px 14px 7px 9px;border:3px solid #1b1208;border-radius:999px;background:linear-gradient(180deg,#ffd84a,#ff9d2e);box-shadow:0 4px 0 #1b1208,0 8px 18px rgba(0,0,0,.25);color:#2a1606;font:inherit;cursor:pointer;animation:svPulse 2.4s ease-in-out infinite}
+.sv-entry:active{transform:translateY(2px);box-shadow:0 2px 0 #1b1208}
+.sv-entry i{font-style:normal;font-size:24px;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.sv-entry b{font:700 1rem/1 var(--display)}
+.sv-entry em{position:absolute;top:-10px;right:-6px;font:700 .6rem/1 var(--display);font-style:normal;background:#ff3d6e;color:#fff;border:2px solid #1b1208;border-radius:8px;padding:3px 6px;letter-spacing:.04em}
+[dir=rtl] .sv-entry{right:auto;left:12px}
+[dir=rtl] .sv-entry em{right:auto;left:-6px}
+@keyframes svPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.sv-entry{animation:none}}
+#survFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#0b2a30}
+body.surv-on > :not(#survFrame){visibility:hidden}
 .atl-note{margin:6px auto 0;max-width:420px;text-align:center;font:700 .8rem/1.35 var(--display);background:#0e4a50;border:2px solid rgba(255,255,255,.5);border-radius:14px;padding:8px 12px}
 .road{position:relative;flex:none;margin:4px auto 8px;max-width:560px;overflow:visible}
 /* the two living layers sit inside the road and scroll with it, so they never lag behind the islands */
@@ -2751,7 +2762,7 @@ const saveFishers = () => { try{ localStorage.setItem('sekme-fishers', JSON.stri
 }
 let gems = 0; try{ gems = +localStorage.getItem('sekme-gems') || 0; }catch(e){}
 const saveGems = () => { try{ localStorage.setItem('sekme-gems', String(gems)); }catch(e){} if (typeof renderGems === 'function') renderGems(); };
-let ups = {}, wallet = 0;
+let ups = {}, wallet = 0, SURV = null; // SURV: the Swarm Hunt frame while it is open
 try{ ups = JSON.parse(localStorage.getItem('sekme-ups')) || {}; wallet = +localStorage.getItem('sekme-coins') || 0; }catch(e){}
 const upv = k => SHOP[k].val[S.up[k] || 0];
 const saveWallet = () => { try{ localStorage.setItem('sekme-coins', String(wallet)); localStorage.setItem('sekme-ups', JSON.stringify(ups)); }catch(e){} };
@@ -4079,9 +4090,10 @@ function openAtlas(){
   const deco = Array.from({ length:N }, (_, i) => { const r = i % 2, y = ys(i) + GAP * .25, k = (i * 7 + 3) % 4;
     return `<i class="dc dc-isle" style="left:${r ? 3 : 97}%;top:${Math.round(y)}px;--s:${(.6 + ((i * 37) % 5) / 12).toFixed(2)}">${ISLET[k]}</i>`; }).join('');
   const el = document.createElement('div'); el.id = 'atlas'; el.className = 'atl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('at_h'));
-  el.innerHTML = `<div class="atl-scroll"><p class="atl-note">${T('rm_note')}</p><div class="road" style="height:${H}px;--iw:${IW}px;--ih:${IH}px"><canvas class="atl-sea" aria-hidden="true"></canvas><div class="decos" aria-hidden="true">${deco}</div><svg class="rpath" aria-hidden="true"><path class="rp1"/><g class="bridges"></g></svg>${ATLAS.map(node).join('')}<canvas class="atl-sky" aria-hidden="true"></canvas></div></div>`;
+  el.innerHTML = `<div class="atl-scroll"><p class="atl-note">${T('rm_note')}</p><div class="road" style="height:${H}px;--iw:${IW}px;--ih:${IH}px"><canvas class="atl-sea" aria-hidden="true"></canvas><div class="decos" aria-hidden="true">${deco}</div><svg class="rpath" aria-hidden="true"><path class="rp1"/><g class="bridges"></g></svg>${ATLAS.map(node).join('')}<canvas class="atl-sky" aria-hidden="true"></canvas></div></div><button type="button" class="sv-entry" id="svEntry" aria-label="${T('sv_btn')}: ${T('sv_sub')}"><i aria-hidden="true">⚔️</i><b>${T('sv_btn')}</b><em>${T('sv_new')}</em></button>`;
   document.body.appendChild(el); document.body.classList.add('atlas-open'); homeNav(); renderGems();
   const sc = el.querySelector('.atl-scroll'), road = el.querySelector('.road'); let shown = '';
+  el.querySelector('#svEntry').addEventListener('click', openSurvivor);
   // the map in view colours the top bar and the tabs
   const theme = i => { const m = ATLAS[i]; if (!m || m.id === shown) return; shown = m.id; el.style.setProperty('--c', m.color); document.body.style.setProperty('--mc', m.color); };
   const nearest = () => { const mid = sc.scrollTop + sc.clientHeight / 2 - road.offsetTop; let best = 0, bd = 1e9;
@@ -4096,7 +4108,9 @@ function openAtlas(){
     if (document.documentElement.classList.contains('ios')){ el.style.paddingTop = el.style.paddingBottom = '0px'; sc.style.paddingTop = top + 'px'; sc.style.paddingBottom = bot + 'px'; }
     else { el.style.paddingTop = top + 'px'; el.style.paddingBottom = bot + 'px'; }
     // the scroller spans the screen (so waves, birds and clouds reach its edges); the road itself sits over the game area
-    el.style.paddingLeft = el.style.paddingRight = '0px'; const rw = Math.min(560, Math.round(st.width)); road.style.width = rw + 'px'; road.style.marginLeft = Math.round(st.left + (st.width - rw) / 2) + 'px'; road.style.marginRight = '0px'; };
+    el.style.paddingLeft = el.style.paddingRight = '0px'; const rw = Math.min(560, Math.round(st.width)); road.style.width = rw + 'px'; road.style.marginLeft = Math.round(st.left + (st.width - rw) / 2) + 'px'; road.style.marginRight = '0px';
+    // the Swarm Hunt button floats just above the tabs, at the game area's edge
+    const sv = el.querySelector('#svEntry'); if (sv){ sv.style.bottom = (bot + 10) + 'px'; sv.style.right = Math.round(innerWidth - st.right + 12) + 'px'; sv.style.left = 'auto'; if (document.documentElement.dir === 'rtl'){ sv.style.left = Math.round(st.left + 12) + 'px'; sv.style.right = 'auto'; } } };
   place(); addEventListener('resize', place);
   const warm = id => { if (!warmed.has(id)){ warmed.add(id); const im = new Image(); im.decoding = 'async'; im.src = atArt(id); } };
   // the current map's card first, then the others one by one so no single frame decodes them all
@@ -4884,7 +4898,7 @@ function musicTick(){
   }
 }
 function musicSync(){
-  const want = !!(SET.music && soundOn && !document.hidden);
+  const want = !!(SET.music && soundOn && !document.hidden && !SURV);
   if (want && !Music.on){ const a = audio(); if (!a) return; if (!Music.bus){ Music.bus = a.createGain(); Music.bus.gain.value = .45; Music.bus.connect(a.destination); } Music.on = true; Music.next = 0; Music.iv = setInterval(musicTick, 90); }
   else if (!want && Music.on){ Music.on = false; clearInterval(Music.iv); }
 }
@@ -5735,11 +5749,17 @@ Object.assign(I18N.pt, {"sp_maps": "{n} mapas · 1 vara · aventura sem fim"});
 Object.assign(I18N.de, {"sp_maps": "{n} Karten · 1 Angel · endloses Abenteuer"});
 Object.assign(I18N.ar, {"sp_maps": "{n} خرائط · صنارة واحدة · مغامرة بلا نهاية"});
 /* roadmap, profile */
+Object.assign(I18N.tr, {"sv_btn": "Sürü Avı", "sv_new": "YENİ", "sv_sub": "Yaratık dalgalarına karşı 5 dakika hayatta kal, boss’u devir"});
 Object.assign(I18N.tr, {"nav_prof": "Profil", "pf_note": "Oyuncu profili", "pf_dex": "Koleksiyon", "pf_caps": "Kaptanlar", "pf_skins": "Görünümler", "pf_best": "En iyi tur", "pf_ta": "Zaman skoru", "pf_catch": "Av", "pf_boss": "Boss", "pf_rods": "{n}/{m} olta", "pf_use": "Kullan", "pf_caps_n": "{a}/{b} kaptana sahipsin. Yenileri Atölye’de.", "pf_skins_n": "{a}/{b} görünüme sahipsin. Yenileri Atölye’de.", "rm_note": "Haritalar sırayla açılır: her haritanın bosslarını yen, yolun devamı açılsın.", "rm_done": "Tüm bosslar yenildi", "rm_hard": "Zorluk +%{n} · ödül +%{n}", "duel_tab": "Düello"});
+Object.assign(I18N.en, {"sv_btn": "Swarm Hunt", "sv_new": "NEW", "sv_sub": "Survive 5 minutes of creature waves and take down the boss"});
 Object.assign(I18N.en, {"nav_prof": "Profile", "pf_note": "Player profile", "pf_dex": "Collection", "pf_caps": "Captains", "pf_skins": "Skins", "pf_best": "Best round", "pf_ta": "Time score", "pf_catch": "Catches", "pf_boss": "Bosses", "pf_rods": "{n}/{m} rods", "pf_use": "Use", "pf_caps_n": "You own {a}/{b} captains. Find more in the Workshop.", "pf_skins_n": "You own {a}/{b} skins. Find more in the Workshop.", "rm_note": "Maps open in order: beat a map’s bosses to open the road ahead.", "rm_done": "All bosses beaten", "rm_hard": "Difficulty +{n}% · rewards +{n}%", "duel_tab": "Duel"});
+Object.assign(I18N.es, {"sv_btn": "Caza de enjambre", "sv_new": "NUEVO", "sv_sub": "Sobrevive 5 minutos a oleadas de criaturas y derrota al jefe"});
 Object.assign(I18N.es, {"nav_prof": "Perfil", "pf_note": "Perfil del jugador", "pf_dex": "Colección", "pf_caps": "Capitanes", "pf_skins": "Aspectos", "pf_best": "Mejor ronda", "pf_ta": "Contrarreloj", "pf_catch": "Capturas", "pf_boss": "Jefes", "pf_rods": "{n}/{m} cañas", "pf_use": "Usar", "pf_caps_n": "Tienes {a}/{b} capitanes. Más en el Taller.", "pf_skins_n": "Tienes {a}/{b} aspectos. Más en el Taller.", "rm_note": "Los mapas se abren en orden: vence a los jefes de un mapa para abrir el camino.", "rm_done": "Todos los jefes vencidos", "rm_hard": "Dificultad +{n}% · premios +{n}%", "duel_tab": "Duelo"});
+Object.assign(I18N.pt, {"sv_btn": "Caça ao enxame", "sv_new": "NOVO", "sv_sub": "Sobreviva 5 minutos a ondas de criaturas e derrube o chefe"});
 Object.assign(I18N.pt, {"nav_prof": "Perfil", "pf_note": "Perfil do jogador", "pf_dex": "Coleção", "pf_caps": "Capitães", "pf_skins": "Visuais", "pf_best": "Melhor rodada", "pf_ta": "Contra o tempo", "pf_catch": "Capturas", "pf_boss": "Chefes", "pf_rods": "{n}/{m} varas", "pf_use": "Usar", "pf_caps_n": "Você tem {a}/{b} capitães. Mais na Oficina.", "pf_skins_n": "Você tem {a}/{b} visuais. Mais na Oficina.", "rm_note": "Os mapas abrem em ordem: vença os chefes de um mapa para abrir o caminho.", "rm_done": "Todos os chefes vencidos", "rm_hard": "Dificuldade +{n}% · prêmios +{n}%", "duel_tab": "Duelo"});
+Object.assign(I18N.de, {"sv_btn": "Schwarmjagd", "sv_new": "NEU", "sv_sub": "Überlebe 5 Minuten Wesenwellen und besiege den Boss"});
 Object.assign(I18N.de, {"nav_prof": "Profil", "pf_note": "Spielerprofil", "pf_dex": "Sammlung", "pf_caps": "Kapitäne", "pf_skins": "Skins", "pf_best": "Beste Runde", "pf_ta": "Zeitrennen", "pf_catch": "Fänge", "pf_boss": "Bosse", "pf_rods": "{n}/{m} Angeln", "pf_use": "Nutzen", "pf_caps_n": "Du hast {a}/{b} Kapitäne. Mehr in der Werkstatt.", "pf_skins_n": "Du hast {a}/{b} Skins. Mehr in der Werkstatt.", "rm_note": "Karten öffnen sich der Reihe nach: Besiege die Bosse einer Karte, dann geht der Weg weiter.", "rm_done": "Alle Bosse besiegt", "rm_hard": "Schwierigkeit +{n} % · Belohnung +{n} %", "duel_tab": "Duell"});
+Object.assign(I18N.ar, {"sv_btn": "صيد السِّرب", "sv_new": "جديد", "sv_sub": "اصمد 5 دقائق أمام موجات المخلوقات واهزم الزعيم"});
 Object.assign(I18N.ar, {"nav_prof": "الملف", "pf_note": "ملف اللاعب", "pf_dex": "المجموعة", "pf_caps": "القباطنة", "pf_skins": "المظاهر", "pf_best": "أفضل جولة", "pf_ta": "ضد الوقت", "pf_catch": "الصيد", "pf_boss": "الزعماء", "pf_rods": "{n}/{m} صنارات", "pf_use": "استخدم", "pf_caps_n": "لديك {a}/{b} من القباطنة. المزيد في الورشة.", "pf_skins_n": "لديك {a}/{b} من المظاهر. المزيد في الورشة.", "rm_note": "تُفتح الخرائط بالترتيب: اهزم زعماء الخريطة ليُفتح الطريق.", "rm_done": "هُزم كل الزعماء", "rm_hard": "الصعوبة +{n}% · المكافأة +{n}%", "duel_tab": "مبارزة"});
 /* map progression */
 Object.assign(I18N.tr, {"bs_h": "{s} bossları", "bs_left": "Sonraki haritaya {n} boss kaldı", "bs_open": "{s} açıldı!", "lock_boss": "{s} haritasındaki {n} bossu yen ({k}/{n})"});
@@ -6270,6 +6290,31 @@ async function buyPack(pk){
   const prod = IAP.products[pk.id]; if (!IAP.P || !prod) return false;
   try{ await IAP.P.purchaseStoreProduct({ product:prod }); gems += pk.gems; saveGems(); toast(T('g_thanks', { n:pk.gems }), 2200); sCard(); return true; }
   catch(e){ if (!(e && (e.userCancelled || e.code === '1'))) toast(T('g_fail')); return false; }
+}
+
+/* ---------- Swarm Hunt (survivor mode): its own page (sv/index.html) in a frame over the game ----------
+   it shares the wallet, the owned captains, the language, the sound setting and the rewarded ads through window.hooklyHost */
+window.hooklyHost = {
+  lang: () => LANG, sound: () => soundOn,
+  coins: () => wallet,
+  addCoins: n => { n = Math.round(n) || 0; if (!n) return; wallet = Math.max(0, wallet + n); saveWallet(); renderPurse(); if (n > 0) qProg('coins', n); },
+  owns: id => fishers.own.includes(id),
+  buyCap: (id, cost) => { if (fishers.own.includes(id)) return true; if (wallet < cost) return false; wallet -= cost; fishers.own.push(id); saveWallet(); saveFishers(); renderPurse(); return true; },
+  ad: isApp() ? () => rewardAd() : null,
+  stat: k => { if (/^[a-z0-9_]{1,24}$/.test(k)) Stat.add('sv_' + k); },
+  close: () => closeSurvivor(),
+};
+function openSurvivor(){
+  if (SURV) return; const f = document.createElement('iframe'); f.id = 'survFrame'; f.src = 'sv/index.html'; f.title = T('sv_btn'); f.setAttribute('allow', 'autoplay');
+  document.body.appendChild(f); document.body.classList.add('surv-on'); SURV = f;
+  // the map screen's waves, birds and clouds would keep drawing under the frame: it is taken down and built again on the way back
+  $('atlas')?.remove(); musicSync(); Stat.add('sv_open');
+  f.addEventListener('load', () => { try{ f.contentWindow.focus(); }catch(e){} });
+}
+function closeSurvivor(){
+  if (!SURV) return; SURV.remove(); SURV = null; document.body.classList.remove('surv-on');
+  renderPurse(); last = performance.now(); frameAvg = 1 / 60; slowFor = 0; musicSync();
+  $('atlas')?.remove(); openAtlas();
 }
 
 /* ---------- Ad breaks: only between runs (see adDue); real ads in the Android app, a placeholder elsewhere ---------- */
@@ -8200,6 +8245,8 @@ let last = performance.now(), touchAt = 0, fOdd = false;
 addEventListener('pointerdown', () => { touchAt = performance.now(); }, { passive:true, capture:true }); addEventListener('pointermove', () => { touchAt = performance.now(); }, { passive:true, capture:true });
 let frameAvg = 0, slowFor = 0;
 function loop(now){
+  // while Swarm Hunt is open its frame covers everything: the board neither ticks nor paints, and the slow-frame check stays out of it
+  if (SURV){ last = now; requestAnimationFrame(loop); return; }
   const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now;
   if (raw < 1){ frameAvg = frameAvg * .95 + raw * .05; if (!LITE && frameAvg > .028){ slowFor += raw; if (slowFor > 2.5){ liteAuto = true; ecoSync(); } } else slowFor = 0; }
   // the map screen covers the whole board: keep the game ticking but skip painting a canvas nobody sees
@@ -8306,7 +8353,7 @@ $('layer').addEventListener('click', e => { if (e.target === $('layer')) closeTo
     if (cur && (cur.dataset.nav === 'maps' || cur.dataset.nav === 'board')){ const sn = ls.get('sekme-navseen', []); if (!sn.includes(cur.dataset.nav)){ sn.push(cur.dataset.nav); ls.set('sekme-navseen', sn); } } updateDots(); };
   new MutationObserver(mark).observe($('layer'), { childList:true, attributes:true, attributeFilter:['hidden'] }); mark(); }
 { const AppP = isApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-  if (AppP) AppP.addListener('backButton', () => { if (closeTop()) return; if (document.querySelector('.mcard')){ document.querySelector('.mcard .mc-x')?.click(); return; } if (!$('atlas') && S && S.phase !== 'fire' && S.phase !== 'settle'){ if (S.phase === 'aim' || S.phase === 'card') saveRun(); openAtlas(); return; } if (S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); AppP.minimizeApp(); }); }
+  if (AppP) AppP.addListener('backButton', () => { if (SURV){ let done = false; try{ done = SURV.contentWindow.survBack && SURV.contentWindow.survBack(); }catch(e){} if (!done) closeSurvivor(); return; } if (closeTop()) return; if (document.querySelector('.mcard')){ document.querySelector('.mcard .mc-x')?.click(); return; } if (!$('atlas') && S && S.phase !== 'fire' && S.phase !== 'settle'){ if (S.phase === 'aim' || S.phase === 'card') saveRun(); openAtlas(); return; } if (S && (S.phase === 'aim' || S.phase === 'card')) saveRun(); AppP.minimizeApp(); }); }
 applyLang(); adsInit(); iapInit();
 { const m0 = ls.get('sekme-mode', 'free') === 'time' ? 'time' : 'free'; newGame(m0); }
 renderControls(); renderPurse(); fit(); requestAnimationFrame(loop);
