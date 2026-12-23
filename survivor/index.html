@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Hookly Survivor</title>
-<meta name="claude:search" content="A survivor-style arcade game prototype on a bounded arena with a minimap, rocks, trap zones, falling strikes and power shrines: steer a captain with one thumb while they fire on their own at waves of illustrated creatures. Pick one of three power cards on each level-up, open elite chests and face a map boss at the five-minute mark. Three maps (lava mountain, ice cave, sunken city), five captains with different starting weapons.">
+<meta name="claude:search" content="A survivor-style arcade game prototype on a bounded arena with a minimap, rocks, trap zones, falling strikes and power shrines: steer a captain with one thumb while they fire on their own at waves of illustrated creatures. Pick one of three power cards on each level-up, open elite chests and face a map boss at the five-minute mark. Twenty-five maps unlocked one by one, five captains per map with different starting weapons, and permanent upgrades bought with gold.">
 <style>
 @font-face{font-family:'Fredoka';font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
 @font-face{font-family:'Fredoka';font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
@@ -69,7 +69,24 @@ h1.big{ font-size:44px; margin:0; color:var(--gold); text-shadow:0 4px 0 #8a3b00
 @keyframes wob{ 0%,100%{ transform:rotate(-2deg) scale(1) } 50%{ transform:rotate(2deg) scale(1.05) } }
 .tag{ font-weight:700; color:#fff; background:var(--pink); border:3px solid #000; border-radius:999px; padding:2px 12px; transform:rotate(-3deg); margin-top:6px; box-shadow:0 3px 0 #000; }
 .lab{ align-self:stretch; max-width:420px; margin:18px auto 6px; width:100%; font-weight:700; font-size:14px; letter-spacing:1px; opacity:.85; text-transform:uppercase; text-shadow:0 1px 0 #000; }
-.maps{ display:flex; gap:10px; width:100%; max-width:420px; }
+.maps{ display:flex; gap:10px; width:100%; max-width:420px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 10px; scrollbar-width:none; }
+.maps::-webkit-scrollbar{ display:none; }
+.maps .mapc{ flex:0 0 31%; min-width:31%; scroll-snap-align:start; }
+.mapc.lock{ filter:grayscale(1) brightness(.5); }
+.mapc b{ position:absolute; left:6px; top:6px; background:#000; color:var(--gold); border-radius:8px; padding:0 6px; font-size:12px; }
+.mapc i{ position:absolute; right:6px; top:4px; font-style:normal; font-size:18px; }
+#purse{ position:absolute; right:14px; top:calc(env(safe-area-inset-top) + 14px); background:rgba(0,0,0,.6); border:2px solid #000; border-radius:999px; padding:4px 12px; font-weight:700; }
+#mapInfo{ width:100%; max-width:420px; font-size:13px; opacity:.9; text-align:left; margin-top:2px; }
+#mapInfo b{ color:var(--gold); }
+.lab small{ opacity:.7; font-weight:600; text-transform:none; letter-spacing:0; }
+#ups .card[disabled]{ opacity:.55 !important; }
+#shop{ justify-content:flex-start; overflow-y:auto; padding-top:calc(env(safe-area-inset-top) + 18px); }
+#ups{ gap:8px; }
+#ups .card{ padding:8px 12px; }
+#ups .card .ic{ width:44px; height:44px; font-size:24px; }
+#ups .card .cost{ margin-left:auto; font-weight:700; white-space:nowrap; }
+#playBtn:disabled{ animation:none; background:#8a8172; }
+
 .mapc{ flex:1; border-radius:16px; border:3px solid #000; overflow:hidden; background:#000; color:#fff; padding:0; position:relative; box-shadow:0 5px 0 #000; aspect-ratio:3/4; background-size:cover; background-position:center; }
 .mapc span{ position:absolute; left:0; right:0; bottom:0; padding:18px 6px 6px; background:linear-gradient(transparent, rgba(0,0,0,.85)); font-weight:700; font-size:14px; }
 .mapc.on{ outline:4px solid var(--gold); outline-offset:-1px; transform:translateY(-3px); }
@@ -108,13 +125,23 @@ h1.big{ font-size:44px; margin:0; color:var(--gold); text-shadow:0 4px 0 #8a3b00
 <div id="menu" class="ov on">
   <h1 class="big">Hookly</h1>
   <div class="tag">SÜRÜ AVI</div>
-  <div class="lab">Harita</div>
+  <div id="purse">🪙 <span id="purseN">0</span></div>
+  <div class="lab">Harita <small id="mapCount"></small></div>
   <div class="maps" id="maps"></div>
+  <div id="mapInfo"></div>
   <div class="lab">Kaptan</div>
   <div class="caps" id="caps"></div>
   <div id="capInfo"></div>
   <button class="btn" id="playBtn">OYNA</button>
+  <button class="btn alt" id="shopBtn" style="margin-top:12px">⬆️ Geliştir</button>
   <div id="best"></div>
+</div>
+
+<div id="shop" class="ov">
+  <h1 class="big" style="font-size:36px">Geliştir</h1>
+  <div class="sub">Kalıcı güçler · her turda geçerli · 🪙 <b id="shopGold">0</b></div>
+  <div class="cards" id="ups"></div>
+  <div class="stack"><button class="btn alt" id="shopClose">Kapat</button></div>
 </div>
 
 <div id="lvup" class="ov">
@@ -149,10 +176,33 @@ h1.big{ font-size:44px; margin:0; color:var(--gold); text-shadow:0 4px 0 #8a3b00
 'use strict';
 /* ================= data ================= */
 const MAPS = [
-  { id:'volcano', name:'Köz Dağı', col:'#ff734e', caps:['Ayaz','Mina','Tor','Ece','Arin'], boss:'Kaldera Ejderi' },
-  { id:'ice', name:'Buz Mağarası', col:'#6ad6f5', caps:['Bora','İdil','Nils','Miray','Ozan'], boss:'Çukur Bekçisi' },
-  { id:'atlantis', name:'Atlantis', col:'#55d2ce', caps:['Ada','Lal','Nere','Pera','Denizhan'], boss:'Derinliklerin Hükümdarı' },
+  { id:'sea', name:"Mercan Resifi", col:'#09baca', caps:["Ali Kaptan", "Kristof Kolomb", "Kaptan Martı", "Kara Sakal", "Kaptan Kanca"], boss:"Kraken", pack:'art/pack-sea.webp', ground:['#2b8a96','#20707c'], rock:['#ff9a8a','#a84a3a'], vein:'#fff3e0', pool:'vortex', strike:'💧', strikeCol:'#9ff0ff' },
+  { id:'arcane', name:"Büyü Kulesi", col:'#ac6cf4', caps:["Çırak Nur", "Yıldızcı Bilge", "Baykuş Hoca", "Simyacı Zümrüt", "Kızıl Usta"], boss:"Gölge ejderi", pack:'art/pack-arcane.webp', ground:['#3b3054','#2a2140'], rock:['#c9a6ff','#4f3588'], vein:'#f3e6ff', pool:'void', strike:'⚡', strikeCol:'#d8b8ff' },
+  { id:'space', name:"Halka Gezegeni", col:'#ed9567', caps:["Astronot Ece", "Kaptan Nova", "Robot R-7", "Uzaylı Zip", "Komutan Yıldız"], boss:"Kara delik", pack:'art/pack-space.webp', ground:['#1f2548','#151a35'], rock:['#9a9fb8','#3b3f55'], vein:'#7fd8ff', pool:'void', strike:'☄️', strikeCol:'#ffb36b' },
+  { id:'dino', name:"Dinozor Vadisi", col:'#94c545', caps:["Kaşif Can", "Profesör Fosil", "Bekçi Mert", "Mağara Kızı Lal", "Dino Efe"], boss:"Dino Kral", pack:'art/pack-dino.webp', ground:['#5f8c3e','#4a722f'], rock:['#c4ad84','#6b5a3f'], vein:'#efe2b0', pool:'tar', strike:'🪨', strikeCol:'#c9b48a' },
+  { id:'candy', name:"Şeker Krallığı", col:'#ff8ab6', caps:["Aşçı Pelin", "Şekerci Dede", "Lolipop Leo", "Prenses Lale", "Usta Kakao"], boss:"Şeker Kral", pack:'art/pack-candy.webp', ground:['#c9849a','#ad667e'], rock:['#ffffff','#ff9ec4'], vein:'#ff4fa8', pool:'syrup', strike:'🍬', strikeCol:'#ffd1e6' },
+  { id:'arena', name:"Güneş Arenası", col:'#eba752', caps:["Gladyatör Tiber", "Okçu Livia", "Tüccar Marko", "Kraliçe Kaia", "Aslan Yürek"], boss:"Arena Kralı", pack:'art/pack-arena.webp', ground:['#d4ad76','#b98f58'], rock:['#f2dcae','#a4825a'], vein:'#e8423f', pool:'sand', strike:'🔥', strikeCol:'#ffb03d' },
+  { id:'samurai', name:"Sakura Geçidi", col:'#f59baa', caps:["Samuray Kenji", "Ninja Yuki", "Gezgin Hiro", "Prenses Sakura", "Şogun Kuro"], boss:"Ejder İmparator", pack:'art/pack-samurai.webp', ground:['#7a9a62','#607e4c'], rock:['#dcd7cc','#7b756a'], vein:'#ff8fc8', pool:'swamp', strike:'⚡', strikeCol:'#ffe0f0' },
+  { id:'viking', name:"Viking Fiyordu", col:'#77b9dd', caps:["Genç Erik", "Kalkan Kızı Sigrid", "Kaşif Leif", "Bilge Ingrid", "Kral Harald"], boss:"Derinlerin Kralı", pack:'art/pack-viking.webp', ground:['#4b6479','#384b5c'], rock:['#eafcff','#73b5d3'], vein:'#ffffff', pool:'frost', strike:'🧊', strikeCol:'#e6fbff' },
+  { id:'egypt', name:"Firavun Kumları", col:'#e3b34d', caps:["Kaşif Nil", "Yazıcı Amira", "Muhafız Şahin", "Kraliçe Nefer", "Firavun Ramses"], boss:"Çöl Firavunu", pack:'art/pack-egypt.webp', ground:['#d8b46a','#be984d'], rock:['#f2dcae','#a4825a'], vein:'#4f7cff', pool:'sand', strike:'☀️', strikeCol:'#ffd84a' },
+  { id:'castle', name:"Mavi Hisar", col:'#739aef', caps:["Yavru Ejder", "Yeşil Ejder", "Kızıl Ejder", "Kara Ejder", "Ejderha Kral"], boss:"Altın Nar Devi", pack:'art/pack-castle.webp', ground:['#6f7380','#595d69'], rock:['#cfd5de','#6f7787'], vein:'#ffd23f', pool:'lava', strike:'🔥', strikeCol:'#ff9a3d' },
+  { id:'volcano', name:"Köz Dağı", col:'#ff734e', caps:["Ayaz", "Mina", "Tor", "Ece", "Arin"], boss:"Kaldera Ejderi", pack:'maps/pack-volcano.webp', ground:['#5a3a30','#46291f'], rock:['#5a463d','#1f1612'], vein:'#ff7a2a', pool:'lava', strike:'☄️', strikeCol:'#ff9a3d' },
+  { id:'ice', name:"Buz Mağarası", col:'#6ad6f5', caps:["Bora", "İdil", "Nils", "Miray", "Ozan"], boss:"Çukur Bekçisi", pack:'maps/pack-ice.webp', ground:['#5f8fa6','#4a7890'], rock:['#e6fbff','#6fb8d8'], vein:'#ffffff', pool:'frost', strike:'🧊', strikeCol:'#dff8ff' },
+  { id:'jungle', name:"Zümrüt Çağlayan", col:'#83c86a', caps:["Defne", "Ali", "Vera", "Tuna", "İnci"], boss:"Çavlan Geyiği", pack:'maps/pack-jungle.webp', ground:['#3f7a3a','#2f612c'], rock:['#9cbf7a','#4f6b3a'], vein:'#d9ffb0', pool:'swamp', strike:'🥥', strikeCol:'#a8743a' },
+  { id:'fungi', name:"Işık Korusu", col:'#bd83ff', caps:["Lila", "Duru", "Neva", "Pars", "Umay"], boss:"Fenerli Batak Devi", pack:'maps/pack-fungi.webp', ground:['#3b3352','#2a243d'], rock:['#ecb8ff','#7a4fa0'], vein:'#fff0a0', pool:'swamp', strike:'🍄', strikeCol:'#e9b3ff' },
+  { id:'rail', name:"Günbatımı Ekspresi", col:'#f6aa5a', caps:["Cem", "Elif", "Sarp", "Gül", "Rauf"], boss:"Kemer Trolü", pack:'maps/pack-rail.webp', ground:['#94684a','#7a5338'], rock:['#b8a898','#5f554c'], vein:'#f6aa5a', pool:'tar', strike:'🔥', strikeCol:'#ffb36b' },
+  { id:'beacon', name:"Ay Feneri", col:'#87b9e4', caps:["Deniz", "Ahu", "Eren", "Rıza", "Ekin"], boss:"Fırtına Albatrosu", pack:'maps/pack-beacon.webp', ground:['#2e405c','#213047'], rock:['#adb8c8','#4f5b6e'], vein:'#ffe9a0', pool:'vortex', strike:'⚡', strikeCol:'#fff3a0' },
+  { id:'ghost', name:"Hayalet Gemi", col:'#62c9a5', caps:["Yelda", "Ferit", "Lodos", "Şen", "Mercan"], boss:"Batıkların Amirali", pack:'maps/pack-ghost.webp', ground:['#2f4a44','#213631'], rock:['#a6c0b0','#3f544b'], vein:'#62c9a5', pool:'void', strike:'👻', strikeCol:'#a8ffe0' },
+  { id:'sky', name:"Gökyüzü Adaları", col:'#88d2ec', caps:["Naz", "Arda", "Maya", "İlke", "Atlas"], boss:"Gökgürültüsü Koçu", pack:'maps/pack-sky.webp', ground:['#7fbad8','#679fc0'], rock:['#ffffff','#b9d8ea'], vein:'#ffe066', pool:'vortex', strike:'⚡', strikeCol:'#fff3a0' },
+  { id:'gears', name:"Saatler Şehri", col:'#e4ad65', caps:["İlyas", "Nida", "Beren", "Ömer", "Selin"], boss:"Zaman Timsahı", pack:'maps/pack-gears.webp', ground:['#7a6248','#604b36'], rock:['#e8c47e','#8a6a35'], vein:'#fff0c0', pool:'tar', strike:'⚙️', strikeCol:'#e8c47e' },
+  { id:'mine', name:"Ametist Madeni", col:'#ba90eb', caps:["Ela", "Cemre", "Asya", "Baran", "Sırma"], boss:"Yedi Yüzlü Ejder", pack:'maps/pack-mine.webp', ground:['#3d3350','#2c2440'], rock:['#dcbcff','#6a4a9a'], vein:'#ffffff', pool:'lava', strike:'💎', strikeCol:'#e0c0ff' },
+  { id:'hive', name:"Kehribar Kovanı", col:'#f0c654', caps:["Melis", "Canan", "Efe", "Derin", "İpek"], boss:"Kovan Kraliçesi", pack:'maps/pack-hive.webp', ground:['#b98a32','#9c7224'], rock:['#ffe08a','#c9962a'], vein:'#fff6c0', pool:'syrup', strike:'🐝', strikeCol:'#ffd84a' },
+  { id:'atlantis', name:"Atlantis", col:'#55d2ce', caps:["Ada", "Lal", "Nere", "Pera", "Denizhan"], boss:"Derinliklerin Hükümdarı", pack:'maps/pack-atlantis.webp', ground:['#2f7f86','#24666c'], rock:['#efe4c8','#9c8a66'], vein:'#5fd6b0', pool:'vortex', strike:'💧', strikeCol:'#7ff0e0' },
+  { id:'aurora', name:"Kutup Işıkları", col:'#77e1b8', caps:["Kora", "Nuka", "Sol", "Su", "Edda"], boss:"Aurora Narvalı", pack:'maps/pack-aurora.webp', ground:['#2c4b5c','#1f3746'], rock:['#e9fbff','#78bcd8'], vein:'#77e1b8', pool:'frost', strike:'🧊', strikeCol:'#dff8ff' },
+  { id:'phoenix', name:"Anka Tapınağı", col:'#ff965c', caps:["Alaz", "Narin", "Ateş", "Rüya", "Tan"], boss:"Anka Ana", pack:'maps/pack-phoenix.webp', ground:['#7a3a2a','#5e2a1e'], rock:['#ffb070','#8a3f22'], vein:'#ffe27a', pool:'lava', strike:'🔥', strikeCol:'#ff9a3d' },
+  { id:'portal', name:"Yıldız Kapısı", col:'#f3c773', caps:["Vega", "Arya", "Kaan", "Mira", "Nova"], boss:"Tekillik Leviathanı", pack:'maps/pack-portal.webp', ground:['#272148','#1a1533'], rock:['#f3d79a','#6a5a99'], vein:'#9fe8ff', pool:'void', strike:'☄️', strikeCol:'#ffd38a' }
 ];
+MAPS.forEach((m, i) => m.idx = i);
 // each captain slot starts with a different weapon
 const START_WEP = ['bait', 'zap', 'orbit', 'bomb', 'harpoon'];
 const WEPS = {
@@ -200,20 +250,32 @@ function token(img, sx, sy, sw, sh, r, ring, white){
 }
 async function prepMap(m){
   if (ART[m.id]) return ART[m.id];
-  const [pack, board] = await Promise.all([loadImg('maps/pack-' + m.id + '.webp'), loadImg('maps/' + m.id + '-board.webp')]);
+  const pack = await loadImg(m.pack);
   const A = { pack, enemies:[], caps:[] };
-  // floor: inner part of the board, mirrored 2x2 so it tiles seamlessly, darkened for contrast
-  const bx = board.width * .1, by = board.height * .3, bw = board.width * .8, bh = board.height * .34;
-  const tw = 420, th = Math.round(420 * bh / bw), f = document.createElement('canvas'); f.width = tw * 2; f.height = th * 2; const g = f.getContext('2d');
-  for (let i = 0; i < 4; i++){ const mx = i & 1, my = i >> 1; g.save(); g.translate(mx ? tw * 2 : 0, my ? th * 2 : 0); g.scale(mx ? -1 : 1, my ? -1 : 1); g.drawImage(board, bx, by, bw, bh, 0, 0, tw, th); g.restore(); }
-  g.globalCompositeOperation = 'overlay'; g.drawImage(f, 0, 0); g.globalCompositeOperation = 'multiply'; g.fillStyle = '#7f6e62'; g.fillRect(0, 0, f.width, f.height); g.globalCompositeOperation = 'source-over';
-   A.floor = f;
-  A.floorUrl = await new Promise(r => f.toBlob(b => r(URL.createObjectURL(b)), 'image/jpeg', .85));
+  A.floor = groundTile(m);
+  A.floorUrl = await new Promise(r => A.floor.toBlob(b => r(URL.createObjectURL(b)), 'image/jpeg', .86));
   // creatures: 21 cells of 192px; tiers by index
   for (let i = 0; i < 21; i++){ const sx = (i % 6) * 192, sy = (i / 6 | 0) * 192; A.enemies.push({ sx, sy }); }
   A.bossCell = { sx:(21 % 6) * 192, sy:(21 / 6 | 0) * 192 };
   for (let i = 0; i < 5; i++) A.caps.push({ sx:i * 230, sy:768 });
   ART[m.id] = A; return A;
+}
+// top-down ground, drawn once per map: soft patches, specks and cracks; everything wraps so it tiles seamlessly
+function groundTile(m){
+  const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
+  let seed = m.idx * 9301 + 49297; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  g.fillStyle = m.ground[0]; g.fillRect(0, 0, S, S);
+  const wrap = fn => { for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]){ g.save(); g.translate(ox, oy); fn(); g.restore(); } };
+  const blob = (x, y, rad, col, a) => wrap(() => { const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = a; g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill(); g.globalAlpha = 1; });
+  for (let i = 0; i < 26; i++) blob(r() * S, r() * S, 40 + r() * 110, m.ground[1], .9);
+  for (let i = 0; i < 14; i++) blob(r() * S, r() * S, 30 + r() * 70, m.col, .14);
+  for (let i = 0; i < 10; i++) blob(r() * S, r() * S, 20 + r() * 50, '#ffffff', .06);
+  for (let i = 0; i < 260; i++){ const x = r() * S, y = r() * S, z = r() < .85 ? 1 + r() * 1.6 : 2.5 + r() * 3, light = r() < .5;
+    wrap(() => { g.fillStyle = light ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.16)'; g.beginPath(); g.arc(x, y, z, 0, 7); g.fill(); }); }
+  g.lineCap = 'round';
+  for (let i = 0; i < 34; i++){ const x = r() * S, y = r() * S, a = r() * 6.28, l = 6 + r() * 16, dark = r() < .5;
+    wrap(() => { g.strokeStyle = dark ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.09)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.lineTo(x + Math.cos(a + .6) * l * 1.6, y + Math.sin(a + .6) * l * 1.6); g.stroke(); }); }
+  return c;
 }
 const TOK = new Map(); // key -> {n, w}
 function tok(A, cell, r, ring){ const k = A.pack.src + cell.sx + ',' + cell.sy + ',' + r; let t = TOK.get(k); if (!t){ t = { n:token(A.pack, cell.sx, cell.sy, 192, 192, r, ring), w:token(A.pack, cell.sx, cell.sy, 192, 192, r, ring, true) }; TOK.set(k, t); } return t; }
@@ -226,7 +288,24 @@ function snd(kind){ try { if (!AC) AC = new (window.AudioContext || window.webki
   const P = { hit:[220, 110, .05, .04, 'square'], pick:[880, 1320, .06, .05, 'sine'], lvl:[523, 1046, .35, .12, 'triangle'], boom:[120, 40, .25, .14, 'sawtooth'], hurt:[200, 80, .15, .1, 'sawtooth'], zap:[1400, 600, .08, .04, 'square'] }[kind];
   o.type = P[4]; o.frequency.setValueAtTime(P[0], t); o.frequency.exponentialRampToValueAtTime(P[1], t + P[2]); g.gain.setValueAtTime(P[3], t); g.gain.exponentialRampToValueAtTime(.0001, t + P[2]); o.start(t); o.stop(t + P[2] + .02); } catch (e) {} }
 
+/* ================= permanent upgrades (bought with gold between runs) ================= */
+const UPS = [
+  { k:'hp',    ic:'❤️', name:'Sağlam Gövde',  d:'+%10 en çok can', max:8 },
+  { k:'dmg',   ic:'💪', name:'Keskin Yem',    d:'+%8 hasar', max:8 },
+  { k:'spd',   ic:'👟', name:'Çevik Ayak',    d:'+%5 hareket hızı', max:5 },
+  { k:'mag',   ic:'🧲', name:'Çekim',         d:'+%15 toplama alanı', max:5 },
+  { k:'cd',    ic:'⏱️', name:'Seri Atış',     d:'Silahlar %4 daha sık', max:6 },
+  { k:'gold',  ic:'🪙', name:'Hazine Avcısı', d:'+%15 altın', max:5 },
+  { k:'xp',    ic:'✨', name:'Hızlı Öğrenme', d:'+%8 deneyim', max:5 },
+  { k:'armor', ic:'🛡️', name:'Zırh',          d:'Gelen hasar -1', max:5 },
+];
+const upLv = k => (store.get('ups', {})[k] || 0);
+const upCost = (u, l) => Math.round(60 * Math.pow(1.7, l) * (u.k === 'gold' ? 1.3 : 1));
+const doneSet = () => new Set(store.get('done', []));
+const isOpen = m => location.hash === '#all' || m.idx === 0 || doneSet().has(MAPS[m.idx - 1].id);
+
 /* ================= game state ================= */
+
 let G = null, map = MAPS[store.get('map', 0)] || MAPS[0], capI = store.get('cap', 0) || 0, A = null;
 const pools = { en:[], pr:[], gem:[], fx:[], num:[] };
 function newRun(){
@@ -234,6 +313,8 @@ function newRun(){
   G = { t:0, hero, en:[], pr:[], gem:[], fx:[], num:[], bolts:[], kills:0, gold:0, lv:1, xp:0, need:5, weps:{}, pass:{}, cd:{}, mul:{ dmg:1, cd:1, mag:95, regen:0 },
     spawnT:0, eliteT:60, bossOn:false, boss:null, bossWarned:false, revived:false, paused:false, over:false, shake:0, slow:1, cam:{ x:0, y:0 }, chests:[], wonT:0, buff:{ rage:0, freeze:0 }, strikeT:12, miniT:0 };
   G.world = genWorld(); drawBuffs();
+  const U = k => upLv(k); hero.max = hero.hp = Math.round(100 * (1 + U('hp') * .1)); hero.spd *= 1 + U('spd') * .05; hero.armor = U('armor');
+  G.mul.dmg *= 1 + U('dmg') * .08; G.mul.mag *= 1 + U('mag') * .15; G.mul.cd *= Math.pow(.96, U('cd')); G.mul.gold = 1 + U('gold') * .15; G.mul.xp = 1 + U('xp') * .08;
   addWep(START_WEP[capI]);
   ['hud'].forEach(id => $(id).style.display = 'block'); updHud(); banner(map.name + '!');
 }
@@ -243,10 +324,16 @@ function addPass(k){ G.pass[k] = (G.pass[k] || 0) + 1; const h = G.hero;
 
 /* ================= world: bounds, rocks, traps, shrines ================= */
 const HALF = 1300; // the arena is 2600 x 2600, centred on 0,0
-const THEME = {
-  volcano:{ rock:['#5a463d', '#1f1612'], vein:'#ff7a2a', pool:'lava', strike:'meteor', poolName:'Lav gölü', strikeName:'Göktaşı' },
-  ice:{ rock:['#e6fbff', '#6fb8d8'], vein:'#ffffff', pool:'frost', strike:'icicle', poolName:'Buz tabakası', strikeName:'Sarkıt' },
-  atlantis:{ rock:['#efe4c8', '#9c8a66'], vein:'#5fd6b0', pool:'vortex', strike:'jet', poolName:'Girdap', strikeName:'Su fışkırması' },
+// trap zones: look and effect (burn = damage per second, slow, pull towards the centre, core = damage in the middle)
+const POOLS = {
+  lava:   { name:'Lav gölü',     g:['#ffe27a', '#ff7a1f', '#b8260f', 'rgba(40,10,5,.95)'], edge:'#2a0d06', burn:10, mini:'#ff6a1f', deco:'bubbles' },
+  frost:  { name:'Buz tabakası', g:['rgba(235,252,255,.85)', 'rgba(170,228,248,.75)', 'rgba(130,200,235,.75)', 'rgba(90,170,210,.85)'], edge:'#e8fbff', burn:3, slow:1, mini:'#bdefff', deco:'sparkle' },
+  vortex: { name:'Girdap',       g:['rgba(5,30,40,.95)', 'rgba(15,80,95,.9)', 'rgba(20,110,120,.85)', 'rgba(90,210,200,.5)'], edge:'#0a3a3f', pull:90, core:14, mini:'#2fb5b0', deco:'spiral' },
+  void:   { name:'Kara girdap',  g:['rgba(5,0,15,.98)', 'rgba(40,10,70,.95)', 'rgba(90,40,150,.85)', 'rgba(170,120,255,.45)'], edge:'#12061f', pull:115, core:18, mini:'#9b6bff', deco:'spiral' },
+  swamp:  { name:'Bataklık',     g:['rgba(60,90,30,.95)', 'rgba(80,120,40,.9)', 'rgba(60,95,35,.88)', 'rgba(40,60,20,.9)'], edge:'#1d2a0e', burn:6, slow:1, mini:'#6c9a30', deco:'bubbles' },
+  syrup:  { name:'Şurup gölü',   g:['rgba(255,220,150,.95)', 'rgba(255,170,90,.9)', 'rgba(220,120,60,.88)', 'rgba(150,70,30,.9)'], edge:'#5a2a10', slow:1.4, mini:'#ffb35c', deco:'sparkle' },
+  sand:   { name:'Bataklık kum', g:['rgba(190,150,90,.95)', 'rgba(210,175,115,.92)', 'rgba(180,140,85,.9)', 'rgba(120,90,50,.9)'], edge:'#5a4020', slow:1, pull:40, mini:'#d6b070', deco:'spiral' },
+  tar:    { name:'Katran',       g:['rgba(20,15,10,.96)', 'rgba(40,30,22,.94)', 'rgba(55,42,30,.9)', 'rgba(25,18,12,.95)'], edge:'#000', burn:5, slow:1.2, mini:'#3a2a1c', deco:'bubbles' },
 };
 const POWERS = {
   rage:   { ic:'💢', name:'Öfke', d:'12 sn çift hasar', col:'#ff4d6d' },
@@ -259,7 +346,7 @@ const POWER_KEYS = Object.keys(POWERS);
 const rndPower = () => POWER_KEYS[Math.random() * POWER_KEYS.length | 0];
 const OCELL = 220; let ogrid = new Map();
 function genWorld(){
-  const th = THEME[map.id], W = { obs:[], pools:[], shrines:[], strikes:[], th };
+  const th = { rock:map.rock, vein:map.vein, pool:map.pool, P:POOLS[map.pool], strike:map.strike, strikeCol:map.strikeCol }, W = { obs:[], pools:[], shrines:[], strikes:[], th };
   const free = (x, y, r, pad) => Math.hypot(x, y) > 260 + r && Math.abs(x) < HALF - r - 40 && Math.abs(y) < HALF - r - 40 &&
     W.obs.every(o => Math.hypot(o.x - x, o.y - y) > o.r + r + pad) && W.pools.every(o => Math.hypot(o.x - x, o.y - y) > o.r + r + pad) && W.shrines.every(o => Math.hypot(o.x - x, o.y - y) > o.r + r + pad);
   // four shrines, one per quarter, plus one far edge
@@ -270,7 +357,7 @@ function genWorld(){
   W.obs.slice(0, 14).forEach(o => { for (let j = 0; j < 3; j++){ const a = Math.random() * 6.283, d = o.r + rnd(22, 40), x = o.x + Math.cos(a) * d, y = o.y + Math.sin(a) * d, r = rnd(14, 24);
     if (Math.hypot(x, y) > 280 && Math.abs(x) < HALF - 60 && Math.abs(y) < HALF - 60 && W.obs.every(q => q === o || Math.hypot(q.x - x, q.y - y) > q.r + r + 4)) W.obs.push({ x, y, r }); } });
   ogrid = new Map(); W.obs.forEach(o => { for (let i = Math.floor((o.x - o.r) / OCELL); i <= Math.floor((o.x + o.r) / OCELL); i++) for (let j = Math.floor((o.y - o.r) / OCELL); j <= Math.floor((o.y + o.r) / OCELL); j++){ const k = i * 7919 + j * 104729; let a = ogrid.get(k); if (!a){ a = []; ogrid.set(k, a); } a.push(o); } });
-  W.obs.forEach(o => o.spr = rockSprite(o.r, th)); W.pools.forEach(o => o.spr = poolSprite(o.r, th.pool));
+  W.obs.forEach(o => o.spr = rockSprite(o.r, th)); W.pools.forEach(o => o.spr = poolSprite(o.r, th.P));
   W.miniBase = miniBase(W); return W;
 }
 // keep a circle inside the arena and outside every rock (slides around them)
@@ -295,17 +382,15 @@ function rockSprite(r, th){
     g.globalAlpha = .35; g.fillStyle = '#fff'; g.beginPath(); g.ellipse(C - r * .3, C - r * .35, r * .35, r * .18, -.5, 0, 7); g.fill(); g.restore();
     g.lineWidth = 3; g.strokeStyle = '#000'; path(); g.stroke(); });
 }
-function poolSprite(r, kind){
+function poolSprite(r, P){
   const S = r * 2 + 8;
   return sprite(S, S, g => { const C = S / 2, gr = g.createRadialGradient(C, C, r * .1, C, C, r);
-    if (kind === 'lava'){ gr.addColorStop(0, '#ffe27a'); gr.addColorStop(.45, '#ff7a1f'); gr.addColorStop(.85, '#b8260f'); gr.addColorStop(1, 'rgba(40,10,5,.95)'); }
-    else if (kind === 'frost'){ gr.addColorStop(0, 'rgba(235,252,255,.85)'); gr.addColorStop(.7, 'rgba(150,220,245,.7)'); gr.addColorStop(1, 'rgba(90,170,210,.85)'); }
-    else { gr.addColorStop(0, 'rgba(5,30,40,.95)'); gr.addColorStop(.5, 'rgba(20,110,120,.85)'); gr.addColorStop(1, 'rgba(90,210,200,.5)'); }
+    gr.addColorStop(0, P.g[0]); gr.addColorStop(.45, P.g[1]); gr.addColorStop(.85, P.g[2]); gr.addColorStop(1, P.g[3]);
     g.fillStyle = gr; g.beginPath(); for (let i = 0; i <= 14; i++){ const a = i / 14 * 6.283, k = r * (i % 2 ? .93 : 1); i ? g.lineTo(C + Math.cos(a) * k, C + Math.sin(a) * k) : g.moveTo(C + k, C); } g.closePath(); g.fill();
-    g.lineWidth = 3; g.strokeStyle = kind === 'lava' ? '#2a0d06' : kind === 'frost' ? '#e8fbff' : '#0a3a3f'; g.stroke();
-    if (kind === 'vortex'){ g.strokeStyle = 'rgba(200,255,250,.55)'; g.lineWidth = 3; for (let k = 0; k < 3; k++){ g.beginPath(); for (let i = 0; i < 40; i++){ const a = k * 2.09 + i * .16, d = r * .9 * (1 - i / 40); i ? g.lineTo(C + Math.cos(a) * d, C + Math.sin(a) * d) : g.moveTo(C + Math.cos(a) * d, C + Math.sin(a) * d); } g.stroke(); } }
-    if (kind === 'frost'){ g.fillStyle = '#fff'; for (let i = 0; i < 10; i++){ const a = Math.random() * 6.283, d = Math.random() * r * .8; g.fillRect(C + Math.cos(a) * d, C + Math.sin(a) * d, 3, 3); } }
-    if (kind === 'lava'){ g.fillStyle = 'rgba(60,15,5,.6)'; for (let i = 0; i < 6; i++){ const a = Math.random() * 6.283, d = Math.random() * r * .7; g.beginPath(); g.arc(C + Math.cos(a) * d, C + Math.sin(a) * d, rnd(4, 10), 0, 7); g.fill(); } } });
+    g.lineWidth = 3; g.strokeStyle = P.edge; g.stroke();
+    if (P.deco === 'spiral'){ g.strokeStyle = 'rgba(230,255,250,.5)'; g.lineWidth = 3; for (let k = 0; k < 3; k++){ g.beginPath(); for (let i = 0; i < 40; i++){ const a = k * 2.09 + i * .16, d = r * .9 * (1 - i / 40); i ? g.lineTo(C + Math.cos(a) * d, C + Math.sin(a) * d) : g.moveTo(C + Math.cos(a) * d, C + Math.sin(a) * d); } g.stroke(); } }
+    if (P.deco === 'sparkle'){ g.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 0; i < 12; i++){ const a = Math.random() * 6.283, d = Math.random() * r * .8; g.fillRect(C + Math.cos(a) * d, C + Math.sin(a) * d, 3, 3); } }
+    if (P.deco === 'bubbles'){ g.fillStyle = 'rgba(0,0,0,.3)'; g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 1.5; for (let i = 0; i < 7; i++){ const a = Math.random() * 6.283, d = Math.random() * r * .7, z = 4 + Math.random() * 7; g.beginPath(); g.arc(C + Math.cos(a) * d, C + Math.sin(a) * d, z, 0, 7); g.fill(); g.stroke(); } } });
 }
 const MS = 96 / (HALF * 2); // minimap scale
 const mm = (v) => (v + HALF) * MS;
@@ -313,7 +398,7 @@ function miniBase(W){
   const c = document.createElement('canvas'); c.width = c.height = 96 * 2; const g = c.getContext('2d'); g.scale(2, 2);
   g.fillStyle = '#1c1612'; g.fillRect(0, 0, 96, 96); g.fillStyle = map.col; g.globalAlpha = .18; g.fillRect(0, 0, 96, 96); g.globalAlpha = 1;
   g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1; for (let i = 1; i < 4; i++){ g.beginPath(); g.moveTo(i * 24, 0); g.lineTo(i * 24, 96); g.moveTo(0, i * 24); g.lineTo(96, i * 24); g.stroke(); }
-  W.pools.forEach(o => { g.fillStyle = o.spr && W.th.pool === 'lava' ? '#ff6a1f' : W.th.pool === 'frost' ? '#bdefff' : '#2fb5b0'; g.globalAlpha = .8; g.beginPath(); g.arc(mm(o.x), mm(o.y), Math.max(2.5, o.r * MS), 0, 7); g.fill(); });
+  W.pools.forEach(o => { g.fillStyle = W.th.P.mini; g.globalAlpha = .8; g.beginPath(); g.arc(mm(o.x), mm(o.y), Math.max(2.5, o.r * MS), 0, 7); g.fill(); });
   g.globalAlpha = 1; g.fillStyle = '#8c7f74'; W.obs.forEach(o => { g.beginPath(); g.arc(mm(o.x), mm(o.y), Math.max(1.2, o.r * MS), 0, 7); g.fill(); });
   return c;
 }
@@ -350,16 +435,17 @@ function worldUpdate(dt){
   for (const k in G.buff) if (G.buff[k] > 0) G.buff[k] -= dt;
   // trap zones: hero
   h.slowT = 0;
+  const PK = th.P, lv = .7 + map.idx * .04, pullK = .6 + map.idx * .02;
   for (const p of W.pools){ const dx = h.x - p.x, dy = h.y - p.y, d = Math.hypot(dx, dy); if (d > p.r + h.r * .5) continue;
-    if (th.pool === 'lava'){ h.hp -= 10 * dt; h.burnFx = (h.burnFx || 0) - dt; if (h.burnFx <= 0){ h.burnFx = .25; burst(h.x, h.y + 10, 3, '#ff7a1f', 90); } }
-    if (th.pool === 'frost'){ h.slowT = 1; h.hp -= 3 * dt; }
-    if (th.pool === 'vortex'){ const k = 90 * dt / (d || 1); h.x -= dx * k; h.y -= dy * k; if (d < p.r * .35) h.hp -= 14 * dt; }
+    if (PK.burn){ h.hp -= PK.burn * lv * dt; h.burnFx = (h.burnFx || 0) - dt; if (h.burnFx <= 0){ h.burnFx = .25; burst(h.x, h.y + 10, 3, PK.mini, 90); } }
+    if (PK.slow) h.slowT = PK.slow;
+    if (PK.pull){ const k = PK.pull * pullK * dt / (d || 1); h.x -= dx * k; h.y -= dy * k; if (PK.core && d < p.r * .35) h.hp -= PK.core * lv * dt; }
     if (h.hp <= 0){ h.hp = 0; gameOver(false); return; } }
-  // trap zones: creatures
   for (const p of W.pools) near(p.x, p.y, p.r + 30, e => { const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy); if (d > p.r) return;
-    if (th.pool === 'lava'){ e.burnT = (e.burnT || 0) - dt; if (e.burnT <= 0){ e.burnT = .4; hurtEnemy(e, 10 + G.t / 20, 0, 0, false); } }
-    if (th.pool === 'frost') e.slowT = .3;
-    if (th.pool === 'vortex' && !e.boss){ const k = 110 * dt / (d || 1); e.x -= dx * k; e.y -= dy * k; if (d < p.r * .35){ e.burnT = (e.burnT || 0) - dt; if (e.burnT <= 0){ e.burnT = .4; hurtEnemy(e, 12 + G.t / 20, 0, 0, false); } } } });
+    if (PK.slow) e.slowT = .3;
+    if (PK.pull && !e.boss){ const k = PK.pull * 1.2 * dt / (d || 1); e.x -= dx * k; e.y -= dy * k; }
+    const dps = (PK.burn || 0) + (PK.core && d < p.r * .35 ? PK.core : 0);
+    if (dps){ e.burnT = (e.burnT || 0) - dt; if (e.burnT <= 0){ e.burnT = .4; hurtEnemy(e, dps + G.t / 20, 0, 0, false); } } });
   // strikes from the sky: marked first, then they land (hurt you and the swarm alike)
   G.strikeT -= dt;
   if (G.t > 20 && G.strikeT <= 0 && !G.wonT){ G.strikeT = rnd(6, 10) - Math.min(3, G.t / 100); const n = Math.min(5, 3 + Math.floor(G.t / 90));
@@ -367,7 +453,7 @@ function worldUpdate(dt){
   for (const s of W.strikes){ s.t -= dt; if (s.t > 0) continue; s.dead = true;
     if (Math.hypot(h.x - s.x, h.y - s.y) < s.r + h.r * .4 && h.inv <= 0){ h.hp -= 18; h.inv = .6; snd('hurt'); if (h.hp <= 0){ h.hp = 0; gameOver(false); return; } }
     near(s.x, s.y, s.r + 30, e => { if (Math.hypot(e.x - s.x, e.y - s.y) < s.r + e.r * .5) hurtEnemy(e, (e.boss ? 120 : 45) + G.t / 3, 0, 0, false); });
-    burst(s.x, s.y, 16, th.strike === 'meteor' ? '#ff9a3d' : th.strike === 'icicle' ? '#dff8ff' : '#7ff0e0', 240); G.fx.push({ x:s.x, y:s.y, vx:0, vy:0, t:.35, max:.35, col:'ring', s:s.r }); G.shake = Math.max(G.shake, 7); snd('boom'); }
+    burst(s.x, s.y, 16, th.strikeCol, 240); G.fx.push({ x:s.x, y:s.y, vx:0, vy:0, t:.35, max:.35, col:'ring', s:s.r }); G.shake = Math.max(G.shake, 7); snd('boom'); }
   W.strikes = W.strikes.filter(s => !s.dead);
   // shrines: stand on one to charge it
   for (const s of W.shrines){ if (s.cd > 0){ s.cd -= dt; if (s.cd <= 0) s.kind = rndPower(); continue; }
@@ -376,8 +462,8 @@ function worldUpdate(dt){
 function drawWorldUnder(P, vis){
   const W = G.world, th = W.th;
   for (const p of W.pools){ if (Math.abs(p.x - G.cam.x) > VW / 2 + p.r + 20 || Math.abs(p.y - G.cam.y) > VH / 2 + p.r + 20) continue; const w = p.spr.width / DPR;
-    if (th.pool === 'vortex'){ cx.save(); cx.translate(p.x, p.y); cx.rotate(-G.t * 1.6 + p.rot); cx.drawImage(p.spr, -w / 2, -w / 2, w, w); cx.restore(); }
-    else { cx.globalAlpha = th.pool === 'lava' ? .9 + Math.sin(G.t * 3 + p.rot) * .1 : 1; cx.drawImage(p.spr, p.x - w / 2, p.y - w / 2, w, w); cx.globalAlpha = 1; } }
+    if (th.P.deco === 'spiral'){ cx.save(); cx.translate(p.x, p.y); cx.rotate(-G.t * 1.6 + p.rot); cx.drawImage(p.spr, -w / 2, -w / 2, w, w); cx.restore(); }
+    else { cx.globalAlpha = th.P.burn ? .9 + Math.sin(G.t * 3 + p.rot) * .1 : 1; cx.drawImage(p.spr, p.x - w / 2, p.y - w / 2, w, w); cx.globalAlpha = 1; } }
   for (const s of W.shrines){ if (!vis(s)) continue; const P2 = POWERS[s.kind], ready = s.cd <= 0;
     cx.fillStyle = 'rgba(0,0,0,.35)'; cx.beginPath(); cx.ellipse(s.x, s.y + 8, s.r + 6, (s.r + 6) * .55, 0, 0, 7); cx.fill();
     cx.fillStyle = ready ? '#3a2f28' : '#2a2522'; cx.strokeStyle = '#000'; cx.lineWidth = 3; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill(); cx.stroke();
@@ -389,7 +475,7 @@ function drawWorldUnder(P, vis){
   for (const s of W.strikes){ const k = 1 - s.t / s.max; cx.fillStyle = 'rgba(255,40,40,' + (.12 + k * .2) + ')'; cx.strokeStyle = 'rgba(255,60,60,.9)'; cx.lineWidth = 2; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill(); cx.stroke();
     cx.fillStyle = 'rgba(255,80,60,.45)'; cx.beginPath(); cx.arc(s.x, s.y, s.r * k, 0, 7); cx.fill();
     // falling object
-    const fy = s.y - (1 - k) * 380, ch = W.th.strike === 'meteor' ? '☄️' : W.th.strike === 'icicle' ? '🧊' : '💧'; cx.font = '28px serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(ch, s.x, fy); }
+    const fy = s.y - (1 - k) * 380, ch = W.th.strike; cx.font = '28px serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(ch, s.x, fy); }
 }
 function drawRocks(){
   const W = G.world;
@@ -428,15 +514,15 @@ const TIERS = [ // [first cell index range, radius, hp, speed, xp, dmg]
 function spawnEnemy(tierI, opt = {}){
   if (G.en.length > 260 && !opt.force) return;
   const T = TIERS[tierI], h = G.hero, ang = Math.random() * 6.283, dist = Math.hypot(VW, VH) * .6 + 40;
-  const cell = A.enemies[T.from + (Math.random() * (T.to - T.from) | 0)], scale = 1 + G.t / 150;
+  const cell = A.enemies[T.from + (Math.random() * (T.to - T.from) | 0)], scale = (1 + G.t / 150) * (map.idx < 3 ? .8 + map.idx * .07 : 1 + map.idx * .09);
   const e = pools.en.pop() || {};
   const sp0 = spawnPoint(ang, dist);
-  Object.assign(e, { x:sp0[0], y:sp0[1], r:T.r, hp:T.hp * scale, max:T.hp * scale, spd:T.spd * (1 + G.t / 900), xp:T.xp, dmg:T.dmg, dead:false, flash:0, kb:0, kx:0, ky:0, elite:false, boss:false, burnT:0, wob:Math.random() * 6, tok:tok(A, cell, T.r, map.col) }, opt);
+  Object.assign(e, { x:sp0[0], y:sp0[1], r:T.r, hp:T.hp * scale, max:T.hp * scale, spd:T.spd * (1 + G.t / 900), xp:T.xp, dmg:T.dmg * (1 + map.idx * .03), dead:false, flash:0, kb:0, kx:0, ky:0, elite:false, boss:false, burnT:0, wob:Math.random() * 6, tok:tok(A, cell, T.r, map.col) }, opt);
   if (e.elite){ e.r = T.r * 1.5; e.hp = e.max = T.hp * scale * 9; e.xp *= 8; e.tok = tok(A, cell, e.r | 0, '#ffd84a'); }
   G.en.push(e); return e;
 }
 function spawnBoss(){
-  const h = G.hero, r = 64, hp = 3500;
+  const h = G.hero, r = 64, hp = 3500 * (1 + map.idx * .22);
   const e = spawnEnemy(0, { force:true });
   const bp = spawnPoint(-1.57, VH * .55); Object.assign(e, { x:bp[0], y:bp[1], r, hp, max:hp, spd:46, xp:200, dmg:30, boss:true, tok:tok(A, A.bossCell, r, '#ff3d6e'), dashT:4 });
   G.boss = e; G.bossOn = true; $('bossbar').style.display = 'block'; $('bossName').textContent = map.boss; banner('⚠️ ' + map.boss + '!'); G.shake = 18; snd('boom');
@@ -459,7 +545,7 @@ function killEnemy(e){
 
 /* ================= pickups ================= */
 function dropGem(x, y, xp, kind = 'xp', val = 0){ const g = pools.gem.pop() || {}; Object.assign(g, { x, y, xp, kind, val:val || xp, dead:false, vx:rnd(-40, 40), vy:rnd(-40, 40), pull:false }); G.gem.push(g); }
-function gainXp(n){ G.xp += n; while (G.xp >= G.need){ G.xp -= G.need; G.lv++; G.need = Math.round(3 + G.lv * 3 + G.lv * G.lv * .3); levelUp(); } updHud(); }
+function gainXp(n){ G.xp += n * (G.mul.xp || 1); while (G.xp >= G.need){ G.xp -= G.need; G.lv++; G.need = Math.round(3 + G.lv * 3 + G.lv * G.lv * .3); levelUp(); } updHud(); }
 
 /* ================= weapons ================= */
 function fireWeapons(dt){
@@ -471,7 +557,7 @@ function fireWeapons(dt){
       G.cd[k] = (L >= 5 ? .34 : .48) * G.mul.cd; }
     if (k === 'harpoon'){ const n = 1 + (L >= 2) + (L >= 5) * 2, dmg = 16 * (L >= 3 ? 1.3 : 1) * (1 + L * .08), sp = L >= 4 ? 620 : 520; const a0 = Math.atan2(h.dy, h.dx);
       for (let i = 0; i < n; i++){ const a = a0 + (i - (n - 1) / 2) * .12; shot(h.x, h.y, Math.cos(a) * sp, Math.sin(a) * sp, { dmg, r:6, col:'#b9ffcf', life:1, pierce:99, kind:'harpoon', len:26 }); if (L >= 6) shot(h.x, h.y, -Math.cos(a) * sp, -Math.sin(a) * sp, { dmg, r:6, col:'#b9ffcf', life:1, pierce:99, kind:'harpoon', len:26 }); }
-      G.cd[k] = 1.15 * G.mul.cd; }
+      G.cd[k] = .8 * G.mul.cd; }
     if (k === 'zap'){ const hops = 2 + (L >= 2) + (L >= 4) * 2 + (L >= 6) * 3, dmg = 12 * (L >= 3 ? 1.3 : 1) * (1 + L * .08); const chains = L >= 6 ? 2 : 1;
       for (let c = 0; c < chains; c++){ let cur = nearest(h.x, h.y, 360); if (!cur){ G.cd[k] = .3; break; } const hit = new Set(), pts = [[h.x, h.y]];
         for (let i = 0; i < hops && cur; i++){ hit.add(cur); pts.push([cur.x, cur.y]); hurtEnemy(cur, dmg, 0, 0, Math.random() < .1); let nx = null, nd = 160 * 160; near(cur.x, cur.y, 160, e => { if (hit.has(e)) return; const d = (e.x - cur.x) ** 2 + (e.y - cur.y) ** 2; if (d < nd){ nd = d; nx = e; } }); cur = nx; }
@@ -504,13 +590,13 @@ function update(dt){
   if (keys.a || keys.arrowleft) mx -= 1; if (keys.d || keys.arrowright) mx += 1; if (keys.w || keys.arrowup) my -= 1; if (keys.s || keys.arrowdown) my += 1;
   const ml = Math.hypot(mx, my); if (ml > 1){ mx /= ml; my /= ml; }
   if (ml > .05){ h.dx = mx / (ml > 1 ? 1 : ml || 1); h.dy = my / (ml > 1 ? 1 : ml || 1); const n = Math.hypot(h.dx, h.dy) || 1; h.dx /= n; h.dy /= n; if (Math.abs(mx) > .1) h.face = mx > 0 ? 1 : -1; }
-  const hs = h.spd * (h.slowT ? .6 : 1); h.x += mx * hs * dt; h.y += my * hs * dt; h.moving = ml > .05; solid(h, h.r);
+  const hs = h.spd * (h.slowT ? 1 / (1 + .65 * h.slowT) : 1); h.x += mx * hs * dt; h.y += my * hs * dt; h.moving = ml > .05; solid(h, h.r);
   if (h.inv > 0) h.inv -= dt; if (G.mul.regen) h.hp = Math.min(h.max, h.hp + G.mul.regen * dt);
 
   // spawning: gentle start, then waves
   const t = G.t; G.spawnT -= dt;
   if (!G.bossOn && t < ROUND){
-    const rate = .7 + t / 32 + (Math.sin(t / 9) > .8 ? 2.5 : 0); // bursts every ~so often
+    const rate = (map.idx < 3 ? .6 : .7) + t / (map.idx < 3 ? 36 : 32) + (Math.sin(t / 9) > .8 ? 2.5 : 0); // bursts every ~so often
     if (G.spawnT <= 0){ G.spawnT = 1 / rate; const r = Math.random(); const tier = t < 40 ? 0 : t < 90 ? (r < .75 ? 0 : 1) : t < 160 ? (r < .5 ? 0 : r < .85 ? 1 : 2) : (r < .35 ? 0 : r < .65 ? 1 : r < .9 ? 2 : 3); spawnEnemy(tier); }
     if (t > 20 && Math.floor(t) % 30 === 0 && Math.floor(t - dt) % 30 !== 0){ // ring wave
       const n = 10 + Math.floor(t / 10); for (let i = 0; i < n; i++){ const e = spawnEnemy(t < 120 ? 0 : 1); if (e){ const a = i / n * 6.283, d = Math.hypot(VW, VH) * .55; const q = spawnPoint(a, d); e.x = q[0]; e.y = q[1]; solid(e, e.r); } }
@@ -547,7 +633,8 @@ function update(dt){
     let px = 0, py = 0, c = 0; near(e.x, e.y, e.r * 2, o => { if (o === e || c > 4) return; const ox = e.x - o.x, oy = e.y - o.y, dd = ox * ox + oy * oy, rr = (e.r + o.r) * .9; if (dd < rr * rr && dd > .01){ const k = (rr - Math.sqrt(dd)) / rr; px += ox * k; py += oy * k; c++; } });
     if (!e.boss){ e.x += px * .5; e.y += py * .5; } solid(e, e.r);
     // touch the hero
-    if (!frozen && d < e.r + h.r * .8 && h.inv <= 0){ h.hp -= e.dmg; h.inv = .5; G.shake = Math.max(G.shake, 6); snd('hurt'); burst(h.x, h.y, 8, '#ff4d4d', 160); if (h.hp <= 0){ h.hp = 0; gameOver(false); return; } }
+    if (frozen) continue;
+    if (d < e.r + h.r * .8 && h.inv <= 0){ h.hp -= Math.max(2, e.dmg - (h.armor || 0)); h.inv = .5; G.shake = Math.max(G.shake, 6); snd('hurt'); burst(h.x, h.y, 8, '#ff4d4d', 160); if (h.hp <= 0){ h.hp = 0; gameOver(false); return; } }
     // recycle far-away small ones (keeps the swarm around you)
     if (!e.boss && !e.elite && d > Math.hypot(VW, VH) * 1.2){ const a = Math.random() * 6.283, R = Math.hypot(VW, VH) * .58; const q = spawnPoint(a, R); e.x = q[0]; e.y = q[1]; solid(e, e.r); }
   }
@@ -638,7 +725,7 @@ function draw(){
   if (h.hp / h.max < .3){ cx.globalAlpha = .75 + Math.sin(G.t * 6) * .25; cx.drawImage(P.vig, -VW * .1, -VH * .1, VW * 1.2, VH * 1.2); cx.globalAlpha = 1; }
 }
 
-function floorTo(ox, oy){ const fw = A.floor.width, fh = A.floor.height; if (floorEl.dataset.m !== map.id){ floorEl.dataset.m = map.id; floorEl.style.backgroundImage = 'url(' + A.floorUrl + ')'; floorEl.style.backgroundSize = fw + 'px ' + fh + 'px'; }
+function floorTo(ox, oy){ const fw = A.floor.width, fh = A.floor.height; if (floorEl._url !== A.floorUrl){ floorEl._url = A.floorUrl; floorEl.dataset.m = map.id; floorEl.style.backgroundImage = 'url(' + A.floorUrl + ')'; floorEl.style.backgroundSize = fw + 'px ' + fh + 'px'; }
   const w = VW + fw * 2, h = VH + fh * 2; if (floorEl._w !== w || floorEl._h !== h){ floorEl._w = w; floorEl._h = h; floorEl.style.width = w + 'px'; floorEl.style.height = h + 'px'; }
   const x = ((ox % fw) + fw) % fw - fw, y = ((oy % fh) + fh) % fh - fh; floorEl.style.transform = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)'; }
 /* sprites drawn once and reused */
@@ -687,18 +774,21 @@ function showCards(){
 function gameOver(won){
   if (G.over) return; G.over = true; G.paused = true; joy.on = false;
   const s = Math.floor(G.t), best = store.get('best-' + map.id, { t:0, k:0 });
-  const nb = { t:Math.max(best.t, won ? ROUND : s), k:Math.max(best.k, G.kills) }; store.set('best-' + map.id, nb); store.set('gold', store.get('gold', 0) + G.gold);
+  const nb = { t:Math.max(best.t, won ? ROUND : s), k:Math.max(best.k, G.kills) }; store.set('best-' + map.id, nb);
+  const bonus = won ? 80 + map.idx * 20 : 0, earned = Math.round((G.gold + Math.floor(G.kills / 25) + bonus) * (G.mul.gold || 1)); G.earned = earned;
+  store.set('gold', store.get('gold', 0) + earned);
+  let unlocked = null; if (won){ const dn = doneSet(); if (!dn.has(map.id)){ dn.add(map.id); store.set('done', [...dn]); if (MAPS[map.idx + 1]) unlocked = MAPS[map.idx + 1]; } }
   $('overTitle').textContent = won ? 'Bölüm tamamlandı!' : 'Yenildin!';
-  $('overSub').textContent = won ? map.boss + ' devrildi 🎉' : 'Sürü seni yakaladı';
-  $('overStats').innerHTML = [['Süre', Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')], ['Avlanan', G.kills], ['Seviye', G.lv], ['Altın', G.gold]].map(x => '<div>' + x[0] + '<b>' + x[1] + '</b></div>').join('');
+  $('overSub').textContent = won ? map.boss + ' devrildi 🎉' + (unlocked ? ' · Yeni harita açıldı: ' + unlocked.name : '') : 'Sürü seni yakaladı';
+  $('overStats').innerHTML = [['Süre', Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')], ['Avlanan', G.kills], ['Seviye', G.lv], ['Kazanılan altın', '🪙 ' + earned]].map(x => '<div>' + x[0] + '<b>' + x[1] + '</b></div>').join('');
   $('reviveBtn').style.display = (!won && !G.revived) ? '' : 'none';
   $('over').classList.add('on');
 }
 $('reviveBtn').onclick = () => { const b = $('reviveBtn'); b.disabled = true; b.textContent = 'Reklam oynuyor…';
-  setTimeout(() => { b.disabled = false; b.textContent = '▶ Reklam izle, canlan'; G.revived = true; G.over = false; G.paused = false; const h = G.hero; h.hp = h.max; h.inv = 2.5;
+  setTimeout(() => { b.disabled = false; b.textContent = '▶ Reklam izle, canlan'; G.revived = true; G.over = false; G.paused = false; store.set('gold', store.get('gold', 0) - G.earned); const h = G.hero; h.hp = h.max; h.inv = 2.5;
     near(h.x, h.y, 260, e => { if (!e.boss){ const d = Math.hypot(e.x - h.x, e.y - h.y) || 1; e.kb = .4; e.kx = (e.x - h.x) / d * 600; e.ky = (e.y - h.y) / d * 600; } }); G.fx.push({ x:h.x, y:h.y, vx:0, vy:0, t:.5, max:.5, col:'ring', s:260 });
     $('over').classList.remove('on'); last = performance.now(); banner('Tekrar ayaktasın!'); }, 1500); };
-function start(){ $('menu').classList.remove('on'); $('over').classList.remove('on'); $('pause').classList.remove('on'); newRun(); last = performance.now(); }
+function start(){ $('shop').classList.remove('on'); $('menu').classList.remove('on'); $('over').classList.remove('on'); $('pause').classList.remove('on'); newRun(); last = performance.now(); }
 function toMenu(){ G = null; $('hud').style.display = 'none'; ['over', 'pause', 'lvup'].forEach(id => $(id).classList.remove('on')); $('menu').classList.add('on'); renderMenu(); }
 function togglePause(){ if (!G || G.over || $('lvup').classList.contains('on')) return; G.paused = !G.paused; $('pause').classList.toggle('on', G.paused); last = performance.now(); }
 $('againBtn').onclick = start; $('homeBtn').onclick = toMenu; $('quitBtn').onclick = toMenu; $('resumeBtn').onclick = togglePause; $('pauseBtn').onclick = togglePause;
@@ -706,14 +796,31 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && G &
 
 /* ================= menu ================= */
 async function renderMenu(){
-  $('maps').innerHTML = MAPS.map((m, i) => '<button class="mapc' + (m === map ? ' on' : '') + '" data-i="' + i + '" style="background-image:url(maps/card-' + m.id + '.webp)"><span>' + m.name + '</span></button>').join('');
-  $('maps').querySelectorAll('.mapc').forEach(b => b.onclick = async () => { map = MAPS[+b.dataset.i]; store.set('map', +b.dataset.i); await prep(); renderMenu(); });
+  const dn = doneSet(); $('purseN').textContent = store.get('gold', 0); $('mapCount').textContent = '· ' + dn.size + ' / ' + MAPS.length + ' tamamlandı';
+  const sc = $('maps').scrollLeft;
+  $('maps').innerHTML = MAPS.map((m, i) => { const open = isOpen(m); return '<button class="mapc' + (m === map ? ' on' : '') + (open ? '' : ' lock') + '" data-i="' + i + '" style="background-image:url(maps/card-' + m.id + '.webp)"><b>' + (i + 1) + '</b>' + (dn.has(m.id) ? '<i>🏆</i>' : open ? '' : '<i>🔒</i>') + '<span>' + m.name + '</span></button>'; }).join('');
+  $('maps').scrollLeft = sc;
+  $('maps').querySelectorAll('.mapc').forEach(b => b.onclick = async () => { map = MAPS[+b.dataset.i]; store.set('map', map.idx); await prep(); renderMenu(); });
+  if (!renderMenu.did){ renderMenu.did = true; requestAnimationFrame(() => { const on = $('maps').querySelector('.on'); if (on) $('maps').scrollLeft = on.offsetLeft - 8; }); }
+  const open = isOpen(map), P = POOLS[map.pool];
+  $('mapInfo').innerHTML = '<b>' + (map.idx + 1) + '. ' + map.name + '</b> · Boss: ' + map.boss + ' · Tuzak: ' + P.name + ' ' + map.strike + ' · Zorluk ' + '★'.repeat(1 + Math.floor(map.idx / 5));
   const caps = await capUrls(map);
   $('caps').innerHTML = map.caps.map((n, i) => '<button class="capc' + (i === capI ? ' on' : '') + '" data-i="' + i + '" style="background-image:url(' + caps[i] + ')"><i>' + WEPS[START_WEP[i]].ic + '</i></button>').join('');
   $('caps').querySelectorAll('.capc').forEach(b => b.onclick = () => { capI = +b.dataset.i; store.set('cap', capI); renderMenu(); });
   const W = WEPS[START_WEP[capI]]; $('capInfo').innerHTML = '<b>' + map.caps[capI] + '</b> · ' + W.ic + ' ' + W.name + ': ' + W.d;
+  $('playBtn').disabled = !open; $('playBtn').textContent = open ? 'OYNA' : '🔒 Önce ' + MAPS[map.idx - 1].name + ' boss’unu yen';
+  $('playBtn').style.fontSize = open ? '' : '16px';
   const best = store.get('best-' + map.id, null); $('best').textContent = best ? 'En iyi: ' + Math.floor(best.t / 60) + ':' + String(best.t % 60).padStart(2, '0') + ' · ' + best.k + ' av' : '';
 }
+function renderShop(){
+  const g = store.get('gold', 0); $('shopGold').textContent = g;
+  $('ups').innerHTML = UPS.map(u => { const l = upLv(u.k), maxed = l >= u.max, c = upCost(u, l);
+    return '<button class="card" data-k="' + u.k + '"' + (maxed || g < c ? ' disabled' : '') + ' style="opacity:1;transform:none;animation:none"><div class="ic" style="background:#ffd84a">' + u.ic + '</div><div><b>' + u.name + '<em>' + l + ' / ' + u.max + '</em></b><small>' + u.d + '</small></div><span class="cost">' + (maxed ? 'TAMAM' : '🪙 ' + c) + '</span></button>'; }).join('');
+  $('ups').querySelectorAll('.card').forEach(b => b.onclick = () => { const u = UPS.find(x => x.k === b.dataset.k), l = upLv(u.k), c = upCost(u, l), g2 = store.get('gold', 0); if (l >= u.max || g2 < c) return;
+    store.set('gold', g2 - c); const ups = store.get('ups', {}); ups[u.k] = l + 1; store.set('ups', ups); snd('lvl'); renderShop(); });
+}
+$('shopBtn').onclick = () => { renderShop(); $('shop').classList.add('on'); };
+$('shopClose').onclick = () => { $('shop').classList.remove('on'); renderMenu(); };
 const CAPURL = {};
 async function capUrls(m){ if (CAPURL[m.id]) return CAPURL[m.id]; const a = ART[m.id], out = [];
   for (let i = 0; i < 5; i++){ const c = document.createElement('canvas'); c.width = 230; c.height = 250; c.getContext('2d').drawImage(a.pack, i * 230, 768, 230, 250, 0, 0, 230, 250); out.push(c.toDataURL('image/jpeg', .8)); }
