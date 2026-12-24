@@ -54,7 +54,7 @@ function store(){
 
 /* ---------- the menu's top bar ---------- */
 function topbar(){ const g = $('gemN'); if (g) g.textContent = fmt(W.gems()); const c = $('purseN'); if (c) c.textContent = fmt(W.coins()); }
-(() => { const menu = $('menu'); if (!menu) return;
+(() => { const menu = $('menuBar'); if (!menu) return;
   const set = document.createElement('button'); set.id = 'setBtn'; set.type = 'button'; set.className = 'corner'; set.setAttribute('aria-label', T('set_h')); set.textContent = '⚙️'; set.onclick = settings; menu.prepend(set);
   const gem = document.createElement('button'); gem.id = 'gemPill'; gem.type = 'button'; gem.setAttribute('aria-label', T('shop')); gem.innerHTML = '💎 <span id="gemN">0</span><b aria-hidden="true">+</b>'; gem.onclick = store;
   const purse = $('purse'); if (purse) purse.after(gem); else menu.prepend(gem);
