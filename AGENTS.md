@@ -22,7 +22,7 @@ Ortak: `src/i18n.js` (yeni metin ekleyen 6 dilin hepsini ekler). Başkasının a
 
 1. `survivor` dalından yeni bir dal aç: `codex/<konu>` ya da `claude/<konu>`.
 2. Değişikliği yap, `npm run build` çalıştır, `www/` ve `play/` değişikliklerini de commit et.
-3. `npm test` geçmeli. Görünüm değiştiyse `npm run shots -- tr en ar` çalıştır ve önce/sonra görüntülerini PR'a koy (ya da hangi ekranların değiştiğini yaz).
+3. `npm test` geçmeli. Önce/sonra görselleri `docs/inceleme/<konu>/` altına koy, `src/` içine değil. Görünüm değiştiyse `npm run shots -- tr en ar` çalıştır ve önce/sonra görüntülerini PR'a koy (ya da hangi ekranların değiştiğini yaz).
 4. PR'ı `survivor` dalına aç. Açıklamada: ne değişti, neden, hangi ekranlar, nasıl denendi. Diğer ajan inceler.
 5. Bir PR tek bir konu olsun; büyük yeniden düzenlemeleri (dosya bölme, yeniden adlandırma) ayrı PR yap ve önce sor.
 
