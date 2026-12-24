@@ -650,16 +650,29 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && G &
 async function renderMenu(){
   const dn = doneSet(); Screens.topbar(); $('mapCount').textContent = '· ' + TX('done', { a:dn.size, b:MAPS.length });
   const sc = $('maps').scrollLeft;
-  $('maps').innerHTML = MAPS.map((m, i) => { const open = isOpen(m); return '<button class="mapc' + (m === map ? ' on' : '') + (open ? '' : ' lock') + '" data-i="' + i + '" style="background-image:url(maps/card-' + m.id + '.webp)">' + (dn.has(m.id) ? '<i>🏆</i>' : open ? '' : '<i>🔒</i>') + '<span>' + m.name + '</span></button>'; }).join('');
+  $('maps').innerHTML = MAPS.map((m, i) => { const open = isOpen(m); return '<button class="mapc' + (m === map ? ' on' : '') + (open ? '' : ' lock') + '" aria-pressed="' + (m === map) + '" data-i="' + i + '" style="background-image:url(maps/card-' + m.id + '.webp)">' + (dn.has(m.id) ? '<i>🏆</i>' : open ? '' : '<i>🔒</i>') + '<span>' + m.name + '</span></button>'; }).join('');
   $('maps').scrollLeft = sc;
   $('maps').querySelectorAll('.mapc').forEach(b => b.onclick = async () => { map = MAPS[+b.dataset.i]; store.set('map', map.idx); await prep(); renderMenu(); });
   if (!renderMenu.did){ renderMenu.did = true; requestAnimationFrame(() => { const on = $('maps').querySelector('.on'); if (on) $('maps').scrollLeft = on.offsetLeft - $('maps').firstElementChild.offsetLeft; }); }
   const open = isOpen(map), P = POOLS[map.pool];
-  $('mapInfo').innerHTML = '<b>' + (map.idx + 1) + '. ' + map.name + '</b> · ' + U.i_boss + ': ' + map.boss + ' · ' + U.i_trap + ': ' + P.name + ' ' + map.strike + ' · ' + U.i_diff + ' ' + '★'.repeat(1 + Math.floor(map.idx / 5));
+  $('mapInfo').innerHTML = `
+    <b>${map.name}</b>
+    <span>👑 ${U.i_boss}: ${map.boss}</span>
+    <span>${map.strike} ${U.i_trap}: ${P.name}</span>
+    <span>${U.i_diff} <strong>${'★'.repeat(1 + Math.floor(map.idx / 5))}</strong></span>`;
   const caps = await capUrls(map);
-  $('caps').innerHTML = map.caps.map((n, i) => '<button class="capc' + (i === capI ? ' on' : '') + (capOwned(map, i) ? '' : ' lock') + '" data-i="' + i + '" style="background-image:url(' + caps[i] + ')"><i>' + (capOwned(map, i) ? WEPS[START_WEP[i]].ic : '🔒') + '</i></button>').join('');
+  $('caps').innerHTML = map.caps.map((n, i) => {
+    const owned = capOwned(map, i);
+    return `<button class="capc${i === capI ? ' on' : ''}${owned ? '' : ' lock'}" data-i="${i}"
+      aria-pressed="${i === capI}" aria-label="${n} ${owned ? WEPS[START_WEP[i]].name : '🔒 🪙 ' + map.capCost[i]}"
+      style="background-image:url(${caps[i]})"><i>${owned ? WEPS[START_WEP[i]].ic : '🔒'}</i></button>`;
+  }).join('');
   $('caps').querySelectorAll('.capc').forEach(b => b.onclick = () => { capI = +b.dataset.i; store.set('cap', capI); renderMenu(); });
-  const W = WEPS[START_WEP[capI]], own = capOwned(map, capI); $('capInfo').innerHTML = '<b>' + map.caps[capI] + '</b> · ' + W.ic + ' ' + W.name + ': ' + W.d;
+  const W = WEPS[START_WEP[capI]], own = capOwned(map, capI);
+  $('capInfo').innerHTML = `
+    <img alt="" src="${caps[capI]}">
+    <div><b>${map.caps[capI]}</b>${own ? '' : '<strong>🔒 🪙 ' + map.capCost[capI] + '</strong>'}
+    <span>${W.ic} ${W.name}</span>${W.d}</div>`;
   const cost = own ? 0 : map.capCost[capI], rich = gold.get() >= cost;
   $('playBtn').disabled = !open || (!own && !rich); $('playBtn').classList.toggle('buy', open && !own);
   $('playBtn').textContent = !open ? TX('locked', { m:MAPS[map.idx - 1].name }) : own ? TX('play') : rich ? TX('cap_buy', { n:cost }) : TX('cap_poor') + ' · 🪙 ' + cost;

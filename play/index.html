@@ -26,18 +26,25 @@
 <div id="banner"></div>
 
 <div id="menu" class="ov on">
-  <h1 class="big">Hookly</h1>
-  <div class="tag" data-t="mode">SÜRÜ AVI</div>
-  <div id="purse">🪙 <span id="purseN">0</span></div>
-  <div class="lab"><span data-t="map">Harita</span> <small id="mapCount"></small></div>
-  <div class="maps" id="maps"></div>
-  <div id="mapInfo"></div>
-  <div class="lab" data-t="cap">Kaptan</div>
-  <div class="caps" id="caps"></div>
-  <div id="capInfo"></div>
-  <button class="btn" id="playBtn">OYNA</button>
-  <button class="btn alt" id="shopBtn" style="margin-top:12px" data-t="upg">⬆️ Geliştir</button>
-  <div id="best"></div>
+  <header id="menuBar">
+    <div class="brand"><h1 class="big">Hookly</h1><div class="tag" data-t="mode">SÜRÜ AVI</div></div>
+    <div class="wallet"><div id="purse">🪙 <span id="purseN">0</span></div></div>
+  </header>
+  <div class="menuBody">
+    <section>
+      <div class="lab"><span data-t="map">Harita</span> <small id="mapCount"></small></div>
+      <div class="maps" id="maps"></div>
+      <div id="mapInfo"></div>
+      <div id="best"></div>
+    </section>
+    <section>
+      <div class="lab" data-t="cap">Kaptan</div>
+      <div id="capInfo"></div>
+      <div class="caps" id="caps"></div>
+      <button class="btn" id="playBtn">OYNA</button>
+      <button class="btn alt" id="shopBtn" data-t="upg">⬆️ Geliştir</button>
+    </section>
+  </div>
 </div>
 
 <div id="shop" class="ov">
@@ -73,7 +80,7 @@
   </div>
 </div>
 
-<div id="loading" data-t="loading">Yükleniyor…</div>
+<div id="loading" role="status"><h1 class="big">Hookly</h1><span data-t="loading">Yükleniyor…</span></div>
 
 <script src="data.js"></script>
 <script src="i18n.js"></script>
