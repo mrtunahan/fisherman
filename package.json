@@ -2,15 +2,15 @@
   "name": "hooook",
   "version": "1.1.2",
   "private": true,
-  "description": "Hookly: tek parmakla kaptanını yönet, yaratık sürülerine karşı hayatta kal, boss’u devir.",
+  "description": "Hooook: oltayla yem fırlatıp balıkları denize kaçmadan yakaladığın bir bulmaca oyunu.",
   "scripts": {
     "build": "node tools/build.js",
     "test": "node tests/run-all.js",
-    "test:quick": "node tests/run-all.js app server",
-    "shots": "node tools/shots.js",
-    "bot": "node tools/survivor-bot.js",
+    "test:quick": "node tests/run-all.js cards mechanics i18n server edge",
+    "balance": "node tools/balance.js",
+    "store-images": "node tools/store-images.js",
     "serve": "npx --yes http-server www -p 8080 -c-1",
-    "sync": "npx cap sync",
+    "sync": "npx cap sync android",
     "android": "npx cap open android"
   },
   "dependencies": {

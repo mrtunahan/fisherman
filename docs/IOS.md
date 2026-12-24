@@ -1,6 +1,6 @@
 # iOS (App Store) yayını
 
-iOS projesi `ios/` klasöründe. Android'den tamamen ayrı: `ios/` içindeki hiçbir dosya Android derlemesine girmez, `android/` klasörüne de dokunulmadı. Oyun kodu tek (`src/app.js`); platforma göre değişen tek şeyler reklam birimleri, RevenueCat anahtarı ve mağaza bağlantısı (`PLATFORM` sabiti, Android'de değerler eskisiyle aynı).
+iOS projesi `ios/` klasöründe. Android'den tamamen ayrı: `ios/` içindeki hiçbir dosya Android derlemesine girmez, `android/` klasörüne de dokunulmadı. Oyun kodu tek (`src/hooook.html`); platforma göre değişen tek şeyler reklam birimleri, RevenueCat anahtarı ve mağaza bağlantısı (`PLATFORM` sabiti, Android'de değerler eskisiyle aynı).
 
 ## Hazır olanlar
 
@@ -48,9 +48,9 @@ Sonraki güncellemelerde: `git pull && npm install && npm run build && npx cap s
 | Ne | Nereden alınır | Nereye yazılır |
 |---|---|---|
 | AdMob **iOS** uygulama kimliği (`ca-app-pub-…~…`) | AdMob → Uygulamalar → Uygulama ekle → iOS | `ios/App/App/Info.plist` → `GADApplicationIdentifier` |
-| AdMob iOS reklam birimleri (geçiş + ödüllü) | AdMob → iOS uygulaması → Reklam birimleri | `src/app.js` → `ADMOB` (iOS satırı), `testing:false` |
-| RevenueCat iOS anahtarı (`appl_…`) | RevenueCat → Project → Apps → App Store uygulaması ekle | `src/app.js` → `RC_KEY` |
-| App Store kimliği (bağlantıdaki sayı) | App Store Connect → Uygulama Bilgileri → Apple ID | `src/app.js` → `STORE_URL` (paylaşım bağlantıları iPhone'da App Store'a gider) |
+| AdMob iOS reklam birimleri (geçiş + ödüllü) | AdMob → iOS uygulaması → Reklam birimleri | `src/hooook.html` → `ADMOB` (iOS satırı), `testing:false` |
+| RevenueCat iOS anahtarı (`appl_…`) | RevenueCat → Project → Apps → App Store uygulaması ekle | `src/hooook.html` → `RC_KEY` |
+| App Store kimliği (bağlantıdaki sayı) | App Store Connect → Uygulama Bilgileri → Apple ID | `src/hooook.html` → `APP_STORE_ID` (paylaşım bağlantıları iPhone'da App Store'a gider) |
 
 Uygulama içi ürünler App Store Connect'te Android'dekiyle **aynı kimliklerle** açılmalı (oyun aynı kimlikleri ister). Satın almaların çalışması için App Store Connect → İş (Business) bölümünde **Ücretli Uygulamalar sözleşmesi**, vergi ve banka bilgileri tamamlanmalı.
 

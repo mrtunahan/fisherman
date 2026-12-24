@@ -1,0 +1,55 @@
+// The weekly board and the team sheet on sample data (no server): prize box, creating a team for 100 gems, joining, friends and invites.
+const path = require('path'), fsx = require('fs'); const PAGE = 'file://' + path.resolve(__dirname, '../www/index.html'); fsx.mkdirSync(path.join(__dirname, 'out'), { recursive:true }); process.chdir(path.join(__dirname, 'out'));
+const { chromium } = require('playwright');
+const check = (ok, msg) => { if (!ok){ console.log('FAIL ' + msg); process.exitCode = 1; } else console.log('ok   ' + msg); };
+(async () => {
+  const b = await chromium.launch(), errors = [];
+  for (const w of [390, 360]){
+    const p = await b.newPage({ viewport:{ width:w, height:780 } }); p.on('pageerror', e => errors.push(e.message)); p.on('dialog', d => d.accept());
+    await p.goto(PAGE + '#debug', { waitUntil:'domcontentloaded' });
+    await p.evaluate(() => { localStorage.clear(); localStorage.setItem('sekme-tut', '3'); localStorage.setItem('sekme-wseen', 'true'); localStorage.setItem('sekme-lang', JSON.stringify('tr')); localStorage.setItem('sekme-gems', '150'); localStorage.setItem('sekme-pname', JSON.stringify('Test Kaptan')); });
+    await p.reload({ waitUntil:'domcontentloaded' }); await p.waitForTimeout(1200);
+    const gems = () => p.evaluate(() => +localStorage.getItem('sekme-gems'));
+    const wait = () => p.waitForTimeout(350);
+    await p.evaluate(() => window.__sk.board()); await p.waitForTimeout(700);
+    check(await p.locator('.lbs .tabs [data-tab="week"][aria-pressed="true"]').count() === 1 && /100/.test(await p.locator('.lbprize').innerText()), w + ' sıralama haftalık sekmeyle ve ödüllerle açılır');
+    check(await p.locator('#lbList .rw').count() >= 10, w + ' haftalık liste dolu');
+    await p.click('#lbBack'); await wait();
+    await p.waitForSelector('#teamBtn.dot', { timeout:5000 }).catch(() => {});
+    check(await p.locator('#teamBtn.dot').count() === 1, w + ' bekleyen ödül/istek Takım düğmesinde nokta yakar');
+    await p.click('#teamBtn'); await wait();
+    check(/6\. oldun/.test(await p.locator('.tmrew').innerText()), w + ' haftalık ödül kutusu görünür');
+    await p.click('[data-act="claim"]'); await wait();
+    check(await gems() === 170 && await p.locator('.tmrew').count() === 0, w + ' ödül alınınca elmas eklenir, kutu kapanır');
+    await p.click('[data-act="new"]'); await wait();
+    await p.fill('#tmName', 'ab'); await p.click('[data-act="create"]'); await wait();
+    check(await p.locator('#tmName').count() === 1 && await gems() === 170, w + ' kısa ad reddedilir, elmas düşmez');
+    await p.fill('#tmName', 'Kral Balıkçılar'); await p.click('[data-act="create"]'); await wait();
+    check(await gems() === 170 && await p.locator('#tmName').count() === 1, w + ' alınmış takım adı reddedilir');
+    await p.fill('#tmName', 'Test Ekibi ' + w); await p.fill('#tmDesc', 'Deneme'); await p.click('.emb[data-i="7"]'); await p.click('[data-act="type"][data-v="0"]');
+    check(await p.locator('#tmName').inputValue() === 'Test Ekibi ' + w, w + ' logo seçerken yazılan ad korunur');
+    await p.click('[data-act="create"]'); await p.waitForTimeout(600);
+    check(await gems() === 70 && /Test Ekibi/.test(await p.locator('.tmhead h3').innerText()) && /Lider/.test(await p.locator('.tmrow.me').innerText()), w + ' takım 100 elmasla kurulur, kurucu lider olur');
+    await p.click('.tabs [data-tab="friends"]'); await wait();
+    const code = await p.locator('#frCode').innerText();
+    check(/^[A-Z2-9]{8}$/.test(code), w + ' arkadaş kodu görünür');
+    await p.click('[data-act="faccept"]'); await wait();
+    check(/\(4\/100\)/.test(await p.locator('.tmsub', { hasText:'100' }).innerText()), w + ' arkadaşlık isteği kabul edilir');
+    await p.click('[data-act="invite"]'); await wait();
+    await p.click('.tabs [data-tab="teams"]'); await wait();
+    check(await p.locator('.tmteam').count() >= 6, w + ' takımlar listesi');
+    await p.fill('#tmQ', 'derin'); await p.click('[data-act="search"]'); await wait();
+    check(await p.locator('.tmteam').count() === 1, w + ' takım arama');
+    await p.click('.tmteam'); await wait();
+    check(/Zaten bir takımdasın/.test(await p.locator('#tmBody').innerText()), w + ' başka takımdayken katılınamaz');
+    await p.click('#tmBack'); await wait(); await p.click('.tabs [data-tab="mine"]'); await wait();
+    await p.click('[data-act="leave"]'); await p.waitForTimeout(600);
+    check(/24 saat/.test(await p.locator('#tmBody').innerText()) && await p.locator('[data-act="new"]').isDisabled(), w + ' takımdan ayrılınca 24 saat bekleme');
+    const sx = await p.evaluate(() => { const s = document.querySelector('.tms .lbscroll'); return [s.scrollWidth, s.clientWidth]; });
+    check(sx[0] <= sx[1] + 1, w + ' takım ekranında yatay taşma yok');
+    await p.click('#tmBack'); await wait();
+    check(await p.evaluate(() => document.getElementById('layer').hidden), w + ' geri düğmesi kapatır');
+    await p.close();
+  }
+  console.log('errors', errors); if (errors.length) process.exitCode = 1; await b.close();
+})();

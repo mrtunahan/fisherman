@@ -194,7 +194,7 @@ Kontrol: tarayıcıda `https://oyun.alanadin.com/api/health` açılmalı.
 
 ## 4. Oyunda aç
 
-Oyunun kaynağında (`src/app.js`) `const API_SERVER = '...'` satırına sunucunun adresini yaz:
+Oyunun kaynağında (`src/hooook.html`) `const API_SERVER = '...'` satırına sunucunun adresini yaz:
 
 ```
 const API_SERVER = 'https://84-46-241-81.sslip.io';
