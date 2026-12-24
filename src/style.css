@@ -246,9 +246,26 @@ h1.big{ font-size:44px; margin:0; color:var(--gold); text-shadow:0 4px 0 #8a3b00
 #playBtn:enabled:not(:active){ animation:menuPulse 1.7s ease-in-out infinite; }
 @keyframes menuPulse{ 50%{ transform:scale(1.035) translateY(-2px); } }
 #shopBtn{ margin-top:14px; min-height:44px; padding:8px 24px; font-size:17px; box-shadow:var(--depth); }
-#loading{ position:fixed; inset:0; display:grid; place-content:center; justify-items:center; gap:22px; font-size:20px;
-  background:linear-gradient(#06214655,#08234870),var(--reef); }
-#loading::after{ content:""; width:24px; height:24px; border-radius:50%; border:4px solid #ffffff33; border-top-color:var(--gold); animation:spinHook 1s linear infinite; }
+#loading{
+  position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:calc(9vh + env(safe-area-inset-top)) 12px calc(6vh + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent 65%,#031837aa),url(art/captain.webp) center / cover no-repeat #006393;
+  text-align:center; font-size:18px; font-weight:700; text-shadow:0 2px 4px #00122b;
+}
+#loading h1.big{ margin-bottom:auto; font-size:clamp(54px,19vw,96px); }
+#loading span{ display:flex; align-items:center; gap:12px; padding:10px 24px;
+  background:#081e40e6; border:2px solid #57e4ed; border-radius:24px; box-shadow:var(--lift); }
+#loading span::before{ content:""; width:18px; height:18px; border-radius:50%; border:3px solid #ffffff55;
+  border-top-color:var(--gold); animation:spinHook 1s linear infinite; }
+@media(min-aspect-ratio:3/4){
+  #loading{ background:linear-gradient(#05214922,#01173477),var(--reef); }
+  #loading::before{ content:""; width:min(54vw,47vh); aspect-ratio:1; border:5px solid var(--gold);
+    border-radius:50%; background:url(art/captain.webp) center 51% / cover; box-shadow:var(--lift); }
+  #loading h1.big{ order:-1; font-size:min(12vh,80px); margin:0 0 4vh; }
+  #loading span{ margin-top:4vh; }
+}
+.capc.skipper{ background-position:center 54%; }
+#capInfo img.skipper{ aspect-ratio:1; object-fit:cover; object-position:center 54%; }
 @keyframes spinHook{ to{ transform:rotate(360deg); } }
 @media(min-width:700px){
   #menuBar,.menuBody{ max-width:1080px; }
@@ -304,7 +321,7 @@ h1.big{ font-size:44px; margin:0; color:var(--gold); text-shadow:0 4px 0 #8a3b00
   #playBtn,#shopBtn{ min-height:40px; margin-top:10px; padding:6px; }
 }
 @media(prefers-reduced-motion:reduce){
-  #menu.on,#menu *,#loading::after{ animation:none !important; transition:none; }
+  #menu.on,#menu *,#loading span::before{ animation:none !important; transition:none; }
 }
 .tag{ font-weight:700; color:#fff; background:var(--pink); border:3px solid #000; border-radius:999px; padding:2px 12px; transform:rotate(-3deg); margin-top:6px; box-shadow:0 3px 0 #000; }
 .lab{ align-self:stretch; max-width:420px; margin:18px auto 6px; width:100%; font-weight:700; font-size:14px; letter-spacing:1px; opacity:.85; text-transform:uppercase; text-shadow:0 1px 0 #000; }
@@ -529,3 +546,23 @@ h1.big{ font-size:44px; margin:0; color:var(--gold); text-shadow:0 4px 0 #8a3b00
   background:#fffdf1 url(art/relics.webp) var(--icon) / 400% 400% no-repeat;
 }
 #cards .ic{ outline:2px solid var(--edge); }
+
+
+/* Raised metal trim, kept outside the playfield. */
+#capInfo,.row.offer,#cards .card,.stats div,.tgl{ position:relative; }
+#capInfo::after,.row.offer::after,#cards .card::after,.stats div::after,.tgl::after{
+  content:""; position:absolute; inset:2px; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(122deg,#ffffff38,transparent 22%,transparent 76%,#f5a32c15);
+  box-shadow:inset 0 2px 0 #ffffff59;
+}
+#mapInfo span,.purse2 span,#purse,#gemPill{ border-color:#081732; box-shadow:inset 0 2px #81d9ff52,0 2px #010f27; }
+#mapInfo b{ color:#fff1b4; text-shadow:0 2px #0c2646,0 3px 4px #031a43; }
+#lvup .sub,#overSub,#shop .sub{
+  padding:4px 14px; border:1px solid #7ccfed77; border-radius:18px; background:#082245da;
+  box-shadow:inset 0 2px #9eefff26,0 2px #021534;
+}
+#lvup .sub{ color:#d1ffff; }
+#over:not(.victory) .stats div{ background:linear-gradient(160deg,#25436e,#141f3e); }
+#over.victory .stats div{ background:linear-gradient(160deg,#52295b,#171e43); }
+#bossbar{ border:1px solid #e67a81; box-shadow:inset 0 2px #fcddd833,0 3px #270d2b; }
+#bossFill{ background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#290e3433 calc(10% - 1px) 10%),linear-gradient(90deg,#f82e53,#ffaf4e); }

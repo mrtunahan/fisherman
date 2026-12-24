@@ -1,8 +1,16 @@
 # Hookly · 2.5D ekran galerisi
 
+[140 ekranı PDF olarak incele](Hookly.pdf) · [Çevrimdışı galeri ve oyun görselleri](Hookly-Arayuzler.zip)
+
+![Açılış, ana menü, Kraken, seviye atlama ve mağaza](ekranlar.webp)
+
+ZIP dosyasını çıkartıp `index.html` dosyasını açın. Telefon ve tablet için 27’şer durum, 25 bölgenin seçim ve oynanış görüntüleri ve dört dilde dokuzar kontrol görüntüsü bulunuyor. Reklam, yedekleme, satın alma ve güncelleme görünümlerinde test verileri kullanıldı. Kaynak WebP çizimleri `art` klasöründe.
+
+## Karşılaştırmalar
+
 Görüntüler tarayıcıda çalışan oyundan alındı. Sürü, Kraken ve sonuç ekranlarını yakalamak için oyunun test modundaki zaman ve tur sonu kontrolleri kullanıldı. Görselleri büyütmek için üzerlerine tıklayın.
 
-## Oyun içi
+## İlk tasarım turundan oyun içi örnekler
 
 | Mercan Koyu | Kraken | Zafer |
 |---|---|---|

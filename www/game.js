@@ -105,12 +105,19 @@ function token(img, sx, sy, sw, sh, r, ring, white){
     g.beginPath(); g.arc(C, C, r * .79, 3.55, 4.45); g.stroke();
   });
 }
+// Shared artwork is decoded once. Missing optional art falls back to the original renderer.
+let terrainAtlas, captainArt;
 async function prepMap(m){
   if (ART[m.id]) return ART[m.id];
-  const [pack, seabed] = await Promise.all([loadImg(m.pack),
-    m.id === 'sea' ? loadImg('art/seabed.webp').catch(() => null) : null]);
-  const A = { pack, enemies:[], caps:[] };
-  A.floor = groundTile(m, seabed);
+  const sea = m.id === 'sea';
+  if (!sea && !terrainAtlas) terrainAtlas = loadImg('art/terrain.webp').catch(() => null);
+  if (sea && !captainArt) captainArt = loadImg('art/captain.webp').catch(() => null);
+  const [pack, surface, captain] = await Promise.all([
+    loadImg(m.pack), sea ? loadImg('art/seabed.webp').catch(() => null) : terrainAtlas,
+    sea ? captainArt : null
+  ]);
+  const A = { pack, captain, enemies:[], caps:[] };
+  A.floor = groundTile(m, surface);
   A.floorUrl = await new Promise(r => A.floor.toBlob(b => r(URL.createObjectURL(b)), 'image/jpeg', .86));
   // creatures: 21 cells of 192px; tiers by index
   for (let i = 0; i < 21; i++){ const sx = (i % 6) * 192, sy = (i / 6 | 0) * 192; A.enemies.push({ sx, sy }); }
@@ -119,14 +126,18 @@ async function prepMap(m){
   ART[m.id] = A; return A;
 }
 // top-down ground, drawn once per map: soft patches, specks and cracks; everything wraps so it tiles seamlessly
-function groundTile(m, seabed){
+function groundTile(m, surface){
   const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
-  if (seabed){
+  if (surface){
     // Feather the overlapping ends of each axis once, before the floor is tiled.
     const overlap = 64, size = S + overlap;
     const strip = document.createElement('canvas'); strip.width = strip.height = size;
     const ctx = strip.getContext('2d');
-    ctx.drawImage(seabed, 0, 0, size, size);
+    // Each cell follows MAPS order. Inset the source to avoid adjacent colors.
+    const sea = m.id === 'sea', cell = surface.width / (sea ? 1 : 5);
+    const pad = sea ? 0 : 5;
+    ctx.drawImage(surface, (m.idx % 5) * cell + pad, Math.floor(m.idx / 5) * cell + pad,
+      cell - 2*pad, cell - 2*pad, 0, 0, size, size);
     const fade = (x,y) => {
       ctx.globalCompositeOperation = 'destination-in';
       const mask = ctx.createLinearGradient(0,0,x,y);
@@ -137,7 +148,9 @@ function groundTile(m, seabed){
     fade(overlap,0); ctx.drawImage(strip,-S,0);
     fade(0,overlap); ctx.drawImage(strip,0,-S);
     g.drawImage(strip,0,0);
-    g.fillStyle = '#05265d35'; g.fillRect(0,0,S,S);
+    g.fillStyle = sea ? '#05265d35' : m.ground[1];
+    g.globalAlpha = sea ? 1 : .48;
+    g.fillRect(0,0,S,S);
     return c;
   }
   let seed = m.idx * 9301 + 49297; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -167,7 +180,11 @@ function groundTile(m, seabed){
 }
 const TOK = new Map(); // key -> {n, w}
 function tok(A, cell, r, ring){ const k = A.pack.src + cell.sx + ',' + cell.sy + ',' + r + ring; let t = TOK.get(k); if (!t){ t = { n:token(A.pack, cell.sx + 13, cell.sy + 13, 166, 166, r, ring), w:token(A.pack, cell.sx + 13, cell.sy + 13, 166, 166, r, ring, true) }; TOK.set(k, t); } return t; }
-function heroTok(A, i, ring){ const c = A.caps[i]; return token(A.pack, c.sx + 20, c.sy + 58, 184, 184, 26, ring); }
+function heroTok(A, i, ring){
+  if (A.captain && i === 0) return token(A.captain, 175, 470, 540, 540, 26, ring);
+  const c = A.caps[i];
+  return token(A.pack, c.sx + 20, c.sy + 58, 184, 184, 26, ring);
+}
 
 /* ================= audio (tiny, throttled) ================= */
 let AC = null; const lastSnd = {};
@@ -389,6 +406,9 @@ function drawWorldUnder(P, vis){
   // strike warnings
   for (const s of W.strikes){ const k = 1 - s.t / s.max; cx.fillStyle = 'rgba(255,40,40,' + (.12 + k * .2) + ')'; cx.strokeStyle = 'rgba(255,60,60,.9)'; cx.lineWidth = 2; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill(); cx.stroke();
     cx.fillStyle = 'rgba(255,80,60,.45)'; cx.beginPath(); cx.arc(s.x, s.y, s.r * k, 0, 7); cx.fill();
+    // A shrinking target ring shows how close the impact is.
+    cx.strokeStyle = '#fff4ce'; cx.lineWidth = 2;
+    cx.beginPath(); cx.arc(s.x, s.y, s.r * (1 - k), 0, 7); cx.stroke();
     // falling object
     const fy = s.y - (1 - k) * 380, ch = W.th.strike; cx.font = '28px serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(ch, s.x, fy); }
 }
@@ -617,7 +637,15 @@ function draw(){
   for (const p of G.pr){ if (p.dead || !vis(p)) continue;
     if (p.kind === 'harpoon'){ const v = Math.hypot(p.vx, p.vy) || 1, ux = p.vx / v, uy = p.vy / v; cx.strokeStyle = '#000'; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(p.x - ux * p.len, p.y - uy * p.len); cx.lineTo(p.x + ux * 6, p.y + uy * 6); cx.stroke(); cx.strokeStyle = p.col; cx.lineWidth = 3; cx.stroke(); continue; }
     if (p.kind === 'bomb'){ cx.fillStyle = 'rgba(0,0,0,.25)'; cx.beginPath(); cx.arc(p.x, p.y, 8, 0, 7); cx.fill(); cx.fillStyle = '#2b2b2b'; cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.beginPath(); cx.arc(p.x, p.y - p.z, 9, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#ff7a3d'; cx.beginPath(); cx.arc(p.x + 5, p.y - p.z - 8, 3, 0, 7); cx.fill(); continue; }
-    cx.fillStyle = '#000'; cx.beginPath(); cx.arc(p.x, p.y, p.r + 2, 0, 7); cx.fill(); cx.fillStyle = p.col; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
+    const speed = Math.hypot(p.vx, p.vy);
+    if (speed > 0){
+      const tail = Math.min(21, speed * .045) / speed;
+      cx.strokeStyle = p.col; cx.lineWidth = p.r; cx.globalAlpha = .5;
+      cx.beginPath(); cx.moveTo(p.x - p.vx * tail, p.y - p.vy * tail); cx.lineTo(p.x, p.y); cx.stroke();
+      cx.globalAlpha = 1;
+    }
+    cx.fillStyle = '#000'; cx.beginPath(); cx.arc(p.x, p.y, p.r + 2, 0, 7); cx.fill(); cx.fillStyle = p.col; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
+    cx.fillStyle = '#ffffffcc'; cx.beginPath(); cx.arc(p.x - p.r*.3, p.y - p.r*.35, p.r*.29, 0, 7); cx.fill(); }
   drawWorldOver();
   // orbit hooks
   if (G.weps.orbit){ const O = orbitInfo(); cx.strokeStyle = 'rgba(255,157,224,.35)'; cx.lineWidth = 2; cx.beginPath(); cx.arc(h.x, h.y, O.R, 0, 7); cx.stroke();
@@ -786,14 +814,14 @@ async function renderMenu(){
   const caps = await capUrls(map);
   $('caps').innerHTML = map.caps.map((n, i) => {
     const owned = capOwned(map, i);
-    return `<button class="capc${i === capI ? ' on' : ''}${owned ? '' : ' lock'}" data-i="${i}"
+    return `<button class="capc${A.captain && i === 0 ? ' skipper' : ''}${i === capI ? ' on' : ''}${owned ? '' : ' lock'}" data-i="${i}"
       aria-pressed="${i === capI}" aria-label="${n} ${owned ? WEPS[START_WEP[i]].name : '🔒 🪙 ' + map.capCost[i]}"
       style="background-image:url(${caps[i]})"><i>${owned ? WEPS[START_WEP[i]].ic : '🔒'}</i></button>`;
   }).join('');
   $('caps').querySelectorAll('.capc').forEach(b => b.onclick = () => { capI = +b.dataset.i; store.set('cap', capI); renderMenu(); });
   const W = WEPS[START_WEP[capI]], own = capOwned(map, capI);
   $('capInfo').innerHTML = `
-    <img alt="" src="${caps[capI]}">
+    <img alt="" class="${A.captain && capI === 0 ? 'skipper' : ''}" src="${caps[capI]}">
     <div><b>${map.caps[capI]}</b>${own ? '' : '<strong>🔒 🪙 ' + map.capCost[capI] + '</strong>'}
     <span>${W.ic} ${W.name}</span>${W.d}</div>`;
   const cost = own ? 0 : map.capCost[capI], rich = gold.get() >= cost;
@@ -820,7 +848,9 @@ $('shopBtn').onclick = () => { renderShop(); $('shop').classList.add('on'); };
 $('shopClose').onclick = () => { $('shop').classList.remove('on'); renderMenu(); };
 const CAPURL = {};
 async function capUrls(m){ if (CAPURL[m.id]) return CAPURL[m.id]; const a = ART[m.id], out = [];
-  for (let i = 0; i < 5; i++){ const c = document.createElement('canvas'); c.width = 230; c.height = 250; c.getContext('2d').drawImage(a.pack, i * 230, 768, 230, 250, 0, 0, 230, 250); out.push(c.toDataURL('image/jpeg', .8)); }
+  for (let i = 0; i < 5; i++){
+    if (a.captain && i === 0){ out.push(a.captain.src); continue; }
+    const c = document.createElement('canvas'); c.width = 230; c.height = 250; c.getContext('2d').drawImage(a.pack, i * 230, 768, 230, 250, 0, 0, 230, 250); out.push(c.toDataURL('image/jpeg', .8)); }
   return CAPURL[m.id] = out; }
 async function prep(){ A = await prepMap(map); }
 $('playBtn').onclick = () => { if (!capOwned(map, capI)){ const id = map.capIds[capI], c = map.capCost[capI]; if (App.wallet.buyCap(id, c)){ snd('lvl'); App.stat('cap'); renderMenu(); } return; } snd('pick'); start(); };
