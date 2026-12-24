@@ -4,6 +4,22 @@
 'use strict';
 const T = App.T, $ = id => document.getElementById(id), W = App.wallet, fmt = n => Number(n).toLocaleString(App.LANG);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);
+// A result-only counter. Doubling the reward replaces this element with the final amount.
+customElements.define('gold-count', class extends HTMLElement {
+  connectedCallback(){
+    const total = Number(this.textContent);
+    if (!total || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const start = performance.now();
+    const tick = () => {
+      const progress = Math.min(1, (performance.now() - start) / 320);
+      this.textContent = Math.floor(total * (1 - (1 - progress) ** 3));
+      if (progress < 1) this.frame = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  disconnectedCallback(){ cancelAnimationFrame(this.frame); }
+});
+
 function sheet(id, title){ let el = $(id); if (!el){ el = document.createElement('div'); el.id = id; el.className = 'ov sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); }
   el.innerHTML = '<h1 class="big sheet-h">' + esc(title) + '</h1><div class="sheet-body"></div><div class="stack"><button class="btn alt sheet-x" type="button">' + esc(T('close')) + '</button></div>';
   el.querySelector('.sheet-x').onclick = () => close(id); el.classList.add('on'); return el.querySelector('.sheet-body'); }

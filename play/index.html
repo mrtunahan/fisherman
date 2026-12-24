@@ -16,12 +16,14 @@
   <div id="xpbar"><div id="xpfill"></div><span id="lvl">Sv 1</span></div>
   <div id="hrow">
     <div><canvas id="mini" width="96" height="96"></canvas><div id="where"></div></div>
-    <div id="timer">0:00</div>
+    <div class="runClock">
+      <div id="timer">0:00</div>
+      <div id="bossbar"><b id="bossName">Boss</b><div><i id="bossFill"></i></div></div>
+    </div>
     <div class="rcol"><button id="pauseBtn" aria-label="Duraklat" data-tl="pause">❚❚</button><div class="pill">💀 <span id="kills">0</span></div><div class="pill">🪙 <span id="gold">0</span></div></div>
   </div>
   <div id="buffs"></div>
   <div id="weps"></div>
-  <div id="bossbar"><b id="bossName">Boss</b><div><i id="bossFill"></i></div></div>
 </div>
 <div id="banner"></div>
 
@@ -41,19 +43,20 @@
 </div>
 
 <div id="shop" class="ov">
-  <h1 class="big" style="font-size:36px" data-t="shop_h">Geliştir</h1>
+  <h1 class="big" data-t="shop_h">Geliştir</h1>
   <div class="sub"><span data-t="shop_sub">Kalıcı güçler · her turda geçerli · 🪙 </span><b id="shopGold">0</b></div>
   <div class="cards" id="ups"></div>
   <div class="stack"><button class="btn alt" id="shopClose" data-t="close">Kapat</button></div>
 </div>
 
 <div id="lvup" class="ov">
-  <h1 class="big" style="font-size:38px" data-t="lvup">SEVİYE ATLADIN!</h1>
+  <h1 class="big" data-t="lvup">SEVİYE ATLADIN!</h1>
   <div class="sub" data-t="pick">Bir güç seç</div>
   <div class="cards" id="cards"></div>
 </div>
 
 <div id="pause" class="ov">
+  <div class="pauseMark" aria-hidden="true">❚❚</div>
   <h1 class="big" data-t="paused">Duraklatıldı</h1>
   <div class="stack">
     <button class="btn" id="resumeBtn" data-t="resume">Devam</button>
