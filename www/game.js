@@ -620,9 +620,15 @@ function gameOver(won){
   const bonus = won ? 80 + map.idx * 20 : 0, earned = Math.round((G.gold + Math.floor(G.kills / 25) + bonus) * (G.mul.gold || 1)); G.earned = earned;
   gold.add(earned);
   let unlocked = null; if (won){ const dn = doneSet(); if (!dn.has(map.id)){ dn.add(map.id); store.set('done', [...dn]); App.stat('map' + (map.idx + 1)); if (MAPS[map.idx + 1]) unlocked = MAPS[map.idx + 1]; } }
+  $('over').classList.toggle('victory', won);
   $('overTitle').textContent = won ? TX('win') : TX('lose');
   $('overSub').textContent = won ? TX('win_sub', { b:map.boss }) + (unlocked ? TX('new_map', { m:unlocked.name }) : '') : TX('lose_sub');
-  $('overStats').innerHTML = [[TX('st_time'), Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')], [TX('st_kills'), G.kills], [TX('st_lv'), G.lv], [TX('st_gold'), '🪙 ' + earned]].map(x => '<div>' + x[0] + '<b>' + x[1] + '</b></div>').join('');
+  $('overStats').innerHTML = [
+    ['⏱️', TX('st_time'), Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')],
+    ['💀', TX('st_kills'), G.kills],
+    ['⭐', TX('st_lv'), G.lv],
+    ['💰', TX('st_gold'), `🪙 <gold-count>${earned}</gold-count>`]
+  ].map(([icon, label, value]) => `<div><span aria-hidden="true">${icon}</span> ${label}<b>${value}</b></div>`).join('');
   $('reviveBtn').style.display = (!won && !G.revived) ? '' : 'none';
   $('x2Btn').style.display = earned > 0 ? '' : 'none'; $('x2Btn').disabled = false; $('x2Btn').textContent = TX('rw_x2');
   App.runEnded();
@@ -682,7 +688,14 @@ async function renderMenu(){
 function renderShop(){
   const g = gold.get(); $('shopGold').textContent = g;
   $('ups').innerHTML = UPS.map(u => { const l = upLv(u.k), maxed = l >= u.max, c = upCost(u, l);
-    return '<button class="card" data-k="' + u.k + '"' + (maxed || g < c ? ' disabled' : '') + ' style="opacity:1;transform:none;animation:none"><div class="ic" style="background:#ffd84a">' + u.ic + '</div><div><b>' + u.name + '<em>' + l + ' / ' + u.max + '</em></b><small>' + u.d + '</small></div><span class="cost">' + (maxed ? U.maxed : '🪙 ' + c) + '</span></button>'; }).join('');
+    return `<button class="card${maxed ? ' complete' : ''}" data-k="${u.k}" ${maxed || g < c ? 'disabled' : ''}>
+      <div class="ic">${u.ic}</div>
+      <div class="upgradeInfo"><b>${u.name}</b><small>${u.d}</small>
+        <div class="steps"><em>${l} / ${u.max}</em>${Array.from({ length:u.max }, (_, i) => i < l ? '<i class="filled"></i>' : '<i></i>').join('')}</div>
+      </div>
+      <span class="cost">${maxed ? U.maxed : '🪙 ' + c}</span>
+    </button>`;
+  }).join('');
   $('ups').querySelectorAll('.card').forEach(b => b.onclick = () => { const u = UPS.find(x => x.k === b.dataset.k), l = upLv(u.k), c = upCost(u, l), g2 = gold.get(); if (l >= u.max || g2 < c) return;
     gold.add(-c); const ups = store.get('ups', {}); ups[u.k] = l + 1; store.set('ups', ups); snd('lvl'); renderShop(); });
 }
