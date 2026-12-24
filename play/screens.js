@@ -5,7 +5,12 @@
 const T = App.T, $ = id => document.getElementById(id), W = App.wallet, fmt = n => Number(n).toLocaleString(App.LANG);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);
 function sheet(id, title){ let el = $(id); if (!el){ el = document.createElement('div'); el.id = id; el.className = 'ov sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); }
-  el.innerHTML = '<h1 class="big sheet-h">' + esc(title) + '</h1><div class="sheet-body"></div><div class="stack"><button class="btn alt sheet-x" type="button">' + esc(T('close')) + '</button></div>';
+  el.setAttribute('aria-labelledby', id + '-title');
+  el.innerHTML = `<header class="sheet-head">
+      <i aria-hidden="true">${id === 'settings' ? '⚙️' : '🛍️'}</i>
+      <h1 class="big sheet-h" id="${id}-title">${esc(title)}</h1>
+      <button class="sheet-x" type="button" aria-label="${esc(T('close'))}">×</button>
+    </header><div class="sheet-body"></div>`;
   el.querySelector('.sheet-x').onclick = () => close(id); el.classList.add('on'); return el.querySelector('.sheet-body'); }
 const close = id => { const el = $(id); if (el) el.classList.remove('on'); topbar(); };
 const isOpen = id => { const el = $(id); return !!(el && el.classList.contains('on')); };
@@ -14,10 +19,16 @@ const isOpen = id => { const el = $(id); return !!(el && el.classList.contains('
 function settings(){
   const b = sheet('settings', T('set_h'));
   const NAMES = { tr:'Türkçe', en:'English', es:'Español', pt:'Português', de:'Deutsch', ar:'العربية' };
-  const tg = (k, name, help) => '<button type="button" class="row tgl" data-k="' + k + '" aria-pressed="' + (App.SET[k] ? 'true' : 'false') + '"><span><b>' + esc(name) + '</b><small>' + esc(help) + '</small></span><i aria-hidden="true"></i></button>';
-  b.innerHTML = '<p class="lab">' + esc(T('s_lang')) + '</p><div class="langs">' + App.LANGS.map(l => '<button type="button" data-l="' + l + '" aria-pressed="' + (l === App.LANG) + '">' + NAMES[l] + '</button>').join('') + '</div>'
-    + tg('snd', T('s_snd'), T('s_snd_d')) + tg('vib', T('s_vib'), T('s_vib_d')) + (App.backup.on() ? tg('stats', T('s_stats'), T('s_stats_d')) : '')
-    + (App.backup.on() ? '<p class="lab">' + esc(T('on_h')) + '</p><div class="row col"><small>' + esc(T('on_auto')) + '</small><div class="bk"><span>' + esc(T('on_mycode')) + '</span><b id="bkCode" dir="ltr">' + esc(App.backup.code() || '—') + '</b></div><small id="bkLast"></small>'
+  const tg = (k, icon, name, help) => `
+    <button type="button" class="row tgl" data-k="${k}" aria-pressed="${!!App.SET[k]}">
+      <span class="setting-icon" aria-hidden="true">${icon}</span>
+      <span><b>${esc(name)}</b><small>${esc(help)}</small></span><i aria-hidden="true"></i>
+    </button>`;
+  b.innerHTML = '<h2 class="lab">' + esc(T('s_lang')) + '</h2><div class="langs">' + App.LANGS.map(l =>
+    `<button type="button" lang="${l}" data-l="${l}" aria-pressed="${l === App.LANG}">${NAMES[l]}</button>`).join('') + '</div>'
+    + tg('snd', '🔊', T('s_snd'), T('s_snd_d')) + tg('vib', '📳', T('s_vib'), T('s_vib_d'))
+    + (App.backup.on() ? tg('stats', '📊', T('s_stats'), T('s_stats_d')) : '')
+    + (App.backup.on() ? '<h2 class="lab">' + esc(T('on_h')) + '</h2><div class="row col"><small>' + esc(T('on_auto')) + '</small><div class="bk"><span>' + esc(T('on_mycode')) + '</span><b id="bkCode" dir="ltr">' + esc(App.backup.code() || '—') + '</b></div><small id="bkLast"></small>'
       + '<button type="button" class="btn sm" id="bkNow">' + esc(T('on_now')) + '</button><div class="bkin"><input id="bkIn" maxlength="12" autocomplete="off" autocapitalize="characters" dir="ltr" placeholder="' + esc(T('on_code_in')) + '" aria-label="' + esc(T('on_code_in')) + '"><button type="button" class="btn sm alt" id="bkLoad">' + esc(T('on_load')) + '</button></div></div>' : '')
     + '<button type="button" class="row link" id="sRestore"><b>' + esc(T('of_restore')) + '</b></button>'
     + '<a class="row link" id="sPriv" href="' + App.PRIVACY_URL + '" target="_blank" rel="noopener"><b>' + esc(T('priv')) + '</b></a>'
@@ -39,11 +50,37 @@ function store(){
   const b = sheet('store', T('shop')), S = App.shop;
   const left = S.starterLeft(), h = Math.floor(left / 3.6e6), m = Math.floor(left % 3.6e6 / 6e4);
   const price = id => S.price(id) || (App.isApp() ? '…' : '—');
-  let html = '<div class="purse2"><span>🪙 ' + fmt(W.coins()) + '</span><span>💎 ' + fmt(W.gems()) + '</span></div><p class="lab">' + esc(T('of_h')) + '</p>';
-  html += '<button type="button" class="row offer" data-buy="no_ads"' + (App.noAds() ? ' disabled' : '') + '><i aria-hidden="true">🚫</i><span><b>' + esc(T('of_noads')) + '</b><small>' + esc(T('of_noads_d')) + '</small></span><em>' + esc(App.noAds() ? T('of_owned') : price('no_ads')) + '</em></button>';
-  if (left > 0) html += '<button type="button" class="row offer hot" data-buy="starter_pack"><i aria-hidden="true">🎁</i><span><b>' + esc(T('of_start')) + '</b><small>' + esc(T('of_start_d')) + ' · ' + esc(T('of_left', { h, m })) + '</small></span><em>' + esc(price('starter_pack')) + '</em></button>';
-  html += '<p class="lab">' + esc(T('g_packs')) + '</p>' + S.PACKS.map(p => '<button type="button" class="row offer" data-buy="' + p.id + '"><i aria-hidden="true">💎</i><span><b>' + esc(T(p.k)) + '</b><small>💎 ' + fmt(p.gems) + '</small></span><em>' + esc(price(p.id)) + '</em></button>').join('');
-  html += '<p class="lab">' + esc(T('g_ex')) + '</p><div class="exch">' + S.EXCHANGE.map((x, i) => '<button type="button" class="btn sm' + (W.gems() < x.g ? ' alt' : '') + '" data-ex="' + i + '"' + (W.gems() < x.g ? ' disabled' : '') + '>💎 ' + x.g + ' → 🪙 ' + fmt(x.c) + '</button>').join('') + '</div>';
+  const owned = App.noAds();
+  let html = `
+    <div class="purse2"><span>🪙 ${fmt(W.coins())}</span><span>💎 ${fmt(W.gems())}</span></div>
+    <h2 class="lab">${esc(T('of_h'))}</h2>
+    <div class="featured">
+      <button type="button" class="row offer" data-buy="no_ads" ${owned ? 'disabled' : ''}>
+        <i aria-hidden="true">🚫</i>
+        <span><b>${esc(T('of_noads'))}</b><small>${esc(T('of_noads_d'))}</small></span>
+        <em>${esc(owned ? T('of_owned') : price('no_ads'))}</em>
+      </button>`;
+  if (left > 0) html += `
+      <button type="button" class="row offer hot" data-buy="starter_pack">
+        <i aria-hidden="true">🎁</i>
+        <span><b>${esc(T('of_start'))}</b><small>${esc(T('of_start_d'))}</small>
+          <small class="remaining">⏳ ${esc(T('of_left', { h, m }))}</small></span>
+        <em>${esc(price('starter_pack'))}</em>
+      </button>`;
+  html += `</div>
+    <h2 class="lab">${esc(T('g_packs'))}</h2>
+    <div class="packs">${S.PACKS.map(p => `
+      <button type="button" class="row offer" data-buy="${p.id}">
+        <i aria-hidden="true">💎</i><b>${esc(T(p.k))}</b>
+        <strong>${fmt(p.gems)}</strong><em>${esc(price(p.id))}</em>
+      </button>`).join('')}
+    </div>
+    <h2 class="lab">${esc(T('g_ex'))}</h2>
+    <div class="exch">${S.EXCHANGE.map((x, i) => `
+      <button type="button" class="btn sm" data-ex="${i}" ${W.gems() < x.g ? 'disabled' : ''}>
+        <span>💎 ${x.g}</span><span>↓</span><span>🪙 ${fmt(x.c)}</span>
+      </button>`).join('')}
+    </div>`;
   if (!App.isApp()) html += '<p class="note">' + esc(T('g_unavail')) + '</p>';
   html += '<button type="button" class="row link" id="stRestore"><b>' + esc(T('of_restore')) + '</b></button>';
   b.innerHTML = html;
